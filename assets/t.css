@@ -1245,3 +1245,7 @@ html.app .hb-unduh{display:none}
 @media (max-width:417px){html.pd-masuk #nav a[data-nav=home]{display:none}html.pd-masuk .nav-drop a[data-nav=home]{display:block}}
 @media (max-width:340px){.top .wrap>.hd-baca.masuk{display:none}.nav-drop a.hd-baca.masuk{display:flex!important;gap:10px;align-items:center;justify-content:flex-start;background:none;color:var(--head-ink)!important}.nav-drop a.hd-baca.masuk img,.nav-drop a.hd-baca.masuk .ini{width:28px;height:28px;border-radius:50%;flex:none}.nav-drop a.hd-baca.masuk .ini{display:grid;place-items:center;background:#c9a54b}.nav-drop a.hd-baca.masuk::after{content:'Akun Saya'}}
 .kh-baca b .hlm{display:inline;font-weight:500;opacity:.85;font-size:inherit;margin:0}
+/* revisi 83: gambar hero ke-3 (ruang baca Pustaka Digital) */
+.h-s3:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.34) 34%,rgba(20,14,6,0) 58%)}
+.h-sl.siap .h-s3 .h-im{background-image:url(/assets/hero-ruang-hd.webp)}
+@media (max-width:760px){.h-s3 .h-im{background-position:78% center}.h-s3:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
