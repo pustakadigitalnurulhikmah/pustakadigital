@@ -1248,4 +1248,4 @@ html.app .hb-unduh{display:none}
 /* revisi 83: gambar hero ke-3 (ruang baca Pustaka Digital) */
 .h-s3:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.34) 34%,rgba(20,14,6,0) 58%)}
 .h-sl.siap .h-s3 .h-im{background-image:url(/assets/hero-ruang-hd.webp)}
-@media (max-width:760px){.h-s3 .h-im{background-position:78% center}.h-s3:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
+@media (max-width:760px){.h-s3{container-type:size}.h-s3 .h-im{background-size:auto 100%;background-position:40% center;background-position:min(0px,calc(100cqw - 110.2cqh)) center}.h-s3:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
