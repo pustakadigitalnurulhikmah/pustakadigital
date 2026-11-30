@@ -1192,3 +1192,17 @@ html.mo .card .cover{display:block;transform-style:preserve-3d;will-change:trans
 body>main{animation:pdMasuk .55s ease backwards}
 @keyframes pdMasuk{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.h-fade .h-s.akt .h-im,.kitab .kh-cov,.kitab .kh-main>*,.kitab .kh-info,body>main{animation:none!important}.h-head h2:after{transform:scaleX(1);transition:none}}
+
+/* revisi 79: Mulai Baca di header kanan; di HP masuk menu ☰; hero = Unduh Aplikasi */
+.hd-baca{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#d7b35c,#bf9a3f);color:#fff!important;font:600 14px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .15s,filter .15s}
+.hd-baca:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.top .wrap>.hd-baca{margin-left:-12px}
+.nav-drop a.hd-baca{display:none;height:auto;margin-top:4px;padding:9px 12px;border-radius:8px;text-align:center;justify-content:center;font-size:14.5px}
+@media (max-width:921px){.burger{display:grid}#nav a[data-nav=kontak]{display:none}.nav-drop a[data-nav=kontak]{display:block}}
+@media (max-width:902px){#nav a[data-nav=penulis]{display:none}.nav-drop a[data-nav=penulis]{display:block}}
+@media (max-width:808px){#nav a[data-nav=tentang]{display:none}.nav-drop a[data-nav=tentang]{display:block}}
+@media (max-width:760px){.top .wrap>.hd-baca{display:none}.nav-drop a.hd-baca{display:flex}}
+.hb-unduh svg{width:18px;height:18px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hb-app{display:none}
+html.app .hb-app{display:inline-flex}
+html.app .hb-unduh{display:none}
