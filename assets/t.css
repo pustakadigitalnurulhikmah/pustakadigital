@@ -1210,3 +1210,31 @@ html.app .hb-unduh{display:none}
 /* revisi 80: hero = Unduh Aplikasi (bening) + Mulai Baca; header = Login */
 .hb-unduh{display:inline-flex}
 html.app .hb-unduh{display:none}
+
+/* revisi 81: akun Google & riwayat baca */
+.hd-baca.masuk{gap:7px}.hd-baca.masuk:has(img){padding:0 14px 0 4px}
+.hd-baca.masuk img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
+.nav-drop a.hd-baca.masuk{padding:6px 12px 6px 6px;align-items:center}
+.nav-drop a.hd-baca.masuk img{width:24px;height:24px}
+#akun h2{margin:28px 0 12px;font-size:20px}
+.ak-pro{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7)}
+.ak-pro img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.ak-pro b{display:block;font-size:18px;color:var(--head-ink)}
+.ak-pro span{color:var(--ink2);font-size:14px;word-break:break-all}
+.ak-info{margin-top:16px}
+.ak-g{min-height:48px;margin:18px 0 8px}
+.ak-muat{color:var(--ink2);font-size:14px}
+.ak-err{color:#b3261e;font-size:14px}
+.ak-kecil{font-size:13px;color:var(--ink2)}
+.ak-riw{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ak-riw a{position:relative;display:block;padding:12px 16px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.75);text-decoration:none;overflow:hidden}
+.ak-riw a:hover{border-color:#cfae5a}
+.ak-riw b{display:block;color:var(--head-ink);font-size:15.5px}
+.ak-riw span{display:block;margin-top:2px;color:var(--ink2);font-size:13px}
+.ak-riw i{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:linear-gradient(90deg,#d7b35c,#bf9a3f)}
+.ak-kosong{color:var(--ink2)}
+.ak-aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ak-keluar{background:#fff;color:var(--head-ink);border:1px solid var(--line)!important}
+.ak-hapus{margin-top:18px}
+.ak-hapus button{border:0;background:0 0;padding:0;color:#9a3b33;font-size:13px;text-decoration:underline;cursor:pointer}
+#akun .hb-1{color:#fff;text-decoration:none}

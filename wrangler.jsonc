@@ -1,8 +1,14 @@
 {
-  // Situs Pustaka Digital Nurul Hikmah: aset statis di Worker (akun Cloudflare pustakadigitalnurulhikmah).
+  // Situs Pustaka Digital Nurul Hikmah: aset statis + API akun (src/index.js) di Worker.
   "name": "pustakadigital",
+  "main": "src/index.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": ".", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pustakadigital", "database_id": "32c3ac27-b069-431f-b706-67d5e4aa9744" }
+  ],
+  // Client ID OAuth Google (publik). Kosong = tombol login belum aktif.
+  "vars": { "GOOGLE_CLIENT_ID": "" },
   "routes": [
     { "pattern": "pustakadigital.com", "custom_domain": true },
     { "pattern": "www.pustakadigital.com", "custom_domain": true }
