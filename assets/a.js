@@ -330,7 +330,11 @@ if(ios)addEventListener('load',function(){setTimeout(pil,1500)});
 })();
 
 /* revisi: tombol Mulai Baca → Lanjut Baca bila flipbook pernah dibuka */
-(function(){var a=document.querySelectorAll('.kh-bacaan a.kh-baca');for(var i=0;i<a.length;i++){var h=(a[i].getAttribute('href')||'').replace(/\.html$/,''),b=a[i].querySelector('b');try{if(b&&localStorage.getItem('fbb:'+h))b.textContent='Lanjut Baca'}catch(e){}}})();
+(window.pdLanjut=function(){var a=document.querySelectorAll('.kh-bacaan a.kh-baca');for(var i=0;i<a.length;i++)(function(el){var h=(el.getAttribute('href')||'').replace(/\.html$/,''),b=el.querySelector('b');if(!b)return;
+ function tulis(d){var p=0;try{p=parseInt(localStorage.getItem('fb:'+d),10)||0}catch(e){}b.innerHTML='Lanjut Baca'+(p>1?'<span class="hlm"> · Hlm '+p+'</span>':'')}
+ try{if(!localStorage.getItem('fbb:'+h))return;var r=JSON.parse(localStorage.getItem('fbr:'+h)||'null');}catch(e){return}
+ if(r&&r.d)tulis(r.d);else{b.textContent='Lanjut Baca';fetch(h).then(function(x){return x.text()}).then(function(t){var m=/data-dir="([^"]+)"/.exec(t);if(m)tulis(m[1])}).catch(function(){})}
+})(a[i])})();
 
 /* revisi 78: sampul kitab bisa diklik = Mulai Baca */
 (function(){var c=document.querySelector('.kh-cov .k-cov');if(!c)return;

@@ -57,7 +57,7 @@
   }
   function keluarLokal() { user = null; try { LS.removeItem(USER); } catch (e) {} kepala(); }
   if (user) {
-    tarik().then(function () { tampil(); });
+    tarik().then(function (ubah) { if (ubah && window.pdLanjut) window.pdLanjut(); tampil(); });
     setInterval(kirim, 30000);
     var beacon = function () {
       var o = kotor(pindai());
@@ -69,14 +69,15 @@
 
   /* 3. tombol header */
   function kepala() {
+    d.documentElement.classList.toggle('pd-masuk', !!user);
     var L = d.querySelectorAll('.hd-baca');
     for (var i = 0; i < L.length; i++) {
       var a = L[i];
       if (user) {
-        var nm = (user.nama || user.email || 'Akun').split(' ')[0];
-        a.innerHTML = (user.foto ? '<img src="' + esc(user.foto) + '" alt="" width="24" height="24" referrerpolicy="no-referrer">' : '') + '<span>' + esc(nm.length > 12 ? nm.slice(0, 11) + '…' : nm) + '</span>';
-        a.classList.add('masuk'); a.title = 'Akun saya';
-      } else { a.textContent = 'Login'; a.classList.remove('masuk'); a.title = ''; }
+        var nm = user.nama || user.email || 'Akun';
+        a.innerHTML = user.foto ? '<img src="' + esc(user.foto) + '" alt="' + esc(nm) + '" width="36" height="36" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(nm.charAt(0).toUpperCase()) + '</span>';
+        a.classList.add('masuk'); a.title = nm; a.setAttribute('aria-label', 'Akun: ' + nm);
+      } else { a.textContent = 'Login'; a.classList.remove('masuk'); a.title = ''; a.removeAttribute('aria-label'); }
     }
   }
   kepala();
@@ -135,12 +136,16 @@
       d.head.appendChild(s);
     }).catch(function () { box.querySelector('#akG').innerHTML = '<span class="ak-muat">Gagal memuat. Periksa koneksi internet.</span>'; });
   }
+  function balik() {
+    try { var r = new URL(d.referrer); if (r.origin === location.origin && !/^\/p\/login/.test(r.pathname)) return r.pathname + r.search + r.hash; } catch (e) {}
+    return '/';
+  }
   function masuk(res) {
     var e = box.querySelector('.ak-err');
     api('/api/masuk', { credential: res.credential }).then(function (u) {
       user = u; tulis(USER, u); kepala();
       return tarik();
-    }).then(function () { tampil(); }).catch(function (j) { if (e) { e.hidden = false; e.textContent = (j && j.galat) || 'Gagal masuk. Coba lagi.'; } });
+    }).then(function () { location.replace(balik()); }).catch(function (j) { if (e) { e.hidden = false; e.textContent = (j && j.galat) || 'Gagal masuk. Coba lagi.'; } });
   }
   tampil();
 })();
