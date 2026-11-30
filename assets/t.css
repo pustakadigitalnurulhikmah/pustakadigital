@@ -1198,11 +1198,15 @@ body>main{animation:pdMasuk .55s ease backwards}
 .hd-baca:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .top .wrap>.hd-baca{margin-left:-12px}
 .nav-drop a.hd-baca{display:none;height:auto;margin-top:4px;padding:9px 12px;border-radius:8px;text-align:center;justify-content:center;font-size:14.5px}
-@media (max-width:921px){.burger{display:grid}#nav a[data-nav=kontak]{display:none}.nav-drop a[data-nav=kontak]{display:block}}
-@media (max-width:902px){#nav a[data-nav=penulis]{display:none}.nav-drop a[data-nav=penulis]{display:block}}
-@media (max-width:808px){#nav a[data-nav=tentang]{display:none}.nav-drop a[data-nav=tentang]{display:block}}
+@media (max-width:890px){.burger{display:grid}#nav a[data-nav=kontak]{display:none}.nav-drop a[data-nav=kontak]{display:block}}
+@media (max-width:871px){#nav a[data-nav=penulis]{display:none}.nav-drop a[data-nav=penulis]{display:block}}
+@media (max-width:777px){#nav a[data-nav=tentang]{display:none}.nav-drop a[data-nav=tentang]{display:block}}
 @media (max-width:760px){.top .wrap>.hd-baca{display:none}.nav-drop a.hd-baca{display:flex}}
 .hb-unduh svg{width:18px;height:18px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hb-app{display:none}
 html.app .hb-app{display:inline-flex}
+html.app .hb-unduh{display:none}
+
+/* revisi 80: hero = Unduh Aplikasi (bening) + Mulai Baca; header = Login */
+.hb-unduh{display:inline-flex}
 html.app .hb-unduh{display:none}
