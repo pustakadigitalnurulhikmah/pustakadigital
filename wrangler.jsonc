@@ -8,7 +8,7 @@
     { "binding": "DB", "database_name": "pustakadigital", "database_id": "32c3ac27-b069-431f-b706-67d5e4aa9744" }
   ],
   // Client ID OAuth Google (publik). Kosong = tombol login belum aktif.
-  "vars": { "GOOGLE_CLIENT_ID": "" },
+  "vars": { "GOOGLE_CLIENT_ID": "839892731283-bankb4kpcdf2d0ikggl9d3d0a6kg1r8o.apps.googleusercontent.com" },
   "routes": [
     { "pattern": "pustakadigital.com", "custom_domain": true },
     { "pattern": "www.pustakadigital.com", "custom_domain": true }
