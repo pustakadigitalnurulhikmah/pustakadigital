@@ -1254,4 +1254,4 @@ html.app .hb-unduh{display:none}
 .h-s0 .h-im{background-image:url(/assets/hero-nabawi-hd.webp);background-position:22% center}
 .h-s1 .h-im{background-image:none}
 .h-sl.siap .h-s1 .h-im{background-image:url(/assets/hero-baitul-hd.webp)}
-@media (max-width:760px){.h-s0{container-type:size}.h-s0 .h-im{background-size:auto 100%;background-position:33% center;background-position:min(0px,calc(50cqw - 51.5cqh)) center}.h-s0:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
+@media (max-width:760px){.h-s0{container-type:size}.h-s0 .h-im{background-size:auto 100%;background-position:33% center;background-position:min(0px,calc(50cqw - 44.4cqh)) center}.h-s0:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
