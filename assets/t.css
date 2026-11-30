@@ -1251,7 +1251,7 @@ html.app .hb-unduh{display:none}
 @media (max-width:760px){.h-s3{container-type:size}.h-s3 .h-im{background-size:auto 100%;background-position:40% center;background-position:min(0px,calc(100cqw - 110.2cqh)) center}.h-s3:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
 /* revisi 84: gambar hero pertama (halakah Masjid Nabawi); Baitul Hikmah dimuat setelah halaman siap */
 .h-s0:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.34) 34%,rgba(20,14,6,0) 60%)}
-.h-s0 .h-im{background-image:url(/assets/hero-nabawi.webp);background-position:22% center}
+.h-s0 .h-im{background-image:url(/assets/hero-nabawi-hd.webp);background-position:22% center}
 .h-s1 .h-im{background-image:none}
 .h-sl.siap .h-s1 .h-im{background-image:url(/assets/hero-baitul-hd.webp)}
 @media (max-width:760px){.h-s0{container-type:size}.h-s0 .h-im{background-size:auto 100%;background-position:33% center;background-position:min(0px,calc(50cqw - 51.5cqh)) center}.h-s0:after{background:linear-gradient(180deg,rgba(20,14,6,.55) 0%,rgba(20,14,6,.3) 34%,rgba(20,14,6,0) 52%,rgba(20,14,6,.3) 100%)}}
