@@ -59,6 +59,7 @@
   if (user) {
     tarik().then(function (ubah) { if (ubah && window.pdLanjut) window.pdLanjut(); tampil(); });
     setInterval(kirim, 30000);
+    addEventListener('online', function () { tarik().then(function (u) { if (u && window.pdLanjut) window.pdLanjut(); }); });
     var beacon = function () {
       var o = kotor(pindai());
       if (o && navigator.sendBeacon) { if (navigator.sendBeacon('/api/riwayat', new Blob([JSON.stringify({ items: o })], { type: 'application/json' }))) bersih(o); }
