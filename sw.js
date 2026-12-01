@@ -3,7 +3,7 @@
    - pd-aset: /assets/* (cache dulu; versi ?v= lama dibuang)
    - pd-fb-<folder>: halaman flipbook yang disimpan pembaca lewat tombol "Simpan Offline" (assets/simpan.js)
    - pd-font: Google Fonts */
-const V = 'pd-3', HAL = 'pd-hal-1', ASET = 'pd-aset-1', FONT = 'pd-font-1';
+const V = 'pd-4', HAL = 'pd-hal-1', ASET = 'pd-aset-1', FONT = 'pd-font-1';
 const TETAP = [V, HAL, ASET, FONT];
 const LEWAT = /^\/assets\/(hero-|foto-|og-)/; // gambar besar: disimpan hanya bila pernah dilihat
 
@@ -93,12 +93,12 @@ self.addEventListener('fetch', e => {
   // halaman: jaringan dulu, bila gagal pakai cache, terakhir halaman offline
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(res => {
-      if (res.ok && !res.redirected) { const c = res.clone(); caches.open(HAL).then(x => x.put(u.pathname, c)); }
+      if (res.ok && !res.redirected && !u.pathname.startsWith('/baca/')) { const c = res.clone(); caches.open(HAL).then(x => x.put(u.pathname, c)); } // pembaca disimpan oleh simpan.js
       return res;
     }).catch(() => caches.match(u.pathname, { ignoreSearch: true })
       .then(m => m || caches.match(u.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1'), { ignoreSearch: true }))
       .then(m => !m || !u.pathname.startsWith('/baca/') ? m : m.clone().text().then(t => { // pembaca hanya dibuka bila isi kitabnya tersimpan
-        const x = /data-dir="([^"]+)"/.exec(t); return x ? caches.has('pd-fb-' + x[1]).then(ada => ada ? m : null) : m; }))
+        const x = /data-dir="([^"]+)"/.exec(t); return x ? caches.has('pd-fb-' + x[1]).then(ada => ada && caches.open('pd-fb-' + x[1]).then(c => c.match(x[1] + 'selesai'))).then(ok => ok ? m : null) : m; }))
       .then(m => m || caches.match('/offline'))));
     return;
   }
@@ -110,6 +110,6 @@ self.addEventListener('fetch', e => {
   }
 
   // feed.js, manifest, sitemap, dll.: jaringan dulu, cadangan cache
-  e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(HAL).then(x => x.put(u.pathname, c)); } return res; })
+  e.respondWith(fetch(r).then(res => { if (res.ok && !u.pathname.startsWith('/baca/')) { const c = res.clone(); caches.open(HAL).then(x => x.put(u.pathname, c)); } return res; })
     .catch(() => caches.match(u.pathname, { ignoreSearch: true }).then(m => m || Response.error())));
 });
