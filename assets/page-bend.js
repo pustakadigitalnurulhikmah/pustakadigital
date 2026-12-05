@@ -11,6 +11,10 @@ try{ok=uji.getContext('webgl')||uji.getContext('experimental-webgl')}catch(e){}
 if(!ok||!window.St)return;
 try{var lx=ok.getExtension('WEBGL_lose_context');if(lx)lx.loseContext()}catch(e){}
 
+/* bayang punggung ikut tergambar di lembar yang diangkat (sama dengan .fb-hal::after di flip.css) */
+function bayang(x,tw,th,land,i){var kanan=land&&i%2===1,lw=tw*(land?.064:.07),pk=land?.09:.18,g=kanan?x.createLinearGradient(tw-lw,0,tw,0):x.createLinearGradient(lw,0,0,0);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+(pk*.2)+')');g.addColorStop(.82,'rgba(0,0,0,'+(pk*.52)+')');g.addColorStop(1,'rgba(0,0,0,'+pk+')');
+  x.fillStyle=g;x.fillRect(kanan?tw-lw:0,0,lw,th)}
 var AMP=1.75,COLS=72,ROWS=10,DUR=1700,PAPER=[246,238,217];
 var ease=function(v){return 1-Math.pow(1-v,2.4)};
 var sstep=function(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
@@ -80,7 +84,7 @@ B.mkTex=function(i){
   var c=document.createElement('canvas');c.width=tw;c.height=th;var x=c.getContext('2d');
   x.fillStyle='rgb('+PAPER+')';x.fillRect(0,0,tw,th);var siap=i==null;
   if(i!=null){var g=ambil(this.pages[i]);
-    if(g&&g.complete&&g.naturalWidth){x.save();if(this.rtl){x.translate(tw,0);x.scale(-1,1)}try{x.drawImage(g,0,0,tw,th)}catch(e){}x.restore();siap=true}
+    if(g&&g.complete&&g.naturalWidth){x.save();if(this.rtl){x.translate(tw,0);x.scale(-1,1)}try{x.drawImage(g,0,0,tw,th)}catch(e){}x.restore();siap=true;bayang(x,tw,th,this.land,i)}
     else if(g&&!g._bend){g._bend=1;g.addEventListener('load',function(){s.segarkan(i)})}}
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
