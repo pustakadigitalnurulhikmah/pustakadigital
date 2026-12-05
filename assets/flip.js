@@ -21,7 +21,7 @@ function buat(){if(tl.parentNode!==cm)cm.appendChild(tl);if(pf){idx=pf.getCurren
   blk=document.createElement('div');blk.className='fb-blok';cm.appendChild(blk);
   var w=Math.round(pw*z),h=Math.round(ph*z);blk.style.width=(spread?2*w:w)+'px';blk.style.height=h+'px';
   zm.style.width=blk.style.width;zm.style.height=blk.style.height;
-  divs=[];for(var i=0;i<N;i++){var d=document.createElement('div');d.className='fb-hal';d.setAttribute('data-density','soft');blk.appendChild(d);divs.push(d)}
+  divs=[];for(var i=0;i<N;i++){var d=document.createElement('div');d.className='fb-hal '+(i%2?'sp-ki':'sp-ka');d.setAttribute('data-density','soft');blk.appendChild(d);divs.push(d)}
   muat(idx);isiDiv(idx);
   pf=new St.PageFlip(blk,{width:w,height:h,size:'fixed',showCover:true,usePortrait:true,useMouseEvents:false,
     maxShadowOpacity:.4,flippingTime:800,drawShadow:true,startPage:idx,autoSize:false});

@@ -191,3 +191,9 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 /* revisi: bayang punggung tetap tampil saat dibalik; diletakkan di bawah lembar yang sedang dibalik (z 4 < lembar balik 5) */
 .fb-blok>.fb-tulang{z-index:4}
 .fb-cermin.gerak .fb-tulang{opacity:1}
+/* revisi: bayang punggung menempel di tiap halaman (ikut terlipat, tertutup, dan muncul lagi bersama lembarnya) */
+.fb-tulang{display:none}
+.fb-hal::after{content:'';position:absolute;top:0;bottom:0;pointer-events:none;z-index:1}
+.dua .fb-hal.sp-ki::after{right:0;width:6.4%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.03) 50%,rgba(0,0,0,.08) 82%,rgba(0,0,0,.15) 100%)}
+.dua .fb-hal.sp-ka::after{left:0;width:6.4%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.025) 50%,rgba(0,0,0,.07) 82%,rgba(0,0,0,.13) 100%)}
+.fb-cermin:not(.dua) .fb-hal::after{left:0;width:7%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.03) 50%,rgba(0,0,0,.09) 85%,rgba(0,0,0,.18) 100%)}
