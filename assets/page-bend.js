@@ -12,7 +12,7 @@ if(!ok||!window.St)return;
 try{var lx=ok.getExtension('WEBGL_lose_context');if(lx)lx.loseContext()}catch(e){}
 
 /* bayang punggung ikut tergambar di lembar yang diangkat (sama dengan .fb-hal::after di flip.css) */
-function bayang(x,tw,th,land,i){var kanan=land&&i%2===1,lw=tw*(land?.064:.07),pk=land?.09:.18,g=kanan?x.createLinearGradient(tw-lw,0,tw,0):x.createLinearGradient(lw,0,0,0);
+function bayang(x,tw,th,land,i){var kanan=land&&i%2===1,lw=tw*(land?.064:.07),pk=land?.06:.12,g=kanan?x.createLinearGradient(tw-lw,0,tw,0):x.createLinearGradient(lw,0,0,0);
   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,'+(pk*.2)+')');g.addColorStop(.82,'rgba(0,0,0,'+(pk*.52)+')');g.addColorStop(1,'rgba(0,0,0,'+pk+')');
   x.fillStyle=g;x.fillRect(kanan?tw-lw:0,0,lw,th)}
 var AMP=1.75,COLS=72,ROWS=10,DUR=1700,PAPER=[246,238,217];
