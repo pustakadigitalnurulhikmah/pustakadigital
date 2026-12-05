@@ -7,8 +7,8 @@ body{background:#e9eee9;color:#1f2b25;font:15px/1.4 system-ui,-apple-system,"Seg
 .fb-cermin{width:100%;height:100%}.fb-cermin.rtl{transform:scaleX(-1)}
 .fb-blok{position:relative}
 .fb-hal{background:#F6EED9;overflow:hidden}
-.fb-hal img{display:block;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
-.fb-cermin.rtl .fb-hal img{transform:scaleX(-1)}
+.fb-hal img,.fb-hal canvas{display:block;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
+.fb-cermin.rtl .fb-hal img,.fb-cermin.rtl .fb-hal canvas{transform:scaleX(-1)}
 /* tulang (punggung) buku */
 .fb-cermin{position:relative}
 .fb-tulang{position:absolute;inset:0;pointer-events:none;z-index:5;transition:opacity .2s}
