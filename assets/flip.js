@@ -31,7 +31,7 @@ function buat(){if(tl.parentNode!==cm)cm.appendChild(tl);if(pf){idx=pf.getCurren
   tulis();st.classList.toggle('zoom',z>1.001)}
 /* halaman dilukis sekali ke kanvas seukuran layar (tajam, tanpa transisi kabur→jelas saat dibalik); saat zoom tetap gambar vektor */
 function kanvas(g){var r=Math.min(window.devicePixelRatio||1,3),w=Math.round(pw*r),h=Math.round(ph*r),m=8e6;if(w*h>m){var k=Math.sqrt(m/(w*h));w=Math.round(w*k);h=Math.round(h*k)}
-  var c=document.createElement('canvas');c.width=w;c.height=h;var lukis=function(){try{var x=c.getContext('2d');x.fillStyle='#F6EED9';x.fillRect(0,0,w,h);x.drawImage(g,0,0,w,h)}catch(e){}};
+  var c=document.createElement('canvas');c._g=g;c.width=w;c.height=h;var lukis=function(){try{var x=c.getContext('2d');x.fillStyle='#F6EED9';x.fillRect(0,0,w,h);x.drawImage(g,0,0,w,h)}catch(e){}};
   if(g.complete&&g.naturalWidth)lukis();else g.addEventListener('load',lukis,{once:true});return c}
 function isiDiv(i){for(var j=0;j<divs.length;j++){var d=divs[j];if(!d)continue;
   if(j<i-3||j>i+4){var f=d.firstChild;if(f&&f.tagName==='CANVAS'&&(j<i-8||j>i+9)){f.width=0;d.removeChild(f)}continue}
