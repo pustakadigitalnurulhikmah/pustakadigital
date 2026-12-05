@@ -194,6 +194,6 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 /* revisi: bayang punggung menempel di tiap halaman (ikut terlipat, tertutup, dan muncul lagi bersama lembarnya) */
 .fb-tulang{display:none}
 .fb-hal::after{content:'';position:absolute;top:0;bottom:0;pointer-events:none;z-index:1}
-.dua .fb-hal.sp-ki::after{right:0;width:6.4%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.012) 50%,rgba(0,0,0,.031) 82%,rgba(0,0,0,.06) 100%)}
-.dua .fb-hal.sp-ka::after{left:0;width:6.4%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.012) 50%,rgba(0,0,0,.031) 82%,rgba(0,0,0,.06) 100%)}
-.fb-cermin:not(.dua) .fb-hal::after{left:0;width:7%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.024) 50%,rgba(0,0,0,.062) 82%,rgba(0,0,0,.12) 100%)}
+.dua .fb-hal.sp-ki::after{right:0;width:3%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.008) 60%,rgba(0,0,0,.023) 85%,rgba(0,0,0,.05) 100%)}
+.dua .fb-hal.sp-ka::after{left:0;width:3%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.008) 60%,rgba(0,0,0,.023) 85%,rgba(0,0,0,.05) 100%)}
+.fb-cermin:not(.dua) .fb-hal::after{left:0;width:3.5%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.015) 60%,rgba(0,0,0,.045) 85%,rgba(0,0,0,.1) 100%)}
