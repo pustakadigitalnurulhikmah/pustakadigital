@@ -17,7 +17,7 @@ var cache={};function gbr(i){if(i<0||i>=N)return null;var g=cache[i];if(!g){g=ne
 function muat(i){for(var j=i-3;j<=i+4;j++)gbr(j)}
 function simpan(){var h=/hal-(\d+)/.exec(location.hash);if(h&&+h[1]>=1&&+h[1]<=N)return +h[1]-1;try{var v=parseInt(localStorage.getItem(KEY),10);if(v>=1&&v<=N)return v-1}catch(e){}return 0}
 var vis=[true,true],cur=[1],pf=null,blk=null,divs=[],spread=false,pw=0,ph=0,z=1,idx=simpan(),anim=null,sibuk=false;
-function buat(){if(pf){idx=pf.getCurrentPageIndex();try{pf.destroy()}catch(e){}}
+function buat(){if(tl.parentNode!==cm)cm.appendChild(tl);if(pf){idx=pf.getCurrentPageIndex();try{pf.destroy()}catch(e){}}
   blk=document.createElement('div');blk.className='fb-blok';cm.appendChild(blk);
   var w=Math.round(pw*z),h=Math.round(ph*z);blk.style.width=(spread?2*w:w)+'px';blk.style.height=h+'px';
   zm.style.width=blk.style.width;zm.style.height=blk.style.height;
@@ -25,7 +25,7 @@ function buat(){if(pf){idx=pf.getCurrentPageIndex();try{pf.destroy()}catch(e){}}
   muat(idx);isiDiv(idx);
   pf=new St.PageFlip(blk,{width:w,height:h,size:'fixed',showCover:true,usePortrait:true,useMouseEvents:false,
     maxShadowOpacity:.4,flippingTime:800,drawShadow:true,startPage:idx,autoSize:false});
-  pf.loadFromHTML(divs);
+  pf.loadFromHTML(divs);blk.appendChild(tl);
   pf.on('flip',function(e){idx=e.data;muat(idx);isiDiv(idx);tulis()});
   pf.on('changeState',function(e){sibuk=e.data!=='read';cm.classList.toggle('gerak',sibuk)});
   tulis();st.classList.toggle('zoom',z>1.001)}

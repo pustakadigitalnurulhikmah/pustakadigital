@@ -188,6 +188,6 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 .fb-bar.lepas .fb-no{color:#2f2414}.fb-bar.lepas .fb-waktu,.fb-bar.lepas #mu{color:#3a2a12}
 .fb-bar.lepas button#pn:not(#kb) svg{fill:none;stroke:#8a6418}.fb-bar.lepas button#pn.on:not(#kb) svg{fill:#8a6418}
 
-/* revisi: bayang punggung langsung hilang saat halaman mulai dibalik (juga saat balik banyak lewat daftar isi), muncul lagi halus setelah selesai */
-.fb-tulang{transition:opacity .25s ease .05s}
-.fb-cermin.gerak .fb-tulang{opacity:0;transition:none}
+/* revisi: bayang punggung tetap tampil saat dibalik; diletakkan di bawah lembar yang sedang dibalik (z 4 < lembar balik 5) */
+.fb-blok>.fb-tulang{z-index:4}
+.fb-cermin.gerak .fb-tulang{opacity:1}
