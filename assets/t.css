@@ -1305,3 +1305,7 @@ html.app .hb-unduh{display:none}
 .pd-ajak .hb{height:38px;padding:0 16px;font-size:13.5px}
 .pd-ajak button{background:none;border:0;color:#6b7a72;font:500 13.5px var(--sans);cursor:pointer;padding:8px}
 .ak-fav b:before{content:"♥ ";color:#b8403a}
+/* revisi: PC — urutan hero: an-Nawawi pertama (dimuat langsung), Nabawi kedua (dimuat setelah halaman siap) */
+.h-s1 .h-im{background-image:url(/assets/hero-nawawi-hd.webp)}
+.h-s0 .h-im{background-image:none}
+.h-sl.siap .h-s0 .h-im{background-image:url(/assets/hero-nabawi-hd.webp)}
