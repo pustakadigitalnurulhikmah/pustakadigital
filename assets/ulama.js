@@ -1,5 +1,13 @@
 /* Biografi ulama — kunci = nama pengarang pada label "Penulis: …" */
 window.ULAMA={
+"Ibnu Qasim al-Ghazzi":{
+  nama:"Syamsuddin Abu ‘Abdillah Muhammad bin Qasim bin Muhammad al-Ghazzi al-Qahiri asy-Syafi‘i",
+  hidup:"Lahir di Gaza, Palestina; wafat tahun 918 H.",
+  isi:[
+    "Beliau dikenal dengan sebutan Ibnu Qasim dan Ibnul Gharabili. Beliau lahir dan tumbuh di Gaza, Palestina. Di sana beliau menghafal Al-Qur’an, <i>asy-Syathibiyyah</i>, <i>al-Minhaj</i>, Alfiyah hadis, Alfiyah nahwu, dan sebagian besar <i>Jam‘ul Jawami‘</i>. Beliau belajar fikih dan bahasa Arab kepada Syamsuddin Ibnul Himshi, serta fikih dan ilmu ushul kepada al-Kamal Ibnu Abi Syarif.",
+    "Pada bulan Rajab tahun 881 H beliau datang ke Kairo dan belajar kepada al-‘Abbadi, al-Jaujari, ‘Ala’uddin al-Hishni, Syekh Zakariya al-Anshari, dan al-Hafizh as-Sakhawi. As-Sakhawi menyebutkan bahwa beliau unggul dalam berbagai cabang ilmu, dikenal tenang, baik agamanya, suka menyendiri, dan merasa cukup dengan yang sedikit. Beliau memegang beberapa tugas di al-Azhar, sesekali berkhutbah di Masjid al-Qal‘ah, dan memberi fatwa.",
+    "Karya beliau antara lain <i>Fathul Qarib al-Mujib</i> syarah Matan Taqrib, <i>Fathur Rabbil Malik</i> syarah Alfiyah Ibnu Malik, <i>al-Qaulul Wafi</i> syarah al-‘Aqa’id an-Nasafiyyah, dan <i>Nuzhatun Nazhir</i> dalam ilmu sharaf."
+  ]},
 "Zainuddin al-Malibari":{
   nama:"Zainuddin bin Abdul Aziz al-Ma‘bari al-Malibari al-Fannani asy-Syafi‘i",
   hidup:"Ulama Malabar (kini Kerala, India); abad ke-10 H.",
