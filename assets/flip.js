@@ -30,12 +30,14 @@ function buat(){if(tl.parentNode!==cm)cm.appendChild(tl);if(pf){idx=pf.getCurren
   pf.on('changeState',function(e){sibuk=e.data!=='read';cm.classList.toggle('gerak',sibuk);if(!sibuk)setTimeout(jalan,20)});
   tulis();st.classList.toggle('zoom',z>1.001)}
 /* halaman dilukis sekali ke kanvas seukuran layar (tajam, tanpa transisi kabur→jelas saat dibalik); saat zoom tetap gambar vektor */
+/* bingkai halaman bersama (data-bingkai), dilukis di bawah halaman SVG — mis. mushaf */
+var BK=null;if(zm.dataset.bingkai){BK=new Image();BK.src=zm.dataset.bingkai}
 function kanvas(g){var r=Math.min(window.devicePixelRatio||1,3),w=Math.round(pw*r),h=Math.round(ph*r),m=8e6;if(w*h>m){var k=Math.sqrt(m/(w*h));w=Math.round(w*k);h=Math.round(h*k)}
-  var c=document.createElement('canvas');c._g=g;c.width=w;c.height=h;var lukis=function(){try{var x=c.getContext('2d');x.fillStyle='#F6EED9';x.fillRect(0,0,w,h);x.drawImage(g,0,0,w,h)}catch(e){}};
+  var c=document.createElement('canvas');c._g=g;c.width=w;c.height=h;var lukis=function(){if(BK&&!(BK.complete&&BK.naturalWidth)){BK.addEventListener('load',lukis,{once:true});return}try{var x=c.getContext('2d');x.fillStyle='#F6EED9';x.fillRect(0,0,w,h);if(BK)x.drawImage(BK,0,0,w,h);x.drawImage(g,0,0,w,h)}catch(e){}};
   if(g.complete&&g.naturalWidth)lukis();else g.addEventListener('load',lukis,{once:true});return c}
 function isiDiv(i){for(var j=0;j<divs.length;j++){var d=divs[j];if(!d)continue;
   if(j<i-3||j>i+4){var f=d.firstChild;if(f&&f.tagName==='CANVAS'&&(j<i-8||j>i+9)){f.width=0;d.removeChild(f)}continue}
-  if(!d.firstChild){var g=gbr(j);if(g)d.appendChild(z>1.001?g:kanvas(g))}}}
+  if(!d.firstChild){var g=gbr(j);if(g){if(BK&&z>1.001)d.style.background='#F6EED9 url('+zm.dataset.bingkai+') 0 0/100% 100%';d.appendChild(z>1.001?g:kanvas(g))}}}}
 function punggung(){var a=-1,b=-1;if(spread){if(idx===0)b=0;else{a=idx%2?idx:idx-1;b=a+1<N?a+1:-1}}else b=idx;
   var ki=spread&&a>=0,ka=b>=0;vis=spread?(rtl?[ka,ki]:[ki,ka]):[true,true];
   cm.classList.toggle('ada-kiri',spread&&a>=0);cm.classList.toggle('ada-kanan',b>=0);cm.classList.toggle('dua',spread)}
