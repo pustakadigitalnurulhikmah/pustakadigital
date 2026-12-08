@@ -197,3 +197,22 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 .dua .fb-hal.sp-ki::after{right:0;width:3%;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.008) 60%,rgba(0,0,0,.023) 85%,rgba(0,0,0,.05) 100%)}
 .dua .fb-hal.sp-ka::after{left:0;width:3%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.008) 60%,rgba(0,0,0,.023) 85%,rgba(0,0,0,.05) 100%)}
 .fb-cermin:not(.dua) .fb-hal::after{left:0;width:3.5%;background:linear-gradient(270deg,rgba(0,0,0,0) 0,rgba(0,0,0,.015) 60%,rgba(0,0,0,.045) 85%,rgba(0,0,0,.1) 100%)}
+
+/* revisi: tutorial menu flipbook (gaya dialog game klasik) */
+.tur{position:fixed;inset:0;z-index:9999;opacity:0;transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tur.muncul{opacity:1}.tur.pergi{opacity:0}
+.tur-sorot{position:fixed;box-shadow:0 0 0 200vmax rgba(8,14,24,.74);border:2px dashed #e7c56f;transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tur-panah{position:fixed;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;pointer-events:none;filter:drop-shadow(0 2px 0 #6b4f12)}
+.tur-panah.ats{border-bottom:18px solid #f3d27a;animation:turA .7s ease-in-out infinite alternate}
+.tur-panah.bwh{border-top:18px solid #f3d27a;animation:turB .7s ease-in-out infinite alternate}
+@keyframes turA{to{transform:translateY(-9px)}}@keyframes turB{to{transform:translateY(9px)}}
+.tur-kotak{position:fixed;box-sizing:border-box;padding:14px 16px 10px;background:#101a2e;color:#f4ecd6;border:3px solid #e7c56f;outline:3px solid #101a2e;box-shadow:0 0 0 6px #e7c56f33,0 10px 30px rgba(0,0,0,.45);border-radius:4px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;transition:top .35s cubic-bezier(.2,.8,.2,1),left .35s cubic-bezier(.2,.8,.2,1)}
+.tur-jd{display:block;color:#f3d27a;font:700 13px/1.2 ui-monospace,"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tur-jd::before{content:"▶ ";font-size:10px;vertical-align:1px}
+.tur-tx{margin:0;min-height:3.1em}
+.tur-bw{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font:12px ui-monospace,"Courier New",monospace}
+.tur-no{color:#a9b3c6}
+.tur-bw button{background:none;border:0;color:#a9b3c6;font:inherit;cursor:pointer;padding:6px 4px}
+.tur-bw .tur-ok{color:#f3d27a;font-weight:700;animation:turK 1s steps(2) infinite}
+@keyframes turK{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.tur-panah,.tur-bw .tur-ok{animation:none}.tur-sorot,.tur-kotak{transition:none}}

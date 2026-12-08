@@ -13,7 +13,10 @@
   if (bk) {
     var jalur = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
     var judul = (d.title || '').replace(/\s*–\s*Flipbook.*$/, '').replace(/\s*\|.*$/, '');
-    try { LS.setItem('fbr:' + jalur, JSON.stringify({ j: judul, d: bk.getAttribute('data-dir'), n: +bk.getAttribute('data-n'), w: Date.now() })); } catch (e) {}
+    var lama = baca('fbr:' + jalur, {}) || {}, asal = '';
+    try { var rf = new URL(d.referrer); if (rf.origin === location.origin && /^\/\d{4}\//.test(rf.pathname)) asal = rf.pathname.replace(/\.html$/, ''); } catch (e) {}
+    /* k = halaman kitab asal, c = berapa kali dibuka (untuk urutan "terakhir/paling sering dibaca" di Koleksi) */
+    try { LS.setItem('fbr:' + jalur, JSON.stringify({ j: judul, d: bk.getAttribute('data-dir'), n: +bk.getAttribute('data-n'), w: Date.now(), k: asal || lama.k || '', c: (lama.c || 0) + 1 })); } catch (e) {}
   }
 
   /* 2. sinkron */
@@ -57,7 +60,7 @@
   }
   function keluarLokal() { user = null; try { LS.removeItem(USER); } catch (e) {} kepala(); }
   if (user) {
-    tarik().then(function (ubah) { if (ubah && window.pdLanjut) window.pdLanjut(); tampil(); });
+    tarik().then(function (ubah) { if (ubah && window.pdLanjut) window.pdLanjut(); if (ubah && window.pdKoleksi) window.pdKoleksi(); tampil(); });
     setInterval(kirim, 30000);
     addEventListener('online', function () { tarik().then(function (u) { if (u && window.pdLanjut) window.pdLanjut(); }); });
     var beacon = function () {

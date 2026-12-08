@@ -140,10 +140,12 @@ B.flipNext=function(){if(this.anim||this.fold)return;if(this.mulai('f'))this.ke(
 B.flipPrev=function(){if(this.anim||this.fold)return;
   if(this.land){if(this.mulai('b'))this.ke(0,DUR);return}
   if(this.cur<=0)return;var asal=this.cur;this.cur--;if(this.mulai('f')){var f=this.fold;f.asal=asal;f.t=1;f.sg=-1;f.pertama=false;this.ke(0,DUR)}else this.cur=asal};
-B.ke=function(target,dur){var s=this,f=this.fold,t0=performance.now(),dari=f.t;this.anim=true;this.emit('changeState','flipping');
+B.ke=function(target,dur){var s=this,f=this.fold,t0=performance.now(),dari=f.t,v=0;this.anim=true;this._dur=dur*(this.laju||1);this.emit('changeState','flipping');
   cancelAnimationFrame(this.raf);
-  (function langkah(now){if(s.fold!==f)return;var v=Math.min(1,(now-t0)/dur);f.t=dari+(target-dari)*ease(v);s.gambar();
+  /* kemajuan dihitung bertahap agar durasi bisa dipercepat di tengah jalan (klik beruntun) */
+  (function langkah(now){if(s.fold!==f)return;v=Math.min(1,v+Math.max(0,now-t0)/s._dur);t0=now;f.t=dari+(target-dari)*ease(v);s.gambar();
     if(v<1)s.raf=requestAnimationFrame(langkah);else s.selesai(target)})(t0)};
+B.percepat=function(ms){if(this.anim&&this._dur>ms)this._dur=ms};
 B.jadwal=function(){var s=this;if(this.rq)return;this.rq=requestAnimationFrame(function(){s.rq=0;if(s.fold)s.gambar()})};
 B.selesai=function(target){var f=this.fold;this.anim=null;this.fold=null;this.cv.style.display='none';
   if((f.tipe==='f'&&target===1)||(f.tipe==='b'&&target===0))this.cur=f.baru;

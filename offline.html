@@ -28,7 +28,7 @@ button{background:#c9a24a;color:#fff;border:0;border-radius:999px;padding:12px 2
 <button onclick="location.reload()">Coba Lagi</button>
 <div id="ks" hidden><h2>Kitab tersimpan di perangkat ini</h2><div id="kl"></div></div>
 </main>
-<script defer src="/assets/akun.js?v=3"></script>
+<script defer src="/assets/akun.js?v=4"></script>
 <script>(function(){try{var o=JSON.parse(localStorage.getItem('pd-off'))||{},l=document.getElementById('kl'),n=0;function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 Object.keys(o).sort(function(a,b){return(o[b].t||0)-(o[a].t||0)}).forEach(function(h){var k=o[h];if(!k.ok)return;n++;l.insertAdjacentHTML('beforeend','<a href="'+e(h)+'">'+(k.c?'<img src="'+e(k.c)+'" alt="">':'')+'<span><b>'+e(k.j)+'</b><small>Baca offline</small></span></a>')});
 if(n){document.getElementById('ks').hidden=false;document.querySelector('main p').textContent='Anda sedang offline. Kitab yang sudah disimpan tetap bisa dibaca:'}}catch(x){}})()</script>
