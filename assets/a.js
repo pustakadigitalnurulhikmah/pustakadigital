@@ -58,18 +58,45 @@ var bk=$('#beranda-kitab');
 if(bk){bk.innerHTML='<div class="grid">'+skel(6)+'</div>';
   semua(function(all){$('.grid',bk).innerHTML=all.length?all.slice(0,12).map(cardHTML).join(''):kosong('Koleksi sedang disiapkan.')})}
 
-/* revisi: bila sudah login, kitab yang terakhir dibaca tampil paling depan di Koleksi, disusul yang paling sering dibaca */
-function urutBaca(all){var u=null;try{u=localStorage.getItem('pd-user')}catch(e){}if(!u||u==='null')return all.map(function(p){delete p.rw;return p});
+/* revisi: kitab yang terakhir dibaca tampil paling depan di Koleksi, lalu Favorit, lalu yang paling sering dibaca (login atau belum; data di perangkat, tersinkron bila login) */
+function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
   var jl=function(h){try{h=new URL(h,location.origin).pathname}catch(e){}return h.replace(/\.html$/,'').replace(/\/$/,'')};
   var idx={},nama={};all.forEach(function(p,i){var j=jl(p.url);idx[j]=i;nama[j.split('/').pop()]=j;delete p.rw});
-  var skor={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('fbr:')!==0)continue;var x;try{x=JSON.parse(localStorage.getItem(k))}catch(e){continue}if(!x)continue;
+  var skor={},fav={};for(var i=0;i<LS.length;i++){var k=LS.key(i),x;
+    if(k.indexOf('fav:')===0){try{x=JSON.parse(LS.getItem(k))}catch(e){continue}if(x&&x.on&&idx[k.slice(4)]!=null)fav[k.slice(4)]=x.w||1;continue}
+    if(k.indexOf('fbr:')!==0)continue;try{x=JSON.parse(LS.getItem(k))}catch(e){continue}if(!x)continue;
     var j=x.k&&idx[x.k]!=null?x.k:null;if(!j){var s=k.slice(4).split('/').pop(),c=[s,s.replace(/-terjemah$/,''),s.replace(/-arab$/,'')];for(var m=0;m<c.length&&!j;m++)if(nama[c[m]])j=nama[c[m]]}
     if(!j)continue;var o=skor[j]||(skor[j]={w:0,c:0});o.w=Math.max(o.w,x.w||0);o.c+=x.c||1}
-  var ks=Object.keys(skor);if(!ks.length)return all;
-  var akhir=ks.reduce(function(a,b){return skor[b].w>skor[a].w?b:a});
-  ks.sort(function(a,b){return a===akhir?-1:b===akhir?1:(skor[b].c-skor[a].c)||(skor[b].w-skor[a].w)});
-  var depan=ks.map(function(j){var p=all[idx[j]];p.rw=j===akhir?'Terakhir dibaca':(skor[j].c>1?'Sering dibaca':'Pernah dibaca');return p});
-  return depan.concat(all.filter(function(p){return !skor[jl(p.url)]}))}
+  var ks=Object.keys(skor),fs=Object.keys(fav);if(!ks.length&&!fs.length)return all;
+  var akhir=ks.length?ks.reduce(function(a,b){return skor[b].w>skor[a].w?b:a}):null,sudah={},depan=[];
+  function taruh(j,l){if(sudah[j])return;sudah[j]=1;var p=all[idx[j]];p.rw=l;depan.push(p)}
+  if(akhir)taruh(akhir,'Terakhir dibaca');
+  fs.sort(function(a,b){return fav[b]-fav[a]}).forEach(function(j){taruh(j,'♥ Favorit')});
+  ks.sort(function(a,b){return(skor[b].c-skor[a].c)||(skor[b].w-skor[a].w)}).forEach(function(j){taruh(j,skor[j].c>1?'Sering dibaca':'Pernah dibaca')});
+  return depan.concat(all.filter(function(p){return !sudah[jl(p.url)]}))}
+
+/* revisi: tombol Favorit di halaman kitab */
+(function(){var b=document.querySelector('.kh-bacaan');if(!b)return;var LS;try{LS=localStorage}catch(e){return}
+  var jalur=location.pathname.replace(/\.html$/,'').replace(/\/$/,''),K='fav:'+jalur,h1=document.querySelector('h1');
+  var t=document.createElement('button');t.type='button';t.className='kh-fav';b.appendChild(t);
+  function on(){try{var x=JSON.parse(LS.getItem(K));return !!(x&&x.on)}catch(e){return false}}
+  function tulis(){var a=on();t.classList.toggle('on',a);t.setAttribute('aria-pressed',a);t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.2-9.3C1.7 7.6 3.9 4.3 7.3 4.3c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.6 3.3 4.5 6.7-1.6 4.7-9.2 9.3-9.2 9.3z"/></svg><span>'+(a?'Tersimpan di Favorit':'Tambah ke Favorit')+'</span>'}
+  t.onclick=function(){var a=!on();try{LS.setItem(K,JSON.stringify({on:a?1:0,w:Date.now(),t:h1?h1.textContent.trim():document.title}))}catch(e){}tulis();
+    if(a&&window.pdAjak)pdAjak('Kitab ini tersimpan di Favorit pada perangkat ini.',true)};
+  tulis()})();
+
+/* revisi: ajakan login yang lembut (tidak di awal) — hanya bila sudah ada riwayat/favorit di perangkat, paling sering sekali seminggu */
+(function(){var LS,d=document;try{LS=localStorage}catch(e){return}
+  function masuk(){try{var u=LS.getItem('pd-user');return !!u&&u!=='null'}catch(e){return false}}
+  function adaData(){for(var i=0;i<LS.length;i++){var k=LS.key(i);if(/^(fbr|fav):/.test(k))return true}return false}
+  window.pdAjak=function(judul,paksa){if(masuk()||/^\/p\/login/.test(location.pathname)||d.querySelector('.pd-ajak'))return;
+    var tg=+LS.getItem('pd-ajak')||0;if(!paksa&&Date.now()-tg<7*864e5)return;if(paksa&&Date.now()-tg<864e5)return;
+    var c=d.createElement('div');c.className='pd-ajak';c.setAttribute('role','dialog');
+    c.innerHTML='<b>'+judul+'</b><p>Masuk dengan akun Google agar riwayat baca, penanda, dan favorit aman dan bisa dilanjutkan di HP, laptop, maupun aplikasi.</p><div><a class="hb hb-1" href="/p/login">Masuk dengan Google</a><button type="button">Nanti saja</button></div>';
+    d.body.appendChild(c);requestAnimationFrame(function(){c.classList.add('on')});
+    function tutup(){try{LS.setItem('pd-ajak',Date.now())}catch(e){}c.classList.remove('on');setTimeout(function(){c.remove()},350)}
+    c.querySelector('button').onclick=tutup;c.querySelector('a').addEventListener('click',function(){try{LS.setItem('pd-ajak',Date.now())}catch(e){}})};
+  if(!masuk()&&adaData())setTimeout(function(){pdAjak('Riwayat baca Anda tersimpan di perangkat ini.')},5000)})();
 
 /* ===== Koleksi kitab ===== */
 var dk=$('#daftar-kitab');

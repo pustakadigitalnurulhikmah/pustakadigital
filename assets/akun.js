@@ -2,7 +2,7 @@
 (function () {
   var d = document, LS;
   try { LS = window.localStorage; LS.getItem('x'); } catch (e) { return; }
-  var POLA = /^(fb|fbb|fbp|fbr):/, SNAP = 'pd-sinkron', USER = 'pd-user';
+  var POLA = /^(fb|fbb|fbp|fbr|fav):/, SNAP = 'pd-sinkron', USER = 'pd-user';
   function baca(k, def) { try { var v = JSON.parse(LS.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
   function tulis(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -79,6 +79,8 @@
       var a = L[i];
       if (user) {
         var nm = user.nama || user.email || 'Akun';
+        /* di menu ☰ (HP): cukup nama, tanpa foto */
+        if (a.closest && a.closest('.nav-drop')) { a.innerHTML = '<span class="nm">' + esc(nm) + '</span>'; a.classList.add('masuk'); a.title = nm; a.setAttribute('aria-label', 'Akun: ' + nm); continue; }
         a.innerHTML = user.foto ? '<img src="' + esc(user.foto) + '" alt="' + esc(nm) + '" width="36" height="36" referrerpolicy="no-referrer">' : '<span class="ini">' + esc(nm.charAt(0).toUpperCase()) + '</span>';
         a.classList.add('masuk'); a.title = nm; a.setAttribute('aria-label', 'Akun: ' + nm);
       } else { a.textContent = 'Login'; a.classList.remove('masuk'); a.title = ''; a.removeAttribute('aria-label'); }
@@ -88,6 +90,11 @@
 
   /* 4. halaman akun */
   var box = d.getElementById('akun');
+  function favorit() {
+    var o = [];
+    for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k.indexOf('fav:') !== 0) continue; var x; try { x = JSON.parse(LS.getItem(k)); } catch (e) { continue; } if (x && x.on) o.push({ p: k.slice(4), t: x.t, w: x.w || 0 }); }
+    return o.sort(function (a, b) { return b.w - a.w; });
+  }
   function riwayatHTML() {
     var r = [];
     for (var i = 0; i < LS.length; i++) {
@@ -100,8 +107,10 @@
       r.push({ p: k.slice(4), j: x.j, n: x.n, w: x.w, h: hal, pen: pen });
     }
     r.sort(function (a, b) { return b.w - a.w; });
-    if (!r.length) return '<p class="ak-kosong">Belum ada kitab yang dibaca. <a href="/p/daftar-kitab">Mulai membaca</a>.</p>';
-    return '<ul class="ak-riw">' + r.map(function (x) {
+    var fv = favorit();
+    var favH = fv.length ? '<h2>Kitab Favorit</h2><ul class="ak-riw ak-fav">' + fv.map(function (x) { return '<li><a href="' + esc(x.p) + '"><b>' + esc(x.t || x.p.split('/').pop()) + '</b><span>Ditambahkan ' + new Date(x.w).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span></a></li>'; }).join('') + '</ul>' : '';
+    if (!r.length) return favH + '<h2>Riwayat Baca</h2><p class="ak-kosong">Belum ada kitab yang dibaca. <a href="/p/daftar-kitab">Mulai membaca</a>.</p>';
+    return favH + '<h2>Riwayat Baca</h2><ul class="ak-riw">' + r.map(function (x) {
       var pr = x.n ? Math.min(100, Math.round(x.h / x.n * 100)) : 0;
       return '<li><a href="' + esc(x.p) + '#hal-' + x.h + '"><b>' + esc(x.j) + '</b><span>Halaman ' + x.h + (x.n ? ' dari ' + x.n : '') + (x.pen ? ' · ' + x.pen + ' penanda' : '') + ' · ' + new Date(x.w).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span><i style="--p:' + pr + '%"></i></a></li>';
     }).join('') + '</ul>';
@@ -113,7 +122,7 @@
       box.innerHTML = '<div class="ak-pro">' + (user.foto ? '<img src="' + esc(user.foto) + '" alt="" width="64" height="64" referrerpolicy="no-referrer">' : '') +
         '<div><b>' + esc(user.nama) + '</b><span>' + esc(user.email) + '</span></div></div>' +
         '<p class="ak-info">Riwayat baca dan penanda halaman tersimpan di akun ini dan ikut tersinkron di HP, laptop, maupun aplikasi.</p>' +
-        '<h2>Riwayat Baca</h2>' + riwayatHTML() +
+        riwayatHTML() +
         '<div class="ak-aksi"><a class="hb hb-1" href="/p/daftar-kitab">Mulai Baca</a><button type="button" class="hb ak-keluar">Keluar</button></div>' +
         '<p class="ak-hapus"><button type="button">Hapus akun &amp; data riwayat</button></p>';
       box.querySelector('.ak-keluar').onclick = function () {
@@ -128,7 +137,7 @@
     box.innerHTML = '<p class="ak-info">Masuk dengan akun Google agar riwayat baca dan penanda halaman Anda tersimpan dan dapat dilanjutkan di perangkat mana pun.</p>' +
       '<div class="ak-g" id="akG"><span class="ak-muat">Memuat tombol Google…</span></div><p class="ak-err" hidden></p>' +
       '<p class="ak-kecil">Kami hanya menyimpan nama, email, foto profil, dan riwayat baca Anda. Semua kitab tetap dapat dibaca tanpa login.</p>' +
-      (LS.length ? '<h2>Riwayat di Perangkat Ini</h2>' + riwayatHTML() : '');
+      '<p class="ak-kecil" style="margin-top:18px">Tanpa login, riwayat baca, penanda, dan favorit tetap tersimpan di perangkat ini saja.</p>' + riwayatHTML();
     fetch('/api/konfig').then(function (r) { return r.json(); }).then(function (k) {
       if (!k.clientId) { box.querySelector('#akG').innerHTML = '<span class="ak-muat">Login Google sedang disiapkan.</span>'; return; }
       var s = d.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;

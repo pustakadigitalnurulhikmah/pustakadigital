@@ -2,7 +2,7 @@
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
 const COOKIE = 'pd_s';
-const KUNCI_OK = /^(fb|fbb|fbp|fbr):[\w\/\-.]{1,160}$/;
+const KUNCI_OK = /^(fb|fbb|fbp|fbr|fav):[\w\/\-.]{1,160}$/;
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
