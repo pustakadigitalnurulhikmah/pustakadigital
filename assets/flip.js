@@ -52,7 +52,11 @@ function penuh(W,H){return !!document.fullscreenElement||(innerHeight>=screen.he
 function duaHal(W,H){return W/H>1.15&&(W>=800||(W>=560&&H<520))}
 function cadang(W){var s=Math.round(Math.max(30,Math.min(42,W*.08))),g=Math.round(Math.max(4,Math.min(12,W*.012))),e=Math.round(Math.max(3,Math.min(14,W*.012)));return{s:s,g:g,h:s+g+e,v:s+g}}
 function ukur(){var W=st.clientWidth,H=st.clientHeight,c=cadang(W);spread=duaHal(W,H);if(penuh(W,H))c.v=0;st.style.paddingBottom=c.v+'px';
-  var cols=spread?2:1;ph=Math.floor(Math.min(H-c.v-2*c.g,(W-2*c.h)/(cols*R)));pw=Math.floor(ph*R);buat();tata()}
+  var cols=spread?2:1,u=satuan();ph=Math.floor(Math.min(H-c.v-2*c.g,(W-2*c.h)/(cols*R))/u)*u;pw=Math.max(u,Math.round(ph*R/u)*u);zm.style.translate='';buat();tata();jajar()}
+/* tajam di layar ber-skala pecahan (125%/150%) & layar penuh: ukuran halaman kelipatan satuan piksel perangkat, buku digeser ke batas piksel perangkat */
+function satuan(){var r=window.devicePixelRatio||1;for(var k=1;k<=8;k++)if(Math.abs(k*r-Math.round(k*r))<.01)return k;return 1}
+function jajar(){if(z>1.001)return;var r=window.devicePixelRatio||1,b=zm.getBoundingClientRect(),dx=(Math.round(b.left*r)-b.left*r)/r,dy=(Math.round(b.top*r)-b.top*r)/r;if(Math.abs(dx)>.001||Math.abs(dy)>.001)zm.style.translate=dx.toFixed(3)+'px '+dy.toFixed(3)+'px'}
+(function pantau(){if(!window.matchMedia)return;var q=matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)'),f=function(){q.removeEventListener?q.removeEventListener('change',f):q.removeListener(f);if(z<=1.001)ukur();pantau()};q.addEventListener?q.addEventListener('change',f):q.addListener(f)})();
 /* tata letak tombol di pinggir buku: kiri = daftar isi (atas), ◀ (tengah), waktu (bawah); kanan = penanda, ▶, musik; halaman di bawah tengah */
 function tata(){var W=st.clientWidth,H=st.clientHeight,c=cadang(W),pn0=penuh(W,H);if(pn0)c.v=0;var bw=pw*(spread?2:1),L=Math.round((W-bw)/2),T=Math.round((H-c.v-ph)/2),s=c.s,ah=Math.round(s*1.6);
   if(spread&&!(vis[0]&&vis[1])){if(!vis[0])L+=pw;bw=pw}
