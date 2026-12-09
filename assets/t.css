@@ -1309,3 +1309,19 @@ html.app .hb-unduh{display:none}
 .h-s1 .h-im{background-image:url(/assets/hero-nawawi-hd.webp)}
 .h-s0 .h-im{background-image:none}
 .h-sl.siap .h-s0 .h-im{background-image:url(/assets/hero-nabawi-hd.webp)}
+
+/* revisi 94: Koleksi dipisah — Sering Dibaca di atas, Semua Kitab (urutan bawaan) di bawah; chip kategori rapi di tengah */
+#daftar-kitab .tools,.home #daftar-kitab .tools{max-width:none;justify-content:center;margin:0 0 30px}
+#daftar-kitab .chips{justify-content:center;gap:10px}
+.kb-kep{display:flex;align-items:center;gap:16px;margin:0 auto 6px;max-width:760px}
+.kb-kep:before,.kb-kep:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(185,144,47,0),rgba(185,144,47,.55))}
+.kb-kep:after{background:linear-gradient(90deg,rgba(185,144,47,.55),rgba(185,144,47,0))}
+.kb-kep h3{margin:0;white-space:nowrap;font:600 clamp(20px,2vw,24px)/1.2 var(--serif);color:var(--head-ink)}
+.kb-sub{margin:0 0 24px;text-align:center;font-size:14px;color:var(--muted)}
+.kb-semua{margin-bottom:22px}
+.kb-sering{margin:0 0 clamp(40px,5vw,60px)}
+#daftar-kitab .kb-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,2.8vw,36px) clamp(14px,2vw,28px);padding-top:6px}
+#daftar-kitab .kb-strip>*{flex:0 0 clamp(136px,13.6vw,168px)}
+@media (max-width:760px){#daftar-kitab .kb-strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:6px 16px 10px}#daftar-kitab .kb-strip::-webkit-scrollbar{display:none}#daftar-kitab .kb-strip>*{scroll-snap-align:start}#daftar-kitab .kb-strip>:first-child{margin-left:auto}#daftar-kitab .kb-strip>:last-child{margin-right:auto}.kb-sub{font-size:13px;margin-bottom:16px}}
+#daftar-kitab .chips{gap:8px}#daftar-kitab .chip{padding:0 12px 0 14px;gap:7px}
+@media (max-width:760px){#daftar-kitab .chips{justify-content:flex-start}#daftar-kitab .kb-strip{scroll-padding-inline:16px}.kb-sub{font-size:12.5px;padding:0 8px}}

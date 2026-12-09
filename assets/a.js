@@ -102,15 +102,17 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
 /* ===== Koleksi kitab ===== */
 var dk=$('#daftar-kitab');
 if(dk){
-  dk.innerHTML='<div class="tools"><label class="cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Saring koleksi" placeholder="Saring judul atau pengarang"></label><div class="chips"></div></div><div class="grid">'+(dk.querySelector('.grid')?dk.querySelector('.grid').innerHTML:skel(4))+'</div>';
+  dk.innerHTML='<div class="kb-sering" style="display:none"><div class="kb-kep"><h3>Sering Dibaca</h3></div><p class="kb-sub">Terakhir dibuka, favorit, dan paling sering dibaca.</p><div class="grid kb-strip"></div></div><div class="kb-kep kb-semua" style="display:none"><h3>Semua Kitab</h3></div><div class="tools"><label class="cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Saring koleksi" placeholder="Saring judul atau pengarang"></label><div class="chips"></div></div><div class="grid">'+(dk.querySelector('.grid')?dk.querySelector('.grid').innerHTML:skel(4))+'</div>';
   semua(function(all){
     var kat=[];all.forEach(function(p){if(p.kategori&&kat.indexOf(p.kategori)<0)kat.push(p.kategori)});
-    var pilih='',inp=$('input',dk),g=$('.grid',dk),ch=$('.chips',dk);
+    var pilih='',inp=$('input',dk),g=$('.grid:not(.kb-strip)',dk),ch=$('.chips',dk);
     if(kat.length>1){var nk={};all.forEach(function(p){nk[p.kategori]=(nk[p.kategori]||0)+1});ch.innerHTML=['Semua'].concat(kat).map(function(k,i){return '<button class="chip'+(i?'':' on')+'" data-k="'+(i?esc(k):'')+'" type="button">'+esc(i?k.replace(/^Ilmu /,''):k)+'<i>'+(i?nk[k]:all.length)+'</i></button>'}).join('')}else ch.remove();
     var q0=new URLSearchParams(location.search).get('q');if(q0)inp.value=q0;
     function tampil(){var q=inp.value.toLowerCase().trim();
-      var r=urutBaca(all).filter(function(p){return(!pilih||p.kategori===pilih)&&(!q||(p.t+' '+p.penulis+' '+p.kategori).toLowerCase().indexOf(q)>=0)});
-      g.innerHTML=r.length?r.map(cardHTML).join(''):kosong(all.length?'Tidak ada kitab yang sesuai dengan pencarian Anda.':'Koleksi sedang disiapkan.')}
+      var sr=urutBaca(all.slice()).filter(function(p){return p.rw}).slice(0,6),ks=$('.kb-sering',dk),ka=$('.kb-semua',dk);
+      $('.kb-strip',dk).innerHTML=sr.map(cardHTML).join('');ks.style.display=ka.style.display=sr.length?'':'none';
+      var r=all.filter(function(p){return(!pilih||p.kategori===pilih)&&(!q||(p.t+' '+p.penulis+' '+p.kategori).toLowerCase().indexOf(q)>=0)});
+      g.innerHTML=r.length?r.map(function(p){return cardHTML(Object.assign({},p,{rw:''}))}).join(''):kosong(all.length?'Tidak ada kitab yang sesuai dengan pencarian Anda.':'Koleksi sedang disiapkan.')}
     ch.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',ch).forEach(function(x){x.classList.remove('on')});b.classList.add('on');pilih=b.getAttribute('data-k');tampil()};
     inp.oninput=tampil;tampil();window.pdKoleksi=tampil;
   });
