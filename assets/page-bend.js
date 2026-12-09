@@ -17,7 +17,7 @@ function bayang(x,tw,th,land,i){var kanan=land&&i%2===1,lw=tw*(land?.03:.035),pk
   x.fillStyle=g;x.fillRect(kanan?tw-lw:0,0,lw,th)}
 /* bingkai halaman bersama (data-bingkai, mis. mushaf) ikut dilukis di lembar yang dibalik */
 var BKE=document.querySelector('[data-bingkai]'),BKI=null;if(BKE){BKI=new Image();BKI.src=BKE.getAttribute('data-bingkai')}
-var AMP=1.75,COLS=72,ROWS=10,DUR=1700,PAPER=[246,238,217];
+var AMP=1.75,COLS=72,ROWS=10,DUR=1700,PAPER=[246,238,217];if(BKE&&BKE.getAttribute('data-kertas'))PAPER=BKE.getAttribute('data-kertas').split(',').map(Number);
 var ease=function(v){return 1-Math.pow(1-v,2.4)};
 var sstep=function(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
 
