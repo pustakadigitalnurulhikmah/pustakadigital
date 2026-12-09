@@ -70,6 +70,7 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
   var ks=Object.keys(skor),fs=Object.keys(fav);if(!ks.length&&!fs.length)return all;
   var akhir=ks.length?ks.reduce(function(a,b){return skor[b].w>skor[a].w?b:a}):null,sudah={},depan=[];
   function taruh(j,l){if(sudah[j])return;sudah[j]=1;var p=all[idx[j]];p.rw=l;depan.push(p)}
+  var Q='/2026/12/al-quran';if(idx[Q]!=null)taruh(Q,Q===akhir?'Terakhir dibaca':fav[Q]?'♥ Favorit':skor[Q]?(skor[Q].c>1?'Sering dibaca':'Pernah dibaca'):''); /* Al-Qur'an selalu pertama */
   if(akhir)taruh(akhir,'Terakhir dibaca');
   fs.sort(function(a,b){return fav[b]-fav[a]}).forEach(function(j){taruh(j,'♥ Favorit')});
   ks.sort(function(a,b){return(skor[b].c-skor[a].c)||(skor[b].w-skor[a].w)}).forEach(function(j){taruh(j,skor[j].c>1?'Sering dibaca':'Pernah dibaca')});
