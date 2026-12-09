@@ -223,3 +223,27 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 @keyframes t8Pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes t8Kedip{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.t8-lbl,.t8-pusat,.t8-bingkai,.t8-mulai{animation:none}}
+/* revisi: tutorial flipbook — tema kertas kuno (perkamen menguning, tepi kasar, tinta coklat, judul merah rubrik) */
+.tur8{font-family:"IM Fell English",Lora,Georgia,serif;transition:opacity .4s ease}
+.t8-gelap{fill:rgba(30,18,6,.72)}
+.t8-bingkai{stroke:#e2c27a;stroke-width:2;shape-rendering:auto;filter:url(#t8tinta);animation:t8Nafas 2.2s ease-in-out infinite}
+.t8-garis{stroke:#ecd9ab;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.5 6;shape-rendering:auto}
+.t8-box{background:none;color:#3a2814;border:0;outline:0;box-shadow:none;border-radius:0;image-rendering:auto;-webkit-font-smoothing:antialiased;isolation:isolate}
+.t8-box:before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 75% 70% at 50% 45%,#f8edd0 0%,#f0deb2 50%,#e0c38c 80%,#b98a4c 100%);box-shadow:inset 0 0 14px rgba(110,62,18,.55),inset 0 0 3px rgba(90,45,10,.6),0 8px 22px rgba(0,0,0,.5);filter:url(#t8tepi)}
+.t8-lbl{padding:8px 14px 9px;animation:t8Gulung .5s cubic-bezier(.2,.8,.2,1) both}
+.t8-lbl b{font-family:"IM Fell English SC","IM Fell English",Georgia,serif;color:#7d1d10;font-weight:400;font-size:16px;letter-spacing:1px}
+.t8-lbl b:before{content:"❧ ";font-size:14px;color:#8a5a1e;vertical-align:0}
+.t8-lbl span{font-style:italic;font-size:15px;margin-top:1px;color:#4a3319}
+.t8-pusat{padding:16px 22px 14px;animation:t8Gulung .6s cubic-bezier(.2,.8,.2,1) .4s both}
+.t8-pusat b{font-family:"IM Fell English SC","IM Fell English",Georgia,serif;color:#7d1d10;font-size:21px;font-weight:400;letter-spacing:1.5px}
+.t8-pusat p{font-style:italic;font-size:16.5px;line-height:1.4;margin:8px 0 12px;color:#3a2814}
+.t8-pusat p:before{content:"";display:block;width:60%;height:1px;margin:0 auto 9px;background:linear-gradient(90deg,transparent,#8a5a1e,transparent)}
+.t8-lw{color:#7a5a32;font-size:14px;font-style:italic;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(122,90,50,.5)}
+.t8-no{color:#8a5a1e;font-size:14px}
+.t8-mulai{color:#fbeed0;font-size:15px;font-weight:400;padding:5px 14px 6px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#a8321f,#741409 70%,#5a0f06);box-shadow:inset 0 1px 2px rgba(255,220,180,.35),inset 0 -2px 3px rgba(0,0,0,.35),0 2px 5px rgba(60,20,5,.45);animation:t8Nafas 2.2s ease-in-out infinite}
+.tur8.kecil .t8-lbl{padding:5px 10px 6px}.tur8.kecil .t8-lbl b{font-size:13px}.tur8.kecil .t8-lbl b:before{font-size:11px}.tur8.kecil .t8-lbl span{font-size:12.5px}
+.tur8.kecil .t8-pusat{padding:11px 14px 10px}.tur8.kecil .t8-pusat b{font-size:17px}.tur8.kecil .t8-pusat p{font-size:14px;margin:6px 0 9px}.tur8.kecil .t8-mulai{font-size:13.5px;padding:4px 11px 5px}.tur8.kecil .t8-lw,.tur8.kecil .t8-no{font-size:12.5px}
+@keyframes t8Gulung{from{transform:scaleY(.15) translateY(-6px);opacity:0;clip-path:inset(0 0 85% 0)}to{transform:none;opacity:1;clip-path:inset(0)}}
+@keyframes t8Nafas{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.t8-lbl,.t8-pusat,.t8-bingkai,.t8-mulai{animation:none}}
+.t8-pusat{padding-left:16px;padding-right:16px}.t8-pusat b{font-size:19px;letter-spacing:1px;white-space:nowrap}.tur8.kecil .t8-pusat b{font-size:16px}
