@@ -1325,3 +1325,9 @@ html.app .hb-unduh{display:none}
 @media (max-width:760px){#daftar-kitab .kb-strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:6px 16px 10px}#daftar-kitab .kb-strip::-webkit-scrollbar{display:none}#daftar-kitab .kb-strip>*{scroll-snap-align:start}#daftar-kitab .kb-strip>:first-child{margin-left:auto}#daftar-kitab .kb-strip>:last-child{margin-right:auto}.kb-sub{font-size:13px;margin-bottom:16px}}
 #daftar-kitab .chips{gap:8px}#daftar-kitab .chip{padding:0 12px 0 14px;gap:7px}
 @media (max-width:760px){#daftar-kitab .chips{justify-content:flex-start}#daftar-kitab .kb-strip{scroll-padding-inline:16px}.kb-sub{font-size:12.5px;padding:0 8px}}
+/* revisi 95: hero beranda dikecilkan (v2 2400px; HP potongan tegak 1203x1800) — tampilan sama, muat jauh lebih ringan; sampul berukuran tetap; tombol Unduh HP lebih jelas */
+.h-s1 .h-im,.h-sl.siap .h-s1 .h-im{background-image:url(/assets/hero-nawawi-v2.webp)}
+.h-sl.siap .h-s3 .h-im{background-image:url(/assets/hero-ruang-v2.webp)}
+.h-sl.siap .h-s0 .h-im{background-image:url(/assets/hero-nabawi-v2.webp)}
+@media (max-width:760px){.h-s1 .h-im,.h-sl .h-s1 .h-im,.h-sl.siap .h-s1 .h-im{background-image:url(/assets/hero-nawawi-m.webp);background-position:50% center}body.home .hero .hb-unduh{background:rgba(255,255,255,.92);border-color:rgba(12,58,40,.32);box-shadow:0 4px 14px rgba(8,42,29,.18)}}
+.cover img{height:auto}
