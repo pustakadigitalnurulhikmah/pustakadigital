@@ -1331,3 +1331,5 @@ html.app .hb-unduh{display:none}
 .h-sl.siap .h-s0 .h-im{background-image:url(/assets/hero-nabawi-v2.webp)}
 @media (max-width:760px){.h-s1 .h-im,.h-sl .h-s1 .h-im,.h-sl.siap .h-s1 .h-im{background-image:url(/assets/hero-nawawi-m.webp);background-position:50% center}body.home .hero .hb-unduh{background:rgba(255,255,255,.92);border-color:rgba(12,58,40,.32);box-shadow:0 4px 14px rgba(8,42,29,.18)}}
 .cover img{height:auto}
+/* revisi 96: tombol Unduh Aplikasi di HP — tulisan & ikon hijau tua di atas latar putih (v95 putih di atas putih) */
+@media (max-width:760px){body.home .hero .hb-unduh,body.home .hero .hb-unduh svg{color:#0c3a28}}
