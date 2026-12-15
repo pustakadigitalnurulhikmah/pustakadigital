@@ -1,0 +1,13 @@
+{
+  // Worker kedua (hanya aset): halaman flipbook seri Ihya' 'Ulumiddin.
+  // Dipisah dari Worker utama karena batas paket gratis 20.000 berkas per Worker.
+  // Dilayani di alamat yang sama lewat route pustakadigital.com/flipbook/ihya/*.
+  "name": "pustakadigital-ihya",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "." },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "pustakadigital.com/flipbook/ihya/*", "zone_name": "pustakadigital.com" },
+    { "pattern": "www.pustakadigital.com/flipbook/ihya/*", "zone_name": "pustakadigital.com" }
+  ]
+}
