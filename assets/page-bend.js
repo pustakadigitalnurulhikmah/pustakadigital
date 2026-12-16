@@ -5,7 +5,9 @@
    Halaman diam = DOM (.fb-hal); lembar yang dibalik = kanvas WebGL.
    Bila WebGL tidak tersedia, St.PageFlip asli tetap dipakai. */
 (function(){
-'use strict';function ambil(p){var g=p&&p.querySelector('img,canvas');return g&&g._g||g}
+'use strict';function ambil(p){var g=p&&p.querySelector('img,canvas');if(g&&g.tagName==='CANVAS'&&g._siap&&g.width)return g;return g&&g._g||g}
+/* gambar siap: kanvas yang sudah dilukis (cepat, tanpa melukis ulang SVG) atau gambar SVG yang sudah termuat */
+function siapG(g){return !!g&&(g.tagName==='CANVAS'?!!(g._siap&&g.width):!!(g.complete&&g.naturalWidth))}
 var uji=document.createElement('canvas'),ok=null;
 try{ok=uji.getContext('webgl')||uji.getContext('experimental-webgl')}catch(e){}
 if(!ok||!window.St)return;
@@ -87,7 +89,7 @@ B.mkTex=function(i){
   x.fillStyle='rgb('+PAPER+')';x.fillRect(0,0,tw,th);var siap=i==null;
   if(i!=null){var g=ambil(this.pages[i]);
     if(BKI&&!(BKI.complete&&BKI.naturalWidth)){BKI.addEventListener('load',function(){s.segarkan(i)},{once:true})}
-    else if(g&&g.complete&&g.naturalWidth){x.save();if(this.rtl){x.translate(tw,0);x.scale(-1,1)}try{if(BKI)x.drawImage(BKI,0,0,tw,th);x.drawImage(g,0,0,tw,th)}catch(e){}x.restore();siap=true;bayang(x,tw,th,this.land,i)}
+    else if(siapG(g)){x.save();if(this.rtl){x.translate(tw,0);x.scale(-1,1)}try{if(BKI&&g.tagName!=='CANVAS')x.drawImage(BKI,0,0,tw,th);x.drawImage(g,0,0,tw,th)}catch(e){}x.restore();siap=true;bayang(x,tw,th,this.land,i)}
     else if(g&&!g._bend){g._bend=1;g.addEventListener('load',function(){s.segarkan(i)})}}
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -97,7 +99,7 @@ B.mkTex=function(i){
 };
 B.tex=function(i){
   if(i==null||i<0||i>=this.pages.length)return this.kertas;
-  var e=this.cache[i];if(e&&!e.siap){var g=ambil(this.pages[i]);if(g&&g.complete&&g.naturalWidth){this.gl.deleteTexture(e.t);e=null;delete this.cache[i]}}
+  var e=this.cache[i];if(e&&!e.siap){var g=ambil(this.pages[i]);if(siapG(g)){this.gl.deleteTexture(e.t);e=null;delete this.cache[i]}}
   if(!e){e=this.cache[i]=this.mkTex(i);this.urut.push(i);
     while(this.urut.length>10){var o=this.urut.shift();if(this.cache[o]&&!this.dipakai(o)){this.gl.deleteTexture(this.cache[o].t);delete this.cache[o]}}}
   return e;
