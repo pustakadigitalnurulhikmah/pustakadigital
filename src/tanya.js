@@ -7,7 +7,7 @@
 //               KV TANYA "semua"         = gabungan    [u32 panjang header][header JSON][bit][unit], metadata {versi}
 //   Mencari   : skor asimetris (vektor pertanyaan float × bit) atas semua potongan → 30 unit teratas
 //               → reranker bge + kecocokan kata → saring yang benar-benar berkaitan
-//   Indeks    : GET /api/tanya/indeks  (satu bagian per panggilan; bila semua siap, membangun "semua")
+//   Indeks    : GET /api/tanya/indeks?no=0..N-1 (satu bagian per panggilan), lalu /api/tanya/indeks?gabung
 
 const EMB = '@cf/baai/bge-m3';
 const RR = '@cf/baai/bge-reranker-base';
@@ -46,19 +46,21 @@ function bit(vs) { // float[][] -> Uint8Array k×128
 }
 
 // ---------- mengindeks ----------
+// ?no=i  : kerjakan bagian ke-i (urutan daftar), dilewati bila versinya sudah sama
+// ?gabung : bangun blok "semua" dari semua bagian
+// tanpa parameter: laporan jumlah bagian
 async function indeks(env, url) {
   const D = await daftar(env, url);
-  const ada = new Map(); let cursor;
-  do {
-    const l = await env.TANYA.list({ prefix: 'b:', cursor });
-    for (const k of l.keys) ada.set(k.name, k.metadata && k.metadata.versi);
-    cursor = l.list_complete ? null : l.cursor;
-  } while (cursor);
-  const perlu = [];
-  for (const k of D.kitab) k.bag.forEach((b, i) => { const key = `b:${k.slug}:${i}`; if (ada.get(key) !== k.versi) perlu.push({ k, i, b, key }); });
-
-  if (perlu.length) {
-    const { k, b, key } = perlu[0];
+  const semuaBag = [];
+  for (const k of D.kitab) k.bag.forEach((b, i) => semuaBag.push({ k, i, b, key: `b:${k.slug}:${i}` }));
+  const no = url.searchParams.get('no');
+  if (no !== null) {
+    const x = semuaBag[+no];
+    if (!x) return json({ galat: 'tidak ada bagian ' + no }, 404);
+    const { k, b, key } = x;
+    const lama = await env.TANYA.getWithMetadata(key, { type: 'stream' });
+    if (lama.value) await lama.value.cancel();
+    if (lama.metadata && lama.metadata.versi === k.versi) return json({ no: +no, key, status: 'sudah' }, 200, { 'cache-control': 'no-store' });
     const teks = (await aset(env, url, `/tanya/data/${k.slug}/teks.json`)).slice(b[0], b[1]);
     const n = teks.length, B = 50, vek = new Array(n);
     for (let i = 0; i < n; i += B * 4) { // 4 permintaan sekaligus
@@ -71,12 +73,18 @@ async function indeks(env, url) {
     const u = new Uint16Array(buf.buffer, n * NB, n);
     teks.forEach((x, i) => { u[i] = x[0]; });
     await env.TANYA.put(key, buf, { metadata: { versi: k.versi } });
-    return json({ selesai: false, dikerjakan: key, n, sisa: perlu.length - 1 }, 200, { 'cache-control': 'no-store' });
+    return json({ no: +no, key, status: 'diindeks', n }, 200, { 'cache-control': 'no-store' });
   }
+  if (!url.searchParams.has('gabung')) return json({ bagian: semuaBag.length, versi: D.versi }, 200, { 'cache-control': 'no-store' });
+  const ada = new Map(); let cursor;
+  do {
+    const l = await env.TANYA.list({ prefix: 'b:', cursor });
+    for (const k of l.keys) ada.set(k.name, k.metadata && k.metadata.versi);
+    cursor = l.list_complete ? null : l.cursor;
+  } while (cursor);
 
   const s = await env.TANYA.getWithMetadata('semua', { type: 'stream' });
   if (s.value) await s.value.cancel();
-  if (s.metadata && s.metadata.versi === D.versi && !url.searchParams.has('gabung')) return json({ selesai: true, versi: D.versi }, 200, { 'cache-control': 'no-store' });
 
   // gabungkan semua bagian menjadi satu blok
   const bagian = [], kepala = [];
@@ -84,7 +92,9 @@ async function indeks(env, url) {
   for (const k of D.kitab) {
     let nk = 0;
     for (let i = 0; i < k.bag.length; i++) {
-      const v = new Uint8Array(await env.TANYA.get(`b:${k.slug}:${i}`, { type: 'arrayBuffer' }));
+      const g = await env.TANYA.getWithMetadata(`b:${k.slug}:${i}`, { type: 'arrayBuffer' });
+      if (!g.value || !g.metadata || g.metadata.versi !== k.versi) return json({ galat: 'bagian belum siap', key: `b:${k.slug}:${i}` }, 409, { 'cache-control': 'no-store' });
+      const v = new Uint8Array(g.value);
       const n = v.length / (NB + 2); bagian.push({ v, n }); nk += n;
     }
     kepala.push({ slug: k.slug, nv: nk }); N += nk;
