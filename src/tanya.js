@@ -579,18 +579,21 @@ async function periksaJawaban(env, ctx, q, kutTeks, lulus) {
 }
 
 async function ringkas(env, url, ctx) {
+  // ?penyedia=mistral (dst.): uji satu penyedia saja, tanpa cache dan tanpa menyimpan (untuk /tanya/uji)
+  const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
+  if (uji) env = { ...env, URUTAN: uji };
   const kunci = kunciCache(url, '/api/tanya/r8'), c = caches.default;
-  const ada = await c.match(kunci);
+  const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
   const q0 = d.arsip || d.q;
   const kv = 'r8:' + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
-  const simpan = await env.TANYA.get(kv, { type: 'json' });
+  const simpan = uji ? null : await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
-    const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur });
-    if (ctx) ctx.waitUntil(c.put(kunci, res.clone()));
+    const res = json(o, 200, { 'cache-control': uji ? 'no-store' : 'public, max-age=' + umur });
+    if (ctx && !uji) ctx.waitUntil(c.put(kunci, res.clone()));
     return res;
   };
   if (simpan) return kirim(simpan, 86400);
@@ -627,7 +630,7 @@ async function ringkas(env, url, ctx) {
     sumber: [...new Set(t.akhir.flatMap(x => x.s))].sort((a, b) => a - b), sorot,
     cek: { kalimat: t.kal.length, lolos: t.akhir.length, ai: !t.periksaGagal, buang: t.buang.filter(Boolean).slice(0, 6) },
   };
-  if (ctx) {
+  if (ctx && !uji) {
     ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(o), { expirationTtl: 60 * 86400 }));
     if (tegas && !t.periksaGagal && !d.arsip) ctx.waitUntil(arsipTambah(env, url, d).catch(() => {}));
   }

@@ -1,16 +1,29 @@
 // Tanya Kitab — rantai model bahasa, dari yang paling cermat ke cadangan:
 //   1. Claude (Anthropic API)  — hanya bila Secret ANTHROPIC_API_KEY dipasang (berbayar, opsional). Tanpa kunci, dilewati.
 //   2. Gemini (AI Studio)      — Secret GEMINI_API_KEY.
-//   3. Groq                    — Secret GROQ_API_KEY (opsional).
-//   4. Workers AI              — cadangan terakhir, selalu ada.
-// Nama model bisa diganti lewat variabel ANTHROPIC_MODEL / GEMINI_MODEL / GEMINI_MODEL_CEPAT / GROQ_MODEL (dipisah koma).
+//   3. Mistral / Cerebras / Groq / OpenRouter — opsional, masing-masing hanya bila Secret-nya dipasang:
+//      MISTRAL_API_KEY, CEREBRAS_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY.
+//   4. Gemini Flash-Lite, lalu Workers AI — cadangan terakhir.
+// Nama model bisa diganti lewat variabel ANTHROPIC_MODEL / GEMINI_MODEL / GEMINI_MODEL_CEPAT / MISTRAL_MODEL / CEREBRAS_MODEL /
+// GROQ_MODEL / OPENROUTER_MODEL (dipisah koma). Urutan penyedia bisa diganti lewat variabel URUTAN, mis. "claude,mistral,gemini,workers"
+// (gemini = Flash, gemini-lite = Flash-Lite), setelah diuji dengan /tanya/uji.
 // Setiap percobaan (berhasil atau gagal) dicatat ke D1 "tanya_ai" agar terlihat model mana yang menjawab dan mengapa gagal.
 import Anthropic from '@anthropic-ai/sdk';
 
 const CLAUDE = 'claude-opus-5-5';
-const GEM_MUTU = 'gemini-flash-latest,gemini-2.5-flash,gemini-flash-lite-latest';
-const GEM_CEPAT = 'gemini-flash-lite-latest,gemini-flash-latest';
+const GEM_MUTU = 'gemini-flash-latest,gemini-2.5-flash';
+const GEM_LITE = 'gemini-flash-lite-latest';
+const MISTRAL = 'mistral-large-latest,mistral-medium-latest';
+const CEREBRAS = 'gpt-oss-120b,qwen-3.8-27b';
 const GROQ = 'openai/gpt-oss-120b,openai/gpt-oss-20b';
+const OPENROUTER = 'deepseek/deepseek-v4-flash:free';
+const OAI = {
+  mistral: ['https://api.mistral.ai/v1/chat/completions', 'MISTRAL_API_KEY', 'MISTRAL_MODEL', MISTRAL],
+  cerebras: ['https://api.cerebras.ai/v1/chat/completions', 'CEREBRAS_API_KEY', 'CEREBRAS_MODEL', CEREBRAS],
+  groq: ['https://api.groq.com/openai/v1/chat/completions', 'GROQ_API_KEY', 'GROQ_MODEL', GROQ],
+  openrouter: ['https://openrouter.ai/api/v1/chat/completions', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', OPENROUTER],
+};
+const URUT_BAKU = 'claude,gemini,mistral,cerebras,groq,openrouter,gemini-lite,workers';
 const WAI = '@cf/aisingapore/gemma-sea-lion-v4-27b-it';
 const daftarM = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 
@@ -59,19 +72,20 @@ async function gemini1(env, model, o) {
   if (!t.trim()) throw new Error('gemini kosong ' + (c?.finishReason || d.promptFeedback?.blockReason || ''));
   return t;
 }
-async function groq1(env, model, o) {
-  const body = { model, messages: [{ role: 'system', content: o.sistem }, { role: 'user', content: o.pesan }], temperature: o.suhu ?? 0.3, max_completion_tokens: o.maks || 2048 };
+// penyedia berformat OpenAI (Mistral, Cerebras, Groq, OpenRouter)
+async function oai1(env, p, model, o) {
+  const [url, kunci] = OAI[p];
+  const body = { model, messages: [{ role: 'system', content: o.sistem }, { role: 'user', content: o.pesan }], temperature: o.suhu ?? 0.3, max_tokens: o.maks || 2048 };
   if (o.json) body.response_format = { type: 'json_object' };
-  if (/gpt-oss/.test(model)) body.reasoning_effort = 'low';
-  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.GROQ_API_KEY },
-    signal: AbortSignal.timeout(o.waktu || 60000), body: JSON.stringify(body),
-  });
-  if (!r.ok) throw new Error('groq ' + r.status);
+  if (/gpt-oss/.test(model)) body.reasoning_effort = o.tingkat === 'cepat' ? 'low' : 'medium';
+  const h = { 'content-type': 'application/json', authorization: 'Bearer ' + env[kunci] };
+  if (p === 'openrouter') { h['http-referer'] = 'https://pustakadigital.com'; h['x-title'] = 'Pustaka Digital - Tanya Kitab'; }
+  const r = await fetch(url, { method: 'POST', headers: h, signal: AbortSignal.timeout(o.waktu || 60000), body: JSON.stringify(body) });
+  if (!r.ok) { let x = ''; try { x = (await r.text()).slice(0, 140); } catch (e) {} throw new Error(p + ' ' + r.status + ' ' + x); }
   const d = await r.json();
   const t = d.choices?.[0]?.message?.content || '';
-  if (!t.trim()) throw new Error('groq kosong');
-  return t;
+  if (!String(t).trim()) throw new Error(p + ' kosong');
+  return typeof t === 'string' ? t : JSON.stringify(t);
 }
 async function workers1(env, o) {
   const x = await env.AI.run(WAI, { messages: [{ role: 'system', content: o.sistem + (o.json ? '\nBalas HANYA dengan JSON yang sah.' : '') }, { role: 'user', content: o.pesan }], max_tokens: Math.min(o.maks || 1024, 2500), temperature: o.suhu ?? 0.3 });
@@ -83,10 +97,16 @@ async function workers1(env, o) {
 // urutan penyedia untuk satu tingkat: 'cepat' (memahami pertanyaan, indeks) atau 'mutu' (ringkasan, pemeriksa)
 export function urutan(env, tingkat) {
   const u = [];
-  if (env.ANTHROPIC_API_KEY) for (const m of daftarM(env.ANTHROPIC_MODEL, CLAUDE)) u.push(['claude', m]);
-  if (env.GEMINI_API_KEY) for (const m of daftarM(tingkat === 'cepat' ? env.GEMINI_MODEL_CEPAT : env.GEMINI_MODEL, tingkat === 'cepat' ? GEM_CEPAT : GEM_MUTU)) u.push(['gemini', m]);
-  if (env.GROQ_API_KEY) for (const m of daftarM(env.GROQ_MODEL, GROQ)) u.push(['groq', m]);
-  u.push(['workers', 'workers']);
+  for (const p of daftarM(env.URUTAN, URUT_BAKU)) {
+    if (p === 'claude' && env.ANTHROPIC_API_KEY) for (const m of daftarM(env.ANTHROPIC_MODEL, CLAUDE)) u.push(['claude', m]);
+    else if (p === 'gemini' && env.GEMINI_API_KEY) {
+      // tahap cepat (memahami pertanyaan) cukup Flash-Lite lebih dulu; tahap mutu memakai Flash
+      for (const m of tingkat === 'cepat' ? daftarM(env.GEMINI_MODEL_CEPAT, GEM_LITE + ',' + GEM_MUTU) : daftarM(env.GEMINI_MODEL, GEM_MUTU)) u.push(['gemini', m]);
+    } else if (p === 'gemini-lite' && env.GEMINI_API_KEY) for (const m of daftarM(env.GEMINI_MODEL_LITE, GEM_LITE)) { if (!u.some(x => x[1] === m)) u.push(['gemini', m]); }
+    else if (OAI[p] && env[OAI[p][1]]) for (const m of daftarM(env[OAI[p][2]], OAI[p][3])) u.push([p, m]);
+    else if (p === 'workers') u.push(['workers', 'workers']);
+  }
+  if (!u.length || u[u.length - 1][0] !== 'workers') u.push(['workers', 'workers']);
   return u;
 }
 
@@ -116,7 +136,7 @@ export async function llm(env, o, ctx) {
     if (o.lewati && o.lewati.includes(m)) continue;
     const t0 = Date.now();
     try {
-      const t = p === 'claude' ? await claude1(env, m, o) : p === 'gemini' ? await gemini1(env, m, o) : p === 'groq' ? await groq1(env, m, o) : await workers1(env, o);
+      const t = p === 'claude' ? await claude1(env, m, o) : p === 'gemini' ? await gemini1(env, m, o) : p === 'workers' ? await workers1(env, o) : await oai1(env, p, m, o);
       const t2 = String(t).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
       if (o.cek && !o.cek(t2)) throw new Error('jawaban tidak sah');
       log.push([Date.now(), o.tahap || '', p, m, Date.now() - t0, 1, null]);
