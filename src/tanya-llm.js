@@ -11,7 +11,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const CLAUDE = 'claude-opus-5-5';
-const GEM_MUTU = 'gemini-flash-latest,gemini-3.5-flash,gemini-3-flash';
+const GEM_MUTU = 'gemini-flash-latest,gemini-3.5-flash';
 const GEM_LITE = 'gemini-flash-lite-latest';
 const MISTRAL = 'mistral-large-latest,mistral-medium-latest,mistral-small-latest';
 const CEREBRAS = 'gpt-oss-120b,qwen-3.8-27b';
@@ -23,7 +23,10 @@ const OAI = {
   groq: ['https://api.groq.com/openai/v1/chat/completions', 'GROQ_API_KEY', 'GROQ_MODEL', GROQ],
   openrouter: ['https://openrouter.ai/api/v1/chat/completions', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', OPENROUTER],
 };
-const URUT_BAKU = 'claude,gemini,mistral,cerebras,groq,openrouter,gemini-lite,workers';
+// Urutan dari uji 20 Des 2026: Gemini Flash paling bagus tapi jatah harian gratisnya kecil (cepat habis, lalu otomatis dilewati);
+// GPT-OSS 120B di Groq paling andal sesudahnya; Mistral menunggu paketnya aktif; Flash-Lite, GPT-OSS 20B, lalu Workers AI sebagai cadangan.
+// Bentuk 'penyedia:model' memilih satu model saja dari penyedia itu.
+const URUT_BAKU = 'claude,gemini,groq:openai/gpt-oss-120b,mistral,cerebras,openrouter,gemini-lite,groq:openai/gpt-oss-20b,workers';
 const WAI = '@cf/aisingapore/gemma-sea-lion-v4-27b-it';
 const daftarM = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 
@@ -77,11 +80,34 @@ async function gemini1(env, model, o, ulang) {
   if (!t.trim()) throw new Error('gemini kosong ' + (c?.finishReason || d.promptFeedback?.blockReason || ''));
   return t;
 }
+// Pangkas pesan per blok (dipisah baris kosong): blok pertama (pertanyaan) dan blok penutup yang bukan kutipan
+// (mis. kalimat jawaban untuk diperiksa) selalu dipertahankan; kutipan paling bawah dibuang lebih dulu.
+function muatkan(t, maxKar) {
+  if (t.length <= maxKar) return t;
+  const b = t.split('\n\n');
+  const kepala = b[0], ekor = b.length > 1 && !/^(Kutipan|Halaman) \d/.test(b[b.length - 1]) ? b[b.length - 1] : '';
+  const tengah = b.slice(1, ekor ? -1 : undefined);
+  let sisa = maxKar - kepala.length - ekor.length - 4;
+  const ambil = [];
+  for (const x of tengah) {
+    if (sisa <= 300) break;
+    const y = x.length > sisa ? x.slice(0, sisa) : x;
+    ambil.push(y); sisa -= y.length + 2;
+  }
+  return [kepala, ...ambil, ...(ekor ? [ekor] : [])].join('\n\n');
+}
 // penyedia berformat OpenAI (Mistral, Cerebras, Groq, OpenRouter)
 async function oai1(env, p, model, o) {
   const [url, kunci] = OAI[p];
-  const body = { model, messages: [{ role: 'system', content: o.sistem }, { role: 'user', content: o.pesan }], temperature: o.suhu ?? 0.3, max_tokens: o.maks || 2048 };
-  if (o.json) body.response_format = { type: 'json_object' };
+  let pesan = o.pesan, maks = o.maks || 2048;
+  if (p === 'groq') {
+    // paket gratis Groq membatasi ±8.000 token per menit, termasuk jawaban: pangkas kutipan paling bawah agar muat
+    maks = Math.min(maks, 2200);
+    pesan = muatkan(pesan, Math.max(4000, Math.floor((7400 - maks) * 2.6) - o.sistem.length));
+  }
+  const body = { model, messages: [{ role: 'system', content: o.sistem }, { role: 'user', content: pesan }], temperature: o.suhu ?? 0.3, max_tokens: maks };
+  // Groq menolak keras JSON yang cacat (galat 400); di sana JSON dibaca dari teks biasa lalu diperiksa
+  if (o.json && p !== 'groq') body.response_format = { type: 'json_object' };
   if (/gpt-oss/.test(model)) body.reasoning_effort = o.tingkat === 'cepat' ? 'low' : 'medium';
   const h = { 'content-type': 'application/json', authorization: 'Bearer ' + env[kunci] };
   if (p === 'openrouter') { h['http-referer'] = 'https://pustakadigital.com'; h['x-title'] = 'Pustaka Digital - Tanya Kitab'; }
@@ -122,7 +148,8 @@ export function urutan(env, tingkat) {
       // tahap cepat (memahami pertanyaan) cukup Flash-Lite lebih dulu; tahap mutu memakai Flash
       for (const m of tingkat === 'cepat' ? daftarM(env.GEMINI_MODEL_CEPAT, GEM_LITE + ',' + GEM_MUTU) : daftarM(env.GEMINI_MODEL, GEM_MUTU)) u.push(['gemini', m]);
     } else if (p === 'gemini-lite' && env.GEMINI_API_KEY) for (const m of daftarM(env.GEMINI_MODEL_LITE, GEM_LITE)) { if (!u.some(x => x[1] === m)) u.push(['gemini', m]); }
-    else if (OAI[p] && env[OAI[p][1]]) for (const m of daftarM(env[OAI[p][2]], OAI[p][3])) u.push([p, m]);
+    else if (p.includes(':')) { const i = p.indexOf(':'), pp = p.slice(0, i), m = p.slice(i + 1); if (OAI[pp] && env[OAI[pp][1]] && !u.some(x => x[0] === pp && x[1] === m)) u.push([pp, m]); }
+    else if (OAI[p] && env[OAI[p][1]]) for (const m of daftarM(env[OAI[p][2]], OAI[p][3])) { if (!u.some(x => x[0] === p && x[1] === m)) u.push([p, m]); }
     else if (p === 'workers') u.push(['workers', 'workers']);
   }
   if (!u.length || u[u.length - 1][0] !== 'workers') u.push(['workers', 'workers']);
