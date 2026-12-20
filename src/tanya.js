@@ -222,8 +222,9 @@ async function hasilCari(env, url, ctx) {
   calon.sort((a, b) => b.nilai - a.nilai);
   // keragaman: paling banyak 2 per kitab, 3 per kelompok, total 6
   const perK = {}, perG = {}, pilihan = [];
+  const puncak = calon.length ? calon[0].nilai : 0;
   for (const c of calon) {
-    if (!c.kait) continue;
+    if (!c.kait || c.nilai < puncak - 0.22) continue;
     const g = info[c.slug].grup;
     if ((perK[c.slug] || 0) >= 2 || (perG[g] || 0) >= 3) continue;
     perK[c.slug] = (perK[c.slug] || 0) + 1; perG[g] = (perG[g] || 0) + 1;
@@ -259,7 +260,7 @@ function kunciCache(url, jalur) {
 }
 
 async function cari(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/c1'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/c2'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null); return ada; }
   const { status, data } = await hasilCari(env, url, ctx);
@@ -270,7 +271,7 @@ async function cari(env, url, ctx) {
 
 // ---------- ringkasan AI (atas permintaan pembaca) ----------
 async function ringkas(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/r1'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/r2'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, null);
@@ -278,7 +279,7 @@ async function ringkas(env, url, ctx) {
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null });
   const kutipan = d.hasil.map((h, i) => `[${i + 1}] ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}:\n${h.tr.replace(/\*\*/g, '').slice(0, 1600)}`).join('\n\n');
   const pesan = [
-    { role: 'system', content: 'Anda membantu pembaca Pustaka Digital Nurul Hikmah. Jawab pertanyaan HANYA berdasarkan kutipan kitab yang diberikan, dalam bahasa Indonesia yang jelas, 2 sampai 5 kalimat. Setiap pernyataan diberi rujukan nomor kutipan seperti [1] atau [2]. Bila ada perbedaan pendapat di dalam kutipan, sebutkan. Jangan menambah dalil, pendapat, atau keterangan dari luar kutipan, dan jangan berfatwa. Bila kutipan tidak menjawab pertanyaan secara tegas, katakan bahwa kutipan yang ditemukan belum menjawabnya secara tegas, lalu sebutkan apa yang dibahas kutipan itu.' },
+    { role: 'system', content: 'Anda membantu pembaca Pustaka Digital Nurul Hikmah. Jawab pertanyaan HANYA berdasarkan kutipan kitab yang diberikan, dalam bahasa Indonesia yang jelas, 2 sampai 5 kalimat, langsung ke isi jawaban (tanpa pembuka seperti "Berdasarkan kutipan"). Setiap pernyataan diberi rujukan nomor kutipan seperti [1] atau [2]. Bila ada perbedaan pendapat di dalam kutipan, sebutkan. Jangan menambah dalil, pendapat, atau keterangan dari luar kutipan, dan jangan berfatwa. Bila kutipan tidak menjawab pertanyaan secara tegas, katakan bahwa kutipan yang ditemukan belum menjawabnya secara tegas, lalu sebutkan apa yang dibahas kutipan itu.' },
     { role: 'user', content: `Pertanyaan: ${d.q}\n\nKutipan kitab:\n\n${kutipan}` },
   ];
   let teks = '';
