@@ -270,45 +270,65 @@ async function cari(env, url, ctx) {
 }
 
 // ---------- ringkasan AI (otomatis di atas kutipan) ----------
-// Model utama Gemini Flash (secret GEMINI_API_KEY, gratis dari AI Studio); cadangan Workers AI.
-// Ringkasan hanya dari kutipan yang tampil; tiap kalimat wajib bernomor rujukan yang sah, selain itu dibuang.
-const SISTEM = 'Anda membantu pembaca Pustaka Digital Nurul Hikmah. Tugas: menjawab pertanyaan HANYA dari kutipan kitab yang diberikan. Aturan: (1) bahasa Indonesia yang jelas dan sopan, 2 sampai 5 kalimat, langsung ke isi jawaban tanpa pembuka seperti "Berdasarkan kutipan"; (2) SETIAP kalimat diakhiri nomor kutipan yang mendukungnya, misalnya [1] atau [2][3], dan hanya nomor yang ada; (3) bila kutipan berbeda pendapat, sebutkan perbedaannya beserta kitabnya tanpa memilih pendapat sendiri; (4) jangan menambah dalil, pendapat, angka, atau keterangan dari luar kutipan, dan jangan berfatwa untuk kasus pribadi; (5) bila kutipan tidak menjawab secara tegas, tulis satu kalimat bahwa kutipan yang ditemukan belum menjawabnya secara tegas, lalu sebutkan yang dibahas kutipan itu dengan nomornya. Tulis teks biasa tanpa markdown.';
+// Model: secret GEMINI_API_KEY (AI Studio). Urutan model dicoba satu per satu (GEMINI_MODEL boleh berisi
+// beberapa nama dipisah koma); bila semua gagal/kuota habis → cadangan Workers AI.
+// Jawaban berupa satu uraian utuh (tanpa nomor/daftar), langsung menjawab inti pertanyaan, hanya dari kutipan.
+const MODEL_GEMINI = 'gemini-3.1-pro-preview,gemini-4-argon,gemini-3.8-flash';
+const SISTEM = `Anda adalah penyusun jawaban di Pustaka Digital Nurul Hikmah, perpustakaan kitab Arab klasik beserta terjemahnya.
+Tugas: menjawab pertanyaan pembaca HANYA berdasarkan kutipan kitab yang diberikan.
 
-async function gemini(env, pesan) {
-  if (!env.GEMINI_API_KEY) throw new Error('tanpa kunci');
-  const model = env.GEMINI_MODEL || 'gemini-3.8-flash';
+Cara menulis:
+- Kalimat pertama langsung menjawab inti pertanyaan (misalnya: hukumnya, jawabannya ya/tidak, pengertiannya, atau caranya), lalu kalimat berikutnya menjelaskan alasan, syarat, rincian, atau pengecualian yang ada dalam kutipan.
+- Tulis sebagai satu uraian utuh yang mengalir, satu paragraf; dua paragraf hanya bila memang perlu. Jangan memakai nomor, poin, daftar, judul, atau penanda rujukan seperti [1].
+- Panjang sekitar 60–150 kata. Bahasa Indonesia baku yang jernih, hangat, dan mudah dipahami orang awam; istilah fikih boleh dipakai bila sekaligus dijelaskan singkat.
+- Bila perlu menyandarkan keterangan, sebut nama kitabnya secara wajar dalam kalimat (misalnya "Dalam Matan Taqrib disebutkan…").
+- Bila kutipan memuat beberapa pendapat, sebutkan perbedaannya dengan adil tanpa memilih sendiri.
+- Jangan menambah dalil, pendapat, angka, atau keterangan yang tidak ada dalam kutipan, dan jangan berfatwa untuk kasus pribadi.
+- Jangan membuka dengan "Berdasarkan kutipan", "Pertanyaan Anda", atau basa-basi lain; jangan menutup dengan saran umum.
+- Bila kutipan belum menjawab pertanyaan secara tegas, katakan itu dalam satu kalimat, lalu jelaskan singkat apa yang dibahas kutipan yang berkaitan.
+Tulis teks biasa tanpa markdown.`;
+
+async function gemini1(env, model, pesan) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+    signal: AbortSignal.timeout(25000),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SISTEM }] },
       contents: [{ role: 'user', parts: [{ text: pesan }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 700 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
     }),
   });
-  if (!r.ok) throw new Error('gemini ' + r.status);
+  if (!r.ok) throw new Error('gemini ' + model + ' ' + r.status);
   const d = await r.json();
-  const t = ((d.candidates || [])[0]?.content?.parts || []).map(x => x.text || '').join('');
+  const t = ((d.candidates || [])[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
   if (!t.trim()) throw new Error('gemini kosong');
   return t;
 }
 
-async function workersAI(env, pesan) {
-  const o = await env.AI.run(LLM, { messages: [{ role: 'system', content: SISTEM }, { role: 'user', content: pesan }], max_tokens: 500, temperature: 0.2 });
-  return (o && (o.response || o.choices?.[0]?.message?.content)) || '';
+async function gemini(env, pesan) {
+  if (!env.GEMINI_API_KEY) throw new Error('tanpa kunci');
+  const daftarModel = String(env.GEMINI_MODEL || MODEL_GEMINI).split(',').map(x => x.trim()).filter(Boolean);
+  let galat;
+  for (const m of daftarModel) {
+    try { return { teks: await gemini1(env, m, pesan), model: m }; } catch (e) { galat = e; }
+  }
+  throw galat || new Error('gemini gagal');
 }
 
-// buang kalimat tanpa rujukan sah; rujukan di luar jangkauan dihapus
-function periksa(teks, n) {
-  teks = String(teks).replace(/<think>[\s\S]*?<\/think>/g, '').replace(/[*_#`]+/g, '').replace(/\s+/g, ' ').trim();
-  const kal = teks.split(/(?<=[.!?](?:\s*\[\d+\])*)\s+(?=[A-Z"“(‘'])/);
-  const ok = [];
-  for (let k of kal) {
-    k = k.replace(/\[(\d+)\]/g, (m, x) => (+x >= 1 && +x <= n ? m : '')).trim();
-    if (!k) continue;
-    if (/\[\d+\]/.test(k)) ok.push(k);
-  }
-  return ok.join(' ').replace(/\s+([.,;:])/g, '$1').trim();
+async function workersAI(env, pesan) {
+  const o = await env.AI.run(LLM, { messages: [{ role: 'system', content: SISTEM }, { role: 'user', content: pesan }], max_tokens: 600, temperature: 0.3 });
+  return { teks: (o && (o.response || o.choices?.[0]?.message?.content)) || '', model: 'workers' };
+}
+
+// rapikan: buang penanda rujukan, markdown, nomor/poin daftar, pembuka basa-basi; pertahankan paragraf
+function rapikan(teks) {
+  let t = String(teks).replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\r/g, '');
+  t = t.replace(/\s*\[(?:\d+(?:\s*[,–-]\s*\d+)*)\]/g, '').replace(/[*_#`]+/g, '');
+  const par = t.split(/\n\s*\n/).map(p => p.split('\n').map(b => b.replace(/^\s*(?:[-•–]|\d+[.)])\s+/, '').trim()).filter(Boolean).join(' '))
+    .map(p => p.replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim()).filter(Boolean);
+  if (par.length) par[0] = par[0].replace(/^(?:berdasarkan|menurut) (?:kutipan|keterangan)[^,]*,\s*/i, '').replace(/^./, c => c.toUpperCase());
+  return par.slice(0, 3).join('\n\n');
 }
 
 async function hashKunci(t) {
@@ -317,14 +337,14 @@ async function hashKunci(t) {
 }
 
 async function ringkas(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/r3'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/r4'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, null);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null });
   // cache tetap (KV) per pertanyaan + kutipan yang sama
-  const kv = 'r3:' + await hashKunci(d.q.toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
+  const kv = 'r4:' + await hashKunci(d.q.toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
     const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur });
@@ -333,13 +353,14 @@ async function ringkas(env, url, ctx) {
   };
   if (simpan) return kirim(simpan, 86400);
 
-  const kutipan = d.hasil.map((h, i) => `[${i + 1}] ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}:\n${h.tr.replace(/\*\*/g, '').slice(0, 1600)}`).join('\n\n');
+  const kutipan = d.hasil.map((h, i) => `Kutipan ${i + 1} — ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}:\n${h.tr.replace(/\*\*/g, '').slice(0, 1600)}`).join('\n\n');
   const pesan = `Pertanyaan: ${d.q}\n\nKutipan kitab:\n\n${kutipan}`;
   let teks = '', model = '';
-  for (const [nama, f] of [['gemini', gemini], ['workers', workersAI]]) {
+  for (const f of [gemini, workersAI]) {
     try {
-      const t = periksa(await f(env, pesan), d.hasil.length);
-      if (t.length > 20) { teks = t; model = nama; break; }
+      const o = await f(env, pesan);
+      const t = rapikan(o.teks);
+      if (t.length > 40) { teks = t; model = o.model; break; }
     } catch (e) {}
   }
   if (!teks) return json({ ringkas: null, galat: 'Ringkasan belum dapat dibuat. Silakan baca kutipan di bawah.' }, 200, { 'cache-control': 'no-store' });
