@@ -383,7 +383,7 @@ export async function tanya(req, env, url, ctx) {
       if (!l.ok) out.daftarGalat = JSON.stringify(j).slice(0, 300);
     } catch (e) { out.daftarGalat = String(e); }
     out.uji = [];
-    for (const m of String(env.GEMINI_MODEL || MODEL_GEMINI).split(',')) {
+    for (const m of String(url.searchParams.get('m') || env.GEMINI_MODEL || MODEL_GEMINI).split(',')) {
       const t = Date.now();
       try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY || '' }, signal: AbortSignal.timeout(25000), body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Jawab satu kata: ibu kota Indonesia?' }] }] }) });
