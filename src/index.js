@@ -1,3 +1,4 @@
+import { tanya } from './tanya.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google) & sinkron riwayat baca (D1).
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
@@ -212,8 +213,14 @@ async function api(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    // data Tanya Kitab hanya dibaca Worker (env.ASSETS), tidak dibuka untuk umum
+    if (url.pathname.startsWith('/tanya/data/')) return new Response('Tidak ditemukan', { status: 404 });
+    if (url.pathname === '/api/tanya' || url.pathname.startsWith('/api/tanya/')) {
+      try { return await tanya(req, env, url, ctx); }
+      catch (e) { return json({ galat: 'server', pesan: String(e && e.message || e) }, 500); }
+    }
     if (url.pathname.startsWith('/api/')) {
       try { return await api(req, env, url); }
       catch (e) { return json({ galat: 'server' }, 500); }
