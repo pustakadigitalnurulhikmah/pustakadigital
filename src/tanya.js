@@ -261,7 +261,7 @@ async function pahami(env, q, sebelum) {
   if (ada) return ada;
   try {
     const o = await llm(env, {
-      sistem: SIS_PAHAM, cepat: true, json: true, maks: 700, suhu: 0.2, waktu: 9000,
+      sistem: SIS_PAHAM, cepat: true, json: true, maks: 700, suhu: 0.2, waktu: 6000,
       pesan: (sebelum ? `Pertanyaan sebelumnya: ${sebelum}\n` : '') + `Pertanyaan: ${q}`,
       cek: t => { const j = ambilJSON(t); return !!(j && typeof j.ulang === 'string'); },
     });
@@ -347,23 +347,29 @@ async function topikKitab(env, url, D, no) {
 
 async function topikGabung(env, D) {
   const ub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const meta = { versi: D.versi, t: [], um: {} }, vs = [], ss = [];
+  const S = await semua(env);
+  if (!S || S.versi !== D.versi) return json({ galat: 'indeks paragraf belum digabung untuk versi ini' }, 409, { 'cache-control': 'no-store' });
+  const meta = { versi: D.versi, t: [], r: {} }, vs = [], tv = new Int16Array(S.N).fill(-1);
   for (const k of D.kitab) {
     const x = await env.TANYA.get('tk:' + k.slug, { type: 'json' });
     if (!x || x.versi !== k.versi) return json({ galat: 'topik belum siap', slug: k.slug }, 409, { 'cache-control': 'no-store' });
     const t0 = meta.t.length;
     x.t.forEach((j, i) => meta.t.push([k.slug, j, x.syn[i] || '']));
+    meta.r[k.slug] = [t0, meta.t.length];
     let mx = 0; for (const [u] of x.um) mx = Math.max(mx, u);
-    const arr = new Array(mx + 1).fill(-1);
+    const arr = new Int32Array(mx + 1).fill(-1);
     for (const [u, ti] of x.um) arr[u] = t0 + ti;
-    meta.um[k.slug] = arr;
-    vs.push(ub(x.v)); ss.push(ub(x.s));
+    const r = S.pos[k.slug];
+    if (r) for (let i = r[0]; i < r[1]; i++) { const u = S.unit[i]; if (u < arr.length) tv[i] = arr[u]; }
+    vs.push(new Int8Array(ub(x.v).buffer));
   }
   const n = meta.t.length;
-  const out = new Uint8Array(n * 4 + n * DIM);
-  let o = 0; for (const s of ss) { out.set(s, o); o += s.length; }
-  for (const v of vs) { out.set(v, o); o += v.length; }
-  await env.TANYA.put('topik', out, { metadata: { versi: D.versi, n } });
+  // 1 bit per dimensi (tanda), sama seperti vektor paragraf → hemat CPU
+  const out = new Uint8Array(n * NB + S.N * 2);
+  out.set(new Uint8Array(tv.buffer), n * NB);
+  let o = 0;
+  for (const v of vs) { const m = v.length / DIM; for (let i = 0; i < m; i++, o++) for (let d = 0; d < DIM; d++) if (v[i * DIM + d] > 0) out[o * NB + (d >> 3)] |= 1 << (d & 7); }
+  await env.TANYA.put('topik', out, { metadata: { versi: D.versi, n, N: S.N } });
   await env.TANYA.put('topik-m', JSON.stringify(meta));
   TOP = null;
   return json({ selesai: true, topik: n, versi: D.versi }, 200, { 'cache-control': 'no-store' });
@@ -372,10 +378,11 @@ async function topikGabung(env, D) {
 let TOP = null;
 async function topik(env) {
   if (TOP && Date.now() - TOP.w < 600000) return TOP;
-  const [b, m] = await Promise.all([env.TANYA.get('topik', { type: 'arrayBuffer', cacheTtl: 3600 }), env.TANYA.get('topik-m', { type: 'json', cacheTtl: 3600 })]);
-  if (!b || !m) return null;
+  const [b, m, S] = await Promise.all([env.TANYA.get('topik', { type: 'arrayBuffer', cacheTtl: 3600 }), env.TANYA.get('topik-m', { type: 'json', cacheTtl: 3600 }), semua(env)]);
+  if (!b || !m || !S || m.versi !== S.versi) return null;
   const n = m.t.length;
-  TOP = { n, sk: new Float32Array(b, 0, n), v: new Int8Array(b, n * 4, n * DIM), t: m.t, um: m.um, w: Date.now() };
+  if (b.byteLength !== n * NB + S.N * 2) return null;
+  TOP = { n, bit: new Uint8Array(b, 0, n * NB), tv: new Int16Array(b, n * NB, S.N), t: m.t, r: m.r, w: Date.now() };
   return TOP;
 }
 
@@ -413,22 +420,20 @@ async function hasilCari(env, url, ctx) {
   if (P) { masuk.push(P.ulang + (P.istilah.length ? '. ' + P.istilah.join(', ') : '')); if (P.dugaan) masuk.push(P.dugaan); }
   const ev = await benam(env, masuk);
   const vA = P ? normal(ev[0].map((x, i) => 0.35 * x + 0.65 * ev[1][i])) : ev[0];
-  const vB = ev[2] || null;
-  const TA = tabel(vA), TB = vB ? tabel(vB) : null;
+  const vS = ev[2] ? normal(vA.map((x, i) => 0.6 * x + 0.4 * ev[2][i])) : vA; // + dugaan bunyi teks kitab
+  const TA = tabel(vA), TS = vS === vA ? TA : tabel(vS);
 
   // 2. peta topik: kemiripan setiap judul bab dengan maksud pertanyaan
   let tsk = null, tPuncak = 0;
-  const qa = (P ? [...P.istilah, P.ulang] : []);
   if (TP) {
-    tsk = new Float32Array(TP.n);
-    const izin = new Set(pilih.map(k => k.slug));
-    for (let t = 0; t < TP.n; t++) {
-      if (!izin.has(TP.t[t][0])) { tsk[t] = -1; continue; }
-      const o = t * DIM; let s = 0;
-      for (let d = 0; d < DIM; d++) s += TP.v[o + d] * vA[d];
-      s *= TP.sk[t];
-      if (P && P.istilah.length) s += 0.04 * cocokFrasa(P.istilah, TP.t[t][1] + ' ' + TP.t[t][2]);
-      tsk[t] = s; if (s > tPuncak) tPuncak = s;
+    tsk = new Float32Array(TP.n).fill(-1);
+    for (const k of pilih) {
+      const r = TP.r[k.slug]; if (!r) continue;
+      for (let t = r[0]; t < r[1]; t++) {
+        const o = t * NB; let s = 0;
+        for (let z = 0; z < NB; z++) s += TA[(z << 8) | TP.bit[o + z]];
+        s /= 25.5; tsk[t] = s; if (s > tPuncak) tPuncak = s;
+      }
     }
   }
   const dorong = t => (tsk && t >= 0) ? Math.max(0, tsk[t] - (tPuncak - 0.08)) * 0.9 : 0; // ≤ ±0.07 untuk topik teratas
@@ -439,14 +444,12 @@ async function hasilCari(env, url, ctx) {
   const terbaikT = new Map(); // topik → [skor, i] paragraf terbaik di topik itu
   for (const k of pilih) {
     const r = S.pos[k.slug]; if (!r) continue;
-    const um = TP && TP.um[k.slug];
+    const TV = TP && TP.tv;
     for (let i = r[0]; i < r[1]; i++) {
-      const o = i * NB; let a = 0, b = 0;
-      for (let z = 0; z < NB; z++) a += TA[(z << 8) | S.bit[o + z]];
-      if (TB) for (let z = 0; z < NB; z++) b += TB[(z << 8) | S.bit[o + z]];
-      a /= 25.5; b /= 25.5;
-      const padat = TB ? 0.7 * Math.max(a, b) + 0.3 * Math.min(a, b) : a;
-      const ti = um ? (um[S.unit[i]] ?? -1) : -1;
+      const o = i * NB; let a = 0;
+      for (let z = 0; z < NB; z++) a += TS[(z << 8) | S.bit[o + z]];
+      const padat = a / 25.5;
+      const ti = TV ? TV[i] : -1;
       const dr = dorong(ti), s = padat + dr;
       if (ti >= 0 && dr > 0) { const x = terbaikT.get(ti); if (!x || x[0] < s) terbaikT.set(ti, [s, i, padat, dr]); }
       if (s > topS[minI]) {
@@ -459,7 +462,7 @@ async function hasilCari(env, url, ctx) {
   const unit = new Map();
   const tambah = (i, s, dr) => {
     const slug = slugDari(i), u = S.unit[i], key = slug + ':' + u;
-    if (!unit.has(key) || unit.get(key).s < s) unit.set(key, { slug, u, s, padat: s - dr, dr, ti: TP && TP.um[slug] ? (TP.um[slug][u] ?? -1) : -1 });
+    if (!unit.has(key) || unit.get(key).s < s) unit.set(key, { slug, u, s, padat: s - dr, dr, ti: TP ? TP.tv[i] : -1 });
   };
   for (let z = 0; z < K; z++) if (topI[z] >= 0) tambah(topI[z], topS[z], topB[z]);
   // pastikan paragraf terbaik dari 5 topik teratas ikut dinilai
