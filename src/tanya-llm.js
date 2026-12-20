@@ -13,7 +13,7 @@ import Anthropic from '@anthropic-ai/sdk';
 const CLAUDE = 'claude-opus-5-5';
 const GEM_MUTU = 'gemini-flash-latest,gemini-3.5-flash,gemini-3-flash';
 const GEM_LITE = 'gemini-flash-lite-latest';
-const MISTRAL = 'mistral-large-latest,mistral-medium-latest';
+const MISTRAL = 'mistral-large-latest,mistral-medium-latest,mistral-small-latest';
 const CEREBRAS = 'gpt-oss-120b,qwen-3.8-27b';
 const GROQ = 'openai/gpt-oss-120b,openai/gpt-oss-20b';
 const OPENROUTER = 'deepseek/deepseek-v4-flash:free';
@@ -85,8 +85,22 @@ async function oai1(env, p, model, o) {
   if (/gpt-oss/.test(model)) body.reasoning_effort = o.tingkat === 'cepat' ? 'low' : 'medium';
   const h = { 'content-type': 'application/json', authorization: 'Bearer ' + env[kunci] };
   if (p === 'openrouter') { h['http-referer'] = 'https://pustakadigital.com'; h['x-title'] = 'Pustaka Digital - Tanya Kitab'; }
-  const r = await fetch(url, { method: 'POST', headers: h, signal: AbortSignal.timeout(o.waktu || 60000), body: JSON.stringify(body) });
-  if (!r.ok) { let x = ''; try { x = (await r.text()).slice(0, 140); } catch (e) {} throw new Error(p + ' ' + r.status + ' ' + x); }
+  const kunciBlok = p + ':' + model;
+  if ((BLOK.get(kunciBlok) || 0) > Date.now()) throw new Error(p + ' dilewati (batas)');
+  let r;
+  for (let coba = 0; coba < 2; coba++) {
+    r = await fetch(url, { method: 'POST', headers: h, signal: AbortSignal.timeout(o.waktu || 60000), body: JSON.stringify(body) });
+    if (r.status !== 429) break;
+    // batas per menit: jawaban boleh lama, tunggu sesuai saran penyedia (maks 30 dtk) lalu coba sekali lagi
+    const ra = parseFloat(r.headers.get('retry-after') || '0') || 0;
+    if (coba || !(ra > 0 && ra <= 30)) { BLOK.set(kunciBlok, Date.now() + Math.max(ra, 20) * 1000); break; }
+    await new Promise(z => setTimeout(z, (ra + 1) * 1000));
+  }
+  if (!r.ok) {
+    let x = ''; try { x = (await r.text()).slice(0, 140); } catch (e) {}
+    if (r.status === 401 || r.status === 402 || r.status === 403 || r.status === 404) BLOK.set(kunciBlok, Date.now() + 3600000); // kunci/paket tidak mengizinkan model ini
+    throw new Error(p + ' ' + r.status + ' ' + x);
+  }
   const d = await r.json();
   const t = d.choices?.[0]?.message?.content || '';
   if (!String(t).trim()) throw new Error(p + ' kosong');
