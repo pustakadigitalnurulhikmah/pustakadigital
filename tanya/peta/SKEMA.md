@@ -35,7 +35,7 @@ Sumber kebenaran: berkas JSON di `tanya/peta/<inti>.json` (satu berkas per inti,
 - **t**: penjelasan dalam bahasa Indonesia baku, setia pada kitab, tanpa tambahan dari luar kitab.
 - **r** (rujukan): minimal satu. `k` = kode kitab (`mt` Matan Taqrib, `fq` Fathul Qarib, kitab lain: lihat `KITAB` di periksa.py), `p` = id paragraf,
   `b` = bukti 4–40 kata yang disalin **persis** dari terjemah paragraf itu (tanda `**` dibuang). Bukti diperiksa mesin; yang tidak cocok ditolak.
-- **q** (derajat pendapat, opsional): `mutamad` (default), `ashah`, `azhar`, `shahih`, `qil` (pendapat lemah dalam mazhab), `dhaif`, `mazhab-lain`.
+- **q** (derajat pendapat, opsional): `mutamad` (default), `ashah`, `azhar`, `shahih`, `qil` (wajh lemah dalam mazhab), `qadim` (qaul qadim asy-Syafi'i; umumnya tidak difatwakan, kecuali masalah yang dikecualikan ulama), `dhaif`, `mazhab-lain`.
 - **ragu**: `true` bila pencerna tidak yakin. Butir ragu disimpan tetapi **tidak dimuat** ke D1 dan tidak dipakai menjawab.
 
 ### Tali (hubungan antarsimpul)
@@ -62,8 +62,8 @@ Menggabung simpul yang ternyata sama: simpul lama tetap ada, butirnya dipindah k
 Cabang boleh bertukar posisi bila muncul cabang yang lebih kuat, tetapi hanya lewat aturan tertulis, bukan otomatis karena kitab baru datang.
 
 - **Bobot butir** = derajat kitab rujukan tertinggi × faktor qaul. Derajat kitab (`KITAB.derajat`): matan pokok 1,0; syarah 1,0;
-  kitab tarjih mazhab (Minhaj, Raudhah: an-Nawawi/ar-Rafi'i) 1,5; Tuhfah/Nihayah 1,4; hasyiyah 0,9; kitab umum 0,6.
-  Faktor qaul: mutamad/ashah/azhar/shahih 1,0; qil 0,4; dhaif 0,2; mazhab-lain 0,3.
+  kitab tarjih mazhab (Minhaj, Raudhah: an-Nawawi/ar-Rafi'i) 1,5; Tuhfah/Nihayah 1,4; kitab pegangan fatwa muta'akhkhirin (Fath al-Mu'in) 1,2; hasyiyah 0,9; kitab umum 0,6.
+  Faktor qaul: mutamad/ashah/azhar/shahih 1,0; qil 0,4; qadim 0,4; dhaif 0,2; mazhab-lain 0,3.
 - **Bobot simpul** = jumlah bobot butirnya + ½ × bobot anak-anaknya (dihitung bangun.py).
 - **Posisi**: di antara saudara, simpul `utama` diurutkan menurut bobot; simpul/butir berqaul lemah menjadi **cabang samping** (`samping: true`), tetap disimpan, tidak dihapus.
 - **Penukaran** (cabang samping menjadi utama, atau sebaliknya; atau urutan pendapat yang dikedepankan berubah) hanya bila:

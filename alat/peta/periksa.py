@@ -21,7 +21,7 @@ KITAB = {
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
 JENIS_TALI = set('syarat kecuali khilaf dalil contoh lihat sebab akibat sama'.split())
-QAUL = {'mutamad': 1.0, 'ashah': 1.0, 'azhar': 1.0, 'shahih': 1.0, 'qil': 0.4, 'dhaif': 0.2, 'mazhab-lain': 0.3}
+QAUL = {'mutamad': 1.0, 'ashah': 1.0, 'azhar': 1.0, 'shahih': 1.0, 'qil': 0.4, 'qadim': 0.4, 'dhaif': 0.2, 'mazhab-lain': 0.3}
 RE_ID = re.compile(r'^[a-z][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)*$')
 
 
