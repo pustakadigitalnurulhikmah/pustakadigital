@@ -1,5 +1,13 @@
 /* Biografi ulama — kunci = nama pengarang pada label "Penulis: …" */
 window.ULAMA={
+"Syekh Abdurrauf as-Singkili":{
+  nama:"Syekh Abdurrauf bin Ali al-Jawi al-Fansuri as-Singkili (Teungku Syiah Kuala)",
+  hidup:"Ulama Aceh, Indonesia; wafat tahun 1105 H, dimakamkan di Kuala Aceh.",
+  isi:[
+    "Beliau dinisbahkan kepada Singkil di Aceh, dan masyarakat Aceh mengenal beliau dengan nama Teungku Syiah Kuala. Beliau berlayar ke negeri Hijaz dan menetap di sana dalam masa yang lama untuk menuntut ilmu. Di Madinah beliau berguru kepada Syekh Ahmad al-Qusyasyi dan muridnya, Syekh Ibrahim al-Kurani; Syekh Ahmad al-Qusyasyi memberinya ijazah dalam Tarekat Syattariyah.",
+    "Setelah kembali ke Aceh, beliau diangkat menjadi kadi pada masa Sultanah Safiatuddin dan para penguasa sesudahnya. Beliau menyebarkan ilmu dan tarekat, dan banyak orang belajar kepadanya, di antaranya Syekh Burhanuddin Ulakan.",
+    "Karya beliau antara lain <i>Mir’at ath-Thullab</i> dalam fikih, <i>Tarjuman al-Mustafid</i> (tafsir lengkap pertama dalam bahasa Melayu), <i>‘Umdat al-Muhtajin</i> dalam ilmu suluk, dan <i>Mawa‘izh al-Badi‘ah</i>."
+  ]},
 "Ibnu Qasim al-Ghazzi":{
   nama:"Syamsuddin Abu ‘Abdillah Muhammad bin Qasim bin Muhammad al-Ghazzi al-Qahiri asy-Syafi‘i",
   hidup:"Lahir di Gaza, Palestina; wafat tahun 918 H.",
