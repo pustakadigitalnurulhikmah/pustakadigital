@@ -24,9 +24,11 @@ const OAI = {
   openrouter: ['https://openrouter.ai/api/v1/chat/completions', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL', OPENROUTER],
 };
 // Urutan dari uji 20 Des 2026: Gemini Flash paling bagus tapi jatah harian gratisnya kecil (cepat habis, lalu otomatis dilewati);
-// GPT-OSS 120B di Groq paling andal sesudahnya; Mistral menunggu paketnya aktif; Flash-Lite, GPT-OSS 20B, lalu Workers AI sebagai cadangan.
+// GPT-OSS 120B di Groq paling andal sesudahnya; Mistral menunggu paketnya aktif; lalu Flash-Lite dan GPT-OSS 20B.
+// Workers AI TIDAK dipakai untuk menulis jawaban: jatah gratisnya (10.000 neuron/hari) harus dihemat untuk pencarian
+// (bge-m3 + reranker). Ia hanya dipakai bila tidak ada satu pun kunci penyedia lain (atau ditulis di URUTAN).
 // Bentuk 'penyedia:model' memilih satu model saja dari penyedia itu.
-const URUT_BAKU = 'claude,gemini,groq:openai/gpt-oss-120b,mistral,cerebras,openrouter,gemini-lite,groq:openai/gpt-oss-20b,workers';
+const URUT_BAKU = 'claude,gemini,groq:openai/gpt-oss-120b,mistral,cerebras,openrouter,gemini-lite,groq:openai/gpt-oss-20b';
 const WAI = '@cf/aisingapore/gemma-sea-lion-v4-27b-it';
 const daftarM = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 
@@ -160,7 +162,7 @@ export function urutan(env, tingkat) {
     else if (OAI[p] && env[OAI[p][1]]) for (const m of daftarM(env[OAI[p][2]], OAI[p][3])) { if (!u.some(x => x[0] === p && x[1] === m)) u.push([p, m]); }
     else if (p === 'workers') u.push(['workers', 'workers']);
   }
-  if (!u.length || u[u.length - 1][0] !== 'workers') u.push(['workers', 'workers']);
+  if (!u.length) u.push(['workers', 'workers']);
   return u;
 }
 

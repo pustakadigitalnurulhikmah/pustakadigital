@@ -359,7 +359,12 @@ async function hasilCari(env, url, ctx) {
   // 1. vektor: pertanyaan asli + maksud yang dipahami + dugaan teks kitab
   const masuk = [q];
   if (P) { masuk.push(P.ulang + (P.istilah.length ? '. ' + P.istilah.join(', ') : '')); if (P.dugaan) masuk.push(P.dugaan); }
-  const ev = await benam(env, masuk);
+  let ev;
+  try { ev = await benam(env, masuk); }
+  catch (e) {
+    if (/4006|neurons/i.test(String(e && e.message))) return { status: 503, data: { galat: 'Jatah pencarian gratis hari ini sudah habis. Silakan coba lagi setelah pukul 07.00 WIB.', jatah: true } };
+    throw e;
+  }
   const vA = P ? normal(ev[0].map((x, i) => 0.35 * x + 0.65 * ev[1][i])) : ev[0];
   const vS = ev[2] ? normal(vA.map((x, i) => 0.6 * x + 0.4 * ev[2][i])) : vA; // + dugaan bunyi teks kitab
   const TA = tabel(vA), TS = vS === vA ? TA : tabel(vS);
