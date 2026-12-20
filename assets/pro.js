@@ -19,8 +19,11 @@
   }
   window.PD_PRO = statusLokal;
 
+  /* SAKLAR PRO: false = semua terjemah gratis (sebelum peluncuran gateway). Ubah ke true untuk mengaktifkan. */
+  var PRO_AKTIF = false;
+  window.PD_PRO_AKTIF = PRO_AKTIF;
   var buku = d.querySelector('#book[data-dir]');
-  var kunciAktif = buku && /\/id\d*\/$/.test(buku.getAttribute('data-dir')) && !statusLokal().pro;
+  var kunciAktif = PRO_AKTIF && buku && /\/id\d*\/$/.test(buku.getAttribute('data-dir')) && !statusLokal().pro;
 
   /* Perbarui status dari server (sekali per 10 menit; selalu di pembaca terkunci & halaman Pro/Admin). */
   function segarkan(paksa) {

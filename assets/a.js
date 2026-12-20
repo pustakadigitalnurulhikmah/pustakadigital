@@ -313,7 +313,7 @@ var m0=STORE.get('kb-mode');setMode(m0==='mode-ar'||(m0==='mode-cat'&&$('.btn-ca
   var meta=$('.kh-meta',art);
   if(meta&&/^[a-z0-9][a-z0-9\-]{1,80}$/.test(dasar))fetch('/api/dibaca?k='+dasar,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.n&&j.n[dasar];if(!(n>=20))return;var dv=document.createElement('div');dv.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><small>Dibaca</small><b>'+n.toLocaleString('id-ID')+' kali</b></span>';meta.appendChild(dv)}).catch(function(){});
   var tb=$('.kh-bacaan a.kh-baca',art);
-  if(tb&&/-terjemah$/.test(tb.getAttribute('href')||'')){
+  var PRO_AKTIF=false;if(PRO_AKTIF&&tb&&/-terjemah$/.test(tb.getAttribute('href')||'')){
     var cp=document.createElement('a');cp.className='kh-pro';cp.href='/p/pro';
     var isi=function(s){s=s||(window.PD_PRO?PD_PRO():{});cp.classList.toggle('aktif',!!s.pro);cp.innerHTML=s.pro?'<b>Pro aktif</b> · terjemah lengkap terbuka':'Halaman awal gratis · <b>terjemah lengkap untuk Pro</b>'};
     isi();document.addEventListener('pd-pro',function(e){isi(e.detail)});
