@@ -11,7 +11,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const CLAUDE = 'claude-opus-5-5';
-const GEM_MUTU = 'gemini-flash-latest,gemini-2.5-flash';
+const GEM_MUTU = 'gemini-flash-latest,gemini-3.5-flash,gemini-3-flash';
 const GEM_LITE = 'gemini-flash-lite-latest';
 const MISTRAL = 'mistral-large-latest,mistral-medium-latest';
 const CEREBRAS = 'gpt-oss-120b,qwen-3.8-27b';
@@ -42,7 +42,7 @@ async function claude1(env, model, o) {
   return t;
 }
 const BLOK = new Map(); // model → waktu boleh dicoba lagi
-async function gemini1(env, model, o) {
+async function gemini1(env, model, o, ulang) {
   if ((BLOK.get(model) || 0) > Date.now()) throw new Error('gemini dilewati (kuota)');
   const cfg = { temperature: o.suhu ?? 0.3, maxOutputTokens: o.maks || 2048 };
   if (o.json) cfg.responseMimeType = 'application/json';
@@ -62,8 +62,13 @@ async function gemini1(env, model, o) {
       if (rd) jeda = parseFloat(rd) || 0;
       x = (v.length ? v.join(',') : String(e.message || '').slice(0, 120)) + (rd ? ' retry ' + rd : '');
     } catch (e) {}
-    // kuota habis: model ini dilewati sementara agar tidak membuang waktu di setiap pertanyaan
-    if (r.status === 429) BLOK.set(model, Date.now() + Math.max(jeda, /PerDay/i.test(x) ? 3600 : 60) * 1000);
+    if (r.status === 429) {
+      const harian = /PerDay/i.test(x);
+      // batas per menit: jawaban boleh lama, jadi tunggu sebentar lalu coba sekali lagi daripada turun ke model yang lebih lemah
+      if (!harian && !ulang && jeda > 0 && jeda <= 30) { await new Promise(z => setTimeout(z, (jeda + 1) * 1000)); return gemini1(env, model, o, true); }
+      BLOK.set(model, Date.now() + (harian ? Math.max(jeda, 3600) : Math.max(jeda, 20)) * 1000);
+    }
+    if (r.status === 404) BLOK.set(model, Date.now() + 86400000); // model tidak tersedia untuk kunci ini
     throw new Error('gemini ' + r.status + ' ' + x);
   }
   const d = await r.json();

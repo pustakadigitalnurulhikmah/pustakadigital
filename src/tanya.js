@@ -536,11 +536,21 @@ Balas HANYA dengan JSON: {"buang": [nomor kalimat yang harus dibuang], "alasan":
 "tegas" = apakah kalimat yang tersisa menjawab pertanyaan secara langsung.`;
 
 const latSpasi = t => ' ' + lat(t).replace(/\*\*/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-// bukti harus tertulis persis (setelah huruf kecil, tanda baca & diakritik dinormalkan) di terjemah kutipan
+// bukti harus tertulis di terjemah kutipan (huruf kecil, tanda baca & diakritik dinormalkan): persis, atau paling sedikit
+// 6 kata berurutan yang sama persis (≥ 70% kata bukti) — tetap terikat pada teks nyata, tidak bisa dikarang.
 function buktiAda(b, tr) {
   const x = latSpasi(b);
-  if (x.trim().split(' ').length < 4) return false;
-  return latSpasi(tr).includes(x);
+  const wb = x.trim().split(' ');
+  if (wb.length < 4) return 0;
+  const T = latSpasi(tr);
+  if (T.includes(x)) return 2; // persis
+  const wt = T.trim().split(' ');
+  let best = 0; const prev = new Uint16Array(wt.length + 1), cur = new Uint16Array(wt.length + 1);
+  for (let i = 1; i <= wb.length; i++) {
+    for (let j = 1; j <= wt.length; j++) { cur[j] = wb[i - 1] === wt[j - 1] ? prev[j - 1] + 1 : 0; if (cur[j] > best) best = cur[j]; }
+    prev.set(cur);
+  }
+  return best >= 6 && best >= 0.7 * wb.length ? 1 : 0;
 }
 
 async function susunJawaban(env, ctx, pesan, kut, mulai, lewati) {
@@ -555,7 +565,7 @@ async function susunJawaban(env, ctx, pesan, kut, mulai, lewati) {
   for (const x of kal) {
     let s = x.s.filter(n => buktiAda(x.b, kut[n - 1].tr));
     if (!s.length) { const n = kut.findIndex(h => buktiAda(x.b, h.tr)); if (n >= 0) s = [n + 1]; }
-    if (s.length) lulus.push({ ...x, s });
+    if (s.length) lulus.push({ ...x, s, persis: s.some(n => buktiAda(x.b, kut[n - 1].tr) === 2) });
   }
   return { model: o.model, ke: o.ke, tegas: j.tegas !== false, kal, lulus };
 }
@@ -623,7 +633,7 @@ async function ringkas(env, url, ctx) {
   const t = terbaik;
   const teks = t.akhir.map(x => x.k.replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')).join(' ');
   const sorot = {};
-  for (const x of t.akhir) for (const n of x.s) (sorot[n] = sorot[n] || []).push(x.b);
+  for (const x of t.akhir) if (x.persis) for (const n of x.s) (sorot[n] = sorot[n] || []).push(x.b);
   const tegas = t.tegas && t.tegasP !== false && !(d.paham && d.paham.langsung === false);
   const o = {
     ringkas: teks, n: d.hasil.length, model: t.model, pemeriksa: t.pemeriksa, tegas,
