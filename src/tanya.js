@@ -520,6 +520,7 @@ async function hasilCari(env, url, ctx) {
     const sudah = {};
     data.terdekat = calon.filter(c => !sudah[c.slug] && (sudah[c.slug] = 1)).slice(0, 3).map(bentuk);
   }
+  if (sp.get('debug') === '1') data.debug = calon.slice(0, 10).map(c => [c.slug, c.d[2] || c.d[1], +c.padat.toFixed(3), +c.dr.toFixed(3), +c.rr.toFixed(3), +c.ki.toFixed(2), +c.kt.toFixed(2), +c.ka.toFixed(2), +c.nilai.toFixed(3), c.kait]);
   catat(env, ctx, q, sp, hasil, calon[0], P);
   return { status: 200, data };
 }
@@ -546,7 +547,7 @@ function catat(env, ctx, q, sp, hasil, puncak, P) {
 function kunciCache(url, jalur) {
   const sp = url.searchParams, u = new URL(url.origin + jalur);
   u.searchParams.set('q', (sp.get('q') || '').replace(/\s+/g, ' ').trim().toLowerCase());
-  for (const k of ['bidang', 'grup', 'kitab', 'sebelum', 'mesin']) if (sp.get(k)) u.searchParams.set(k, k === 'sebelum' ? sp.get(k).replace(/\s+/g, ' ').trim().toLowerCase() : sp.get(k));
+  for (const k of ['bidang', 'grup', 'kitab', 'sebelum', 'mesin', 'debug']) if (sp.get(k)) u.searchParams.set(k, k === 'sebelum' ? sp.get(k).replace(/\s+/g, ' ').trim().toLowerCase() : sp.get(k));
   return new Request(u.toString());
 }
 
