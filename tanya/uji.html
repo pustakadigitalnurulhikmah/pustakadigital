@@ -8,7 +8,7 @@
 <pre id="hasil"></pre>
 <script>
 (async function () {
-  var sp = new URLSearchParams(location.search), pakaiR = sp.get('ringkas') !== '0';
+  var RUN = Date.now(), sp = new URLSearchParams(location.search), pakaiR = sp.get('ringkas') !== '0';
   var U = await fetch('/tanya/uji.json?' + Date.now()).then(function (r) { return r.json(); });
   var dari = +(sp.get('dari') || 0), n = +(sp.get('n') || U.length); U = U.slice(dari, dari + n);
   var baris = new Array(U.length), st = { t1: 0, t3: 0, kosong: 0, ms: 0, r: 0, rOk: 0, rMs: 0, model: {}, lolos: 0, buang: 0, kal: 0, luar: 0, luarIb: 0, tegas: 0 };
@@ -32,7 +32,7 @@
     var line = (b ? 'OK ' : 'XX ') + q + ' [' + ms + 'ms] ' + (hs[0] || '-');
     if (pakaiR) {
       var t2 = Date.now(); st.r++;
-      var r = await fetch('/api/tanya/ringkas?q=' + encodeURIComponent(q)).then(function (x) { return x.json(); }).catch(function () { return {}; });
+      var r = await fetch('/api/tanya/ringkas?q=' + encodeURIComponent(q) + '&nc=' + RUN).then(function (x) { return x.json(); }).catch(function () { return {}; });
       var m2 = Date.now() - t2; st.rMs += m2;
       if (r.ringkas) st.rOk++;
       var mdl = r.model || (r.ringkas ? '?' : 'tidak ada'); st.model[mdl] = (st.model[mdl] || 0) + 1;
@@ -40,7 +40,7 @@
       if (r.tegas) st.tegas++;
       line += '\n     ringkasan [' + m2 + 'ms, ' + mdl + (r.cek ? ', lolos ' + r.cek.lolos + '/' + r.cek.kalimat : '') + (r.tegas === false ? ', tidak tegas' : '') + ']: ' + String(r.ringkas || r.galat || '-').slice(0, 220);
       if (r.tegas === false || !(d.hasil || []).length) {
-        var l = await fetch('/api/tanya/luar?q=' + encodeURIComponent(q)).then(function (x) { return x.json(); }).catch(function () { return null; });
+        var l = await fetch('/api/tanya/luar?q=' + encodeURIComponent(q) + '&nc=' + RUN).then(function (x) { return x.json(); }).catch(function () { return null; });
         if (l && l.luar && l.hasil) { st.luar++; st.luarIb += l.hasil.length; line += '\n     sumber luar: ' + l.hasil.length + ' ibarat lolos' + (l.hasil[0] ? ' (' + l.hasil[0].kitab + ')' : ''); }
       }
     }
