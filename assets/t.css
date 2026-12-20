@@ -1388,3 +1388,16 @@ html.baca .k-terkait{display:none}
 @media (max-width:400px){.top .wrap{gap:12px}.hd-cari{margin-right:-4px}}
 .k-terkait .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,2.6vw,34px) clamp(14px,2vw,26px)}
 .k-terkait .card{width:clamp(140px,13vw,150px)}
+
+/* revisi 98: Tanya Kitab di kolom cari header + bagian beranda */
+.cr-tanya i{flex:0 0 40px;height:40px;border-radius:10px;background:var(--g8);color:var(--au-l);display:grid;place-items:center;font:700 20px/1 var(--serif);font-style:normal}
+.h-tanya{padding:clamp(40px,6vw,72px) 0;background:var(--g0)}
+.h-tanya .wrap{max-width:860px;text-align:center}
+.h-tanya h2{margin:12px 0 8px;font:600 clamp(28px,3.6vw,40px)/1.15 var(--serif);color:var(--ink)}
+.h-tanya p{margin:0 auto 22px;max-width:620px;color:var(--muted);font:16px/1.7 var(--sans)}
+.h-tanya form{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--sh)}
+.h-tanya input{flex:1 1 260px;min-width:0;border:0;outline:none;padding:12px 14px;font:16px var(--sans);color:var(--ink);background:transparent}
+.h-tanya button{flex:0 0 auto;border:0;border-radius:11px;padding:12px 22px;background:var(--g7);color:#fff;font:600 15px var(--sans);cursor:pointer;transition:background .2s}
+.h-tanya button:hover{background:var(--g8)}
+@media(max-width:520px){.h-tanya button{flex-basis:100%}}
+.h-tanya small{display:block;margin-top:12px;color:var(--muted);font:13px var(--sans)}

@@ -96,6 +96,7 @@ async function cari(env, url, ctx) {
   // paling banyak 3 dari satu kitab, total 5
   const per = {}, hasil = [];
   for (const x of top) {
+    if (x.s < 0.42) break; // di bawah ini praktis tidak berkaitan
     if ((per[x.k.slug] = (per[x.k.slug] || 0) + 1) > 3) continue;
     hasil.push(x); if (hasil.length === 5) break;
   }

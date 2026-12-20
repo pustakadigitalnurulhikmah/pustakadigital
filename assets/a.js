@@ -177,9 +177,10 @@ if(dp){
         list.innerHTML='<p class="cr-jdl">Bidang ilmu</p><div class="cr-chip">'+ks.map(function(k){return '<a href="'+labelUrl(k)+'">'+esc(k)+'</a>'}).join('')+'</div><p class="cr-jdl">Kitab pilihan</p>'+d.slice(0,6).map(baris).join('');
         return;
       }
+      var tq='<a class="cr-h cr-tanya" href="/p/tanya?q='+encodeURIComponent(inp.value.trim())+'"><i>?</i><span><b>Tanya Kitab: “'+esc(inp.value.trim())+'”</b><small>Cari jawabannya di dalam isi kitab</small></span><em>›</em></a>';
       var tk=q.split(' ');
       hasil=d.map(function(p){var j=norm(p.t),h=j+' '+norm(p.penulis)+' '+norm(p.labels.join(' '));if(!tk.every(function(t){return h.indexOf(t)>-1}))return null;var sk=(j.indexOf(q)===0?3:0)+(j.indexOf(q)>-1?2:0)+(norm(p.penulis).indexOf(q)>-1?1:0);return{p:p,s:sk}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
-      list.innerHTML=hasil.length?'<p class="cr-jdl">'+hasil.length+' kitab ditemukan</p>'+hasil.slice(0,30).map(function(x){return baris(x.p)}).join(''):'<p class="cr-nihil">Tidak ada kitab yang cocok dengan “'+esc(inp.value)+'”.<br>Coba kata lain, misalnya nama pengarang atau bidang ilmu.</p>';
+      list.innerHTML=(hasil.length?'<p class="cr-jdl">'+hasil.length+' kitab ditemukan</p>'+hasil.slice(0,30).map(function(x){return baris(x.p)}).join(''):'')+(q.length>2?'<p class="cr-jdl">Isi kitab</p>'+tq:'')+(hasil.length?'':'<p class="cr-nihil">Tidak ada kitab yang cocok dengan “'+esc(inp.value)+'”.<br>Coba kata lain, misalnya nama pengarang atau bidang ilmu.</p>');
       if(hasil.length){sel=0;var f=$('.cr-h',list);if(f)f.classList.add('on')}
     });
   }
