@@ -8,7 +8,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const CLAUDE = 'claude-opus-5-5';
-const GEM_MUTU = 'gemini-flash-latest,gemini-flash-lite-latest';
+const GEM_MUTU = 'gemini-flash-latest,gemini-2.5-flash,gemini-flash-lite-latest';
 const GEM_CEPAT = 'gemini-flash-lite-latest,gemini-flash-latest';
 const GROQ = 'openai/gpt-oss-120b,openai/gpt-oss-20b';
 const WAI = '@cf/aisingapore/gemma-sea-lion-v4-27b-it';
@@ -28,7 +28,9 @@ async function claude1(env, model, o) {
   if (!t.trim()) throw new Error('claude kosong');
   return t;
 }
+const BLOK = new Map(); // model → waktu boleh dicoba lagi
 async function gemini1(env, model, o) {
+  if ((BLOK.get(model) || 0) > Date.now()) throw new Error('gemini dilewati (kuota)');
   const cfg = { temperature: o.suhu ?? 0.3, maxOutputTokens: o.maks || 2048 };
   if (o.json) cfg.responseMimeType = 'application/json';
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -37,7 +39,20 @@ async function gemini1(env, model, o) {
     signal: AbortSignal.timeout(o.waktu || 60000),
     body: JSON.stringify({ systemInstruction: { parts: [{ text: o.sistem }] }, contents: [{ role: 'user', parts: [{ text: o.pesan }] }], generationConfig: cfg }),
   });
-  if (!r.ok) { let x = ''; try { x = (await r.text()).slice(0, 160); } catch (e) {} throw new Error('gemini ' + r.status + ' ' + x); }
+  if (!r.ok) {
+    let x = '', jeda = 0;
+    try {
+      const e = (await r.json()).error || {};
+      const det = e.details || [];
+      const v = det.flatMap(d => d.violations || []).map(v => v.quotaId || v.quotaMetric).filter(Boolean);
+      const rd = det.map(d => d.retryDelay).find(Boolean);
+      if (rd) jeda = parseFloat(rd) || 0;
+      x = (v.length ? v.join(',') : String(e.message || '').slice(0, 120)) + (rd ? ' retry ' + rd : '');
+    } catch (e) {}
+    // kuota habis: model ini dilewati sementara agar tidak membuang waktu di setiap pertanyaan
+    if (r.status === 429) BLOK.set(model, Date.now() + Math.max(jeda, /PerDay/i.test(x) ? 3600 : 60) * 1000);
+    throw new Error('gemini ' + r.status + ' ' + x);
+  }
   const d = await r.json();
   const c = (d.candidates || [])[0];
   const t = (c?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
