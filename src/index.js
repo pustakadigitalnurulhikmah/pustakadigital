@@ -2,6 +2,23 @@
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
 const COOKIE = 'pd_s';
+const ADMIN = ['pustakadigitalnurulhikmah@gmail.com', 'iqbalmuhammad9498@gmail.com'];
+const KITAB_OK = /^[a-z0-9][a-z0-9\-]{1,80}$/;
+let skemaSiap = false;
+async function siapkanSkema(env) {
+  if (skemaSiap) return;
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS pro (email TEXT PRIMARY KEY, aktif INTEGER NOT NULL DEFAULT 1, sejak INTEGER, catatan TEXT)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS dibaca (kunci TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'),
+  ]);
+  skemaSiap = true;
+}
+const isAdmin = (u) => !!u && ADMIN.includes(String(u.email || '').toLowerCase());
+async function cekPro(env, email) {
+  if (!email) return false;
+  const r = await env.DB.prepare('SELECT aktif FROM pro WHERE email = ?').bind(String(email).toLowerCase()).first();
+  return !!(r && r.aktif);
+}
 const KUNCI_OK = /^(fb|fbb|fbp|fbr|fav):[\w\/\-.]{1,160}$/;
 
 const json = (d, s = 200, h = {}) =>
@@ -77,6 +94,26 @@ async function api(req, env, url) {
 
   if (m !== 'GET' && !asalSah(req, url)) return json({ galat: 'asal' }, 403);
 
+  await siapkanSkema(env);
+
+  // Hitungan baca per kitab (publik, tanpa login).
+  if (p === '/api/dibaca' && m === 'GET') {
+    const ks = String(url.searchParams.get('k') || '').split(',').filter((k) => KITAB_OK.test(k)).slice(0, 100);
+    if (!ks.length) return json({ n: {} });
+    const { results } = await env.DB.prepare(`SELECT kunci, n FROM dibaca WHERE kunci IN (${ks.map(() => '?').join(',')})`).bind(...ks).all();
+    const n = {};
+    for (const x of results) n[x.kunci] = x.n;
+    return json({ n }, 200, { 'cache-control': 'public, max-age=300' });
+  }
+  if (p === '/api/dibaca' && m === 'POST') {
+    let d;
+    try { d = await req.json(); } catch { return json({ galat: 'data' }, 400); }
+    const k = String(d.k || '');
+    if (!KITAB_OK.test(k)) return json({ galat: 'kunci' }, 400);
+    await env.DB.prepare('INSERT INTO dibaca (kunci, n) VALUES (?, 1) ON CONFLICT(kunci) DO UPDATE SET n = n + 1').bind(k).run();
+    return json({ ok: true });
+  }
+
   if (p === '/api/masuk' && m === 'POST') {
     if (!env.GOOGLE_CLIENT_ID) return json({ galat: 'Login Google belum diaktifkan.' }, 503);
     let d;
@@ -105,7 +142,38 @@ async function api(req, env, url) {
 
   if (!u) return json({ galat: 'belum masuk' }, 401);
 
-  if (p === '/api/saya' && m === 'GET') return json({ sub: u.sub, email: u.email, nama: u.nama, foto: u.foto });
+  if (p === '/api/saya' && m === 'GET') return json({ sub: u.sub, email: u.email, nama: u.nama, foto: u.foto, pro: isAdmin(u) || (await cekPro(env, u.email)), admin: isAdmin(u) });
+
+  // Panel admin: daftar pengguna & aktivasi Pro.
+  if (p.startsWith('/api/admin/')) {
+    if (!isAdmin(u)) return json({ galat: 'khusus admin' }, 403);
+    if (p === '/api/admin/pengguna' && m === 'GET') {
+      const q = '%' + String(url.searchParams.get('q') || '').toLowerCase().slice(0, 80) + '%';
+      const { results } = await env.DB.prepare(
+        `SELECT p.email, p.nama, p.foto, p.dibuat, p.terakhir, COALESCE(r.aktif, 0) AS pro, r.sejak, r.catatan
+         FROM pengguna p LEFT JOIN pro r ON r.email = lower(p.email)
+         WHERE lower(p.email) LIKE ?1 OR lower(p.nama) LIKE ?1
+         ORDER BY COALESCE(r.aktif, 0) DESC, p.terakhir DESC LIMIT 300`
+      ).bind(q).all();
+      const tanpaAkun = (await env.DB.prepare(
+        'SELECT r.email, r.aktif AS pro, r.sejak, r.catatan FROM pro r LEFT JOIN pengguna p ON lower(p.email) = r.email WHERE p.email IS NULL AND r.email LIKE ?1'
+      ).bind(q).all()).results;
+      const jml = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM pengguna) AS pengguna, (SELECT COUNT(*) FROM pro WHERE aktif = 1) AS pro').first();
+      return json({ pengguna: results, tanpaAkun, jml });
+    }
+    if (p === '/api/admin/pro' && m === 'POST') {
+      let d;
+      try { d = await req.json(); } catch { return json({ galat: 'data' }, 400); }
+      const email = String(d.email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ galat: 'email tidak sah' }, 400);
+      const aktif = d.aktif ? 1 : 0;
+      await env.DB.prepare(
+        'INSERT INTO pro (email, aktif, sejak, catatan) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(email) DO UPDATE SET aktif = ?2, catatan = COALESCE(?4, pro.catatan), sejak = CASE WHEN ?2 = 1 AND pro.aktif = 0 THEN ?3 ELSE pro.sejak END'
+      ).bind(email, aktif, Math.floor(Date.now() / 1000), d.catatan == null ? null : String(d.catatan).slice(0, 200)).run();
+      return json({ ok: true, email, aktif });
+    }
+    return json({ galat: 'tidak ditemukan' }, 404);
+  }
 
   if (p === '/api/riwayat' && m === 'GET') {
     const { results } = await env.DB.prepare('SELECT kunci, nilai, waktu FROM riwayat WHERE sub = ?').bind(u.sub).all();

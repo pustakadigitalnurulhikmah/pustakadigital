@@ -148,6 +148,52 @@ if(dp){
 }
 
 /* ===== Halaman kitab ===== */
+/* revisi 90: kolom cari cepat di header (tombol kaca pembesar, / atau Ctrl+K) */
+(function(){
+  var btn=$$('[data-cari]');if(!btn.length)return;
+  var ov=null,inp,list,sel=-1,hasil=[];
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’'`ʿʾ\-]/g,'').replace(/\s+/g,' ').trim()}
+  function bangun(){
+    ov=document.createElement('div');ov.className='cr-tirai';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Cari kitab');
+    ov.innerHTML='<div class="cr-kotak"><form class="cr-form" action="/search" method="get" role="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input name="q" type="search" autocomplete="off" placeholder="Cari judul kitab, pengarang, atau bidang ilmu" aria-label="Cari kitab"><button type="button" class="cr-tutup" aria-label="Tutup">Esc</button></form><div class="cr-isi"></div><div class="cr-kaki"><span><kbd>↑</kbd><kbd>↓</kbd> pilih</span><span><kbd>Enter</kbd> buka</span><a class="cr-semua" href="/p/daftar-kitab">Lihat seluruh koleksi</a></div></div>';
+    document.body.appendChild(ov);
+    inp=$('input',ov);list=$('.cr-isi',ov);if(matchMedia('(hover:none)').matches)$('.cr-tutup',ov).textContent='Tutup';
+    ov.addEventListener('mousedown',function(e){if(e.target===ov)tutup()});
+    $('.cr-tutup',ov).onclick=tutup;
+    inp.addEventListener('input',cari);
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var a=$$('.cr-h',list);if(!a.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach(function(x,i){x.classList.toggle('on',i===sel)});a[sel].scrollIntoView({block:'nearest'})}
+      else if(e.key==='Enter'){var a2=$$('.cr-h',list);if(sel>=0&&a2[sel]){e.preventDefault();a2[sel].click()}}
+    });
+    $('.cr-form',ov).addEventListener('submit',function(e){var a=$$('.cr-h',list);if(a.length===1){e.preventDefault();a[0].click()}});
+  }
+  function baris(p){var cov=p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'<i></i>';return '<a class="cr-h" href="'+esc(p.url)+'">'+cov+'<span><b>'+esc(p.t)+'</b><small>'+esc([p.penulis,p.kategori].filter(Boolean).join(' · '))+'</small></span><em>›</em></a>'}
+  function cari(){
+    var q=norm(inp.value);sel=-1;
+    semua(function(d){
+      if(!q){
+        var kat={};d.forEach(function(p){if(p.kategori)kat[p.kategori]=(kat[p.kategori]||0)+1});
+        var ks=Object.keys(kat).sort(function(a,b){return kat[b]-kat[a]}).slice(0,10);
+        list.innerHTML='<p class="cr-jdl">Bidang ilmu</p><div class="cr-chip">'+ks.map(function(k){return '<a href="'+labelUrl(k)+'">'+esc(k)+'</a>'}).join('')+'</div><p class="cr-jdl">Kitab pilihan</p>'+d.slice(0,6).map(baris).join('');
+        return;
+      }
+      var tk=q.split(' ');
+      hasil=d.map(function(p){var j=norm(p.t),h=j+' '+norm(p.penulis)+' '+norm(p.labels.join(' '));if(!tk.every(function(t){return h.indexOf(t)>-1}))return null;var sk=(j.indexOf(q)===0?3:0)+(j.indexOf(q)>-1?2:0)+(norm(p.penulis).indexOf(q)>-1?1:0);return{p:p,s:sk}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
+      list.innerHTML=hasil.length?'<p class="cr-jdl">'+hasil.length+' kitab ditemukan</p>'+hasil.slice(0,30).map(function(x){return baris(x.p)}).join(''):'<p class="cr-nihil">Tidak ada kitab yang cocok dengan “'+esc(inp.value)+'”.<br>Coba kata lain, misalnya nama pengarang atau bidang ilmu.</p>';
+      if(hasil.length){sel=0;var f=$('.cr-h',list);if(f)f.classList.add('on')}
+    });
+  }
+  function buka(){if(!ov)bangun();ov.classList.add('buka');document.documentElement.classList.add('cr-kunci');inp.value='';cari();setTimeout(function(){inp.focus()},30)}
+  function tutup(){if(!ov)return;ov.classList.remove('buka');document.documentElement.classList.remove('cr-kunci')}
+  btn.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();buka()})});
+  document.addEventListener('keydown',function(e){
+    var t=e.target,ketik=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+    if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();buka()}
+    else if(e.key==='/'&&!ketik){e.preventDefault();buka()}
+    else if(e.key==='Escape'&&ov&&ov.classList.contains('buka'))tutup();
+  });
+  document.addEventListener('click',function(e){if(ov&&e.target.closest&&e.target.closest('.cr-h, .cr-chip a, .cr-semua'))setTimeout(tutup,10)});
+})();
 var art=$('#kitab');
 if(!art)return;
 var body=$('.post-body',art),HASH0=location.hash||'';
@@ -261,6 +307,33 @@ var kbk=$('.kb-kembali',art),tbb=$('.btn-toc',rtl);if(kbk){kbk.innerHTML='<span 
 var modes=$$('[data-mode]',art); function setMode(m){art.classList.toggle('mode-ar',m==='mode-ar');art.classList.toggle('mode-cat',m==='mode-cat');modes.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m)});STORE.set('kb-mode',m)}
 modes.forEach(function(b){b.onclick=function(){setMode(b.getAttribute('data-mode'))}});
 var m0=STORE.get('kb-mode');setMode(m0==='mode-ar'||(m0==='mode-cat'&&$('.btn-cat',rtl))?m0:'');
+/* revisi 90: jumlah pembaca, catatan Pro (edisi terjemah), kitab terkait */
+(function(){
+  var jalur=location.pathname.replace(/\.html$/,'').replace(/\/$/,''),slug=jalur.split('/').pop(),dasar=slug.replace(/-(arab|terjemah)$/,'');
+  var meta=$('.kh-meta',art);
+  if(meta&&/^[a-z0-9][a-z0-9\-]{1,80}$/.test(dasar))fetch('/api/dibaca?k='+dasar,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.n&&j.n[dasar];if(!(n>=20))return;var dv=document.createElement('div');dv.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><small>Dibaca</small><b>'+n.toLocaleString('id-ID')+' kali</b></span>';meta.appendChild(dv)}).catch(function(){});
+  var tb=$('.kh-bacaan a.kh-baca',art);
+  if(tb&&/-terjemah$/.test(tb.getAttribute('href')||'')){
+    var cp=document.createElement('a');cp.className='kh-pro';cp.href='/p/pro';
+    var isi=function(s){s=s||(window.PD_PRO?PD_PRO():{});cp.classList.toggle('aktif',!!s.pro);cp.innerHTML=s.pro?'<b>Pro aktif</b> · terjemah lengkap terbuka':'Halaman awal gratis · <b>terjemah lengkap untuk Pro</b>'};
+    isi();document.addEventListener('pd-pro',function(e){isi(e.detail)});
+    tb.parentNode.appendChild(cp);
+  }
+  semua(function(d){
+    if(!d.length)return;
+    var ini=null;d.forEach(function(p){if(p.url&&p.url.replace(/^https?:\/\/[^\/]+/,'').replace(/\.html$/,'').replace(/\/$/,'')===jalur)ini=p});
+    var kat=ini?ini.kategori:'',pen=ini?ini.penulis:'',ed=/-arab$/.test(slug)?'arab':'terjemah',pakai={};
+    var calon=d.filter(function(p){return p!==ini&&p.url&&p.kategori!=='Al-Qur’an'}).map(function(p,i){var u=p.url.replace(/\.html$/,'').replace(/\/$/,'').split('/').pop(),b=u.replace(/-(arab|terjemah)$/,''),e=/-arab$/.test(u)?'arab':'terjemah',s=0;
+      if(b===dasar)s+=20;else{if(e!==ed)s-=1;if(pen&&p.penulis===pen)s+=4;if(kat&&p.kategori===kat)s+=3;if(/^ihya-/.test(b)&&!/^ihya-/.test(dasar))s-=5;if(/^ihya-/.test(b)&&/^ihya-/.test(dasar))s-=2}
+      return{p:p,s:s,b:b,i:i}}).sort(function(a,b){return b.s-a.s||a.i-b.i});
+    var skor=[];calon.forEach(function(x){if(skor.length>=6)return;if(x.b!==dasar){if(pakai[x.b])return;pakai[x.b]=1}skor.push(x)});
+    if(skor.length<4)return;
+    var sec=document.createElement('section');sec.className='k-terkait';
+    sec.innerHTML='<div class="wrap"><div class="kt-kep"><small>JELAJAHI</small><h2>Kitab Terkait</h2></div><div class="grid">'+skor.map(function(x){return cardHTML(x.p)}).join('')+'</div></div>';
+    var m=art.parentNode;m.parentNode.insertBefore(sec,m.nextSibling);
+  });
+})();
+
 })();
 
 /* mode baca: sembunyikan header & footer situs */

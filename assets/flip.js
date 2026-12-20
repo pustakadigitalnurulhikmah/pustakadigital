@@ -12,9 +12,10 @@ bk.setAttribute('aria-label',rtl?'Halaman berikutnya':'Halaman sebelumnya');bn.s
 bar.appendChild(bk);bar.appendChild(bn);
 var cm=document.createElement('div');cm.className='fb-cermin'+(rtl?' rtl':'');zm.appendChild(cm);
 var tl=document.createElement('div');tl.className='fb-tulang';tl.innerHTML='<i class="tk"></i><i class="tn"></i>';cm.appendChild(tl);
-function url(p){return dir+(p<10?'0':'')+p+'.svg'}
+function kunciHal(p){var K=window.PD_KUNCI;return !!K&&p>K.gratis&&p<N}
+function url(p){if(kunciHal(p))return '/assets/hal-pro.svg?v=1';return dir+(p<10?'0':'')+p+'.svg'}
 /* revisi kecepatan: halaman yang tampil diunduh lebih dulu (prioritas tinggi), tetangganya menyusul */
-var cache={},PRA=window.__pra||{};function gbr(i,pri){if(i<0||i>=N)return null;var g=cache[i];if(!g){g=PRA[i];if(!g){g=new Image();try{g.fetchPriority=pri?'high':'low'}catch(e){}g.src=url(i+1)}g.alt='';g.draggable=false;cache[i]=g;if(g.decode)g.decode().catch(function(){})}return g}
+var cache={},PRA=window.__pra||{};function gbr(i,pri){if(i<0||i>=N)return null;var g=cache[i];if(!g){g=kunciHal(i+1)?null:PRA[i];if(!g){g=new Image();try{g.fetchPriority=pri?'high':'low'}catch(e){}g.src=url(i+1)}g.alt='';g.draggable=false;cache[i]=g;if(g.decode)g.decode().catch(function(){})}return g}
 function muat(i){var inti=[i-1,i,i+1,i+2].map(function(j){return gbr(j,1)}).filter(Boolean),sisa=function(){if(sisa.ok)return;sisa.ok=1;for(var j=i-3;j<=i+4;j++)gbr(j)},n=0;
   inti.forEach(function(g){if(g.complete){n++;return}var f=function(){if(++n>=inti.length)sisa()};g.addEventListener('load',f,{once:true});g.addEventListener('error',f,{once:true})});if(n>=inti.length)sisa();else setTimeout(sisa,1500)}
 function simpan(){var h=/hal-(\d+)/.exec(location.hash);if(h&&+h[1]>=1&&+h[1]<=N)return +h[1]-1;try{var v=parseInt(localStorage.getItem(KEY),10);if(v>=1&&v<=N)return v-1}catch(e){}return 0}
@@ -51,7 +52,7 @@ function punggung(){var a=-1,b=-1;if(spread){if(idx===0)b=0;else{a=idx%2?idx:idx
 function tulis(){punggung();var i=idx,ix=[i];if(spread&&i>0)ix=i%2?[i,i+1]:[i-1,i];
   var p=ix.filter(function(x){return x<N}).map(function(x){return x+1});if(document.activeElement!==no)no.value=p.length>1?p[0]+'–'+p[1]:p[0];
   bk.disabled=rtl?i>=N-1:i<=0;bn.disabled=rtl?i<=0:i>=N-1;
-  try{localStorage.setItem(KEY,i+1)}catch(e){}cur=p;try{history.replaceState(null,'','#hal-'+p[0])}catch(e){}if(window.fbTulis)fbTulis();if(bar.classList.contains('lepas'))tata()}
+  try{localStorage.setItem(KEY,i+1)}catch(e){}cur=p;if(window.PD_CEK_HAL)PD_CEK_HAL(p[0]);try{history.replaceState(null,'','#hal-'+p[0])}catch(e){}if(window.fbTulis)fbTulis();if(bar.classList.contains('lepas'))tata()}
 /* ruang tombol di luar buku (ukuran mengalir halus menurut lebar layar) */
 /* mode penuh: layar penuh (F11/fullscreen) di PC, atau layar miring pendek (HP dimiringkan) → baris halaman tak memakan ruang */
 function penuh(W,H){return !!document.fullscreenElement||(innerHeight>=screen.height-2&&innerWidth>=screen.width-2&&W>H)||(W>H&&H<520)}
@@ -198,7 +199,7 @@ function riffle(t){sibuk=true;cm.classList.add('gerak');var maju=t>idx,b=blk.get
   setTimeout(function(){pf.turnToPage(t);idx=pf.getCurrentPageIndex();isiDiv(idx);tulis()},datang?0:(n-1)*gap+dur*.35);
   last.onfinish=function(){ov.style.transition='opacity .18s';ov.style.opacity='0';setTimeout(function(){ov.remove();sibuk=false;cm.classList.remove('gerak');jalan()},190)}}
 function keHal(n){if(!pf||sibuk||lipat)return;n=Math.max(1,Math.min(N,n|0));var t=n-1;if(t===idx)return tulis();if(Math.abs(t-idx)>2&&!kurangGerak&&z===1&&blk&&Element.prototype.animate)return riffle(t);suara();muat(t);isiDiv(t);pf.turnToPage(t);idx=pf.getCurrentPageIndex();isiDiv(idx);tulis()}
-bk.onclick=function(){rtl?maju():mundur()};bn.onclick=function(){rtl?mundur():maju()};
+window.__fbKe=function(n){keHal(n)};bk.onclick=function(){rtl?maju():mundur()};bn.onclick=function(){rtl?mundur():maju()};
 no.addEventListener('focus',function(){no.value='';tahanBar=true});
 no.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')no.blur();else if(e.key==='Escape'){no.value='';no.blur()}});
 no.addEventListener('blur',function(){tahanBar=false;var v=parseInt(no.value,10);no.value='';if(v)keHal(v);else tulis()});
