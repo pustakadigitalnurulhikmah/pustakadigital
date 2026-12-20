@@ -374,6 +374,25 @@ export async function tanya(req, env, url, ctx) {
   const p = url.pathname;
   if (p === '/api/tanya/indeks') return indeks(env, url);
   if (p === '/api/tanya/ringkas') return ringkas(env, url, ctx);
+  if (p === '/api/tanya/uji-gemini') { // diagnosis sementara: tanpa menampilkan kunci
+    const out = { kunci: !!env.GEMINI_API_KEY };
+    try {
+      const l = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': env.GEMINI_API_KEY || '' } });
+      const j = await l.json();
+      out.daftar = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''));
+      if (!l.ok) out.daftarGalat = JSON.stringify(j).slice(0, 300);
+    } catch (e) { out.daftarGalat = String(e); }
+    out.uji = [];
+    for (const m of String(env.GEMINI_MODEL || MODEL_GEMINI).split(',')) {
+      const t = Date.now();
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY || '' }, signal: AbortSignal.timeout(25000), body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Jawab satu kata: ibu kota Indonesia?' }] }] }) });
+        const tx = await r.text();
+        out.uji.push({ m, s: r.status, ms: Date.now() - t, isi: tx.slice(0, 300) });
+      } catch (e) { out.uji.push({ m, ms: Date.now() - t, galat: String(e) }); }
+    }
+    return json(out, 200, { 'cache-control': 'no-store' });
+  }
   if (p === '/api/tanya/daftar') {
     const D = await daftar(env, url);
     return json(D.kitab.map(({ slug, judul, penulis, bidang, grup, n }) => ({ slug, judul, penulis, bidang, grup, n })), 200, { 'cache-control': 'public, max-age=300' });
