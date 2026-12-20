@@ -123,7 +123,15 @@ async function oai1(env, p, model, o) {
     await new Promise(z => setTimeout(z, (ra + 1) * 1000));
   }
   if (!r.ok) {
-    let x = ''; try { x = (await r.text()).slice(0, 140); } catch (e) {}
+    let x = '';
+    try {
+      const raw = await r.text();
+      let m = raw; try { const j = JSON.parse(raw); m = (j.error && (j.error.message || j.error)) || j.message || raw; } catch (e) {}
+      // buang nama organisasi; simpan jenis batas (per menit/per hari) dan lama tunggunya
+      x = String(m).replace(/ in organization `[^`]*`/, '').replace(/ service tier `[^`]*`/, '').slice(0, 200);
+      const tg = /try again in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)?s?/i.exec(String(m));
+      if (r.status === 429 && tg) { const dt = (+(tg[1] || 0)) * 3600 + (+(tg[2] || 0)) * 60 + (+(tg[3] || 0)); if (dt > 0) BLOK.set(kunciBlok, Date.now() + Math.max(dt, 20) * 1000); }
+    } catch (e) {}
     if (r.status === 401 || r.status === 402 || r.status === 403 || r.status === 404) BLOK.set(kunciBlok, Date.now() + 3600000); // kunci/paket tidak mengizinkan model ini
     throw new Error(p + ' ' + r.status + ' ' + x);
   }
