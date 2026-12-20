@@ -1,4 +1,4 @@
-import { tanya } from './tanya.js';
+import { tanya, otomatis } from './tanya.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google) & sinkron riwayat baca (D1).
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
@@ -226,5 +226,9 @@ export default {
       catch (e) { return json({ galat: 'server' }, 500); }
     }
     return env.ASSETS.fetch(req);
+  },
+  // Cron: kitab baru di tanya/data otomatis diindeks untuk Tanya Kitab (sedikit demi sedikit tiap jadwal)
+  async scheduled(ev, env, ctx) {
+    ctx.waitUntil(otomatis(env).catch(() => {}));
   },
 };

@@ -6,3 +6,6 @@ node_modules
 *.md
 src
 ihya-cdn
+package.json
+package-lock.json
+.gitignore

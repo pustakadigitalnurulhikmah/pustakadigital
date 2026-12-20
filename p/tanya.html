@@ -68,6 +68,15 @@
 .tk-ai button{border:1px solid #14523d;background:#fff;color:#14523d;border-radius:10px;padding:9px 16px;font:600 14px var(--sans);cursor:pointer}
 .tk-ai button:hover{background:#14523d;color:#fff}
 .tk-ai .tk-muat{margin:4px 0}
+.tk-k .tr mark{background:#fdf0b6;color:inherit;border-radius:3px;padding:0 .12em;box-shadow:0 0 0 1px #f1dc86 inset}
+.tk-ai .tk-sandar{margin:10px 0 0;font:13px/1.6 var(--sans);color:var(--muted)}
+.tk-ai .tk-sandar a{color:#14523d;font-weight:600;text-decoration:none;border-bottom:1px dotted #14523d}
+.tk-ai .tk-cek{margin:6px 0 0;font:12.5px/1.5 var(--sans);color:var(--muted)}
+.tk-luar{margin:26px 0 0}
+.tk-luar>h3{font:600 15px var(--sans);color:#7a4a12;margin:0 0 4px}
+.tk-luar>p{font:13px/1.6 var(--sans);color:var(--muted);margin:0 0 6px}
+.tk-k.tk-lk{border-color:#e7d3ad;background:#fffcf5}
+.tk-k .poin{font:15px/1.7 var(--sans);color:var(--ink);margin:.2em 0 .6em}
 .tk-ai .rj{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;margin:0 1px;padding:0 4px;border-radius:999px;background:#e3f0e8;color:#14523d;font:700 .7em var(--sans);text-decoration:none;vertical-align:super;line-height:1}
 .tk-ai .rj:hover{background:#14523d;color:#fff}
 .tk-ai .tk-ai-cat{margin-top:10px;font:12.5px/1.5 var(--sans);color:var(--muted);white-space:normal}
@@ -133,7 +142,7 @@
 <script src="/assets/a.js?v=49"></script>
 <script>
 (function(){
-var CTX='';var F=document.getElementById('tkForm'),Q=document.getElementById('tkQ'),B=document.getElementById('tkCari'),H=document.getElementById('tkHasil'),P=document.getElementById('tkPil'),S=document.getElementById('tkKitab'),bidang='',grup='',akhir=null,lalu=null;
+var CTX='';var F=document.getElementById('tkForm'),Q=document.getElementById('tkQ'),B=document.getElementById('tkCari'),H=document.getElementById('tkHasil'),P=document.getElementById('tkPil'),S=document.getElementById('tkKitab'),bidang='',grup='',akhir=null,lalu=null,HS=[];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function tebal(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
 function konteks(q){return lalu&&lalu.q!==q&&Date.now()-lalu.w<900000?'&sebelum='+encodeURIComponent(lalu.q):''}
@@ -154,13 +163,23 @@ function paham(d){var p=d.paham;if(!p||!p.ulang)return '';var mod=p.langsung===f
 function kartu(x,i,tanda){var jalur=[x.bab,x.sub].filter(function(t){return t&&!/^(pasal|fasal)$/i.test(t)}).join(' › ');var pjg=(x.tr.length+x.ar.length)>1100;
   return '<article class="tk-k'+(tanda?' tk-dekat':'')+'" id="tk'+(i+1)+'" style="animation-delay:'+(i*70)+'ms"><header><b>'+esc(x.judul)+'</b><span class="lbl">'+esc(x.bidang)+'</span><span>'+esc(jalur)+'</span></header><div class="isi'+(pjg?' ringkas':'')+'">'+(x.ar?'<p class="ar" lang="ar">'+esc(x.ar)+'</p>':'')+'<p class="tr">'+tebal(x.tr)+'</p></div>'+(pjg?'<button type="button" class="buka">Tampilkan seluruhnya</button>':'')+'<footer><small>'+esc(x.penulis)+'</small>'+(x.hal?'<a href="'+esc(x.url)+'">Lihat di halaman '+x.hal+' →</a>':'')+'</footer></article>'}
 function tampil(d){if(d.galat){H.innerHTML='<p class="tk-info">'+esc(d.galat)+'</p>';return}
- var h=d.hasil||[];if(!h.length){var t=d.terdekat||[],s0=paham(d)+'<p class="tk-info"><b>Tidak ada pembahasan langsung dalam koleksi.</b> Kitab-kitab di Pustaka Digital'+(bidang||grup?' (pada pilihan '+esc(grup||bidang)+')':'')+' belum membahas pertanyaan ini secara langsung. Coba tulis dengan kata lain atau istilah kitabnya'+(bidang||grup?', atau pilih semua kitab':'')+'.</p>';if(t.length){s0+='<p class="tk-info tk-info-dekat">Pembahasan terdekat yang mungkin berkaitan (bukan jawaban langsung):</p>';t.forEach(function(x,i){s0+=kartu(x,i,1)})}H.innerHTML=s0;return}
- var s=paham(d)+'<p class="tk-info">'+h.length+' kutipan kitab yang paling dekat dengan pertanyaan Anda:</p><div class="tk-ai" id="tkAi"><h3>Ringkasan jawaban <small>Disusun AI dari kutipan kitab di bawah</small></h3><div class="tk-muat"><i></i>Menyusun ringkasan dari kutipan…</div><p class="tk-ai-cat">Ringkasan ini bukan fatwa. Periksa kutipan aslinya, dan untuk perkara yang Anda hadapi, tanyakan kepada guru/teungku.</p></div>';
+ var h=d.hasil||[];if(!h.length){var t=d.terdekat||[],s0=paham(d)+'<p class="tk-info"><b>Tidak ada pembahasan langsung dalam koleksi.</b> Kitab-kitab di Pustaka Digital'+(bidang||grup?' (pada pilihan '+esc(grup||bidang)+')':'')+' belum membahas pertanyaan ini secara langsung. Coba tulis dengan kata lain atau istilah kitabnya'+(bidang||grup?', atau pilih semua kitab':'')+'.</p>';if(t.length){s0+='<p class="tk-info tk-info-dekat">Pembahasan terdekat yang mungkin berkaitan (bukan jawaban langsung):</p>';t.forEach(function(x,i){s0+=kartu(x,i,1)})}H.innerHTML=s0+'<div id="tkLuar"></div>';luar();return}
+ var s=paham(d)+'<p class="tk-info">'+h.length+' kutipan kitab yang paling dekat dengan pertanyaan Anda:</p><div class="tk-ai" id="tkAi"><h3>Ringkasan jawaban <small>Disusun AI dari kutipan di bawah, lalu diperiksa</small></h3><div class="tk-muat"><i></i>Menyusun ringkasan dari kutipan…</div><p class="tk-ai-cat">Ringkasan ini bukan fatwa. Periksa kutipan aslinya, dan untuk perkara yang Anda hadapi, tanyakan kepada guru/teungku.</p></div>';
  h.forEach(function(x,i){s+=kartu(x,i)});
- H.innerHTML=s;ringkas(h.length)}
+ HS=h;H.innerHTML=s+'<div id="tkLuar"></div>';ringkas(h.length)}
 function ringkas(n){var box=document.getElementById('tkAi'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box)return;
- var ur='/api/tanya/ringkas?q='+encodeURIComponent(q)+saring()+CTX;fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})}).then(function(d){if(kunci!==akhir)return;var m=box.querySelector('.tk-muat');if(!d.ringkas){m.outerHTML='<p class="tk-ai-kosong">'+esc(d.galat||'Kutipan belum cukup untuk dirangkum. Silakan baca kutipan di bawah.')+'</p>';return}
-  m.outerHTML=String(d.ringkas).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.replace(/\s*\[\d+\]/g,''))+'</p>'}).join('')}).catch(function(){var m=box.querySelector('.tk-muat');if(m)m.outerHTML='<p class="tk-ai-kosong">Ringkasan belum dapat dibuat. Silakan baca kutipan di bawah.</p>'})}
+ var ur='/api/tanya/ringkas?q='+encodeURIComponent(q)+saring()+CTX;fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})}).then(function(d){if(kunci!==akhir)return;var m=box.querySelector('.tk-muat');if(!d.ringkas){m.outerHTML='<p class="tk-ai-kosong">'+esc(d.galat||'Kutipan belum cukup untuk dirangkum. Silakan baca kutipan di bawah.')+'</p>';luar();return}
+  var sd=(d.sumber||[]).map(function(k){var x=HS[k-1];return x?'<a href="#tk'+k+'" class="rj" data-n="'+k+'">'+esc(x.judul)+(x.hal?', hlm '+x.hal:'')+'</a>':''}).filter(Boolean).join(' · ');
+  m.outerHTML=String(d.ringkas).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.replace(/\s*\[\d+\]/g,''))+'</p>'}).join('')+(sd?'<p class="tk-sandar">Bersandar pada: '+sd+'</p>':'')+(d.cek?'<p class="tk-cek">'+(d.cek.ai?'Setiap kalimat dicocokkan dengan teks kutipan dan ditimbang oleh pemeriksa; kalimat yang tidak didukung kutipan dibuang.':'Setiap kalimat dicocokkan dengan teks kutipan; pemeriksa kedua sedang tidak tersedia.')+' Bagian kutipan yang dijadikan sandaran diberi warna.</p>':'');
+  sorot(d.sorot||{});if(d.tegas===false)luar()}).catch(function(){var m=box.querySelector('.tk-muat');if(m)m.outerHTML='<p class="tk-ai-kosong">Ringkasan belum dapat dibuat. Silakan baca kutipan di bawah.</p>'})}
+function sorot(o){Object.keys(o).forEach(function(n){var el=document.querySelector('#tk'+n+' .tr');if(!el)return;(o[n]||[]).forEach(function(b){var e=esc(String(b).trim());if(e.length<12)return;var h=el.innerHTML,i=h.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;el.innerHTML=h.slice(0,i)+'<mark>'+h.slice(i,i+e.length)+'</mark>'+h.slice(i+e.length)})})}
+function luar(){var box=document.getElementById('tkLuar'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
+ box.innerHTML='<div class="tk-muat"><i></i>Koleksi belum menjawab secara tegas. Mencari di kitab fikih Syafi‘i di luar koleksi…</div>';
+ fetch('/api/tanya/luar?q='+encodeURIComponent(q)+CTX).then(function(x){return x.json()}).then(function(d){if(kunci!==akhir)return;var h=d.hasil||[];
+  if(!h.length){box.innerHTML=d.alasan||d.galat?'<p class="tk-info">'+esc(d.alasan||d.galat)+'</p>':'';return}
+  var s='<section class="tk-luar"><h3>Dari kitab di luar koleksi Pustaka Digital</h3><p>Sumber: perpustakaan Turath (fikih mazhab Syafi‘i). Teks Arab di bawah dicocokkan huruf demi huruf dengan halaman sumbernya; terjemah dan poin disusun AI lalu diperiksa. Bukan fatwa.</p>';
+  h.forEach(function(x,i){s+='<article class="tk-k tk-lk" style="animation-delay:'+(i*70)+'ms"><header><b>'+esc(x.kitab)+'</b><span class="lbl">Luar koleksi</span><span>'+esc([x.juz?'Juz '+x.juz:'',x.hal?'hlm '+x.hal:''].filter(Boolean).join(', '))+(x.bab?' · '+esc(x.bab):'')+'</span></header>'+(x.poin?'<p class="poin">'+esc(x.poin)+'</p>':'')+'<p class="ar" lang="ar">'+esc(x.ar)+'</p><p class="tr">'+esc(x.tr)+'</p><footer><small>'+esc(x.penulis)+'</small><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka halaman sumber ↗</a></footer></article>'});
+  box.innerHTML=s+'</section>'}).catch(function(){box.innerHTML=''})}
 H.addEventListener('click',function(e){var b=e.target.closest('.buka');if(b){b.previousElementSibling.classList.remove('ringkas');b.remove();return}
  var r=e.target.closest('.rj');if(!r)return;e.preventDefault();var k=document.getElementById('tk'+r.dataset.n);if(!k)return;k.scrollIntoView({behavior:'smooth',block:'center'});k.classList.remove('tk-sorot');void k.offsetWidth;k.classList.add('tk-sorot')});
 var u=new URLSearchParams(location.search);bidang=u.get('bidang')||'';grup=u.get('grup')||'';if(u.get('q')){Q.value=u.get('q');cari()}
