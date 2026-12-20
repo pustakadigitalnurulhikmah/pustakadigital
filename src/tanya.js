@@ -251,12 +251,14 @@ Balas HANYA dengan JSON:
  "arab": ["2-5 istilah Arab kunci tanpa harakat, mis. 'نواقض الوضوء'"],
  "bidang": "salah satu: Fikih, Tauhid, Tasawuf, Hadis, Sirah, Adab Ilmu, Nahwu; kosongkan bila ragu",
  "dugaan": "1-2 kalimat yang kira-kira berbunyi seperti terjemah teks kitab yang membahas hal ini (untuk pencarian saja, bukan jawaban)",
- "lanjutan": true/false}
+ "lanjutan": true/false,
+ "langsung": true/false}
+"langsung" = false bila persoalan spesifiknya (benda, teknologi, atau praktik modern seperti rokok, telepon genggam, game, bank, asuransi, vaksin) belum ada di zaman para pengarang kitab klasik sehingga tidak mungkin dibahas secara langsung; selain itu true.
 Bila ada "Pertanyaan sebelumnya" dan pertanyaan baru adalah kelanjutannya (mis. "kalau perempuan bagaimana?"), lengkapi maksudnya dengan konteks itu dan isi lanjutan=true; bila tidak berkaitan, abaikan pertanyaan sebelumnya.
 Jangan memberi fatwa. Istilah harus umum dipakai dalam kitab, bukan istilah modern yang tidak ada di kitab.`;
 
 async function pahami(env, q, sebelum) {
-  const kv = 'p2:' + await hashKunci(q.toLowerCase() + '|' + (sebelum || '').toLowerCase());
+  const kv = 'p3:' + await hashKunci(q.toLowerCase() + '|' + (sebelum || '').toLowerCase());
   const ada = await env.TANYA.get(kv, { type: 'json', cacheTtl: 86400 });
   if (ada) return ada;
   try {
@@ -269,7 +271,7 @@ async function pahami(env, q, sebelum) {
     const arr = (x, n) => (Array.isArray(x) ? x : []).map(s => String(s).trim()).filter(Boolean).slice(0, n);
     const p = {
       ulang: String(j.ulang || q).slice(0, 300), istilah: arr(j.istilah, 8), arab: arr(j.arab, 5),
-      bidang: String(j.bidang || '').trim(), dugaan: String(j.dugaan || '').slice(0, 400), lanjutan: !!j.lanjutan, model: o.model,
+      bidang: String(j.bidang || '').trim(), dugaan: String(j.dugaan || '').slice(0, 400), lanjutan: !!j.lanjutan, langsung: j.langsung !== false, model: o.model,
     };
     await env.TANYA.put(kv, JSON.stringify(p), { expirationTtl: 90 * 86400 });
     return p;
@@ -515,7 +517,7 @@ async function hasilCari(env, url, ctx) {
   };
   const hasil = pilihan.map(bentuk);
   const data = { q, hasil, kitab: pilih.length };
-  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan };
+  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
   if (!hasil.length) { // pembahasan terdekat (diberi label di halaman)
     const sudah = {};
     data.terdekat = calon.filter(c => !sudah[c.slug] && (sudah[c.slug] = 1)).slice(0, 3).map(bentuk);
@@ -552,7 +554,7 @@ function kunciCache(url, jalur) {
 }
 
 async function cari(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/c3'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/c4'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   const { status, data } = await hasilCari(env, url, ctx);
@@ -589,13 +591,13 @@ function rapikan(teks) {
 }
 
 async function ringkas(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/r6'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/r7'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, null);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null });
-  const kv = 'r6:' + await hashKunci(d.q.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
+  const kv = 'r7:' + await hashKunci(d.q.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
     const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur });
@@ -605,7 +607,7 @@ async function ringkas(env, url, ctx) {
   if (simpan) return kirim(simpan, 86400);
 
   const kutipan = d.hasil.map((h, i) => `Kutipan ${i + 1} — ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}:\n${h.tr.replace(/\*\*/g, '').slice(0, 1600)}`).join('\n\n');
-  const pesan = `Pertanyaan: ${d.q}` + (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') + `\n\nKutipan kitab:\n\n${kutipan}`;
+  const pesan = `Pertanyaan: ${d.q}` + (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') + (d.paham && d.paham.langsung === false ? '\nCatatan: persoalan ini tidak ada di zaman para pengarang kitab sehingga tidak dibahas secara langsung. Mulailah dengan menyatakan bahwa kitab-kitab ini tidak menyebutnya secara langsung, lalu jelaskan pembahasan terkait dalam kutipan yang dapat menjadi dasar pertimbangan, tanpa menyimpulkan sendiri hukum persoalan itu, dan sarankan menanyakan kepada guru.' : '') + `\n\nKutipan kitab:\n\n${kutipan}`;
   let teks = '', model = '';
   try {
     const o = await llm(env, { sistem: SISTEM, pesan, maks: 4096, suhu: 0.3, cek: t => rapikan(t).length > 40 });
