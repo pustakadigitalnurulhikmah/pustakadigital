@@ -1,0 +1,318 @@
+{
+ "catatan": "Inti tetap (tingkat 0) dan cabang pokok (tingkat 1). Kunci tidak boleh diganti atau dihapus; kitab baru menempel ke kunci yang ada atau menambah cabang baru di bawahnya.",
+ "inti": {
+  "ulama": [
+   "Biografi pengarang dan pengantar kitab",
+   [
+    "abu-syuja",
+    "ibnu-qasim",
+    "muqaddimah"
+   ]
+  ],
+  "thaharah": [
+   "Bersuci",
+   [
+    "air",
+    "bejana",
+    "kulit-bangkai",
+    "siwak",
+    "wudhu",
+    "istinja",
+    "mandi",
+    "khuf",
+    "tayamum",
+    "jabirah",
+    "najis",
+    "haid",
+    "hadas-larangan"
+   ]
+  ],
+  "shalat": [
+   "Shalat",
+   [
+    "fardhu-waktu",
+    "syarat-wajib",
+    "sunah-rawatib",
+    "syarat-sah",
+    "kiblat",
+    "rukun",
+    "sunah",
+    "perempuan",
+    "batal",
+    "rakaat",
+    "uzur-berdiri",
+    "sujud-sahwi",
+    "waktu-makruh",
+    "jamaah",
+    "qashar",
+    "jamak",
+    "jumat",
+    "id",
+    "gerhana",
+    "istisqa",
+    "khauf",
+    "pakaian",
+    "tinggal-shalat"
+   ]
+  ],
+  "jenazah": [
+   "Jenazah",
+   [
+    "kewajiban",
+    "mandi",
+    "kafan",
+    "shalat",
+    "kubur",
+    "takziah"
+   ]
+  ],
+  "zakat": [
+   "Zakat",
+   [
+    "wajib",
+    "ternak",
+    "emas-perak",
+    "tanaman",
+    "dagang",
+    "khulthah",
+    "tambang-rikaz",
+    "fitrah",
+    "mustahiq"
+   ]
+  ],
+  "shiyam": [
+   "Puasa",
+   [
+    "syarat-wajib",
+    "rukun",
+    "batal",
+    "sunah",
+    "hari-haram",
+    "kafarat",
+    "qadha-fidyah",
+    "uzur"
+   ]
+  ],
+  "itikaf": [
+   "Iktikaf",
+   [
+    "hukum-syarat",
+    "batal"
+   ]
+  ],
+  "hajj": [
+   "Haji dan umrah",
+   [
+    "syarat-wajib",
+    "rukun",
+    "umrah",
+    "wajib",
+    "sunah",
+    "ihram",
+    "larangan-ihram",
+    "fawat",
+    "dam"
+   ]
+  ],
+  "muamalah": [
+   "Jual beli dan muamalah",
+   [
+    "bai",
+    "riba",
+    "khiyar",
+    "buah",
+    "salam",
+    "rahn",
+    "hajr",
+    "shulh",
+    "jalan-umum",
+    "hawalah",
+    "dhaman",
+    "kafalah",
+    "syirkah",
+    "wakalah",
+    "iqrar",
+    "ariyah",
+    "ghashb",
+    "syufah",
+    "qiradh",
+    "musaqah",
+    "ijarah",
+    "jualah",
+    "mukhabarah",
+    "ihya-mawat",
+    "air",
+    "wakaf",
+    "hibah",
+    "luqathah",
+    "laqith",
+    "wadiah"
+   ]
+  ],
+  "faraidh": [
+   "Waris",
+   [
+    "ahli-waris",
+    "penghalang",
+    "bagian",
+    "ashabah"
+   ]
+  ],
+  "wasiat": [
+   "Wasiat",
+   [
+    "hukum-syarat",
+    "kadar",
+    "washi"
+   ]
+  ],
+  "nikah": [
+   "Nikah",
+   [
+    "hukum",
+    "nazhar",
+    "rukun-syarat",
+    "wali",
+    "khithbah",
+    "mahram",
+    "khiyar-aib",
+    "mahar",
+    "walimah",
+    "qasm",
+    "nusyuz",
+    "khulu",
+    "talak",
+    "rujuk",
+    "ila",
+    "zhihar",
+    "lian",
+    "iddah",
+    "istibra",
+    "radha",
+    "nafkah",
+    "hadhanah"
+   ]
+  ],
+  "jinayah": [
+   "Tindak pidana",
+   [
+    "macam-pembunuhan",
+    "qishash",
+    "qishash-anggota",
+    "diat",
+    "qasamah",
+    "kafarat"
+   ]
+  ],
+  "hudud": [
+   "Hukuman had",
+   [
+    "zina",
+    "liwath",
+    "qadzaf",
+    "khamar",
+    "sariqah",
+    "hirabah",
+    "shiyal",
+    "bughat",
+    "riddah",
+    "tarik-shalat"
+   ]
+  ],
+  "jihad": [
+   "Jihad",
+   [
+    "hukum-syarat",
+    "tawanan",
+    "ghanimah",
+    "fai",
+    "jizyah"
+   ]
+  ],
+  "shayd": [
+   "Buruan, sembelihan, kurban, makanan",
+   [
+    "dzabh",
+    "buruan",
+    "makanan",
+    "udhhiyah",
+    "aqiqah"
+   ]
+  ],
+  "musabaqah": [
+   "Perlombaan dan memanah",
+   [
+    "syarat"
+   ]
+  ],
+  "aiman": [
+   "Sumpah",
+   [
+    "lafaz",
+    "kafarat"
+   ]
+  ],
+  "nadzar": [
+   "Nazar",
+   [
+    "macam",
+    "hukum"
+   ]
+  ],
+  "qadha": [
+   "Peradilan dan kesaksian",
+   [
+    "qadhi",
+    "adab",
+    "qismah",
+    "bayyinah",
+    "syahid",
+    "hak"
+   ]
+  ],
+  "itq": [
+   "Memerdekakan budak",
+   [
+    "hukum",
+    "wala",
+    "tadbir",
+    "kitabah",
+    "ummu-walad"
+   ]
+  ]
+ },
+ "pohon": "Pohon pengetahuan fikih Syafi'i. Akar: empat rubu' (urutan Matan Taqrib/Fathul Qarib). Akidah dan tasawuf kelak pohon tersendiri.",
+ "rubu": {
+  "ibadat": [
+   "thaharah",
+   "shalat",
+   "jenazah",
+   "zakat",
+   "shiyam",
+   "itikaf",
+   "hajj"
+  ],
+  "muamalat": [
+   "muamalah",
+   "faraidh",
+   "wasiat"
+  ],
+  "munakahat": [
+   "nikah"
+  ],
+  "jinayat": [
+   "jinayah",
+   "hudud",
+   "jihad",
+   "shayd",
+   "musabaqah",
+   "aiman",
+   "nadzar",
+   "qadha",
+   "itq"
+  ],
+  "pengantar": [
+   "ulama"
+  ]
+ }
+}
