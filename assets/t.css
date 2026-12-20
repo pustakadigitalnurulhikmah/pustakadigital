@@ -1401,3 +1401,7 @@ html.baca .k-terkait{display:none}
 .h-tanya button:hover{background:var(--g8)}
 @media(max-width:520px){.h-tanya button{flex-basis:100%}}
 .h-tanya small{display:block;margin-top:12px;color:var(--muted);font:13px var(--sans)}
+/* revisi 99: tombol Bagikan di bawah Tambah ke Favorit (HP & PC) */
+.kh-aksi:not(:has(> :not([style*="none"]))){display:none}
+.kh-bacaan .kh-bagi{flex:none;border-color:rgba(201,165,75,.75);width:100%;height:auto;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.55);font:600 14px/1.2 var(--sans);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kh-bacaan .kh-bagi:hover{background:rgba(255,255,255,.8)}

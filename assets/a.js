@@ -79,7 +79,7 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
 /* revisi: tombol Favorit di halaman kitab */
 (function(){var b=document.querySelector('.kh-bacaan');if(!b)return;var LS;try{LS=localStorage}catch(e){return}
   var jalur=location.pathname.replace(/\.html$/,'').replace(/\/$/,''),K='fav:'+jalur,h1=document.querySelector('h1');
-  var t=document.createElement('button');t.type='button';t.className='kh-fav';b.appendChild(t);
+  var t=document.createElement('button');t.type='button';t.className='kh-fav';b.insertBefore(t,b.querySelector('.kh-bagi'));
   function on(){try{var x=JSON.parse(LS.getItem(K));return !!(x&&x.on)}catch(e){return false}}
   function tulis(){var a=on();t.classList.toggle('on',a);t.setAttribute('aria-pressed',a);t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.2-9.3C1.7 7.6 3.9 4.3 7.3 4.3c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.6 3.3 4.5 6.7-1.6 4.7-9.2 9.3-9.2 9.3z"/></svg><span>'+(a?'Tersimpan di Favorit':'Tambah ke Favorit')+'</span>'}
   t.onclick=function(){var a=!on();try{LS.setItem(K,JSON.stringify({on:a?1:0,w:Date.now(),t:h1?h1.textContent.trim():document.title}))}catch(e){}tulis();
