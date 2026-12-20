@@ -227,7 +227,7 @@ export default {
     }
     return env.ASSETS.fetch(req);
   },
-  // Cron: kitab baru di tanya/data otomatis diindeks untuk Tanya Kitab (sedikit demi sedikit tiap jadwal)
+  // Bila kelak ada jadwal Cron (akun berbayar), kitab baru di tanya/data diindeks lewat sini juga
   async scheduled(ev, env, ctx) {
     ctx.waitUntil(otomatis(env).catch(() => {}));
   },

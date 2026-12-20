@@ -13,7 +13,7 @@
 //               lalu pemeriksa AI membuang kalimat yang tidak didukung; bila banyak yang dibuang, diulang dengan model berikutnya.
 //   Arsip     : KV "arsip-v"/"arsip-m"/"ad:<hash>" — jawaban yang lolos pemeriksaan dipakai lagi untuk pertanyaan yang maknanya sama.
 //   Luar      : /api/tanya/luar — bila koleksi tidak menjawab tegas: halaman fikih Syafi'i dari api.turath.io, ibarat dicocokkan huruf demi huruf.
-//   Otomatis  : Cron (wrangler.jsonc) memanggil otomatis(): kitab baru di daftar.json diindeks + dipetakan topiknya tanpa langkah manual.
+//   Otomatis  : saat /api/tanya/daftar dibuka (paling sering tiap 15 menit) otomatis() berjalan: kitab baru di daftar.json diindeks + dipetakan topiknya tanpa langkah manual.
 //   Model     : src/tanya-llm.js — Claude (bila ANTHROPIC_API_KEY ada) → Gemini → Groq → Workers AI; log ke D1 "tanya_ai".
 //   Uji mutu  : tanya/uji.json (pertanyaan + pola bab yang diharapkan), jalankan di /tanya/uji
 
@@ -777,8 +777,18 @@ async function luar(env, url, ctx) {
   return kirim(o, hasil.length ? 86400 : 3600);
 }
 
-// ---------- indeks otomatis untuk kitab baru (Cron) ----------
-// Setiap jadwal: bila daftar.json berubah (kitab baru/diperbarui), kerjakan sedikit demi sedikit: indeks paragraf → gabung → peta topik → gabung.
+// ---------- indeks otomatis untuk kitab baru ----------
+let OTO_W = 0;
+async function jadwalOto(env) {
+  if (Date.now() - OTO_W < 900000) return;
+  OTO_W = Date.now();
+  const w = +(await env.TANYA.get('oto-w') || 0);
+  if (Date.now() - w < 900000) return;
+  await env.TANYA.put('oto-w', String(Date.now()));
+  const st = await otomatis(env);
+  await env.TANYA.put('oto-status', JSON.stringify({ w: Date.now(), st }));
+}
+// Tiap kali dijalankan: bila daftar.json berubah (kitab baru/diperbarui), kerjakan sedikit demi sedikit: indeks paragraf → gabung → peta topik → gabung.
 export async function otomatis(env) {
   if (!env.TANYA || !env.ASSETS) return 'tidak aktif';
   const url = new URL('https://pustakadigital.com/api/tanya/oto');
@@ -832,6 +842,8 @@ export async function tanya(req, env, url, ctx) {
   if (p === '/api/tanya/luar') return luar(env, url, ctx);
   if (p === '/api/tanya/oto') return json({ status: await otomatis(env) }, 200, { 'cache-control': 'no-store' });
   if (p === '/api/tanya/daftar') {
+    // akun gratis sudah memakai 5 jadwal Cron, jadi indeks otomatis dijalankan saat halaman Tanya Kitab dibuka (paling sering tiap 15 menit)
+    if (ctx) ctx.waitUntil(jadwalOto(env).catch(() => {}));
     const D = await daftar(env, url);
     return json(D.kitab.map(({ slug, judul, penulis, bidang, grup, n }) => ({ slug, judul, penulis, bidang, grup, n })), 200, { 'cache-control': 'public, max-age=300' });
   }
