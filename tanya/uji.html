@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji mutu Tanya Kitab</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:16px;max-width:1100px}pre{white-space:pre-wrap;font-size:12px}#ring{font-weight:600}</style></head><body>
+<h1>Uji mutu Tanya Kitab</h1>
+<p>Menjalankan semua pertanyaan di <code>/tanya/uji.json</code>. Tambah <code>?ringkas=0</code> untuk mencari saja, <code>?dari=0&amp;n=10</code> untuk sebagian.</p>
+<p id="ring">Menjalankan…</p>
+<pre id="hasil"></pre>
+<script>
+(async function () {
+  var sp = new URLSearchParams(location.search), pakaiR = sp.get('ringkas') !== '0';
+  var U = await fetch('/tanya/uji.json?' + Date.now()).then(function (r) { return r.json(); });
+  var dari = +(sp.get('dari') || 0), n = +(sp.get('n') || U.length); U = U.slice(dari, dari + n);
+  var baris = new Array(U.length), st = { t1: 0, t3: 0, kosong: 0, ms: 0, r: 0, rOk: 0, rMs: 0, model: {}, lolos: 0, buang: 0, kal: 0, luar: 0, luarIb: 0, tegas: 0 };
+  var out = document.getElementById('hasil'), ring = document.getElementById('ring');
+  function tampil(sel) {
+    var s = 'Pencarian: top1 ' + st.t1 + '/' + U.length + ', top3 ' + st.t3 + '/' + U.length + ', tanpa hasil ' + st.kosong + ', rata2 ' + Math.round(st.ms / U.length) + ' ms';
+    if (pakaiR) s += ' | Ringkasan: ' + st.rOk + '/' + st.r + ' jadi, rata2 ' + Math.round(st.rMs / Math.max(1, st.r)) + ' ms, model ' + JSON.stringify(st.model) +
+      (st.kal ? ', kalimat lolos periksa ' + st.lolos + '/' + st.kal + ' (dibuang ' + st.buang + ')' : '') + ', menjawab tegas ' + st.tegas +
+      (st.luar ? ', sumber luar dipakai ' + st.luar + ' kali (' + st.luarIb + ' ibarat lolos)' : '');
+    ring.textContent = (sel ? 'SELESAI. ' : 'Berjalan… ') + s;
+    out.textContent = baris.filter(Boolean).join('\n');
+  }
+  var i = 0;
+  async function satu(k) {
+    var q = U[k][0], R = new RegExp(U[k][1], 'i'), t = Date.now();
+    var d = await fetch('/api/tanya?segar=1&q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).catch(function () { return { hasil: [] }; });
+    var ms = Date.now() - t; st.ms += ms;
+    var hs = (d.hasil || []).map(function (x) { return (x.judul + ' ' + (x.bab || '') + ' ' + (x.sub || '')).toLowerCase(); });
+    var a = hs.slice(0, 1).some(function (s) { return R.test(s); }), b = hs.slice(0, 3).some(function (s) { return R.test(s); });
+    if (a) st.t1++; if (b) st.t3++; if (!hs.length) st.kosong++;
+    var line = (b ? 'OK ' : 'XX ') + q + ' [' + ms + 'ms] ' + (hs[0] || '-');
+    if (pakaiR) {
+      var t2 = Date.now(); st.r++;
+      var r = await fetch('/api/tanya/ringkas?q=' + encodeURIComponent(q)).then(function (x) { return x.json(); }).catch(function () { return {}; });
+      var m2 = Date.now() - t2; st.rMs += m2;
+      if (r.ringkas) st.rOk++;
+      var mdl = r.model || (r.ringkas ? '?' : 'tidak ada'); st.model[mdl] = (st.model[mdl] || 0) + 1;
+      if (r.cek) { st.kal += r.cek.kalimat || 0; st.lolos += r.cek.lolos || 0; st.buang += (r.cek.kalimat || 0) - (r.cek.lolos || 0); }
+      if (r.tegas) st.tegas++;
+      line += '\n     ringkasan [' + m2 + 'ms, ' + mdl + (r.cek ? ', lolos ' + r.cek.lolos + '/' + r.cek.kalimat : '') + (r.tegas === false ? ', tidak tegas' : '') + ']: ' + String(r.ringkas || r.galat || '-').slice(0, 220);
+      if (r.tegas === false || !(d.hasil || []).length) {
+        var l = await fetch('/api/tanya/luar?q=' + encodeURIComponent(q)).then(function (x) { return x.json(); }).catch(function () { return null; });
+        if (l && l.luar && l.hasil) { st.luar++; st.luarIb += l.hasil.length; line += '\n     sumber luar: ' + l.hasil.length + ' ibarat lolos' + (l.hasil[0] ? ' (' + l.hasil[0].kitab + ')' : ''); }
+      }
+    }
+    baris[k] = line; tampil();
+  }
+  async function pekerja() { while (i < U.length) { var k = i++; await satu(k); } }
+  await Promise.all([pekerja(), pekerja(), pekerja()]);
+  tampil(true);
+})();
+</script>
+</body></html>
