@@ -1,38 +1,3026 @@
-{"inti": "jenazah", "simpul": [
-{"id": "jenazah.kewajiban", "judul": "Kewajiban terhadap mayat", "ar": "ما يلزم للميت", "padanan": ["kewajiban terhadap jenazah", "fardhu kifayah mengurus jenazah", "hukum memandikan mengafani menshalatkan menguburkan", "hanya satu orang yang tahu kematian"], "butir": [{"j": "wajib", "t": "Terhadap mayat muslim yang bukan orang ihram dan bukan syahid, diwajibkan sebagai fardhu kifayah empat perkara: memandikannya, mengafaninya, menshalatkannya, dan menguburkannya.", "r": [{"k": "mt", "p": "0082", "b": "Wajib dilakukan terhadap mayat empat perkara: (1) memandikannya; (2) mengafaninya; (3) menyalatkannya; dan (4) menguburkannya"}, {"k": "fq", "p": "00327.1", "b": "Diwajibkan)**, sebagai fardu kifayah, **(terhadap mayat)** muslim yang bukan orang ihram dan bukan syahid"}]}, {"j": "tafsil", "t": "Bila hanya satu orang yang mengetahui kematiannya, kewajiban tersebut menjadi fardhu ain baginya.", "r": [{"k": "fq", "p": "00327.1", "b": "Bila hanya satu orang yang mengetahui kematiannya, kewajiban tersebut menjadi fardu ain baginya"}]}, {"j": "wajib", "t": "Memandikan, mengafani, menshalatkan, dan menguburkan jenazah muslim hukumnya fardhu kifayah.", "r": [{"k": "mn", "p": "00163.2", "b": "Memandikannya, mengafaninya, menshalatkannya, dan menguburkannya hukumnya fardu kifayah"}]}], "tali": [{"j": "lihat", "ke": "jenazah.mandi"}, {"j": "lihat", "ke": "jenazah.kafan"}, {"j": "lihat", "ke": "jenazah.shalat"}, {"j": "lihat", "ke": "jenazah.kubur"}]},
-{"id": "jenazah.kewajiban.kafir", "judul": "Mengurus mayat orang kafir dan murtad", "ar": "الميت الكافر", "padanan": ["menshalatkan jenazah non muslim", "memandikan mayat kafir", "menguburkan orang kafir dzimmi", "jenazah orang murtad"], "butir": [{"j": "haram", "t": "Mayat orang kafir haram dishalatkan, baik ia kafir harbi maupun dzimmi.", "r": [{"k": "fq", "p": "00327.2", "b": "Mayat orang kafir haram dishalatkan, baik ia kafir harbi maupun dzimmi"}]}, {"j": "hukum", "t": "Mayat kafir harbi maupun dzimmi boleh dimandikan.", "r": [{"k": "fq", "p": "00327.2", "b": "dan ia boleh dimandikan dalam kedua keadaan itu"}]}, {"j": "wajib", "t": "Kafir dzimmi wajib dikafani dan dikuburkan, berbeda dengan kafir harbi dan orang murtad.", "r": [{"k": "fq", "p": "00327.2", "b": "Kafir dzimmi wajib dikafani dan dikuburkan, berbeda dengan kafir harbi"}, {"k": "fq", "p": "00328", "b": "dan orang murtad"}]}, {"j": "haram", "t": "Haram menshalatkan mayat orang kafir, dan tidak wajib memandikannya.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.2", "b": "Haram menshalatkan orang kafir, dan tidak wajib memandikannya."}]}, {"j": "wajib", "t": "Menurut pendapat al-ashah, kafir dzimmi wajib dikafani dan dikuburkan.", "q": "ashah", "r": [{"k": "mn", "p": "00178.2", "b": "Menurut pendapat al-ashah, wajib mengafani dan menguburkan dzimmi."}]}, {"j": "hukum", "t": "Orang kafir lebih berhak mengurus jenazah kerabatnya yang kafir.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Orang kafir lebih berhak atas kerabatnya yang kafir."}]}, {"j": "hukum", "t": "Tidak mengapa seorang muslim mengiringi jenazah kerabatnya yang kafir.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Tidak mengapa seorang muslim mengiringi jenazah kerabatnya yang kafir."}]}, {"j": "tafsil", "t": "Apabila mayat orang-orang muslim bercampur dengan mayat orang-orang kafir sehingga tidak dapat dibedakan, wajib memandikan dan menshalatkan semuanya.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Jika orang-orang muslim (yang meninggal) bercampur dengan orang-orang kafir, wajib memandikan semuanya dan menshalatkan (mereka)."}]}, {"j": "cara", "t": "Saat menyalatkan mayat muslim yang bercampur dengan kafir, ia boleh menshalatkan semuanya sekaligus dengan niat hanya untuk orang-orang muslim—dan ini lebih utama serta dinashkan asy-Syafi'i—atau menshalatkan satu per satu dengan niat shalat atasnya jika ia muslim sambil berdoa Allahummaghfir lahu jika ia muslim.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Jika mau, ia menshalatkan semuanya sekaligus dengan maksud (hanya) orang-orang muslim, dan inilah yang lebih utama dan yang dinashkan (asy-Syafi‘i)"}, {"k": "mn", "p": "00182.2", "b": "atau (menshalatkan) satu per satu dengan berniat shalat atasnya jika ia muslim, dan ia mengucapkan: *Allahummaghfir lahu* (Ya Allah, ampunilah dia) jika ia muslim."}]}]},
-{"id": "jenazah.kewajiban.syahid", "judul": "Orang yang mati syahid", "ar": "الشهيد في معركة المشركين", "padanan": ["syahid tidak dimandikan", "syahid tidak dishalatkan", "siapa yang disebut syahid dunia", "mati karena luka setelah perang syahid?", "terbunuh melawan pemberontak syahid?"], "butir": [{"j": "hukum", "t": "Orang yang mati syahid dalam pertempuran melawan kaum musyrik tidak dimandikan dan tidak dishalatkan.", "r": [{"k": "mt", "p": "0082", "b": "Ada dua golongan yang tidak dimandikan dan tidak disalatkan: orang yang mati syahid dalam pertempuran melawan kaum musyrik"}, {"k": "fq", "p": "00329.1", "b": "Dua golongan tidak dimandikan dan tidak dishalatkan)**. Pertama, **(syahid dalam pertempuran melawan kaum musyrik)"}]}, {"j": "takrif", "t": "Syahid ialah orang yang meninggal dalam perang melawan orang kafir karena sebab peperangan itu, baik dibunuh oleh orang kafir, oleh seorang muslim secara keliru, terkena senjatanya sendiri yang berbalik, jatuh dari tunggangannya, atau semacamnya.", "r": [{"k": "fq", "p": "00329.1", "b": "yaitu orang yang meninggal dalam perang melawan orang kafir karena sebab peperangan itu, baik ia dibunuh oleh orang kafir secara mutlak, atau oleh seorang muslim secara keliru"}]}, {"j": "tafsil", "t": "Bila ia meninggal setelah perang berakhir karena luka yang ia derita dalam perang itu, padahal luka itu dipastikan menyebabkan kematiannya, ia bukan syahid menurut pendapat yang paling kuat (al-azhhar).", "q": "azhar", "r": [{"k": "fq", "p": "00329.2", "b": "Bila ia meninggal setelah perang berakhir karena luka yang ia derita dalam perang itu, padahal luka itu dipastikan akan menyebabkan kematiannya, ia bukan syahid menurut pendapat yang paling kuat"}]}, {"j": "tafsil", "t": "Demikian pula bukan syahid orang yang meninggal dalam perang melawan pemberontak (bughat), atau meninggal dalam peperangan tetapi bukan karena sebab peperangan, seperti karena sakit.", "r": [{"k": "fq", "p": "00329.2", "b": "Demikian pula bila ia meninggal dalam perang melawan pemberontak (bughat), atau meninggal dalam peperangan tetapi bukan karena sebab peperangan, seperti karena sakit"}]}, {"j": "hukum", "t": "Orang yang mati syahid tidak dishalatkan.", "r": [{"k": "fq", "p": "00328", "b": "Sementara orang yang mati syahid tidak dishalatkan"}]}, {"j": "hukum", "t": "Orang yang mati syahid tidak dimandikan dan tidak dishalatkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.3", "b": "Orang yang mati syahid tidak dimandikan dan tidak dishalatkan."}]}, {"j": "takrif", "t": "Syahid ialah orang yang mati dalam peperangan melawan orang kafir karena sebab peperangan itu.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.3", "b": "Ia ialah orang yang mati dalam peperangan melawan orang kafir karena sebab peperangan itu."}]}, {"j": "tafsil", "t": "Jika ia mati sesudah peperangan selesai atau mati dalam peperangan melawan pemberontak (bughat), ia bukan syahid menurut pendapat al-azhar.", "q": "azhar", "r": [{"k": "mn", "p": "00178.3", "b": "Jika ia mati sesudah peperangan selesai, atau dalam peperangan melawan bughat (pemberontak), maka ia bukan syahid menurut pendapat al-azhar"}]}, {"j": "tafsil", "t": "Orang yang mati dalam peperangan tetapi bukan karena sebab peperangan itu juga bukan syahid menurut al-madzhab.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.3", "b": "demikian pula (yang mati) dalam peperangan bukan karena sebab peperangan itu, menurut al-madzhab."}]}, {"j": "tafsil", "t": "Apabila orang yang sedang junub mati syahid, menurut pendapat al-ashah ia tetap tidak dimandikan, namun najis pada tubuhnya selain darah dihilangkan.", "q": "ashah", "r": [{"k": "mn", "p": "00178.3", "b": "Seandainya orang yang junub mati syahid, maka menurut pendapat al-ashah ia tidak dimandikan, dan najisnya selain darah dihilangkan."}]}, {"j": "cara", "t": "Orang yang mati syahid dikafani dengan pakaiannya yang berlumuran darah; jika pakaiannya itu tidak menutupi seluruh tubuh, kafannya dilengkapkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.3", "b": "Ia dikafani dengan pakaiannya yang berlumuran darah; jika pakaiannya tidak menutupi seluruh tubuh, (kafannya) dilengkapkan."}]}], "tali": [{"j": "lihat", "ke": "hudud.bughat"}, {"j": "lihat", "ke": "jihad"}]},
-{"id": "jenazah.kewajiban.siqth", "judul": "Bayi keguguran (siqth)", "ar": "السقط", "padanan": ["bayi keguguran dimandikan dan dishalatkan?", "bayi lahir meninggal", "bayi menangis lalu meninggal", "janin keguguran"], "butir": [{"j": "hukum", "t": "Bayi keguguran yang tidak istihlal, yakni tidak mengeluarkan suara sambil berteriak (tidak tampak tanda hidup), tidak dimandikan dan tidak dishalatkan.", "r": [{"k": "mt", "p": "0082", "b": "bayi keguguran yang tidak menangis (tidak tampak tanda hidup) ketika lahir"}, {"k": "fq", "p": "00329.3", "b": "bayi keguguran yang tidak istihlal)**, yakni tidak mengeluarkan suara **(sambil berteriak)"}]}, {"j": "tafsil", "t": "Bila ia mengeluarkan suara berteriak atau menangis, hukumnya seperti orang dewasa.", "r": [{"k": "fq", "p": "00329.3", "b": "Bila ia mengeluarkan suara berteriak atau menangis, hukumnya seperti orang dewasa"}]}, {"j": "takrif", "t": "Siqth ialah anak yang lahir sebelum sempurna, diambil dari kata suquth (jatuh).", "r": [{"k": "fq", "p": "00329.3", "b": "ialah anak yang lahir sebelum sempurna, diambil dari kata suquth (jatuh)"}]}, {"j": "tafsil", "t": "Bayi yang lahir keguguran (siqth), jika sempat bersuara atau menangis, hukumnya seperti orang dewasa.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.3", "b": "Bayi yang lahir keguguran (siqth), jika ia sempat bersuara atau menangis, maka ia seperti orang dewasa."}]}, {"j": "tafsil", "t": "Jika bayi keguguran tidak bersuara atau menangis tetapi tampak tanda kehidupan seperti bergerak-gerak, ia dishalatkan menurut pendapat al-azhar.", "q": "azhar", "r": [{"k": "mn", "p": "00178.3", "b": "Jika tidak, lalu tampak tanda kehidupan seperti bergerak-gerak, ia dishalatkan menurut pendapat al-azhar."}]}, {"j": "hukum", "t": "Jika tidak tampak tanda kehidupan dan usianya belum mencapai empat bulan, ia tidak dishalatkan; demikian pula jika telah mencapai empat bulan menurut pendapat al-azhar.", "q": "azhar", "r": [{"k": "mn", "p": "00178.3", "b": "Jika tidak tampak tanda kehidupan dan usianya belum mencapai empat bulan, ia tidak dishalatkan; demikian pula jika telah mencapai empat bulan, menurut pendapat al-azhar."}]}]},
-{"id": "jenazah.mandi", "judul": "Memandikan mayat", "ar": "غسل الميت", "padanan": ["cara memandikan jenazah", "batas minimal memandikan mayat", "daun bidara untuk memandikan jenazah", "kapur barus pada mandi jenazah", "berapa kali basuhan jenazah"], "butir": [{"j": "kadar", "t": "Batas minimal memandikan mayat ialah meratakan air ke seluruh badannya sekali; cara yang paling sempurna disebutkan dalam kitab-kitab yang luas.", "r": [{"k": "fq", "p": "00331", "b": "batas minimal memandikan mayat ialah meratakan air ke seluruh badannya sekali"}]}, {"j": "cara", "t": "Mayat dimandikan dalam bilangan ganjil: tiga, lima, atau lebih.", "r": [{"k": "mt", "p": "0082", "b": "Mayat dimandikan dengan bilangan ganjil"}, {"k": "fq", "p": "00330.1", "b": "Mayat dimandikan dalam bilangan ganjil)**, tiga, lima, atau lebih"}]}, {"j": "sunah", "t": "Disunahkan bagi orang yang memandikan memakai daun bidara atau khithmi pada basuhan pertama.", "r": [{"k": "mt", "p": "0082", "b": "pada basuhan pertama dicampur daun bidara"}, {"k": "fq", "p": "00330.1", "b": "yakni disunahkan bagi orang yang memandikan untuk memakai daun bidara atau khithmi pada basuhan pertama"}]}, {"j": "sunah", "t": "Pada basuhan terakhir, bagi mayat yang tidak sedang ihram, dicampurkan sedikit kapur barus sehingga tidak mengubah air.", "r": [{"k": "mt", "p": "0082", "b": "pada basuhan terakhir dicampur sedikit kapur barus"}, {"k": "fq", "p": "00330.2", "b": "yakni basuhan terakhir untuk mayat yang tidak sedang ihram, dicampurkan **(sesuatu)** yang sedikit **(dari kapur barus)** sehingga tidak mengubah air"}]}, {"j": "kadar", "t": "Paling sedikit mandi jenazah ialah meratakan air ke seluruh tubuhnya sesudah najis dihilangkan.", "r": [{"k": "mn", "p": "00163.2", "b": "Paling sedikit mandi jenazah ialah meratakan (air) ke seluruh tubuhnya sesudah najis dihilangkan"}]}, {"j": "syarat", "t": "Niat orang yang memandikan tidak wajib menurut pendapat al-ashah, sehingga cukup apabila mayat dimandikan oleh orang kafir.", "q": "ashah", "r": [{"k": "mn", "p": "00163.2", "b": "Niat orang yang memandikan tidak wajib menurut pendapat al-ashah; maka cukup tenggelamnya ia (di air) atau dimandikan oleh orang kafir"}]}, {"j": "wajib", "t": "Menurut pendapat ash-shahih yang dinashkan asy-Syafi'i, orang yang mati tenggelam tetap wajib dimandikan.", "q": "shahih", "r": [{"k": "mn", "p": "00163.2", "b": "Menurut pendapat ash-shahih yang dinashkan (asy-Syafi‘i), orang yang tenggelam wajib dimandikan"}]}, {"j": "sunah", "t": "Disunahkan basuhan kedua dan ketiga; pada basuhan pertama dibantu daun bidara atau khathmi lalu dituangkan air murni dari belahan rambut hingga telapak kaki setelah bidara hilang, serta dicampurkan sedikit kapur barus pada setiap basuhan.", "r": [{"k": "mn", "p": "00164.2", "b": "Disunahkan basuhan kedua dan ketiga. Disunahkan pada basuhan pertama dibantu dengan daun bidara atau khathmi, kemudian dituangkan air murni dari belahan rambut kepalanya sampai telapak kakinya sesudah bidara itu hilang"}, {"k": "mn", "p": "00164.2", "b": "disunahkan pada setiap basuhan dicampurkan sedikit kapur barus"}]}, {"j": "tafsil", "t": "Seandainya sesudah dimandikan keluar najis dari tubuh mayat, wajib menghilangkannya saja (tanpa mengulang mandi atau wudhu).", "r": [{"k": "mn", "p": "00164.2", "b": "Seandainya sesudah itu keluar najis, wajib menghilangkannya saja"}]}, {"j": "khilaf", "t": "Ada pendapat lemah yang mewajibkan mengulang mandi bila najis keluar dari kemaluan, dan ada pendapat lemah lain yang mewajibkan wudhu saja.", "q": "qil", "r": [{"k": "mn", "p": "00164.2", "b": "ada pendapat: beserta mandi, jika najis itu keluar dari kemaluan; ada pendapat: (beserta) wudhu"}]}, {"j": "tafsil", "t": "Mayat yang sulit dimandikan (misalnya karena keterbatasan air atau kondisi jasad) ditayamumkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Barang siapa sulit dimandikan, ia ditayamumkan."}]}, {"j": "tafsil", "t": "Apabila orang junub dan perempuan haid meninggal dunia, keduanya cukup dimandikan dengan satu kali mandi saja.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Apabila keduanya meninggal, keduanya dimandikan dengan satu kali mandi saja."}]}], "tali": [{"j": "kecuali", "ke": "jenazah.kewajiban.syahid"}, {"j": "kecuali", "ke": "jenazah.kewajiban.siqth"}]},
-{"id": "jenazah.kafan", "judul": "Mengafani mayat", "ar": "تكفين الميت", "padanan": ["berapa lapis kain kafan", "kafan laki-laki dan perempuan", "kain kafan minimal", "mayat ihram dikafani", "kafan pakai gamis dan sorban?", "warna kain kafan"], "butir": [{"j": "cara", "t": "Mayat, laki-laki maupun perempuan, dewasa maupun belum, dikafani dengan tiga lembar kain putih, semuanya berupa kain pembungkus (lifafah) yang sama panjang dan lebarnya, masing-masing menutupi seluruh badan, tanpa gamis dan tanpa sorban.", "r": [{"k": "mt", "p": "0082", "b": "Ia dikafani dengan tiga lapis kain putih, tanpa gamis dan tanpa serban"}, {"k": "fq", "p": "00332.1", "b": "Semuanya berupa kain pembungkus (lifafah) yang sama panjang dan lebarnya, masing-masing menutupi seluruh badan"}]}, {"j": "tafsil", "t": "Bila mayat laki-laki dikafani dengan lima lembar, kelimanya terdiri atas tiga lembar tadi ditambah gamis dan sorban; bila mayat perempuan dikafani dengan lima lembar, kelimanya terdiri atas kain sarung, kerudung, gamis, dan dua lembar kain pembungkus.", "r": [{"k": "fq", "p": "00332.2", "b": "Bila mayat laki-laki dikafani dengan lima lembar, kelimanya terdiri atas tiga lembar tadi ditambah gamis dan sorban"}, {"k": "fq", "p": "00332.2", "b": "Bila mayat perempuan dikafani dengan lima lembar, kelimanya terdiri atas kain sarung, kerudung, gamis, dan dua lembar kain pembungkus"}]}, {"j": "kadar", "t": "Kafan paling sedikit ialah satu lembar kain yang menutupi aurat mayat, menurut pendapat yang paling sahih (al-ashah) dalam ar-Raudhah dan Syarh al-Muhadzdzab; ukurannya berbeda sesuai mayat laki-laki atau perempuan.", "q": "ashah", "r": [{"k": "fq", "p": "00333", "b": "Kafan paling sedikit ialah satu lembar kain yang menutupi aurat mayat, menurut pendapat yang paling sahih"}]}, {"j": "hukum", "t": "Kafan hendaknya dari jenis pakaian yang biasa dipakai mayat semasa hidupnya.", "r": [{"k": "fq", "p": "00333", "b": "Kafan itu hendaknya dari jenis pakaian yang biasa ia pakai semasa hidupnya"}]}, {"j": "kecuali", "t": "Orang yang meninggal dalam keadaan ihram, bila dikafani, kepalanya tidak ditutup; demikian pula wajah perempuan yang ihram.", "r": [{"k": "fq", "p": "00328", "b": "Orang yang meninggal dalam keadaan ihram, bila dikafani, kepalanya tidak ditutup, demikian pula wajah perempuan yang ihram"}]}, {"j": "hukum", "t": "Mayat dikafani dengan kain yang boleh ia pakai semasa hidupnya.", "r": [{"k": "mn", "p": "00168.1", "b": "Mayat dikafani dengan kain yang boleh ia pakai semasa hidupnya"}]}, {"j": "kadar", "t": "Paling sedikit kafan ialah satu lembar kain, dan wasiat mayat untuk meniadakan kain kafan tersebut tidak dilaksanakan.", "r": [{"k": "mn", "p": "00168.1", "b": "Paling sedikit kafan ialah satu lembar kain, dan wasiatnya untuk meniadakan kain itu tidak dilaksanakan"}]}, {"j": "sunah", "t": "Yang lebih utama bagi laki-laki tiga lembar kain pembungkus (lifafah) dan boleh empat atau lima lembar dengan tambahan gamis dan serban di bawahnya; bagi perempuan lebih utama lima lembar (kain sarung, kerudung, gamis, dan dua lifafah), dan bila dikafani tiga lembar maka ketiganya berupa lifafah; serta disunahkan kain putih.", "r": [{"k": "mn", "p": "00168.1", "b": "Yang lebih utama bagi laki-laki tiga lembar, dan boleh lembar keempat dan kelima; bagi perempuan lima lembar. Siapa saja di antara keduanya yang dikafani dengan tiga lembar, maka ketiganya berupa lembaran pembungkus (lifafah)"}, {"k": "mn", "p": "00168.1", "b": "Jika laki-laki dikafani dengan lima lembar, ditambahkan gamis dan serban di bawah lembaran-lembaran itu. Jika perempuan dikafani dengan lima lembar, maka berupa kain sarung, kerudung, gamis, dan dua lembar pembungkus"}, {"k": "mn", "p": "00168.1", "b": "Disunahkan kain yang putih"}]}, {"j": "khilaf", "t": "Menurut satu qaul, lima lembar kafan perempuan terdiri atas tiga lembaran pembungkus, kain sarung, dan kerudung.", "q": "qil", "r": [{"k": "mn", "p": "00168.1", "b": "menurut satu qaul: tiga lembar pembungkus, kain sarung, dan kerudung"}]}, {"j": "kecuali", "t": "Mayat laki-laki yang sedang berihram tidak dipakaikan pakaian berjahit dan kepalanya tidak ditutup, sedangkan wajah mayat perempuan yang sedang berihram tidak ditutup.", "r": [{"k": "mn", "p": "00168.2", "b": "Mayat laki-laki yang berihram tidak dipakaikan pakaian berjahit dan kepalanya tidak ditutup, dan wajah mayat perempuan yang berihram tidak ditutup"}]}, {"j": "makruh", "t": "Dimakruhkan memakai kain kafan yang dicelup pewarna 'ushfur dan berlebih-lebihan dalam harga kafan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Dimakruhkan kafan yang dicelup ‘ushfur dan berlebih-lebihan (dalam harga) kafan."}]}, {"j": "sunah", "t": "Kain kafan bekas yang sudah dicuci lebih utama daripada kain yang baru.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "(Kain) yang sudah dicuci lebih utama daripada yang baru."}]}, {"j": "hukum", "t": "Anak kecil sama hukumnya seperti orang balig dalam mengafaninya dengan beberapa helai kain.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Anak kecil sama seperti orang balig dalam mengafaninya dengan beberapa helai kain."}]}, {"j": "sunah", "t": "Memakai hanuth (campuran wewangian mayat) hukumnya sunah.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Hanuth disunahkan; ada pendapat: wajib."}]}, {"j": "khilaf", "t": "Ada pendapat lemah yang menyatakan bahwa memakai hanuth pada kafan hukumnya wajib.", "q": "qil", "r": [{"k": "mn", "p": "00182.2", "b": "Hanuth disunahkan; ada pendapat: wajib."}]}], "tali": [{"j": "lihat", "ke": "hajj.larangan-ihram"}]},
-{"id": "jenazah.shalat", "judul": "Shalat jenazah", "ar": "الصلاة على الميت", "padanan": ["cara shalat jenazah", "berapa takbir shalat jenazah", "bacaan setelah takbir kedua shalat jenazah", "imam takbir lima kali shalat jenazah", "doa shalat jenazah", "doa setelah takbir keempat"], "butir": [{"j": "rukun", "t": "Dalam shalat jenazah ia bertakbir empat kali, termasuk takbiratul ihram.", "r": [{"k": "mt", "p": "0083", "b": "Ia (yang menyalatkan) bertakbir empat kali atas jenazah"}, {"k": "fq", "p": "00335.1", "b": "empat kali takbir)**, termasuk takbiratul ihram"}]}, {"j": "tafsil", "t": "Bila ia bertakbir lima kali, shalatnya tidak batal. Namun, bila imamnya bertakbir lima kali, ia tidak mengikutinya, tetapi salam atau menunggu imam untuk salam bersamanya, dan menunggu lebih utama.", "r": [{"k": "fq", "p": "00335.1", "b": "Bila ia bertakbir lima kali, shalatnya tidak batal. Namun, bila imamnya bertakbir lima kali, ia tidak mengikutinya, tetapi salam atau menunggu imam untuk salam bersamanya, dan menunggu itu lebih utama"}]}, {"j": "cara", "t": "Ia membaca al-Fatihah setelah takbir pertama, dan boleh membacanya setelah takbir selain yang pertama.", "r": [{"k": "mt", "p": "0083", "b": "Sesudah takbir pertama ia membaca al-Fatihah"}, {"k": "fq", "p": "00335.2", "b": "takbir **(pertama)**, dan boleh membacanya setelah takbir selain yang pertama"}]}, {"j": "cara", "t": "Ia bershalawat kepada Nabi shallallahu 'alaihi wa sallam setelah takbir kedua; shalawat paling sedikit: Allahumma shalli 'ala Muhammad.", "r": [{"k": "mt", "p": "0083", "b": "sesudah takbir kedua ia membaca salawat atas Nabi ﷺ"}, {"k": "fq", "p": "00335.2", "b": "shalawat paling sedikit kepada beliau ialah: *Allahumma shalli ‘ala Muhammad*"}]}, {"j": "cara", "t": "Ia mendoakan mayat setelah takbir ketiga; doa paling sedikit: Allahummaghfir lah (Ya Allah, ampunilah dia).", "r": [{"k": "mt", "p": "0083", "b": "sesudah takbir ketiga ia mendoakan mayat"}, {"k": "fq", "p": "00335.2", "b": "Doa paling sedikit untuk mayat ialah *Allahummaghfir lah* (Ya Allah, ampunilah dia)"}]}, {"j": "cara", "t": "Doa yang paling sempurna setelah takbir ketiga: Ya Allah, ini adalah hamba-Mu, anak dari dua hamba-Mu. Ia telah keluar dari kesenangan dan kelapangan dunia ... menuju kegelapan kubur ... Ya Allah, jika ia orang yang berbuat baik, tambahkanlah kebaikannya; dan jika ia orang yang berbuat buruk, maafkanlah ia ... wahai Yang Maha Pengasih di antara para pengasih. Menurut pensyarah, doa ini terdapat pada sebagian naskah matan.", "r": [{"k": "mt", "p": "0083", "b": "“Ya Allah, ini adalah hamba-Mu, anak dari dua hamba-Mu. Ia telah keluar dari kesenangan dan kelapangan dunia"}, {"k": "fq", "p": "00335.2", "b": "sedangkan doa yang paling sempurna disebutkan dalam ucapan penulis pada sebagian naskah matan"}, {"k": "fq", "p": "00335.3", "b": "Ya Allah, jika ia orang yang berbuat baik, tambahkanlah kebaikannya; jika ia orang yang berbuat buruk, maafkanlah dia"}]}, {"j": "cara", "t": "Sesudah takbir keempat ia mengucapkan: Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau timpakan fitnah kepada kami sepeninggalnya, dan ampunilah kami dan dia. Lalu ia salam setelah takbir keempat.", "r": [{"k": "mt", "p": "0083", "b": "Sesudah takbir keempat ia mengucapkan: “Ya Allah, janganlah Engkau halangi kami dari pahalanya"}, {"k": "fq", "p": "00336", "b": "janganlah Engkau timpakan fitnah kepada kami sepeninggalnya, dan ampunilah kami dan dia.” Ia salam setelah takbir keempat"}]}, {"j": "rukun", "t": "Rukun kedua shalat jenazah ialah empat kali takbir; jika bertakbir lima kali, shalatnya tidak batal menurut pendapat al-ashah, dan bila imam bertakbir lima kali maka makmum tidak mengikutinya menurut pendapat al-ashah, tetapi salam atau menunggu imam untuk salam bersamanya.", "q": "ashah", "r": [{"k": "mn", "p": "00171", "b": "Kedua: empat kali takbir. Jika ia bertakbir lima kali, shalatnya tidak batal menurut pendapat al-ashah"}, {"k": "mn", "p": "00171", "b": "Seandainya imamnya bertakbir lima kali, ia tidak mengikutinya menurut pendapat al-ashah, tetapi ia salam atau menunggu imam untuk salam bersamanya"}]}, {"j": "rukun", "t": "Rukun ketiga ialah salam, sama seperti pada shalat lain.", "r": [{"k": "mn", "p": "00171", "b": "Ketiga: salam, sama seperti pada shalat lain"}]}, {"j": "rukun", "t": "Rukun keempat ialah membaca al-Fatihah sesudah takbir pertama, dan sudah memadai apabila dibaca sesudah selain takbir pertama.", "r": [{"k": "mn", "p": "00173", "b": "Keempat: membaca al-Fatihah sesudah takbir pertama. Aku katakan: Al-Fatihah sudah memadai dibaca sesudah selain takbir pertama"}]}, {"j": "rukun", "t": "Rukun kelima ialah bershalawat kepada Rasulullah shallallahu 'alaihi wa sallam sesudah takbir kedua; menurut pendapat ash-shahih, shalawat kepada keluarga beliau tidak wajib.", "q": "shahih", "r": [{"k": "mn", "p": "00173", "b": "Kelima: bershalawat kepada Rasulullah shallallahu ‘alaihi wa sallam sesudah takbir kedua. Menurut pendapat ash-shahih, shalawat kepada keluarga beliau tidak wajib"}]}, {"j": "rukun", "t": "Rukun keenam ialah mendoakan mayat sesudah takbir ketiga, dan rukun ketujuh ialah berdiri menurut al-madzhab apabila mampu.", "q": "mutamad", "r": [{"k": "mn", "p": "00173", "b": "Keenam: mendoakan mayat sesudah takbir ketiga"}, {"k": "mn", "p": "00177.1", "b": "Ketujuh: berdiri, menurut al-madzhab, jika ia mampu"}]}, {"j": "sunah", "t": "Disunahkan mengangkat kedua tangan pada takbir-takbir shalat jenazah, memelankan bacaan, serta membaca ta'awudz tanpa doa iftitah menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00177.1", "b": "Disunahkan mengangkat kedua tangan pada takbir-takbir itu dan memelankan bacaan"}, {"k": "mn", "p": "00177.1", "b": "Menurut pendapat al-ashah, disunahkan membaca ta‘awudz, tidak doa iftitah"}]}, {"j": "khilaf", "t": "Ada pendapat lemah bahwa bacaan shalat jenazah dikeraskan pada malam hari.", "q": "qil", "r": [{"k": "mn", "p": "00177.1", "b": "ada pendapat: dikeraskan pada malam hari"}]}, {"j": "hukum", "t": "Boleh melaksanakan satu kali shalat jenazah untuk beberapa jenazah sekaligus.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.2", "b": "Boleh satu shalat untuk beberapa jenazah."}]}, {"j": "syarat", "t": "Sahnya shalat jenazah disyaratkan didahului dengan memandikan mayat, dan dimakruhkan menshalatkannya sebelum mengafaninya.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.3", "b": "Disyaratkan untuk sahnya shalat (jenazah) didahului oleh memandikannya, dan dimakruhkan (shalat) sebelum mengafaninya."}]}, {"j": "sunah", "t": "Boleh menshalatkan jenazah di dalam masjid, dan disunahkan menjadikan saf jamaah tiga baris atau lebih.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.3", "b": "Boleh menshalatkannya di masjid, dan disunahkan menjadikan saf mereka tiga atau lebih."}]}, {"j": "hukum", "t": "Jika imam berniat shalat atas jenazah gaib sedangkan makmum berniat shalat atas jenazah yang hadir, atau sebaliknya, hukumnya boleh.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.4", "b": "Jika imam berniat shalat (atas jenazah) gaib, sedangkan makmum berniat shalat (atas jenazah) yang hadir, atau sebaliknya, hukumnya boleh."}]}], "tali": [{"j": "kecuali", "ke": "jenazah.kewajiban.syahid"}, {"j": "kecuali", "ke": "jenazah.kewajiban.kafir"}, {"j": "kecuali", "ke": "jenazah.kewajiban.siqth"}]},
-{"id": "jenazah.kubur", "judul": "Menguburkan mayat", "ar": "دفن الميت", "padanan": ["cara menguburkan jenazah", "liang lahad atau syaqq", "posisi mayat di kubur menghadap kiblat", "bacaan saat memasukkan mayat ke kubur", "kedalaman kubur", "mayat dikubur tidak menghadap kiblat dibongkar?"], "butir": [{"j": "hukum", "t": "Mayat dikuburkan di liang lahad dengan menghadap kiblat.", "r": [{"k": "mt", "p": "0084", "b": "Mayat dikuburkan di dalam liang lahad dengan dihadapkan ke kiblat"}, {"k": "fq", "p": "00338.1", "b": "Mayat dikuburkan di liang lahad dengan menghadap kiblat"}]}, {"j": "takrif", "t": "Lahad ialah lubang yang digali di bagian bawah sisi kubur yang menghadap kiblat, seukuran yang dapat memuat dan menutupi mayat.", "r": [{"k": "fq", "p": "00338.1", "b": "ialah lubang yang digali di bagian bawah sisi kubur yang menghadap kiblat, seukuran yang dapat memuat dan menutupi mayat"}]}, {"j": "tafsil", "t": "Mengubur di liang lahad lebih utama daripada di syaqq bila tanahnya keras. Syaqq ialah galian di tengah kubur seperti parit; kedua sisinya dibangun, mayat diletakkan di antaranya, lalu diberi atap dari bata mentah atau semisalnya.", "r": [{"k": "fq", "p": "00338.1", "b": "Mengubur di liang lahad lebih utama daripada mengubur di syaqq bila tanahnya keras"}, {"k": "fq", "p": "00338.2", "b": "Syaqq ialah galian di tengah kubur seperti parit; kedua sisinya dibangun, mayat diletakkan di antara keduanya"}]}, {"j": "cara", "t": "Mayat diletakkan di ujung belakang kubur, lalu dimasukkan dari arah kepalanya dengan ditarik perlahan dan lembut, tidak kasar.", "r": [{"k": "mt", "p": "0084", "b": "Ia dimasukkan dari arah kepalanya dengan perlahan"}, {"k": "fq", "p": "00338.2", "b": "Mayat diletakkan di ujung belakang kubur"}, {"k": "fq", "p": "00339", "b": "dengan cara ditarik perlahan **(dengan lembut)**, tidak dengan kasar"}]}, {"j": "sunah", "t": "Orang yang memasukkannya ke liang lahad mengucapkan: Bismillah wa 'ala millati Rasulillah shallallahu 'alaihi wa sallam.", "r": [{"k": "mt", "p": "0084", "b": "orang yang meletakkannya di liang lahad mengucapkan: *Bismillah wa 'ala millati Rasulillah ﷺ*"}, {"k": "fq", "p": "00339", "b": "Orang yang memasukkannya ke liang lahad mengucapkan, *Bismillah wa ‘ala millati Rasulillah*"}]}, {"j": "kadar", "t": "Mayat dibaringkan di dalam kubur setelah kubur digali sedalam satu qamah dan satu basthah (setinggi orang berdiri dengan tangan terangkat).", "r": [{"k": "mt", "p": "0084", "b": "Ia dibaringkan di dalam kubur setelah kubur itu didalamkan setinggi orang berdiri dengan tangan terangkat"}, {"k": "fq", "p": "00340", "b": "Mayat dibaringkan di dalam kubur setelah kubur itu digali sedalam satu qamah dan satu basthah"}]}, {"j": "hukum", "t": "Ia dibaringkan menghadap kiblat di atas lambung kanannya. Bila dikuburkan membelakangi kiblat atau terlentang, kuburnya dibongkar dan ia dihadapkan ke kiblat selama jasadnya belum berubah.", "r": [{"k": "fq", "p": "00340", "b": "Ia dibaringkan menghadap kiblat di atas lambung kanannya. Bila ia dikuburkan membelakangi kiblat atau dalam keadaan terlentang, kuburnya dibongkar dan ia dihadapkan ke kiblat selama jasadnya belum berubah"}]}, {"j": "kadar", "t": "Batas paling sedikit kubur ialah sebuah lubang yang dapat mencegah keluarnya bau mayat dan galian binatang buas, dan disunahkan kubur itu dilebarkan serta didalamkan setinggi orang berdiri dengan tangan terangkat.", "q": "mutamad", "r": [{"k": "mn", "p": "00180", "b": "Paling sedikit kubur ialah sebuah lubang yang dapat mencegah (keluarnya) bau dan (galian) binatang buas. Disunahkan kubur itu dilebarkan dan didalamkan setinggi orang berdiri dengan tangan terangkat."}]}, {"j": "tafsil", "t": "Liang lahad lebih utama daripada syaq apabila tanahnya keras.", "q": "mutamad", "r": [{"k": "mn", "p": "00180", "b": "Lahad lebih utama daripada syaq jika tanahnya keras."}]}, {"j": "cara", "t": "Kepala mayat diletakkan di dekat bagian kaki kubur lalu mayat diturunkan perlahan-lahan dari arah kepalanya oleh kaum laki-laki dalam jumlah ganjil; yang paling utama di antara mereka ialah yang paling berhak menshalatkannya, kecuali jika mayat perempuan bersuami maka suaminya lebih utama.", "q": "mutamad", "r": [{"k": "mn", "p": "00180", "b": "Kepala mayat diletakkan di dekat bagian kaki kubur, lalu mayat diturunkan perlahan-lahan dari arah kepalanya."}, {"k": "mn", "p": "00180", "b": "Yang memasukkan mayat ke kubur ialah kaum laki-laki, dan yang paling utama di antara mereka ialah yang paling berhak menshalatkannya."}, {"k": "mn", "p": "00180", "b": "Kecuali jika mayat itu perempuan yang bersuami, maka yang paling utama di antara mereka ialah suaminya."}, {"k": "mn", "p": "00180", "b": "Jumlah mereka (yang memasukkan) ganjil."}]}, {"j": "cara", "t": "Mayat diletakkan di liang lahad di atas lambung kanannya menghadap kiblat, wajahnya disandarkan ke dinding lahad, punggungnya ditopang dengan bata mentah atau semisalnya, dan bukaan lahad ditutup dengan bata mentah.", "q": "mutamad", "r": [{"k": "mn", "p": "00180", "b": "Mayat diletakkan di lahad di atas lambung kanannya menghadap kiblat; wajahnya disandarkan ke dinding lahad dan punggungnya ditopang dengan bata mentah atau semisalnya. Bukaan lahad ditutup dengan bata mentah."}]}, {"j": "cara", "t": "Orang yang berada di dekat kubur menaburkan tanah tiga kali raupan, kemudian tanah ditimbunkan dengan sekop.", "q": "mutamad", "r": [{"k": "mn", "p": "00180", "b": "Orang yang berada di dekatnya menaburkan tanah tiga kali raupan, kemudian tanah ditimbunkan dengan sekop."}]}, {"j": "sunah", "t": "Disunahkan menutupi kubur dengan kain ketika memasukkan mayat meskipun mayatnya laki-laki, dan mengucapkan: Bismillah wa 'ala millati Rasulillah shallallahu 'alaihi wa sallam.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.5", "b": "Disunahkan menutupi kubur dengan kain (ketika memasukkan mayat) meskipun mayatnya laki-laki, dan mengucapkan: *Bismillah wa ‘ala millati Rasulillah* (Dengan nama Allah dan di atas agama Rasulullah) shallallahu ‘alaihi wa sallam."}]}, {"j": "makruh", "t": "Di bawah mayat tidak dihamparkan sesuatu pun dan tidak diletakkan bantal, serta dimakruhkan menguburkannya di dalam peti (tabut) kecuali di tanah yang lembap atau gembur.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.5", "b": "Tidak dihamparkan sesuatu pun di bawahnya dan tidak (diletakkan) bantal. Dimakruhkan menguburkannya di dalam peti (tabut) kecuali di tanah yang lembap atau gembur."}]}, {"j": "sunah", "t": "Disunahkan sekelompok orang berdiri di dekat kubur sesaat sesudah mayat dikuburkan untuk memohonkan keteguhan (tatsbit) baginya.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.8", "b": "Disunahkan sekelompok orang berdiri di dekat kuburnya sesaat sesudah ia dikuburkan, memohonkan keteguhan baginya."}]}]},
-{"id": "jenazah.kubur.bentuk", "judul": "Bentuk kubur: diratakan, tidak dibangun, tidak dikapur", "ar": "تسطيح القبر", "padanan": ["membangun kuburan", "mengecat atau mengapur kuburan", "kuburan dibuat gundukan", "hukum membangun makam"], "butir": [{"j": "hukum", "t": "Permukaan kubur dibuat datar, tidak dibuat menggunduk seperti punuk unta.", "r": [{"k": "mt", "p": "0084", "b": "Kubur diratakan (tidak dibentuk punuk)"}, {"k": "fq", "p": "00340", "b": "Permukaan kubur dibuat datar)**, tidak dibuat menggunduk seperti punuk unta"}]}, {"j": "makruh", "t": "Kubur tidak dibangun di atasnya dan tidak dikapur, yakni makruh melapisinya dengan jishsh (kapur gamping).", "r": [{"k": "mt", "p": "0084", "b": "tidak dibangun di atasnya, dan tidak dikapur"}, {"k": "fq", "p": "00340", "b": "yakni makruh melapisinya dengan jishsh, yaitu kapur yang disebut gamping"}]}, {"j": "kadar", "t": "Kubur ditinggikan sejengkal saja, dan menurut pendapat ash-shahih meratakan permukaan kubur lebih utama daripada membuatnya menggunduk seperti punuk unta.", "q": "shahih", "r": [{"k": "mn", "p": "00180", "b": "Kubur ditinggikan sejengkal saja. Menurut pendapat ash-shahih, meratakan permukaan kubur lebih utama daripada membuatnya menggunduk (seperti punuk unta)."}]}, {"j": "makruh", "t": "Dimakruhkan memplester kubur dengan kapur, mendirikan bangunan di atasnya, dan menulis di atasnya; jika dibangun bangunan di pemakaman umum (musabbalah), bangunan itu dirobohkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.6", "b": "Dimakruhkan memplester kubur dengan kapur, membangun (bangunan) di atasnya, dan menulis di atasnya. Jika dibangun (bangunan) di pemakaman musabbalah, (bangunan itu) dirobohkan."}]}, {"j": "sunah", "t": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, serta meletakkan batu atau kayu sebagai tanda di dekat bagian kepala mayat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.6", "b": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, dan (meletakkan) batu atau kayu di dekat kepalanya"}]}]},
-{"id": "jenazah.kubur.dua-mayat", "judul": "Dua mayat dalam satu kubur", "ar": "دفن اثنين في قبر", "padanan": ["satu liang dua jenazah", "menguburkan banyak mayat dalam satu lubang", "kuburan massal"], "butir": [{"j": "hukum", "t": "Dua mayat tidak dikuburkan dalam satu kubur kecuali karena ada keperluan, seperti sempitnya tanah dan banyaknya orang yang meninggal.", "r": [{"k": "mt", "p": "0084", "b": "Tidak boleh dua mayat dikuburkan dalam satu kubur kecuali karena kebutuhan"}, {"k": "fq", "p": "00345", "b": "Dua mayat tidak dikuburkan dalam satu kubur kecuali karena ada keperluan)**, seperti sempitnya tanah dan banyaknya orang yang meninggal"}]}, {"j": "hukum", "t": "Tidak boleh menguburkan dua mayat dalam satu kubur kecuali karena darurat; bila terpaksa, yang lebih utama di antara keduanya didahulukan ke arah kiblat.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Tidak boleh dua mayat dikubur dalam satu kubur kecuali karena darurat; maka yang lebih utama di antara keduanya didahulukan (ke arah kiblat)."}]}]},
-{"id": "jenazah.takziah", "judul": "Takziah kepada keluarga mayat", "ar": "التعزية", "padanan": ["hukum takziah", "berapa hari takziah", "takziah kepada perempuan muda", "ucapan takziah", "melayat orang meninggal"], "butir": [{"j": "sunah", "t": "Keluarga mayat diberi takziah, yang kecil maupun yang besar, laki-laki maupun perempuan; takziah disunahkan sebelum maupun sesudah penguburan.", "r": [{"k": "mt", "p": "0084", "b": "Keluarganya ditakziahi sampai tiga hari sejak penguburannya"}, {"k": "fq", "p": "00343", "b": "yakni keluarga mayat, yang kecil maupun yang besar, laki-laki maupun perempuan"}, {"k": "fq", "p": "00343", "b": "Takziah disunahkan sebelum maupun sesudah penguburan"}]}, {"j": "kecuali", "t": "Perempuan muda tidak diberi takziah kecuali oleh mahramnya.", "r": [{"k": "fq", "p": "00343", "b": "kecuali perempuan muda; ia tidak diberi takziah kecuali oleh mahramnya"}]}, {"j": "kadar", "t": "Waktu takziah hingga tiga hari sejak selesai penguburan, bila orang yang bertakziah dan yang ditakziahi sama-sama hadir; bila salah satunya tidak ada di tempat, waktunya berlanjut hingga ia datang.", "r": [{"k": "mt", "p": "0084", "b": "Keluarganya ditakziahi sampai tiga hari sejak penguburannya"}, {"k": "fq", "p": "00343", "b": "bila orang yang bertakziah dan yang ditakziahi sama-sama hadir. Bila salah satunya tidak ada di tempat, waktu takziah berlanjut hingga ia datang"}]}, {"j": "takrif", "t": "Takziah secara bahasa berarti menghibur orang yang ditimpa musibah karena kehilangan orang yang ia sayangi. Secara syarak ialah memerintahkan agar bersabar dan mendorongnya dengan janji pahala, mendoakan ampunan bagi mayat, dan mendoakan agar musibah orang yang ditinggalkan diberi ganti yang baik.", "r": [{"k": "fq", "p": "00344", "b": "Takziah secara bahasa berarti menghibur orang yang ditimpa musibah karena kehilangan orang yang ia sayangi"}, {"k": "fq", "p": "00344", "b": "takziah ialah memerintahkan agar bersabar dan mendorongnya dengan janji pahala, mendoakan ampunan bagi mayat"}]}, {"j": "sunah", "t": "Takziah hukumnya sunah, baik sebelum mayat dikubur maupun sesudahnya, selama tiga hari.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Takziah hukumnya sunah, sebelum mayat dikubur dan sesudahnya, selama tiga hari."}]}, {"j": "cara", "t": "Seorang muslim yang ditinggal mati muslim lain ditakziahi dengan ucapan: Semoga Allah membesarkan pahalamu, membaguskan hiburanmu, dan mengampuni mayatmu.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Seorang muslim yang ditinggal mati muslim lain dihibur dengan ucapan: “Semoga Allah membesarkan pahalamu, membaguskan hiburanmu, dan mengampuni mayatmu.”"}]}, {"j": "cara", "t": "Seorang muslim yang ditinggal mati orang kafir ditakziahi dengan ucapan: Semoga Allah membesarkan pahalamu dan memberimu kesabaran.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "(Muslim yang ditinggal mati) orang kafir dihibur dengan ucapan: “Semoga Allah membesarkan pahalamu dan memberimu kesabaran.”"}]}, {"j": "cara", "t": "Orang kafir yang ditinggal mati seorang muslim ditakziahi dengan ucapan: Semoga Allah mengampuni mayatmu dan membaguskan hiburanmu.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Orang kafir yang ditinggal mati muslim dihibur dengan ucapan: “Semoga Allah mengampuni mayatmu dan membaguskan hiburanmu.”"}]}, {"j": "sunah", "t": "Disunahkan bagi tetangga keluarga mayat menyiapkan makanan yang mengenyangkan mereka selama sehari semalam dan mendesak mereka untuk makan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.8", "b": "(Disunahkan pula) bagi tetangga keluarganya menyiapkan makanan yang mengenyangkan mereka sehari semalam, dan mereka didesak untuk makan."}]}, {"j": "haram", "t": "Haram menyiapkan makanan untuk para perempuan peratap.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.8", "b": "Haram menyiapkannya untuk para perempuan peratap."}]}]},
-{"id": "jenazah.takziah.menangis", "judul": "Menangisi mayat dan meratap", "ar": "البكاء على الميت", "padanan": ["boleh menangisi orang meninggal", "hukum meratapi mayat", "merobek baju karena musibah", "menangis sebelum orang wafat"], "butir": [{"j": "hukum", "t": "Tidak mengapa (boleh) menangisi mayat, sebelum ia wafat maupun sesudahnya, namun tidak menangis lebih utama.", "r": [{"k": "mt", "p": "0084", "b": "Tidak mengapa menangisi mayat tanpa meratap dan tanpa merobek baju"}, {"k": "fq", "p": "00342", "b": "yakni boleh menangisinya sebelum ia wafat maupun sesudahnya, namun tidak menangis lebih utama"}]}, {"j": "syarat", "t": "Tangisan itu tanpa meratap, yakni mengeraskan suara sambil menyebut-nyebut kebaikan mayat, dan tanpa merobek pakaian (dalam sebagian naskah: saku/kerah baju).", "r": [{"k": "fq", "p": "00342", "b": "yakni mengeraskan suara sambil menyebut-nyebut kebaikan mayat, **(dan tanpa merobek pakaian)"}, {"k": "fq", "p": "00342", "b": "Pada sebagian naskah tertulis “saku baju (jaib)” sebagai ganti “pakaian”; jaib ialah kerah baju"}]}, {"j": "hukum", "t": "Boleh menangisi mayat, baik sebelum kematian maupun sesudahnya.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Boleh menangisi mayat sebelum kematian dan sesudahnya."}]}, {"j": "haram", "t": "Haram melakukan nadb, yaitu meratap dengan menyebut-nyebut kebaikan mayat, haram pula niyahah (meratap dengan suara keras), serta berkeluh kesah dengan memukul dada dan semisalnya.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Haram nadb, yaitu meratap dengan menyebut-nyebut kebaikannya; haram pula niyahah (meratap dengan suara keras), dan berkeluh kesah dengan memukul dada dan semisalnya."}]}]},
-{"id": "jenazah.kewajiban.muhtadhar", "judul": "Persiapan mati dan menghadapi orang yang hendak meninggal", "ar": "الاستعداد للموت والمحتضر", "padanan": ["cara menuntun orang sakaratul maut", "talqin kalimat syahadat menjelang wafat", "membacakan surah Yasin untuk orang sekarat", "posisi berbaring orang yang hendak meninggal menghadap kiblat"], "butir": [{"j": "sunah", "t": "Seseorang dianjurkan memperbanyak mengingat mati dan bersiap dengan bertobat serta mengembalikan hak-hak orang yang dizalimi; bagi orang sakit hal itu lebih ditekankan, dan hendaknya ia berbaik sangka kepada Allah.", "r": [{"k": "mn", "p": "00163.1", "b": "Hendaklah seseorang memperbanyak mengingat mati dan bersiap-siap dengan bertobat dan mengembalikan hak-hak orang yang dizalimi; bagi orang sakit hal itu lebih ditekankan"}, {"k": "mn", "p": "00163.1", "b": "Hendaklah ia berbaik sangka kepada Tuhannya Subhanahu wa Ta‘ala"}]}, {"j": "cara", "t": "Orang yang hendak meninggal (muhtadhar) dibaringkan di atas lambung kanannya menghadap kiblat menurut pendapat ash-shahih; jika sulit karena sempitnya tempat atau semisalnya, ia ditelentangkan dengan wajah dan kedua telapak kakinya menghadap kiblat.", "q": "shahih", "r": [{"k": "mn", "p": "00163.1", "b": "Orang yang hendak meninggal (muhtadhar) dibaringkan di atas lambung kanannya menghadap kiblat menurut pendapat ash-shahih. Jika hal itu sulit karena sempitnya tempat atau semisalnya, ia ditelentangkan dengan wajah dan kedua telapak kakinya menghadap kiblat"}]}, {"j": "sunah", "t": "Orang yang hendak meninggal ditalqin (dituntun membaca) dua kalimat syahadat tanpa mendesak, dan dibacakan surah Yasin di dekatnya.", "r": [{"k": "mn", "p": "00163.1", "b": "Ia ditalqin (dituntun membaca) dua kalimat syahadat tanpa mendesak, dan dibacakan surah *Yasin* di dekatnya"}]}]},
-{"id": "jenazah.kewajiban.setelah-wafat", "judul": "Tindakan awal setelah seseorang meninggal", "ar": "ما يفعل بالميت بعد موته", "padanan": ["apa yang dilakukan ketika orang baru meninggal", "memejamkan mata dan mengikat rahang jenazah", "meletakkan benda berat di atas perut mayat", "kapan jenazah disegerakan untuk dimandikan"], "butir": [{"j": "cara", "t": "Apabila telah meninggal, kedua mata mayat dipejamkan, kedua rahangnya diikat dengan kain pengikat, persendiannya dilemaskan, seluruh tubuhnya ditutup kain tipis, di atas perutnya diletakkan benda berat, diletakkan di atas ranjang atau semisalnya, pakaiannya ditanggalkan, dan dihadapkan ke kiblat; yang menangani hal ini ialah mahramnya yang paling lembut.", "r": [{"k": "mn", "p": "00163.2", "b": "Apabila ia telah meninggal, kedua matanya dipejamkan, kedua rahangnya diikat dengan kain pengikat, persendiannya dilemaskan, seluruh tubuhnya ditutup dengan kain yang tipis, di atas perutnya diletakkan sesuatu yang berat"}, {"k": "mn", "p": "00163.2", "b": "ia diletakkan di atas ranjang atau semisalnya, pakaiannya ditanggalkan, dan ia dihadapkan ke kiblat seperti orang yang hendak meninggal. Yang menangani hal itu ialah mahramnya yang paling lembut"}]}, {"j": "sunah", "t": "Memandikan mayat disegerakan apabila kematiannya telah diyakini.", "r": [{"k": "mn", "p": "00163.2", "b": "Disegerakan memandikannya apabila kematiannya telah diyakini"}]}]},
-{"id": "jenazah.kewajiban.mengusung", "judul": "Mengusung dan mengiringi jenazah", "ar": "حمل الجنازة والمشي معها", "padanan": ["cara memikul keranda jenazah", "mengusung jenazah bertiga atau berempat", "posisi berjalan pengantar jenazah di depan atau belakang", "membawa jenazah dengan berjalan cepat"], "butir": [{"j": "sunah", "t": "Mengusung jenazah dengan cara di antara dua tiang lebih utama daripada cara tarbi' (berempat) menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00168.2", "b": "Mengusung jenazah di antara dua tiang lebih utama daripada tarbi‘ (berempat) menurut pendapat al-ashah"}]}, {"j": "takrif", "t": "Mengusung di antara dua tiang ialah satu orang meletakkan dua kayu bagian depan di atas kedua bahunya dengan kepalanya di antara keduanya dan dua kayu belakang diusung oleh dua orang laki-laki, sedangkan tarbi' ialah dua orang di depan dan dua orang lainnya di belakang.", "r": [{"k": "mn", "p": "00168.2", "b": "Mengusung di antara dua tiang ialah seorang meletakkan dua kayu bagian depan di atas kedua bahunya dengan kepalanya di antara keduanya, dan dua kayu bagian belakang diusung oleh dua orang laki-laki"}, {"k": "mn", "p": "00168.2", "b": "Tarbi‘ ialah dua orang di depan dan dua orang lainnya di belakang"}]}, {"j": "sunah", "t": "Pengiring jenazah lebih utama berjalan di depan jenazah dan dekat dengannya, serta jenazah dibawa dengan cepat selama tidak dikhawatirkan berubah keadaannya.", "r": [{"k": "mn", "p": "00168.2", "b": "Berjalan di depan jenazah dekat darinya lebih utama. Jenazah dibawa dengan cepat jika tidak dikhawatirkan berubah"}]}]},
-{"id": "jenazah.mandi.cara-sempurna", "judul": "Tata cara sempurna memandikan mayat", "ar": "صفة الغسل الكامل للميت", "padanan": ["urutan memandikan jenazah yang sempurna", "cara mengeluarkan kotoran dari perut mayat", "mewudhukan jenazah sebelum dimandikan", "apakah rambut jenazah yang rontok dikembalikan ke kafan"], "butir": [{"j": "cara", "t": "Cara paling sempurna ialah meletakkan mayat di tempat yang sepi dan tertutup di atas papan, lalu memandikannya memakai gamis dengan air dingin.", "r": [{"k": "mn", "p": "00164.1", "b": "Yang paling sempurna ialah meletakkannya di tempat yang sepi lagi tertutup di atas papan, dan ia dimandikan dengan memakai gamis dengan air dingin"}]}, {"j": "cara", "t": "Orang yang memandikan mendudukkan mayat agak condong ke belakang dengan tangan kanan di bahu dan ibu jari di lekuk tengkuk, menyandarkan punggungnya ke lutut kanan, lalu mengurut perut mayat dengan tangan kiri secara kuat agar kotoran keluar.", "r": [{"k": "mn", "p": "00164.1", "b": "Orang yang memandikan mendudukkannya di atas tempat mandi dengan posisi condong ke belakang"}, {"k": "mn", "p": "00164.1", "b": "mengurut perut mayat dengan tangan kirinya dengan kuat agar keluar kotoran yang ada di dalamnya"}]}, {"j": "cara", "t": "Kemudian mayat ditelentangkan dan dibasuh kedua kemaluannya dengan tangan kiri berbalut kain, lalu memakai kain lain untuk menggosok gigi dan membersihkan kedua lubang hidungnya, kemudian mewudhukannya seperti orang hidup.", "r": [{"k": "mn", "p": "00164.1", "b": "Kemudian ia menelentangkannya, lalu membasuh kedua kemaluannya dengan tangan kirinya yang dibalut kain"}, {"k": "mn", "p": "00164.1", "b": "memasukkan jarinya ke mulut mayat dan menggosokkannya pada giginya, serta menghilangkan kotoran yang ada di kedua lubang hidungnya, lalu mewudhukannya seperti orang hidup"}]}, {"j": "cara", "t": "Setelah itu dibasuh kepalanya lalu janggutnya dengan daun bidara atau semisalnya, disisir lembut memakai sisir jarang giginya, dan rambut yang tercabut dikembalikan kepadanya (disertakan dalam kafan).", "r": [{"k": "mn", "p": "00164.2", "b": "Kemudian ia membasuh kepalanya, lalu janggutnya, dengan daun bidara (sidr) atau semisalnya, dan menyisir keduanya dengan sisir yang jarang giginya secara lembut, serta mengembalikan rambut yang tercabut kepadanya"}]}, {"j": "cara", "t": "Lalu dibasuh sisi kanan dan sisi kiri bagian depan, kemudian mayat dimiringkan ke kiri untuk membasuh sisi kanan dari tengkuk dan punggung hingga telapak kaki, lalu dimiringkan ke kanan untuk membasuh sisi kiri seperti itu pula; itulah satu kali basuhan.", "r": [{"k": "mn", "p": "00164.2", "b": "Ia membasuh sisi kanannya, kemudian sisi kirinya (dari arah depan). Kemudian ia memiringkannya ke sisi kiri lalu membasuh sisi kanannya dari arah tengkuk dan punggung sampai telapak kaki"}, {"k": "mn", "p": "00164.2", "b": "memiringkannya ke sisi kanan lalu membasuh sisi kirinya seperti itu pula. Inilah satu kali basuhan"}]}]},
-{"id": "jenazah.mandi.yang-memandikan", "judul": "Orang yang boleh dan berhak memandikan mayat", "ar": "من يغسل الميت", "padanan": ["bolehkah suami memandikan jenazah istri atau sebaliknya", "jika tidak ada mahram yang memandikan jenazah", "urutan orang yang paling berhak memandikan mayat", "hukum sepupu memandikan jenazah lawan jenis"], "butir": [{"j": "hukum", "t": "Laki-laki memandikan laki-laki dan perempuan memandikan perempuan; laki-laki boleh memandikan budak perempuannya dan istrinya, serta istri boleh memandikan suaminya dengan membalut tangan memakai kain dan tidak menyentuh langsung.", "r": [{"k": "mn", "p": "00164.3", "b": "Laki-laki memandikan laki-laki dan perempuan memandikan perempuan. Seorang laki-laki boleh memandikan budak perempuannya dan istrinya, dan istri boleh memandikan suaminya. Keduanya membalut (tangan) dengan kain dan tidak menyentuh (langsung)"}]}, {"j": "tafsil", "t": "Jika yang hadir hanyalah laki-laki ajnabi bagi mayat perempuan atau perempuan ajnabiyah bagi mayat laki-laki, mayat itu ditayamumkan menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00164.3", "b": "Jika tidak ada yang hadir kecuali laki-laki ajnabi (bagi mayat perempuan) atau perempuan ajnabiyah (bagi mayat laki-laki), mayat itu ditayamumkan menurut pendapat al-ashah"}]}, {"j": "hukum", "t": "Laki-laki yang paling berhak memandikan mayat laki-laki ialah yang paling berhak menshalatkannya.", "r": [{"k": "mn", "p": "00164.3", "b": "Laki-laki yang paling berhak memandikan mayat laki-laki ialah yang paling berhak menshalatkannya"}]}, {"j": "tafsil", "t": "Yang paling berhak memandikan mayat perempuan ialah kerabat perempuannya dan mereka didahulukan atas suami menurut pendapat al-ashah, dengan urutan: perempuan yang memiliki hubungan mahram, lalu perempuan ajnabiyah, lalu laki-laki kerabat sesuai urutan menshalatkan (kecuali sepupu dan semisalnya yang seperti ajnabi), sedangkan suami didahulukan atas laki-laki kerabat menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00164.3", "b": "yang paling berhak memandikan mayat perempuan ialah kerabat perempuannya, dan mereka didahulukan atas suami menurut pendapat al-ashah"}, {"k": "mn", "p": "00164.3", "b": "Yang paling utama di antara mereka ialah yang memiliki hubungan mahram, kemudian perempuan ajnabiyah (bukan kerabat), kemudian laki-laki kerabat sesuai urutan mereka dalam menshalatkan"}, {"k": "mn", "p": "00164.3", "b": "Kecuali anak paman (sepupu) dan semisalnya, maka ia seperti orang ajnabi"}, {"k": "mn", "p": "00164.3", "b": "Suami didahulukan atas mereka (laki-laki kerabat) menurut pendapat al-ashah"}]}]},
-{"id": "jenazah.mandi.rambut-kuku-wangi", "judul": "Memotong rambut, kuku, dan memberi wewangian pada mayat", "ar": "أخذ شعر الميت وظفره وتطييبه", "padanan": ["bolehkah memotong kuku jenazah", "mencukur bulu atau kumis mayat", "memberi wewangian pada mayat perempuan dalam masa iddah", "mayat yang sedang ihram tidak diberi wangi"], "butir": [{"j": "haram", "t": "Mayat yang sedang berihram tidak didekatkan kepada wewangian, serta rambut dan kukunya tidak dipotong.", "r": [{"k": "mn", "p": "00164.3", "b": "Mayat yang sedang berihram tidak didekatkan kepada wewangian, dan rambut serta kukunya tidak dipotong"}]}, {"j": "hukum", "t": "Mayat perempuan yang meninggal dalam masa idah diberi wewangian menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00164.3", "b": "Mayat perempuan yang (meninggal) dalam masa idah diberi wewangian menurut pendapat al-ashah"}]}, {"j": "makruh", "t": "Menurut pendapat al-azhar yang dipilih an-Nawawi, dimakruhkan memotong kuku, bulu ketiak, bulu kemaluan, dan kumis mayat yang tidak sedang berihram.", "q": "azhar", "r": [{"k": "mn", "p": "00164.3", "b": "Menurut pendapat al-azhar, hal itu dimakruhkan"}]}, {"j": "khilaf", "t": "Menurut qaul jadid, tidak dimakruhkan memotong kuku, bulu ketiak, bulu kemaluan, dan kumis pada mayat yang tidak berihram.", "q": "qil", "r": [{"k": "mn", "p": "00164.3", "b": "Menurut qaul jadid, tidak dimakruhkan pada mayat yang tidak berihram memotong kukunya, bulu ketiaknya, bulu kemaluannya, dan kumisnya"}]}]},
-{"id": "jenazah.kafan.biaya", "judul": "Biaya pengafanan mayat", "ar": "مؤنة تكفين الميت", "padanan": ["siapa yang menanggung biaya kain kafan", "biaya kafan diambil dari harta warisan?", "apakah suami wajib membiayai kain kafan istri"], "butir": [{"j": "wajib", "t": "Biaya kain kafan diambil dari pokok harta peninggalan mayat.", "r": [{"k": "mn", "p": "00168.1", "b": "Biaya kafan diambil dari pokok harta peninggalan"}]}, {"j": "tafsil", "t": "Jika mayat tidak memiliki harta peninggalan, biaya kafan ditanggung oleh orang yang wajib menafkahinya, baik kerabat maupun tuan; demikian pula suami menanggung kafan istrinya menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00168.1", "b": "jika tidak ada, maka atas orang yang wajib menafkahinya, baik kerabat maupun tuan; demikian pula suami menurut pendapat al-ashah"}]}]},
-{"id": "jenazah.kafan.cara", "judul": "Tata cara membungkus mayat dengan kain kafan", "ar": "كيفية تكفين الميت", "padanan": ["urutan membentangkan kain kafan", "menabur kapur barus dan hanuth pada kain kafan", "meletakkan kapas di lubang tubuh jenazah", "kapan tali kafan dilepas di kuburan"], "butir": [{"j": "cara", "t": "Lembaran pembungkus yang paling bagus dan paling lebar dibentangkan terlebih dahulu, disusul lembar kedua dan ketiga di atasnya, lalu setiap lembar ditaburi hanuth.", "r": [{"k": "mn", "p": "00168.2", "b": "Lembaran pembungkus yang paling bagus dan paling lebar dibentangkan, yang kedua di atasnya, demikian pula yang ketiga, dan pada setiap lembar ditaburkan hanuth"}]}, {"j": "cara", "t": "Mayat diletakkan telentang di atas kafan, diberi hanuth dan kapur barus, kedua pantatnya diikat, dan di atas lubang-lubang tubuhnya diletakkan kapas.", "r": [{"k": "mn", "p": "00168.2", "b": "Mayat diletakkan di atasnya dalam keadaan telentang, dan diberi hanuth dan kapur barus. Kedua pantatnya diikat, dan di atas lubang-lubang tubuhnya diletakkan kapas"}]}, {"j": "cara", "t": "Lembaran-lembaran pembungkus dililitkan ke tubuh mayat lalu diikat, dan ikatan tersebut dilepas apabila mayat telah diletakkan di kuburnya.", "r": [{"k": "mn", "p": "00168.2", "b": "Lembaran-lembaran pembungkus itu dililitkan kepadanya lalu diikat; apabila ia telah diletakkan di kuburnya, ikatan itu dilepas"}]}]},
-{"id": "jenazah.shalat.niat", "judul": "Niat dalam shalat jenazah", "ar": "نية صلاة الجنازة", "padanan": ["cara niat shalat jenazah", "apakah harus menyebut fardu kifayah dalam niat shalat jenazah", "salah menentukan mayat saat niat shalat jenazah", "niat shalat jenazah untuk banyak mayat sekaligus"], "butir": [{"j": "rukun", "t": "Rukun pertama shalat jenazah ialah niat, dan waktunya sama seperti pada shalat lain.", "r": [{"k": "mn", "p": "00170", "b": "Pertama: niat, dan waktunya sama seperti pada shalat lain"}]}, {"j": "syarat", "t": "Cukup berniat shalat fardu tanpa harus menyebut fardu kifayah.", "r": [{"k": "mn", "p": "00170", "b": "Cukup berniat fardu; ada pendapat: disyaratkan berniat fardu kifayah"}]}, {"j": "khilaf", "t": "Ada pendapat lemah yang mensyaratkan berniat fardu kifayah dalam shalat jenazah.", "q": "qil", "r": [{"k": "mn", "p": "00170", "b": "ada pendapat: disyaratkan berniat fardu kifayah"}]}, {"j": "tafsil", "t": "Tidak wajib menentukan mayatnya; namun jika ia menentukan lalu keliru, batallah shalatnya. Jika hadir beberapa mayat sekaligus, ia meniatkan semuanya.", "r": [{"k": "mn", "p": "00170", "b": "Tidak wajib menentukan mayatnya; jika ia menentukan lalu keliru, batallah shalatnya. Jika hadir beberapa mayat, ia meniatkan semuanya"}]}]},
-{"id": "jenazah.shalat.doa", "judul": "Doa-doa dalam shalat jenazah", "ar": "الدعاء في صلاة الجنازة", "padanan": ["bacaan doa takbir ketiga shalat jenazah", "doa shalat jenazah anak kecil", "bacaan doa takbir keempat shalat jenazah"], "butir": [{"j": "sunah", "t": "Pada takbir ketiga ia mendahulukan doa ampunan bagi kaum muslimin (Allahummaghfir lihayyina wa mayyitina ...) sebelum doa: Ya Allah, ini hamba-Mu dan anak hamba-Mu.", "r": [{"k": "mn", "p": "00177.1", "b": "Pada takbir ketiga ia membaca: “Ya Allah, ini hamba-Mu dan anak hamba-Mu …” sampai akhir doa itu, dan sebelumnya ia membaca: “Ya Allah, ampunilah orang yang hidup di antara kami"}, {"k": "mn", "p": "00177.1", "b": "dan yang telah mati, yang hadir dan yang tidak hadir, yang kecil dan yang besar, yang laki-laki dan yang perempuan"}]}, {"j": "sunah", "t": "Untuk mayat anak kecil, bersama doa kedua tersebut ia membaca: Ya Allah, jadikanlah ia pendahulu bagi kedua orang tuanya, pendahulu dan simpanan pahala, nasihat dan pelajaran, serta pemberi syafaat; beratkanlah timbangan kebaikan keduanya dengannya, dan curahkanlah kesabaran ke dalam hati keduanya.", "r": [{"k": "mn", "p": "00177.2", "b": "Pada mayat anak kecil, bersama doa yang kedua ini ia membaca: “Ya Allah, jadikanlah ia pendahulu bagi kedua orang tuanya, pendahulu dan simpanan (pahala), nasihat dan pelajaran, serta pemberi syafaat"}]}, {"j": "sunah", "t": "Pada takbir keempat ia membaca: Ya Allah, janganlah Engkau halangi kami dari pahalanya, dan janganlah Engkau timpakan fitnah kepada kami sesudahnya.", "r": [{"k": "mn", "p": "00177.2", "b": "Pada takbir keempat ia membaca: “Ya Allah, janganlah Engkau halangi kami dari pahalanya, dan janganlah Engkau timpakan fitnah kepada kami sesudahnya.”"}]}]},
-{"id": "jenazah.shalat.masbuq", "judul": "Makmum tertinggal dan masbuq dalam shalat jenazah", "ar": "المسبوق في صلاة الجنازة", "padanan": ["cara makmum masbuq shalat jenazah", "tertinggal takbir imam dalam shalat jenazah", "imam takbir sebelum masbuq selesai al-Fatihah", "masbuq menyusul takbir setelah imam salam"], "butir": [{"j": "batal", "t": "Jika makmum tertinggal tanpa uzur lalu tidak bertakbir hingga imamnya bertakbir lagi, batallah shalatnya.", "r": [{"k": "mn", "p": "00177.2", "b": "Seandainya makmum tertinggal tanpa uzur, lalu ia tidak bertakbir hingga imamnya bertakbir lagi, batallah shalatnya"}]}, {"j": "cara", "t": "Makmum masbuq langsung bertakbir dan membaca al-Fatihah meskipun imam sedang membaca bacaan selainnya.", "r": [{"k": "mn", "p": "00177.2", "b": "Masbuq bertakbir dan membaca al-Fatihah meskipun imam sedang membaca selainnya"}]}, {"j": "tafsil", "t": "Bila imam bertakbir lagi sebelum masbuq mulai membaca al-Fatihah, ia bertakbir bersama imam dan bacaan al-Fatihah gugur darinya; jika imam bertakbir saat ia sedang membaca al-Fatihah, ia meninggalkan bacaan itu dan mengikuti imam menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00177.2", "b": "Seandainya imam bertakbir lagi sebelum masbuq mulai membaca al-Fatihah, ia bertakbir bersama imam dan bacaan itu gugur darinya"}, {"k": "mn", "p": "00177.2", "b": "Jika imam bertakbir ketika ia sedang membaca al-Fatihah, ia meninggalkan bacaan itu dan mengikuti imam menurut pendapat al-ashah"}]}, {"j": "cara", "t": "Apabila imam telah salam, masbuq menyusulkan sisa takbir beserta zikir-zikirnya.", "r": [{"k": "mn", "p": "00177.3", "b": "Apabila imam telah salam, masbuq menyusulkan sisa takbir beserta zikir-zikirnya"}]}, {"j": "khilaf", "t": "Menurut satu qaul, zikir-zikir pada sisa takbir yang disusulkan masbuq tidak disyaratkan.", "q": "qil", "r": [{"k": "mn", "p": "00177.3", "b": "menurut satu qaul: zikir-zikir itu tidak disyaratkan"}]}]},
-{"id": "jenazah.shalat.syarat-sah", "judul": "Syarat sah dan gugurnya kewajiban shalat jenazah", "ar": "شروط صلاة الجنازة وسقوط فرضها", "padanan": ["syarat sah shalat jenazah", "apakah shalat jenazah harus berjamaah", "minimal berapa orang shalat jenazah", "apakah shalat jenazah perempuan menggugurkan kewajiban"], "butir": [{"j": "syarat", "t": "Pada shalat jenazah disyaratkan syarat-syarat shalat lainnya, tetapi tidak disyaratkan berjamaah.", "r": [{"k": "mn", "p": "00177.3", "b": "Disyaratkan (pada shalat jenazah) syarat-syarat shalat (lainnya), tetapi tidak disyaratkan berjamaah"}]}, {"j": "kadar", "t": "Kewajiban fardhu kifayah shalat jenazah gugur dengan shalatnya satu orang.", "r": [{"k": "mn", "p": "00177.3", "b": "Kewajibannya gugur dengan (shalatnya) satu orang"}]}, {"j": "khilaf", "t": "Ada pendapat lemah bahwa kewajiban shalat jenazah baru gugur dengan dua orang, tiga orang, atau empat orang.", "q": "qil", "r": [{"k": "mn", "p": "00177.3", "b": "ada pendapat: wajib dua orang; ada pendapat: tiga orang; ada pendapat: empat orang"}]}, {"j": "tafsil", "t": "Kewajiban shalat jenazah tidak gugur dengan shalatnya kaum perempuan sementara di sana ada kaum laki-laki, menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00177.3", "b": "Kewajiban itu tidak gugur dengan (shalatnya) kaum perempuan sementara di sana ada kaum laki-laki, menurut pendapat al-ashah"}]}]},
-{"id": "jenazah.shalat.gaib-kubur", "judul": "Shalat gaib dan shalat di atas kubur", "ar": "الصلاة على الغائب وعلى القبر", "padanan": ["hukum shalat gaib jenazah di luar negeri", "shalat jenazah setelah mayat dikubur", "siapa yang sah shalat di atas kubur", "hukum menshalatkan kubur Nabi Muhammad"], "butir": [{"j": "hukum", "t": "Mayat yang tidak berada di negeri itu (gaib) boleh dishalatkan dengan shalat gaib.", "r": [{"k": "mn", "p": "00177.3", "b": "Mayat yang tidak berada di negeri itu (gaib) boleh dishalatkan"}]}, {"j": "tafsil", "t": "Wajib mendahulukan shalat jenazah sebelum penguburan, tetapi tetap sah sesudahnya; menurut pendapat al-ashah, sahnya shalat di atas kubur khusus bagi orang yang termasuk ahli kewajiban shalat itu pada saat kematian mayat.", "q": "ashah", "r": [{"k": "mn", "p": "00177.3", "b": "Wajib mendahulukan shalat jenazah sebelum penguburan, tetapi sah pula sesudahnya. Menurut pendapat al-ashah, sahnya (shalat di atas kubur) khusus bagi orang yang termasuk ahli kewajiban shalat itu pada saat kematian mayat"}]}, {"j": "haram", "t": "Kubur Rasulullah shallallahu 'alaihi wa sallam tidak dishalatkan dalam keadaan apa pun.", "r": [{"k": "mn", "p": "00177.3", "b": "Kubur Rasulullah shallallahu ‘alaihi wa sallam tidak dishalatkan dalam keadaan apa pun"}]}]},
-{"id": "jenazah.kewajiban.utang-wasiat", "judul": "Menyegerakan pelunasan utang dan wasiat mayat", "ar": "قضاء دين الميت ووصيته", "padanan": ["utang orang meninggal segera dilunasi", "melaksanakan wasiat mayat", "kewajiban terhadap utang jenazah"], "butir": [{"j": "hukum", "t": "Pelunasan utang mayat dan pelaksanaan wasiatnya hendaknya disegerakan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Disegerakan pelunasan utang mayat dan (pelaksanaan) wasiatnya."}]}]},
-{"id": "jenazah.kewajiban.berobat-harap-mati", "judul": "Berobat dan hukum mengharapkan kematian", "ar": "التداوي وتمني الموت", "padanan": ["hukum berharap mati karena sakit atau musibah", "bolehkah mengharap kematian karena takut fitnah agama", "hukum berobat dan memaksa orang sakit berobat"], "butir": [{"j": "makruh", "t": "Dimakruhkan mengharapkan kematian karena kemudaratan duniawi yang menimpa diri, namun tidak makruh apabila karena takut terkena fitnah dalam agama.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Dimakruhkan mengharapkan kematian karena kemudaratan yang menimpanya, bukan karena (takut) fitnah dalam agama."}]}, {"j": "sunah", "t": "Berobat hukumnya sunah, sedangkan memaksa orang sakit untuk berobat hukumnya makruh.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Disunahkan berobat, dan dimakruhkan memaksanya untuk berobat."}]}]},
-{"id": "jenazah.kewajiban.cium-kabar-wafat", "judul": "Mencium wajah mayat dan memberitahukan kematian", "ar": "تقبيل الميت والاعلام بموته", "padanan": ["bolehkah mencium wajah jenazah", "hukum mengumumkan berita kematian", "beda mengumumkan kematian dengan nayu jahiliah"], "butir": [{"j": "hukum", "t": "Keluarga mayat dan orang-orang yang semisalnya boleh mencium wajah mayat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Boleh bagi keluarga mayat dan semisal mereka mencium wajahnya."}]}, {"j": "hukum", "t": "Tidak mengapa memberitahukan kematian seseorang untuk keperluan shalat jenazah dan selainnya, berbeda dengan na'yu (pengumuman kematian) ala jahiliah.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Tidak mengapa memberitahukan kematiannya untuk (keperluan) shalat dan selainnya, berbeda dengan na‘yu jahiliah."}]}]},
-{"id": "jenazah.mandi.adab-pemandi", "judul": "Adab dan ketentuan orang yang memandikan mayat", "ar": "اداب غاسل الميت واحكامه", "padanan": ["bolehkah orang junub atau haid memandikan jenazah", "hukum menceritakan aib mayat saat memandikan", "dua kerabat berebut memandikan jenazah", "batasan melihat tubuh mayat saat memandikan"], "butir": [{"j": "hukum", "t": "Orang yang memandikan tidak boleh memandang tubuh mayat kecuali sekadar keperluan, yaitu pada bagian selain aurat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Orang yang memandikan tidak memandang tubuhnya kecuali sekadar keperluan, (yaitu bagian) selain aurat."}]}, {"j": "hukum", "t": "Orang yang sedang junub dan perempuan yang sedang haid boleh memandikan mayat tanpa makruh.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Orang junub dan perempuan haid boleh memandikan mayat tanpa makruh."}]}, {"j": "wajib", "t": "Orang yang memandikan hendaknya bersikap amanah: jika melihat tanda kebaikan pada mayat ia menyebutkannya, dan jika melihat keburukan haram menyebutkannya kecuali karena suatu maslahat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Hendaklah orang yang memandikan itu orang yang amanah; jika ia melihat kebaikan, ia menyebutkannya, dan jika melihat selainnya, haram menyebutkannya kecuali karena suatu maslahat."}]}, {"j": "cara", "t": "Apabila dua saudara laki-laki atau dua istri berselisih tentang siapa yang memandikan mayat, diadakan undian di antara mereka.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.1", "b": "Jika dua saudara laki-laki atau dua istri berselisih (tentang siapa yang memandikan), diadakan undian."}]}]},
-{"id": "jenazah.shalat.imam", "judul": "Yang paling berhak menjadi imam shalat jenazah", "ar": "الاحق بالامامة في صلاة الجنازة", "padanan": ["siapa yang paling berhak menjadi imam shalat jenazah", "urutan wali yang berhak menyalatkan mayat", "ayah atau penguasa yang lebih berhak mengimami shalat jenazah", "dua kerabat sederajat siapa yang jadi imam shalat jenazah"], "butir": [{"j": "hukum", "t": "Menurut qaul jadid, wali (kerabat mayat) lebih berhak menjadi imam shalat jenazah daripada wali negeri (penguasa).", "q": "mutamad", "r": [{"k": "mn", "p": "00178.1", "b": "Menurut qaul jadid, wali (kerabat mayat) lebih berhak menjadi imam shalat jenazah daripada wali negeri (penguasa)."}]}, {"j": "cara", "t": "Urutan wali yang paling berhak ialah ayah, kemudian kakek dan seterusnya ke atas, kemudian anak laki-laki, kemudian cucu laki-laki dari anak laki-laki, kemudian saudara laki-laki.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.1", "b": "Maka didahulukan ayah, kemudian kakek dan seterusnya ke atas, kemudian anak laki-laki, kemudian cucu laki-laki (dari anak laki-laki), kemudian saudara laki-laki."}]}, {"j": "tafsil", "t": "Menurut pendapat al-azhar, saudara laki-laki sekandung didahulukan atas saudara laki-laki seayah, kemudian anak laki-laki saudara sekandung, kemudian anak laki-laki saudara seayah, kemudian 'ashabah sesuai urutan dalam waris, kemudian dzawul arham.", "q": "azhar", "r": [{"k": "mn", "p": "00178.1", "b": "Menurut pendapat al-azhar, saudara laki-laki sekandung didahulukan atas saudara laki-laki seayah; kemudian anak laki-laki saudara sekandung, kemudian anak laki-laki saudara seayah, kemudian ‘ashabah sesuai urutan dalam waris, kemudian dzawul arham."}]}, {"j": "tafsil", "t": "Jika dua orang berada pada satu derajat kekerabatan, yang lebih tua lagi adil lebih berhak menjadi imam menurut nash asy-Syafi'i.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.1", "b": "Seandainya dua orang berkumpul dalam satu derajat, yang lebih tua lagi adil lebih berhak menurut an-nash."}]}, {"j": "tafsil", "t": "Orang merdeka yang jauh kekerabatannya didahulukan atas budak yang dekat kekerabatannya.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.1", "b": "Orang merdeka yang jauh (kekerabatannya) didahulukan atas budak yang dekat."}]}]},
-{"id": "jenazah.shalat.posisi", "judul": "Posisi berdiri dalam shalat jenazah", "ar": "موقف المصلي على الجنازة", "padanan": ["posisi imam shalat jenazah laki-laki dan perempuan", "berdiri di kepala atau pinggul mayat saat shalat jenazah", "bolehkah makmum berdiri lebih depan dari jenazah atau kubur"], "butir": [{"j": "sunah", "t": "Orang yang shalat jenazah berdiri di dekat kepala mayat laki-laki dan di dekat pantat mayat perempuan.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.2", "b": "Orang yang shalat berdiri di dekat kepala mayat laki-laki dan di dekat pantat mayat perempuan."}]}, {"j": "syarat", "t": "Menurut al-madzhab, orang yang shalat jenazah disyaratkan tidak berdiri lebih depan daripada jenazah yang hadir dan tidak pula lebih depan daripada kubur.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.3", "b": "Disyaratkan (orang yang shalat) tidak mendahului jenazah yang hadir dan tidak (mendahului) kubur, menurut al-madzhab pada keduanya."}]}]},
-{"id": "jenazah.shalat.keadaan-khusus", "judul": "Shalat atas potongan tubuh, korban reruntuhan, bunuh diri, dan susulan", "ar": "مسائل متفرقة في صلاة الجنازة", "padanan": ["menemukan potongan tubuh muslim apakah dishalatkan", "jenazah tertimpa reruntuhan tidak bisa dimandikan", "orang bunuh diri apakah dimandikan dan dishalatkan", "mengulangi atau menyusul shalat jenazah yang sudah dishalatkan", "menunda shalat jenazah menunggu jamaah banyak"], "butir": [{"j": "hukum", "t": "Apabila ditemukan anggota tubuh seorang muslim yang telah diketahui kematiannya, anggota tubuh itu dishalatkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00178.2", "b": "Seandainya ditemukan anggota tubuh seorang muslim yang telah diketahui kematiannya, anggota tubuh itu dishalatkan."}]}, {"j": "tafsil", "t": "Jika seseorang meninggal karena tertimpa reruntuhan atau semisalnya lalu sulit dikeluarkan dan dimandikan, ia tidak dishalatkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.3", "b": "Maka jika seseorang meninggal karena tertimpa reruntuhan dan semisalnya, lalu sulit dikeluarkan dan dimandikan, ia tidak dishalatkan."}]}, {"j": "hukum", "t": "Orang yang bunuh diri sama hukumnya seperti mayat muslim lainnya dalam hal dimandikan dan dishalatkan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.4", "b": "Orang yang bunuh diri sama seperti selainnya dalam hal dimandikan dan dishalatkan."}]}, {"j": "tafsil", "t": "Jika jenazah telah dishalatkan lalu datang orang yang belum shalat, ia menshalatkannya; sedangkan orang yang telah shalat tidak mengulanginya menurut pendapat ash-shahih.", "q": "shahih", "r": [{"k": "mn", "p": "00182.4", "b": "Apabila ia telah dishalatkan, lalu datang orang yang belum shalat, ia shalat; sedangkan orang yang telah shalat tidak mengulanginya menurut pendapat ash-shahih."}]}, {"j": "hukum", "t": "Shalat jenazah tidak ditunda demi menambah jumlah orang yang shalat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.4", "b": "(Shalat jenazah) tidak ditunda untuk menambah jumlah orang yang shalat."}]}]},
-{"id": "jenazah.kubur.waktu-tempat", "judul": "Waktu dan tempat menguburkan mayat", "ar": "وقت الدفن ومكانه", "padanan": ["hukum menguburkan jenazah pada malam hari", "menguburkan mayat di pemakaman umum atau tanah sendiri", "makruh bermalam di pemakaman", "mengumpulkan kubur kerabat di satu tempat"], "butir": [{"j": "sunah", "t": "Menguburkan mayat di pemakaman lebih utama, dan dimakruhkan bermalam di sana.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.4", "b": "Menguburkan di pemakaman lebih utama, dan dimakruhkan bermalam di sana."}]}, {"j": "sunah", "t": "Disunahkan mengumpulkan kubur para kerabat di satu tempat dalam pemakaman.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.6", "b": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, dan (meletakkan) batu atau kayu di dekat kepalanya, mengumpulkan (kubur) para kerabat di satu tempat"}]}, {"j": "hukum", "t": "Boleh menguburkan mayat pada malam hari dan pada waktu dimakruhkannya shalat selama tidak sengaja memilih waktu tersebut, namun menguburkan di selain kedua waktu itu lebih utama.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.5", "b": "Boleh menguburkan pada malam hari dan pada waktu dimakruhkannya shalat selama ia tidak sengaja memilih (waktu itu), dan selain keduanya lebih utama."}]}]},
-{"id": "jenazah.kubur.adab-usung-iring", "judul": "Adab mengusung dan mengiringi jenazah", "ar": "حمل الجنازة واتباعها", "padanan": ["siapa yang boleh mengusung keranda jenazah perempuan", "memakai keranda bertutup untuk jenazah perempuan", "hukum naik kendaraan saat pulang mengantar jenazah", "larangan gaduh atau membawa api mengiringi jenazah"], "butir": [{"j": "wajib", "t": "Jenazah tidak boleh diusung kecuali oleh kaum laki-laki meskipun mayatnya perempuan, dan haram mengusungnya dengan cara yang menghinakan atau cara yang dikhawatirkan membuatnya terjatuh.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Jenazah tidak diusung kecuali oleh laki-laki, meskipun (mayatnya) perempuan. Haram mengusungnya dengan cara yang menghinakan dan cara yang dikhawatirkan ia terjatuh."}]}, {"j": "sunah", "t": "Untuk jenazah perempuan disunahkan penutup yang menutupinya, seperti keranda bertutup (tabut).", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Disunahkan bagi (jenazah) perempuan sesuatu yang menutupinya, seperti keranda bertutup (tabut)."}]}, {"j": "hukum", "t": "Tidak makruh berkendaraan ketika pulang dari mengantar jenazah.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Tidak makruh berkendaraan ketika pulang dari (mengantar) jenazah."}]}, {"j": "makruh", "t": "Dimakruhkan bersuara gaduh ketika mengiringi jenazah dan mengiringinya dengan membawa api.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.2", "b": "Dimakruhkan bersuara gaduh ketika (mengiringi) jenazah dan mengiringinya dengan api."}]}]},
-{"id": "jenazah.kubur.ziarah", "judul": "Ziarah kubur dan larangan duduk atau menginjak kubur", "ar": "زيارة القبور واحكام القبر", "padanan": ["hukum ziarah kubur bagi laki-laki dan perempuan", "hukum duduk di atas kubur atau menginjak makam", "adab peziarah kubur salam dan membaca al-quran", "jarak peziarah dengan kubur"], "butir": [{"j": "haram", "t": "Tidak boleh duduk di atas kubur dan tidak boleh menginjaknya; peziarah kubur hendaknya mendekat kepada kubur sebagaimana dekatnya ia kepada mayat itu semasa hidupnya.", "q": "mutamad", "r": [{"k": "mn", "p": "00181", "b": "Tidak boleh duduk di atas kubur dan tidak boleh menginjaknya. Peziarah kubur mendekat (kepada kubur) sebagaimana dekatnya ia kepada mayat itu semasa hidupnya."}]}, {"j": "sunah", "t": "Ziarah kubur hukumnya sunah bagi laki-laki dan dimakruhkan bagi perempuan.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.6", "b": "serta ziarah kubur bagi laki-laki; (ziarah itu) dimakruhkan bagi perempuan."}]}, {"j": "khilaf", "t": "Ada pendapat lemah yang mengharamkan ziarah kubur bagi perempuan, dan ada pula pendapat yang memubahkannya.", "q": "qil", "r": [{"k": "mn", "p": "00182.6", "b": "serta ziarah kubur bagi laki-laki; (ziarah itu) dimakruhkan bagi perempuan. Ada pendapat: haram. Ada pendapat: mubah."}]}, {"j": "cara", "t": "Peziarah kubur mengucapkan salam kepada ahli kubur, membaca Al-Qur'an, dan berdoa.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.6", "b": "Peziarah mengucapkan salam, membaca (Al-Qur’an), dan berdoa."}]}]},
-{"id": "jenazah.kubur.pindah-bongkar", "judul": "Memindahkan mayat dan membongkar kubur", "ar": "نقل الميت ونبش القبر", "padanan": ["hukum memindahkan jenazah ke daerah lain", "hukum membongkar kuburan untuk dipindahkan", "kapan kubur boleh dibongkar karena darurat", "mayat dikubur belum dikafani atau belum dimandikan apakah dibongkar"], "butir": [{"j": "haram", "t": "Haram memindahkan mayat ke negeri lain; ada pendapat lemah yang menyatakan hukumnya makruh.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.7", "b": "Haram memindahkan mayat ke negeri lain, dan ada pendapat: makruh"}]}, {"j": "khilaf", "t": "Ada pendapat lemah bahwa memindahkan mayat ke negeri lain hukumnya makruh, bukan haram.", "q": "qil", "r": [{"k": "mn", "p": "00182.7", "b": "Haram memindahkan mayat ke negeri lain, dan ada pendapat: makruh"}]}, {"j": "kecuali", "t": "Dikecualikan dari larangan memindahkan mayat apabila ia meninggal di dekat Mekah, Madinah, atau Baitul Maqdis; hal ini dinashkan oleh asy-Syafi'i.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.7", "b": "kecuali jika (ia meninggal) di dekat Mekah, Madinah, atau Baitul Maqdis; hal ini dinashkan asy-Syafi‘i."}]}, {"j": "haram", "t": "Membongkar kubur sesudah mayat dikuburkan untuk dipindahkan atau keperluan selainnya hukumnya haram, kecuali karena darurat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.7", "b": "Membongkar (kubur)nya sesudah dikuburkan untuk dipindahkan dan selainnya hukumnya haram, kecuali karena darurat"}]}, {"j": "tafsil", "t": "Darurat yang membolehkan membongkar kubur antara lain apabila mayat dikuburkan tanpa dimandikan, dikuburkan di tanah atau dengan kain hasil ghashab (rampasan), ada harta yang terjatuh ke dalamnya, atau dikuburkan tidak menghadap kiblat.", "q": "mutamad", "r": [{"k": "mn", "p": "00182.7", "b": "seperti ia dikuburkan tanpa dimandikan, atau di tanah atau dengan kain yang (keduanya) hasil ghashab (rampasan), atau ada harta yang terjatuh ke dalamnya, atau ia dikuburkan tidak menghadap kiblat"}]}, {"j": "kecuali", "t": "Kubur tidak boleh dibongkar hanya untuk mengafani mayat yang belum dikafani menurut pendapat al-ashah.", "q": "ashah", "r": [{"k": "mn", "p": "00182.7", "b": "tidak (boleh dibongkar) untuk dikafani menurut pendapat al-ashah."}]}]}
-]}
+{
+  "inti": "jenazah",
+  "simpul": [
+    {
+      "id": "jenazah.kewajiban",
+      "judul": "Kewajiban terhadap mayat",
+      "ar": "ما يلزم للميت",
+      "padanan": [
+        "kewajiban terhadap jenazah",
+        "fardhu kifayah mengurus jenazah",
+        "hukum memandikan mengafani menshalatkan menguburkan",
+        "hanya satu orang yang tahu kematian"
+      ],
+      "butir": [
+        {
+          "j": "wajib",
+          "t": "Terhadap mayat muslim yang bukan orang ihram dan bukan syahid, diwajibkan sebagai fardhu kifayah empat perkara: memandikannya, mengafaninya, menshalatkannya, dan menguburkannya.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "Wajib dilakukan terhadap mayat empat perkara: (1) memandikannya; (2) mengafaninya; (3) menyalatkannya; dan (4) menguburkannya"
+            },
+            {
+              "k": "fq",
+              "p": "00327.1",
+              "b": "Diwajibkan)**, sebagai fardu kifayah, **(terhadap mayat)** muslim yang bukan orang ihram dan bukan syahid"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila hanya satu orang yang mengetahui kematiannya, kewajiban tersebut menjadi fardhu ain baginya.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00327.1",
+              "b": "Bila hanya satu orang yang mengetahui kematiannya, kewajiban tersebut menjadi fardu ain baginya"
+            }
+          ]
+        },
+        {
+          "j": "wajib",
+          "t": "Memandikan, mengafani, menshalatkan, dan menguburkan jenazah muslim hukumnya fardhu kifayah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Memandikannya, mengafaninya, menshalatkannya, dan menguburkannya hukumnya fardu kifayah"
+            }
+          ]
+        }
+      ],
+      "tali": [
+        {
+          "j": "lihat",
+          "ke": "jenazah.mandi"
+        },
+        {
+          "j": "lihat",
+          "ke": "jenazah.kafan"
+        },
+        {
+          "j": "lihat",
+          "ke": "jenazah.shalat"
+        },
+        {
+          "j": "lihat",
+          "ke": "jenazah.kubur"
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.kafir",
+      "judul": "Mengurus mayat orang kafir dan murtad",
+      "ar": "الميت الكافر",
+      "padanan": [
+        "menshalatkan jenazah non muslim",
+        "memandikan mayat kafir",
+        "menguburkan orang kafir dzimmi",
+        "jenazah orang murtad"
+      ],
+      "butir": [
+        {
+          "j": "haram",
+          "t": "Mayat orang kafir haram dishalatkan, baik ia kafir harbi maupun dzimmi.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00327.2",
+              "b": "Mayat orang kafir haram dishalatkan, baik ia kafir harbi maupun dzimmi"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Mayat kafir harbi maupun dzimmi boleh dimandikan.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00327.2",
+              "b": "dan ia boleh dimandikan dalam kedua keadaan itu"
+            }
+          ]
+        },
+        {
+          "j": "wajib",
+          "t": "Kafir dzimmi wajib dikafani dan dikuburkan, berbeda dengan kafir harbi dan orang murtad.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00327.2",
+              "b": "Kafir dzimmi wajib dikafani dan dikuburkan, berbeda dengan kafir harbi"
+            },
+            {
+              "k": "fq",
+              "p": "00328",
+              "b": "dan orang murtad"
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "t": "Haram menshalatkan mayat orang kafir, dan tidak wajib memandikannya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.2",
+              "b": "Haram menshalatkan orang kafir, dan tidak wajib memandikannya."
+            }
+          ]
+        },
+        {
+          "j": "wajib",
+          "t": "Menurut pendapat al-ashah, kafir dzimmi wajib dikafani dan dikuburkan.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.2",
+              "b": "Menurut pendapat al-ashah, wajib mengafani dan menguburkan dzimmi."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Orang kafir lebih berhak mengurus jenazah kerabatnya yang kafir.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Orang kafir lebih berhak atas kerabatnya yang kafir."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Tidak mengapa seorang muslim mengiringi jenazah kerabatnya yang kafir.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Tidak mengapa seorang muslim mengiringi jenazah kerabatnya yang kafir."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Apabila mayat orang-orang muslim bercampur dengan mayat orang-orang kafir sehingga tidak dapat dibedakan, wajib memandikan dan menshalatkan semuanya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Jika orang-orang muslim (yang meninggal) bercampur dengan orang-orang kafir, wajib memandikan semuanya dan menshalatkan (mereka)."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Saat menyalatkan mayat muslim yang bercampur dengan kafir, ia boleh menshalatkan semuanya sekaligus dengan niat hanya untuk orang-orang muslim—dan ini lebih utama serta dinashkan asy-Syafi'i—atau menshalatkan satu per satu dengan niat shalat atasnya jika ia muslim sambil berdoa Allahummaghfir lahu jika ia muslim.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Jika mau, ia menshalatkan semuanya sekaligus dengan maksud (hanya) orang-orang muslim, dan inilah yang lebih utama dan yang dinashkan (asy-Syafi‘i)"
+            },
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "atau (menshalatkan) satu per satu dengan berniat shalat atasnya jika ia muslim, dan ia mengucapkan: *Allahummaghfir lahu* (Ya Allah, ampunilah dia) jika ia muslim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.syahid",
+      "judul": "Orang yang mati syahid",
+      "ar": "الشهيد في معركة المشركين",
+      "padanan": [
+        "syahid tidak dimandikan",
+        "syahid tidak dishalatkan",
+        "siapa yang disebut syahid dunia",
+        "mati karena luka setelah perang syahid?",
+        "terbunuh melawan pemberontak syahid?"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Orang yang mati syahid dalam pertempuran melawan kaum musyrik tidak dimandikan dan tidak dishalatkan.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "Ada dua golongan yang tidak dimandikan dan tidak disalatkan: orang yang mati syahid dalam pertempuran melawan kaum musyrik"
+            },
+            {
+              "k": "fq",
+              "p": "00329.1",
+              "b": "Dua golongan tidak dimandikan dan tidak dishalatkan)**. Pertama, **(syahid dalam pertempuran melawan kaum musyrik)"
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Syahid ialah orang yang meninggal dalam perang melawan orang kafir karena sebab peperangan itu, baik dibunuh oleh orang kafir, oleh seorang muslim secara keliru, terkena senjatanya sendiri yang berbalik, jatuh dari tunggangannya, atau semacamnya.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00329.1",
+              "b": "yaitu orang yang meninggal dalam perang melawan orang kafir karena sebab peperangan itu, baik ia dibunuh oleh orang kafir secara mutlak, atau oleh seorang muslim secara keliru"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila ia meninggal setelah perang berakhir karena luka yang ia derita dalam perang itu, padahal luka itu dipastikan menyebabkan kematiannya, ia bukan syahid menurut pendapat yang paling kuat (al-azhhar).",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00329.2",
+              "b": "Bila ia meninggal setelah perang berakhir karena luka yang ia derita dalam perang itu, padahal luka itu dipastikan akan menyebabkan kematiannya, ia bukan syahid menurut pendapat yang paling kuat"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Demikian pula bukan syahid orang yang meninggal dalam perang melawan pemberontak (bughat), atau meninggal dalam peperangan tetapi bukan karena sebab peperangan, seperti karena sakit.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00329.2",
+              "b": "Demikian pula bila ia meninggal dalam perang melawan pemberontak (bughat), atau meninggal dalam peperangan tetapi bukan karena sebab peperangan, seperti karena sakit"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Orang yang mati syahid tidak dishalatkan.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00328",
+              "b": "Sementara orang yang mati syahid tidak dishalatkan"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Orang yang mati syahid tidak dimandikan dan tidak dishalatkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Orang yang mati syahid tidak dimandikan dan tidak dishalatkan."
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Syahid ialah orang yang mati dalam peperangan melawan orang kafir karena sebab peperangan itu.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Ia ialah orang yang mati dalam peperangan melawan orang kafir karena sebab peperangan itu."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika ia mati sesudah peperangan selesai atau mati dalam peperangan melawan pemberontak (bughat), ia bukan syahid menurut pendapat al-azhar.",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Jika ia mati sesudah peperangan selesai, atau dalam peperangan melawan bughat (pemberontak), maka ia bukan syahid menurut pendapat al-azhar"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Orang yang mati dalam peperangan tetapi bukan karena sebab peperangan itu juga bukan syahid menurut al-madzhab.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "demikian pula (yang mati) dalam peperangan bukan karena sebab peperangan itu, menurut al-madzhab."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Apabila orang yang sedang junub mati syahid, menurut pendapat al-ashah ia tetap tidak dimandikan, namun najis pada tubuhnya selain darah dihilangkan.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Seandainya orang yang junub mati syahid, maka menurut pendapat al-ashah ia tidak dimandikan, dan najisnya selain darah dihilangkan."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Orang yang mati syahid dikafani dengan pakaiannya yang berlumuran darah; jika pakaiannya itu tidak menutupi seluruh tubuh, kafannya dilengkapkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Ia dikafani dengan pakaiannya yang berlumuran darah; jika pakaiannya tidak menutupi seluruh tubuh, (kafannya) dilengkapkan."
+            }
+          ]
+        }
+      ],
+      "tali": [
+        {
+          "j": "lihat",
+          "ke": "hudud.bughat"
+        },
+        {
+          "j": "lihat",
+          "ke": "jihad"
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.siqth",
+      "judul": "Bayi keguguran (siqth)",
+      "ar": "السقط",
+      "padanan": [
+        "bayi keguguran dimandikan dan dishalatkan?",
+        "bayi lahir meninggal",
+        "bayi menangis lalu meninggal",
+        "janin keguguran"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Bayi keguguran yang tidak istihlal, yakni tidak mengeluarkan suara sambil berteriak (tidak tampak tanda hidup), tidak dimandikan dan tidak dishalatkan.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "bayi keguguran yang tidak menangis (tidak tampak tanda hidup) ketika lahir"
+            },
+            {
+              "k": "fq",
+              "p": "00329.3",
+              "b": "bayi keguguran yang tidak istihlal)**, yakni tidak mengeluarkan suara **(sambil berteriak)"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila ia mengeluarkan suara berteriak atau menangis, hukumnya seperti orang dewasa.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00329.3",
+              "b": "Bila ia mengeluarkan suara berteriak atau menangis, hukumnya seperti orang dewasa"
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Siqth ialah anak yang lahir sebelum sempurna, diambil dari kata suquth (jatuh).",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00329.3",
+              "b": "ialah anak yang lahir sebelum sempurna, diambil dari kata suquth (jatuh)"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bayi yang lahir keguguran (siqth), jika sempat bersuara atau menangis, hukumnya seperti orang dewasa.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Bayi yang lahir keguguran (siqth), jika ia sempat bersuara atau menangis, maka ia seperti orang dewasa."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika bayi keguguran tidak bersuara atau menangis tetapi tampak tanda kehidupan seperti bergerak-gerak, ia dishalatkan menurut pendapat al-azhar.",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Jika tidak, lalu tampak tanda kehidupan seperti bergerak-gerak, ia dishalatkan menurut pendapat al-azhar."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Jika tidak tampak tanda kehidupan dan usianya belum mencapai empat bulan, ia tidak dishalatkan; demikian pula jika telah mencapai empat bulan menurut pendapat al-azhar.",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.3",
+              "b": "Jika tidak tampak tanda kehidupan dan usianya belum mencapai empat bulan, ia tidak dishalatkan; demikian pula jika telah mencapai empat bulan, menurut pendapat al-azhar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.mandi",
+      "judul": "Memandikan mayat",
+      "ar": "غسل الميت",
+      "padanan": [
+        "cara memandikan jenazah",
+        "batas minimal memandikan mayat",
+        "daun bidara untuk memandikan jenazah",
+        "kapur barus pada mandi jenazah",
+        "berapa kali basuhan jenazah"
+      ],
+      "butir": [
+        {
+          "j": "kadar",
+          "t": "Batas minimal memandikan mayat ialah meratakan air ke seluruh badannya sekali; cara yang paling sempurna disebutkan dalam kitab-kitab yang luas.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00331",
+              "b": "batas minimal memandikan mayat ialah meratakan air ke seluruh badannya sekali"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Mayat dimandikan dalam bilangan ganjil: tiga, lima, atau lebih.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "Mayat dimandikan dengan bilangan ganjil"
+            },
+            {
+              "k": "fq",
+              "p": "00330.1",
+              "b": "Mayat dimandikan dalam bilangan ganjil)**, tiga, lima, atau lebih"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan bagi orang yang memandikan memakai daun bidara atau khithmi pada basuhan pertama.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "pada basuhan pertama dicampur daun bidara"
+            },
+            {
+              "k": "fq",
+              "p": "00330.1",
+              "b": "yakni disunahkan bagi orang yang memandikan untuk memakai daun bidara atau khithmi pada basuhan pertama"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Pada basuhan terakhir, bagi mayat yang tidak sedang ihram, dicampurkan sedikit kapur barus sehingga tidak mengubah air.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "pada basuhan terakhir dicampur sedikit kapur barus"
+            },
+            {
+              "k": "fq",
+              "p": "00330.2",
+              "b": "yakni basuhan terakhir untuk mayat yang tidak sedang ihram, dicampurkan **(sesuatu)** yang sedikit **(dari kapur barus)** sehingga tidak mengubah air"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Paling sedikit mandi jenazah ialah meratakan air ke seluruh tubuhnya sesudah najis dihilangkan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Paling sedikit mandi jenazah ialah meratakan (air) ke seluruh tubuhnya sesudah najis dihilangkan"
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "t": "Niat orang yang memandikan tidak wajib menurut pendapat al-ashah, sehingga cukup apabila mayat dimandikan oleh orang kafir.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Niat orang yang memandikan tidak wajib menurut pendapat al-ashah; maka cukup tenggelamnya ia (di air) atau dimandikan oleh orang kafir"
+            }
+          ]
+        },
+        {
+          "j": "wajib",
+          "t": "Menurut pendapat ash-shahih yang dinashkan asy-Syafi'i, orang yang mati tenggelam tetap wajib dimandikan.",
+          "q": "shahih",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Menurut pendapat ash-shahih yang dinashkan (asy-Syafi‘i), orang yang tenggelam wajib dimandikan"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan basuhan kedua dan ketiga; pada basuhan pertama dibantu daun bidara atau khathmi lalu dituangkan air murni dari belahan rambut hingga telapak kaki setelah bidara hilang, serta dicampurkan sedikit kapur barus pada setiap basuhan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "Disunahkan basuhan kedua dan ketiga. Disunahkan pada basuhan pertama dibantu dengan daun bidara atau khathmi, kemudian dituangkan air murni dari belahan rambut kepalanya sampai telapak kakinya sesudah bidara itu hilang"
+            },
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "disunahkan pada setiap basuhan dicampurkan sedikit kapur barus"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Seandainya sesudah dimandikan keluar najis dari tubuh mayat, wajib menghilangkannya saja (tanpa mengulang mandi atau wudhu).",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "Seandainya sesudah itu keluar najis, wajib menghilangkannya saja"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah yang mewajibkan menghilangkan najis beserta mengulang mandi bila najis keluar dari kemaluan, dan ada pendapat lemah lain yang mewajibkan menghilangkan najis beserta wudhu.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "ada pendapat: beserta mandi, jika najis itu keluar dari kemaluan; ada pendapat: (beserta) wudhu"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Mayat yang sulit dimandikan (misalnya karena keterbatasan air atau kondisi jasad) ditayamumkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Barang siapa sulit dimandikan, ia ditayamumkan."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Apabila orang junub dan perempuan haid meninggal dunia, keduanya cukup dimandikan dengan satu kali mandi saja.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Apabila keduanya meninggal, keduanya dimandikan dengan satu kali mandi saja."
+            }
+          ]
+        }
+      ],
+      "tali": [
+        {
+          "j": "kecuali",
+          "ke": "jenazah.kewajiban.syahid"
+        },
+        {
+          "j": "kecuali",
+          "ke": "jenazah.kewajiban.siqth"
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kafan",
+      "judul": "Mengafani mayat",
+      "ar": "تكفين الميت",
+      "padanan": [
+        "berapa lapis kain kafan",
+        "kafan laki-laki dan perempuan",
+        "kain kafan minimal",
+        "mayat ihram dikafani",
+        "kafan pakai gamis dan sorban?",
+        "warna kain kafan"
+      ],
+      "butir": [
+        {
+          "j": "cara",
+          "t": "Mayat, laki-laki maupun perempuan, dewasa maupun belum, dikafani dengan tiga lembar kain putih, semuanya berupa kain pembungkus (lifafah) yang sama panjang dan lebarnya, masing-masing menutupi seluruh badan, tanpa gamis dan tanpa sorban.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0082",
+              "b": "Ia dikafani dengan tiga lapis kain putih, tanpa gamis dan tanpa serban"
+            },
+            {
+              "k": "fq",
+              "p": "00332.1",
+              "b": "Semuanya berupa kain pembungkus (lifafah) yang sama panjang dan lebarnya, masing-masing menutupi seluruh badan"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila mayat laki-laki dikafani dengan lima lembar, kelimanya terdiri atas tiga lembar tadi ditambah gamis dan sorban; bila mayat perempuan dikafani dengan lima lembar, kelimanya terdiri atas kain sarung, kerudung, gamis, dan dua lembar kain pembungkus.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00332.2",
+              "b": "Bila mayat laki-laki dikafani dengan lima lembar, kelimanya terdiri atas tiga lembar tadi ditambah gamis dan sorban"
+            },
+            {
+              "k": "fq",
+              "p": "00332.2",
+              "b": "Bila mayat perempuan dikafani dengan lima lembar, kelimanya terdiri atas kain sarung, kerudung, gamis, dan dua lembar kain pembungkus"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Kafan paling sedikit ialah satu lembar kain yang menutupi aurat mayat, menurut pendapat yang paling sahih (al-ashah) dalam ar-Raudhah dan Syarh al-Muhadzdzab; ukurannya berbeda sesuai mayat laki-laki atau perempuan.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00333",
+              "b": "Kafan paling sedikit ialah satu lembar kain yang menutupi aurat mayat, menurut pendapat yang paling sahih"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Kafan hendaknya dari jenis pakaian yang biasa dipakai mayat semasa hidupnya.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00333",
+              "b": "Kafan itu hendaknya dari jenis pakaian yang biasa ia pakai semasa hidupnya"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "t": "Orang yang meninggal dalam keadaan ihram, bila dikafani, kepalanya tidak ditutup; demikian pula wajah perempuan yang ihram.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00328",
+              "b": "Orang yang meninggal dalam keadaan ihram, bila dikafani, kepalanya tidak ditutup, demikian pula wajah perempuan yang ihram"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Mayat dikafani dengan kain yang boleh ia pakai semasa hidupnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Mayat dikafani dengan kain yang boleh ia pakai semasa hidupnya"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Paling sedikit kafan ialah satu lembar kain, dan wasiat mayat untuk meniadakan kain kafan tersebut tidak dilaksanakan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Paling sedikit kafan ialah satu lembar kain, dan wasiatnya untuk meniadakan kain itu tidak dilaksanakan"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Yang lebih utama bagi laki-laki tiga lembar kain pembungkus (lifafah) dan boleh empat atau lima lembar dengan tambahan gamis dan serban di bawahnya; bagi perempuan lebih utama lima lembar (kain sarung, kerudung, gamis, dan dua lifafah), dan bila dikafani tiga lembar maka ketiganya berupa lifafah; serta disunahkan kain putih.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Yang lebih utama bagi laki-laki tiga lembar, dan boleh lembar keempat dan kelima; bagi perempuan lima lembar. Siapa saja di antara keduanya yang dikafani dengan tiga lembar, maka ketiganya berupa lembaran pembungkus (lifafah)"
+            },
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Jika laki-laki dikafani dengan lima lembar, ditambahkan gamis dan serban di bawah lembaran-lembaran itu. Jika perempuan dikafani dengan lima lembar, maka berupa kain sarung, kerudung, gamis, dan dua lembar pembungkus"
+            },
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Disunahkan kain yang putih"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Menurut satu qaul, lima lembar kafan perempuan terdiri atas tiga lembaran pembungkus, kain sarung, dan kerudung.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "menurut satu qaul: tiga lembar pembungkus, kain sarung, dan kerudung"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "t": "Mayat laki-laki yang sedang berihram tidak dipakaikan pakaian berjahit dan kepalanya tidak ditutup, sedangkan wajah mayat perempuan yang sedang berihram tidak ditutup.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Mayat laki-laki yang berihram tidak dipakaikan pakaian berjahit dan kepalanya tidak ditutup, dan wajah mayat perempuan yang berihram tidak ditutup"
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Dimakruhkan memakai kain kafan yang dicelup pewarna 'ushfur dan berlebih-lebihan dalam harga kafan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Dimakruhkan kafan yang dicelup ‘ushfur dan berlebih-lebihan (dalam harga) kafan."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Kain kafan bekas yang sudah dicuci lebih utama daripada kain yang baru.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "(Kain) yang sudah dicuci lebih utama daripada yang baru."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Anak kecil sama hukumnya seperti orang balig dalam mengafaninya dengan beberapa helai kain.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Anak kecil sama seperti orang balig dalam mengafaninya dengan beberapa helai kain."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Memakai hanuth (campuran wewangian mayat) hukumnya sunah.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Hanuth disunahkan; ada pendapat: wajib."
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah yang menyatakan bahwa memakai hanuth pada kafan hukumnya wajib.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Hanuth disunahkan; ada pendapat: wajib."
+            }
+          ]
+        }
+      ],
+      "tali": [
+        {
+          "j": "lihat",
+          "ke": "hajj.larangan-ihram"
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat",
+      "judul": "Shalat jenazah",
+      "ar": "الصلاة على الميت",
+      "padanan": [
+        "cara shalat jenazah",
+        "berapa takbir shalat jenazah",
+        "bacaan setelah takbir kedua shalat jenazah",
+        "imam takbir lima kali shalat jenazah",
+        "doa shalat jenazah",
+        "doa setelah takbir keempat"
+      ],
+      "butir": [
+        {
+          "j": "rukun",
+          "t": "Dalam shalat jenazah ia bertakbir empat kali, termasuk takbiratul ihram.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "Ia (yang menyalatkan) bertakbir empat kali atas jenazah"
+            },
+            {
+              "k": "fq",
+              "p": "00335.1",
+              "b": "empat kali takbir)**, termasuk takbiratul ihram"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila ia bertakbir lima kali, shalatnya tidak batal. Namun, bila imamnya bertakbir lima kali, ia tidak mengikutinya, tetapi salam atau menunggu imam untuk salam bersamanya, dan menunggu lebih utama.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00335.1",
+              "b": "Bila ia bertakbir lima kali, shalatnya tidak batal. Namun, bila imamnya bertakbir lima kali, ia tidak mengikutinya, tetapi salam atau menunggu imam untuk salam bersamanya, dan menunggu itu lebih utama"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Ia membaca al-Fatihah setelah takbir pertama, dan boleh membacanya setelah takbir selain yang pertama.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "Sesudah takbir pertama ia membaca al-Fatihah"
+            },
+            {
+              "k": "fq",
+              "p": "00335.2",
+              "b": "takbir **(pertama)**, dan boleh membacanya setelah takbir selain yang pertama"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Ia bershalawat kepada Nabi shallallahu 'alaihi wa sallam setelah takbir kedua; shalawat paling sedikit: Allahumma shalli 'ala Muhammad.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "sesudah takbir kedua ia membaca salawat atas Nabi ﷺ"
+            },
+            {
+              "k": "fq",
+              "p": "00335.2",
+              "b": "shalawat paling sedikit kepada beliau ialah: *Allahumma shalli ‘ala Muhammad*"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Ia mendoakan mayat setelah takbir ketiga; doa paling sedikit: Allahummaghfir lah (Ya Allah, ampunilah dia).",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "sesudah takbir ketiga ia mendoakan mayat"
+            },
+            {
+              "k": "fq",
+              "p": "00335.2",
+              "b": "Doa paling sedikit untuk mayat ialah *Allahummaghfir lah* (Ya Allah, ampunilah dia)"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Doa yang paling sempurna setelah takbir ketiga: Ya Allah, ini adalah hamba-Mu, anak dari dua hamba-Mu. Ia telah keluar dari kesenangan dan kelapangan dunia ... menuju kegelapan kubur ... Ya Allah, jika ia orang yang berbuat baik, tambahkanlah kebaikannya; dan jika ia orang yang berbuat buruk, maafkanlah ia ... wahai Yang Maha Pengasih di antara para pengasih. Menurut pensyarah, doa ini terdapat pada sebagian naskah matan.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "“Ya Allah, ini adalah hamba-Mu, anak dari dua hamba-Mu. Ia telah keluar dari kesenangan dan kelapangan dunia"
+            },
+            {
+              "k": "fq",
+              "p": "00335.2",
+              "b": "sedangkan doa yang paling sempurna disebutkan dalam ucapan penulis pada sebagian naskah matan"
+            },
+            {
+              "k": "fq",
+              "p": "00335.3",
+              "b": "Ya Allah, jika ia orang yang berbuat baik, tambahkanlah kebaikannya; jika ia orang yang berbuat buruk, maafkanlah dia"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Sesudah takbir keempat ia mengucapkan: Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau timpakan fitnah kepada kami sepeninggalnya, dan ampunilah kami dan dia. Lalu ia salam setelah takbir keempat.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0083",
+              "b": "Sesudah takbir keempat ia mengucapkan: “Ya Allah, janganlah Engkau halangi kami dari pahalanya"
+            },
+            {
+              "k": "fq",
+              "p": "00336",
+              "b": "janganlah Engkau timpakan fitnah kepada kami sepeninggalnya, dan ampunilah kami dan dia.” Ia salam setelah takbir keempat"
+            }
+          ]
+        },
+        {
+          "j": "rukun",
+          "t": "Rukun kedua shalat jenazah ialah empat kali takbir; jika bertakbir lima kali, shalatnya tidak batal menurut pendapat al-ashah, dan bila imam bertakbir lima kali maka makmum tidak mengikutinya menurut pendapat al-ashah, tetapi salam atau menunggu imam untuk salam bersamanya.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00171",
+              "b": "Kedua: empat kali takbir. Jika ia bertakbir lima kali, shalatnya tidak batal menurut pendapat al-ashah"
+            },
+            {
+              "k": "mn",
+              "p": "00171",
+              "b": "Seandainya imamnya bertakbir lima kali, ia tidak mengikutinya menurut pendapat al-ashah, tetapi ia salam atau menunggu imam untuk salam bersamanya"
+            }
+          ]
+        },
+        {
+          "j": "rukun",
+          "t": "Rukun ketiga ialah salam, sama seperti pada shalat lain.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00171",
+              "b": "Ketiga: salam, sama seperti pada shalat lain"
+            }
+          ]
+        },
+        {
+          "j": "rukun",
+          "t": "Rukun keempat ialah membaca al-Fatihah sesudah takbir pertama, dan sudah memadai apabila dibaca sesudah selain takbir pertama.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00173",
+              "b": "Keempat: membaca al-Fatihah sesudah takbir pertama. Aku katakan: Al-Fatihah sudah memadai dibaca sesudah selain takbir pertama"
+            }
+          ]
+        },
+        {
+          "j": "rukun",
+          "t": "Rukun kelima ialah bershalawat kepada Rasulullah shallallahu 'alaihi wa sallam sesudah takbir kedua; menurut pendapat ash-shahih, shalawat kepada keluarga beliau tidak wajib.",
+          "q": "shahih",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00173",
+              "b": "Kelima: bershalawat kepada Rasulullah shallallahu ‘alaihi wa sallam sesudah takbir kedua. Menurut pendapat ash-shahih, shalawat kepada keluarga beliau tidak wajib"
+            }
+          ]
+        },
+        {
+          "j": "rukun",
+          "t": "Rukun keenam ialah mendoakan mayat sesudah takbir ketiga, dan rukun ketujuh ialah berdiri menurut al-madzhab apabila mampu.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00173",
+              "b": "Keenam: mendoakan mayat sesudah takbir ketiga"
+            },
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "Ketujuh: berdiri, menurut al-madzhab, jika ia mampu"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan mengangkat kedua tangan pada takbir-takbir shalat jenazah, memelankan bacaan, serta membaca ta'awudz tanpa doa iftitah menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "Disunahkan mengangkat kedua tangan pada takbir-takbir itu dan memelankan bacaan"
+            },
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "Menurut pendapat al-ashah, disunahkan membaca ta‘awudz, tidak doa iftitah"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah bahwa bacaan shalat jenazah dikeraskan pada malam hari.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "ada pendapat: dikeraskan pada malam hari"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Boleh melaksanakan satu kali shalat jenazah untuk beberapa jenazah sekaligus.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.2",
+              "b": "Boleh satu shalat untuk beberapa jenazah."
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "t": "Sahnya shalat jenazah disyaratkan didahului dengan memandikan mayat, dan dimakruhkan menshalatkannya sebelum mengafaninya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.3",
+              "b": "Disyaratkan untuk sahnya shalat (jenazah) didahului oleh memandikannya, dan dimakruhkan (shalat) sebelum mengafaninya."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Boleh menshalatkan jenazah di dalam masjid, dan disunahkan menjadikan saf jamaah tiga baris atau lebih.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.3",
+              "b": "Boleh menshalatkannya di masjid, dan disunahkan menjadikan saf mereka tiga atau lebih."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Jika imam berniat shalat atas jenazah gaib sedangkan makmum berniat shalat atas jenazah yang hadir, atau sebaliknya, hukumnya boleh.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.4",
+              "b": "Jika imam berniat shalat (atas jenazah) gaib, sedangkan makmum berniat shalat (atas jenazah) yang hadir, atau sebaliknya, hukumnya boleh."
+            }
+          ]
+        }
+      ],
+      "tali": [
+        {
+          "j": "kecuali",
+          "ke": "jenazah.kewajiban.syahid"
+        },
+        {
+          "j": "kecuali",
+          "ke": "jenazah.kewajiban.kafir"
+        },
+        {
+          "j": "kecuali",
+          "ke": "jenazah.kewajiban.siqth"
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur",
+      "judul": "Menguburkan mayat",
+      "ar": "دفن الميت",
+      "padanan": [
+        "cara menguburkan jenazah",
+        "liang lahad atau syaqq",
+        "posisi mayat di kubur menghadap kiblat",
+        "bacaan saat memasukkan mayat ke kubur",
+        "kedalaman kubur",
+        "mayat dikubur tidak menghadap kiblat dibongkar?"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Mayat dikuburkan di liang lahad dengan menghadap kiblat.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Mayat dikuburkan di dalam liang lahad dengan dihadapkan ke kiblat"
+            },
+            {
+              "k": "fq",
+              "p": "00338.1",
+              "b": "Mayat dikuburkan di liang lahad dengan menghadap kiblat"
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Lahad ialah lubang yang digali di bagian bawah sisi kubur yang menghadap kiblat, seukuran yang dapat memuat dan menutupi mayat.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00338.1",
+              "b": "ialah lubang yang digali di bagian bawah sisi kubur yang menghadap kiblat, seukuran yang dapat memuat dan menutupi mayat"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Mengubur di liang lahad lebih utama daripada di syaqq bila tanahnya keras. Syaqq ialah galian di tengah kubur seperti parit; kedua sisinya dibangun, mayat diletakkan di antaranya, lalu diberi atap dari bata mentah atau semisalnya.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00338.1",
+              "b": "Mengubur di liang lahad lebih utama daripada mengubur di syaqq bila tanahnya keras"
+            },
+            {
+              "k": "fq",
+              "p": "00338.2",
+              "b": "Syaqq ialah galian di tengah kubur seperti parit; kedua sisinya dibangun, mayat diletakkan di antara keduanya"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Mayat diletakkan di ujung belakang kubur, lalu dimasukkan dari arah kepalanya dengan ditarik perlahan dan lembut, tidak kasar.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Ia dimasukkan dari arah kepalanya dengan perlahan"
+            },
+            {
+              "k": "fq",
+              "p": "00338.2",
+              "b": "Mayat diletakkan di ujung belakang kubur"
+            },
+            {
+              "k": "fq",
+              "p": "00339",
+              "b": "dengan cara ditarik perlahan **(dengan lembut)**, tidak dengan kasar"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Orang yang memasukkannya ke liang lahad mengucapkan: Bismillah wa 'ala millati Rasulillah shallallahu 'alaihi wa sallam.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "orang yang meletakkannya di liang lahad mengucapkan: *Bismillah wa 'ala millati Rasulillah ﷺ*"
+            },
+            {
+              "k": "fq",
+              "p": "00339",
+              "b": "Orang yang memasukkannya ke liang lahad mengucapkan, *Bismillah wa ‘ala millati Rasulillah*"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Mayat dibaringkan di dalam kubur setelah kubur digali sedalam satu qamah dan satu basthah (setinggi orang berdiri dengan tangan terangkat).",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Ia dibaringkan di dalam kubur setelah kubur itu didalamkan setinggi orang berdiri dengan tangan terangkat"
+            },
+            {
+              "k": "fq",
+              "p": "00340",
+              "b": "Mayat dibaringkan di dalam kubur setelah kubur itu digali sedalam satu qamah dan satu basthah"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Ia dibaringkan menghadap kiblat di atas lambung kanannya. Bila dikuburkan membelakangi kiblat atau terlentang, kuburnya dibongkar dan ia dihadapkan ke kiblat selama jasadnya belum berubah.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00340",
+              "b": "Ia dibaringkan menghadap kiblat di atas lambung kanannya. Bila ia dikuburkan membelakangi kiblat atau dalam keadaan terlentang, kuburnya dibongkar dan ia dihadapkan ke kiblat selama jasadnya belum berubah"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Batas paling sedikit kubur ialah sebuah lubang yang dapat mencegah keluarnya bau mayat dan galian binatang buas, dan disunahkan kubur itu dilebarkan serta didalamkan setinggi orang berdiri dengan tangan terangkat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Paling sedikit kubur ialah sebuah lubang yang dapat mencegah (keluarnya) bau dan (galian) binatang buas. Disunahkan kubur itu dilebarkan dan didalamkan setinggi orang berdiri dengan tangan terangkat."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Liang lahad (liang di dinding kubur bagian bawah arah kiblat) lebih utama daripada syaq (galian di tengah dasar kubur yang kedua sisinya disusun bata) apabila tanahnya keras.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Lahad lebih utama daripada syaq jika tanahnya keras."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Kepala mayat diletakkan di dekat bagian kaki kubur lalu mayat diturunkan perlahan-lahan dari arah kepalanya oleh kaum laki-laki dalam jumlah ganjil; yang paling utama di antara mereka ialah yang paling berhak menshalatkannya, kecuali jika mayat perempuan bersuami maka suaminya lebih utama.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Kepala mayat diletakkan di dekat bagian kaki kubur, lalu mayat diturunkan perlahan-lahan dari arah kepalanya."
+            },
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Yang memasukkan mayat ke kubur ialah kaum laki-laki, dan yang paling utama di antara mereka ialah yang paling berhak menshalatkannya."
+            },
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Kecuali jika mayat itu perempuan yang bersuami, maka yang paling utama di antara mereka ialah suaminya."
+            },
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Jumlah mereka (yang memasukkan) ganjil."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Mayat diletakkan di liang lahad di atas lambung kanannya menghadap kiblat, wajahnya disandarkan ke dinding lahad, punggungnya ditopang dengan bata mentah atau semisalnya, dan bukaan lahad ditutup dengan bata mentah.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Mayat diletakkan di lahad di atas lambung kanannya menghadap kiblat; wajahnya disandarkan ke dinding lahad dan punggungnya ditopang dengan bata mentah atau semisalnya. Bukaan lahad ditutup dengan bata mentah."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Orang yang berada di dekat kubur menaburkan tanah tiga kali raupan, kemudian tanah ditimbunkan dengan sekop.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Orang yang berada di dekatnya menaburkan tanah tiga kali raupan, kemudian tanah ditimbunkan dengan sekop."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan menutupi kubur dengan kain ketika memasukkan mayat meskipun mayatnya laki-laki, dan mengucapkan: Bismillah wa 'ala millati Rasulillah shallallahu 'alaihi wa sallam.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.5",
+              "b": "Disunahkan menutupi kubur dengan kain (ketika memasukkan mayat) meskipun mayatnya laki-laki, dan mengucapkan: *Bismillah wa ‘ala millati Rasulillah* (Dengan nama Allah dan di atas agama Rasulullah) shallallahu ‘alaihi wa sallam."
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Di bawah mayat tidak dihamparkan sesuatu pun dan tidak diletakkan bantal, serta dimakruhkan menguburkannya di dalam peti (tabut) kecuali di tanah yang lembap atau gembur.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.5",
+              "b": "Tidak dihamparkan sesuatu pun di bawahnya dan tidak (diletakkan) bantal. Dimakruhkan menguburkannya di dalam peti (tabut) kecuali di tanah yang lembap atau gembur."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan sekelompok orang berdiri di dekat kubur sesaat sesudah mayat dikuburkan untuk memohonkan keteguhan (tatsbit) baginya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.8",
+              "b": "Disunahkan sekelompok orang berdiri di dekat kuburnya sesaat sesudah ia dikuburkan, memohonkan keteguhan baginya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.bentuk",
+      "judul": "Bentuk kubur: diratakan, tidak dibangun, tidak dikapur",
+      "ar": "تسطيح القبر",
+      "padanan": [
+        "membangun kuburan",
+        "mengecat atau mengapur kuburan",
+        "kuburan dibuat gundukan",
+        "hukum membangun makam"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Permukaan kubur dibuat datar, tidak dibuat menggunduk seperti punuk unta.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Kubur diratakan (tidak dibentuk punuk)"
+            },
+            {
+              "k": "fq",
+              "p": "00340",
+              "b": "Permukaan kubur dibuat datar)**, tidak dibuat menggunduk seperti punuk unta"
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Kubur tidak dibangun di atasnya dan tidak dikapur, yakni makruh melapisinya dengan jishsh (kapur gamping).",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "tidak dibangun di atasnya, dan tidak dikapur"
+            },
+            {
+              "k": "fq",
+              "p": "00340",
+              "b": "yakni makruh melapisinya dengan jishsh, yaitu kapur yang disebut gamping"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Kubur ditinggikan sejengkal saja, dan menurut pendapat ash-shahih meratakan permukaan kubur lebih utama daripada membuatnya menggunduk seperti punuk unta.",
+          "q": "shahih",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00180",
+              "b": "Kubur ditinggikan sejengkal saja. Menurut pendapat ash-shahih, meratakan permukaan kubur lebih utama daripada membuatnya menggunduk (seperti punuk unta)."
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Dimakruhkan memplester kubur dengan kapur, mendirikan bangunan di atasnya, dan menulis di atasnya; jika dibangun bangunan di pemakaman umum (musabbalah), bangunan itu dirobohkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "Dimakruhkan memplester kubur dengan kapur, membangun (bangunan) di atasnya, dan menulis di atasnya. Jika dibangun (bangunan) di pemakaman musabbalah, (bangunan itu) dirobohkan."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, serta meletakkan batu atau kayu sebagai tanda di dekat bagian kepala mayat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, dan (meletakkan) batu atau kayu di dekat kepalanya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.dua-mayat",
+      "judul": "Dua mayat dalam satu kubur",
+      "ar": "دفن اثنين في قبر",
+      "padanan": [
+        "satu liang dua jenazah",
+        "menguburkan banyak mayat dalam satu lubang",
+        "kuburan massal"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Dua mayat tidak dikuburkan dalam satu kubur kecuali karena ada keperluan, seperti sempitnya tanah dan banyaknya orang yang meninggal.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Tidak boleh dua mayat dikuburkan dalam satu kubur kecuali karena kebutuhan"
+            },
+            {
+              "k": "fq",
+              "p": "00345",
+              "b": "Dua mayat tidak dikuburkan dalam satu kubur kecuali karena ada keperluan)**, seperti sempitnya tanah dan banyaknya orang yang meninggal"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Tidak boleh menguburkan dua mayat dalam satu kubur kecuali karena darurat; bila terpaksa, yang lebih utama di antara keduanya didahulukan ke arah kiblat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Tidak boleh dua mayat dikubur dalam satu kubur kecuali karena darurat; maka yang lebih utama di antara keduanya didahulukan (ke arah kiblat)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.takziah",
+      "judul": "Takziah kepada keluarga mayat",
+      "ar": "التعزية",
+      "padanan": [
+        "hukum takziah",
+        "berapa hari takziah",
+        "takziah kepada perempuan muda",
+        "ucapan takziah",
+        "melayat orang meninggal"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Keluarga mayat diberi takziah, yang kecil maupun yang besar, laki-laki maupun perempuan; takziah disunahkan sebelum maupun sesudah penguburan.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Keluarganya ditakziahi sampai tiga hari sejak penguburannya"
+            },
+            {
+              "k": "fq",
+              "p": "00343",
+              "b": "yakni keluarga mayat, yang kecil maupun yang besar, laki-laki maupun perempuan"
+            },
+            {
+              "k": "fq",
+              "p": "00343",
+              "b": "Takziah disunahkan sebelum maupun sesudah penguburan"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "t": "Perempuan muda tidak diberi takziah kecuali oleh mahramnya.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00343",
+              "b": "kecuali perempuan muda; ia tidak diberi takziah kecuali oleh mahramnya"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Waktu takziah hingga tiga hari sejak selesai penguburan, bila orang yang bertakziah dan yang ditakziahi sama-sama hadir; bila salah satunya tidak ada di tempat, waktunya berlanjut hingga ia datang.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Keluarganya ditakziahi sampai tiga hari sejak penguburannya"
+            },
+            {
+              "k": "fq",
+              "p": "00343",
+              "b": "bila orang yang bertakziah dan yang ditakziahi sama-sama hadir. Bila salah satunya tidak ada di tempat, waktu takziah berlanjut hingga ia datang"
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Takziah secara bahasa berarti menghibur orang yang ditimpa musibah karena kehilangan orang yang ia sayangi. Secara syarak ialah memerintahkan agar bersabar dan mendorongnya dengan janji pahala, mendoakan ampunan bagi mayat, dan mendoakan agar musibah orang yang ditinggalkan diberi ganti yang baik.",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00344",
+              "b": "Takziah secara bahasa berarti menghibur orang yang ditimpa musibah karena kehilangan orang yang ia sayangi"
+            },
+            {
+              "k": "fq",
+              "p": "00344",
+              "b": "takziah ialah memerintahkan agar bersabar dan mendorongnya dengan janji pahala, mendoakan ampunan bagi mayat"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Takziah hukumnya sunah, baik sebelum mayat dikubur maupun sesudahnya, selama tiga hari.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Takziah hukumnya sunah, sebelum mayat dikubur dan sesudahnya, selama tiga hari."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Seorang muslim yang ditinggal mati muslim lain ditakziahi dengan ucapan: Semoga Allah membesarkan pahalamu, membaguskan hiburanmu, dan mengampuni mayatmu.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Seorang muslim yang ditinggal mati muslim lain dihibur dengan ucapan: “Semoga Allah membesarkan pahalamu, membaguskan hiburanmu, dan mengampuni mayatmu.”"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Seorang muslim yang ditinggal mati orang kafir ditakziahi dengan ucapan: Semoga Allah membesarkan pahalamu dan memberimu kesabaran.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "(Muslim yang ditinggal mati) orang kafir dihibur dengan ucapan: “Semoga Allah membesarkan pahalamu dan memberimu kesabaran.”"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Orang kafir yang ditinggal mati seorang muslim ditakziahi dengan ucapan: Semoga Allah mengampuni mayatmu dan membaguskan hiburanmu.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Orang kafir yang ditinggal mati muslim dihibur dengan ucapan: “Semoga Allah mengampuni mayatmu dan membaguskan hiburanmu.”"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan bagi tetangga keluarga mayat menyiapkan makanan yang mengenyangkan mereka selama sehari semalam dan mendesak mereka untuk makan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.8",
+              "b": "(Disunahkan pula) bagi tetangga keluarganya menyiapkan makanan yang mengenyangkan mereka sehari semalam, dan mereka didesak untuk makan."
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "t": "Haram menyiapkan makanan untuk para perempuan peratap.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.8",
+              "b": "Haram menyiapkannya untuk para perempuan peratap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.takziah.menangis",
+      "judul": "Menangisi mayat dan meratap",
+      "ar": "البكاء على الميت",
+      "padanan": [
+        "boleh menangisi orang meninggal",
+        "hukum meratapi mayat",
+        "merobek baju karena musibah",
+        "menangis sebelum orang wafat"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Tidak mengapa (boleh) menangisi mayat, sebelum ia wafat maupun sesudahnya, namun tidak menangis lebih utama.",
+          "r": [
+            {
+              "k": "mt",
+              "p": "0084",
+              "b": "Tidak mengapa menangisi mayat tanpa meratap dan tanpa merobek baju"
+            },
+            {
+              "k": "fq",
+              "p": "00342",
+              "b": "yakni boleh menangisinya sebelum ia wafat maupun sesudahnya, namun tidak menangis lebih utama"
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "t": "Tangisan itu tanpa meratap, yakni mengeraskan suara sambil menyebut-nyebut kebaikan mayat, dan tanpa merobek pakaian (dalam sebagian naskah: saku/kerah baju).",
+          "r": [
+            {
+              "k": "fq",
+              "p": "00342",
+              "b": "yakni mengeraskan suara sambil menyebut-nyebut kebaikan mayat, **(dan tanpa merobek pakaian)"
+            },
+            {
+              "k": "fq",
+              "p": "00342",
+              "b": "Pada sebagian naskah tertulis “saku baju (jaib)” sebagai ganti “pakaian”; jaib ialah kerah baju"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Boleh menangisi mayat, baik sebelum kematian maupun sesudahnya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Boleh menangisi mayat sebelum kematian dan sesudahnya."
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "t": "Haram melakukan nadb, yaitu meratap dengan menyebut-nyebut kebaikan mayat, haram pula niyahah (meratap dengan suara keras), serta berkeluh kesah dengan memukul dada dan semisalnya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Haram nadb, yaitu meratap dengan menyebut-nyebut kebaikannya; haram pula niyahah (meratap dengan suara keras), dan berkeluh kesah dengan memukul dada dan semisalnya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.muhtadhar",
+      "judul": "Persiapan mati dan menghadapi orang yang hendak meninggal",
+      "ar": "الاستعداد للموت والمحتضر",
+      "padanan": [
+        "cara menuntun orang sakaratul maut",
+        "talqin kalimat syahadat menjelang wafat",
+        "membacakan surah Yasin untuk orang sekarat",
+        "posisi berbaring orang yang hendak meninggal menghadap kiblat"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Seseorang dianjurkan memperbanyak mengingat mati dan bersiap dengan bertobat serta mengembalikan hak-hak orang yang dizalimi; bagi orang sakit hal itu lebih ditekankan, dan hendaknya ia berbaik sangka kepada Allah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.1",
+              "b": "Hendaklah seseorang memperbanyak mengingat mati dan bersiap-siap dengan bertobat dan mengembalikan hak-hak orang yang dizalimi; bagi orang sakit hal itu lebih ditekankan"
+            },
+            {
+              "k": "mn",
+              "p": "00163.1",
+              "b": "Hendaklah ia berbaik sangka kepada Tuhannya Subhanahu wa Ta‘ala"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Orang yang hendak meninggal (muhtadhar) dibaringkan di atas lambung kanannya menghadap kiblat menurut pendapat ash-shahih; jika sulit karena sempitnya tempat atau semisalnya, ia ditelentangkan dengan wajah dan kedua telapak kakinya menghadap kiblat.",
+          "q": "shahih",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.1",
+              "b": "Orang yang hendak meninggal (muhtadhar) dibaringkan di atas lambung kanannya menghadap kiblat menurut pendapat ash-shahih. Jika hal itu sulit karena sempitnya tempat atau semisalnya, ia ditelentangkan dengan wajah dan kedua telapak kakinya menghadap kiblat"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Orang yang hendak meninggal ditalqin (dituntun membaca) dua kalimat syahadat tanpa mendesak, dan dibacakan surah Yasin di dekatnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.1",
+              "b": "Ia ditalqin (dituntun membaca) dua kalimat syahadat tanpa mendesak, dan dibacakan surah *Yasin* di dekatnya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.setelah-wafat",
+      "judul": "Tindakan awal setelah seseorang meninggal",
+      "ar": "ما يفعل بالميت بعد موته",
+      "padanan": [
+        "apa yang dilakukan ketika orang baru meninggal",
+        "memejamkan mata dan mengikat rahang jenazah",
+        "meletakkan benda berat di atas perut mayat",
+        "kapan jenazah disegerakan untuk dimandikan"
+      ],
+      "butir": [
+        {
+          "j": "cara",
+          "t": "Apabila telah meninggal, kedua mata mayat dipejamkan, kedua rahangnya diikat dengan kain pengikat, persendiannya dilemaskan, seluruh tubuhnya ditutup kain tipis, di atas perutnya diletakkan benda berat, diletakkan di atas ranjang atau semisalnya, pakaiannya ditanggalkan, dan dihadapkan ke kiblat; yang menangani hal ini ialah mahramnya yang paling lembut.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Apabila ia telah meninggal, kedua matanya dipejamkan, kedua rahangnya diikat dengan kain pengikat, persendiannya dilemaskan, seluruh tubuhnya ditutup dengan kain yang tipis, di atas perutnya diletakkan sesuatu yang berat"
+            },
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "ia diletakkan di atas ranjang atau semisalnya, pakaiannya ditanggalkan, dan ia dihadapkan ke kiblat seperti orang yang hendak meninggal. Yang menangani hal itu ialah mahramnya yang paling lembut"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Memandikan mayat disegerakan apabila kematiannya telah diyakini.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00163.2",
+              "b": "Disegerakan memandikannya apabila kematiannya telah diyakini"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.mengusung",
+      "judul": "Mengusung dan mengiringi jenazah",
+      "ar": "حمل الجنازة والمشي معها",
+      "padanan": [
+        "cara memikul keranda jenazah",
+        "mengusung jenazah bertiga atau berempat",
+        "posisi berjalan pengantar jenazah di depan atau belakang",
+        "membawa jenazah dengan berjalan cepat"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Mengusung jenazah dengan cara di antara dua tiang lebih utama daripada cara tarbi' (berempat) menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Mengusung jenazah di antara dua tiang lebih utama daripada tarbi‘ (berempat) menurut pendapat al-ashah"
+            }
+          ]
+        },
+        {
+          "j": "takrif",
+          "t": "Mengusung di antara dua tiang ialah satu orang meletakkan dua kayu bagian depan di atas kedua bahunya dengan kepalanya di antara keduanya dan dua kayu belakang diusung oleh dua orang laki-laki, sedangkan tarbi' ialah dua orang di depan dan dua orang lainnya di belakang.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Mengusung di antara dua tiang ialah seorang meletakkan dua kayu bagian depan di atas kedua bahunya dengan kepalanya di antara keduanya, dan dua kayu bagian belakang diusung oleh dua orang laki-laki"
+            },
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Tarbi‘ ialah dua orang di depan dan dua orang lainnya di belakang"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Pengiring jenazah lebih utama berjalan di depan jenazah dan dekat dengannya, serta jenazah dibawa dengan cepat selama tidak dikhawatirkan berubah keadaannya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Berjalan di depan jenazah dekat darinya lebih utama. Jenazah dibawa dengan cepat jika tidak dikhawatirkan berubah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.mandi.cara-sempurna",
+      "judul": "Tata cara sempurna memandikan mayat",
+      "ar": "صفة الغسل الكامل للميت",
+      "padanan": [
+        "urutan memandikan jenazah yang sempurna",
+        "cara mengeluarkan kotoran dari perut mayat",
+        "mewudhukan jenazah sebelum dimandikan",
+        "apakah rambut jenazah yang rontok dikembalikan ke kafan"
+      ],
+      "butir": [
+        {
+          "j": "cara",
+          "t": "Cara paling sempurna ialah meletakkan mayat di tempat yang sepi dan tertutup di atas papan, lalu memandikannya memakai gamis dengan air dingin.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.1",
+              "b": "Yang paling sempurna ialah meletakkannya di tempat yang sepi lagi tertutup di atas papan, dan ia dimandikan dengan memakai gamis dengan air dingin"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Orang yang memandikan mendudukkan mayat agak condong ke belakang dengan tangan kanan di bahu dan ibu jari di lekuk tengkuk, menyandarkan punggungnya ke lutut kanan, lalu mengurut perut mayat dengan tangan kiri secara kuat agar kotoran keluar.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.1",
+              "b": "Orang yang memandikan mendudukkannya di atas tempat mandi dengan posisi condong ke belakang"
+            },
+            {
+              "k": "mn",
+              "p": "00164.1",
+              "b": "mengurut perut mayat dengan tangan kirinya dengan kuat agar keluar kotoran yang ada di dalamnya"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Kemudian mayat ditelentangkan dan dibasuh kedua kemaluannya dengan tangan kiri berbalut kain, lalu memakai kain lain untuk menggosok gigi dan membersihkan kedua lubang hidungnya, kemudian mewudhukannya seperti orang hidup.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.1",
+              "b": "Kemudian ia menelentangkannya, lalu membasuh kedua kemaluannya dengan tangan kirinya yang dibalut kain"
+            },
+            {
+              "k": "mn",
+              "p": "00164.1",
+              "b": "memasukkan jarinya ke mulut mayat dan menggosokkannya pada giginya, serta menghilangkan kotoran yang ada di kedua lubang hidungnya, lalu mewudhukannya seperti orang hidup"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Setelah itu dibasuh kepalanya lalu janggutnya dengan daun bidara atau semisalnya, disisir lembut memakai sisir jarang giginya, dan rambut yang tercabut dikembalikan kepadanya (disertakan dalam kafan).",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "Kemudian ia membasuh kepalanya, lalu janggutnya, dengan daun bidara (sidr) atau semisalnya, dan menyisir keduanya dengan sisir yang jarang giginya secara lembut, serta mengembalikan rambut yang tercabut kepadanya"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Lalu dibasuh sisi kanan dan sisi kiri bagian depan, kemudian mayat dimiringkan ke kiri untuk membasuh sisi kanan dari tengkuk dan punggung hingga telapak kaki, lalu dimiringkan ke kanan untuk membasuh sisi kiri seperti itu pula; itulah satu kali basuhan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "Ia membasuh sisi kanannya, kemudian sisi kirinya (dari arah depan). Kemudian ia memiringkannya ke sisi kiri lalu membasuh sisi kanannya dari arah tengkuk dan punggung sampai telapak kaki"
+            },
+            {
+              "k": "mn",
+              "p": "00164.2",
+              "b": "memiringkannya ke sisi kanan lalu membasuh sisi kirinya seperti itu pula. Inilah satu kali basuhan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.mandi.yang-memandikan",
+      "judul": "Orang yang boleh dan berhak memandikan mayat",
+      "ar": "من يغسل الميت",
+      "padanan": [
+        "bolehkah suami memandikan jenazah istri atau sebaliknya",
+        "jika tidak ada mahram yang memandikan jenazah",
+        "urutan orang yang paling berhak memandikan mayat",
+        "hukum sepupu memandikan jenazah lawan jenis"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Laki-laki memandikan laki-laki dan perempuan memandikan perempuan; laki-laki boleh memandikan budak perempuannya dan istrinya, serta istri boleh memandikan suaminya dengan membalut tangan memakai kain dan tidak menyentuh langsung.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Laki-laki memandikan laki-laki dan perempuan memandikan perempuan. Seorang laki-laki boleh memandikan budak perempuannya dan istrinya, dan istri boleh memandikan suaminya. Keduanya membalut (tangan) dengan kain dan tidak menyentuh (langsung)"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika yang hadir hanyalah laki-laki ajnabi bagi mayat perempuan atau perempuan ajnabiyah bagi mayat laki-laki, mayat itu ditayamumkan menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Jika tidak ada yang hadir kecuali laki-laki ajnabi (bagi mayat perempuan) atau perempuan ajnabiyah (bagi mayat laki-laki), mayat itu ditayamumkan menurut pendapat al-ashah"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Laki-laki yang paling berhak memandikan mayat laki-laki ialah yang paling berhak menshalatkannya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Laki-laki yang paling berhak memandikan mayat laki-laki ialah yang paling berhak menshalatkannya"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Yang paling berhak memandikan mayat perempuan ialah kerabat perempuannya dan mereka didahulukan atas suami menurut pendapat al-ashah, dengan urutan: perempuan yang memiliki hubungan mahram, lalu perempuan ajnabiyah, lalu laki-laki kerabat sesuai urutan menshalatkan (kecuali sepupu dan semisalnya yang seperti ajnabi), sedangkan suami didahulukan atas laki-laki kerabat menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "yang paling berhak memandikan mayat perempuan ialah kerabat perempuannya, dan mereka didahulukan atas suami menurut pendapat al-ashah"
+            },
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Yang paling utama di antara mereka ialah yang memiliki hubungan mahram, kemudian perempuan ajnabiyah (bukan kerabat), kemudian laki-laki kerabat sesuai urutan mereka dalam menshalatkan"
+            },
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Kecuali anak paman (sepupu) dan semisalnya, maka ia seperti orang ajnabi"
+            },
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Suami didahulukan atas mereka (laki-laki kerabat) menurut pendapat al-ashah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.mandi.rambut-kuku-wangi",
+      "judul": "Memotong rambut, kuku, dan memberi wewangian pada mayat",
+      "ar": "أخذ شعر الميت وظفره وتطييبه",
+      "padanan": [
+        "bolehkah memotong kuku jenazah",
+        "mencukur bulu atau kumis mayat",
+        "memberi wewangian pada mayat perempuan dalam masa iddah",
+        "mayat yang sedang ihram tidak diberi wangi"
+      ],
+      "butir": [
+        {
+          "j": "haram",
+          "t": "Mayat yang sedang berihram tidak didekatkan kepada wewangian, serta rambut dan kukunya tidak dipotong.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Mayat yang sedang berihram tidak didekatkan kepada wewangian, dan rambut serta kukunya tidak dipotong"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Mayat perempuan yang meninggal dalam masa idah diberi wewangian menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Mayat perempuan yang (meninggal) dalam masa idah diberi wewangian menurut pendapat al-ashah"
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Menurut pendapat al-azhar yang dipilih an-Nawawi, dimakruhkan memotong kuku, bulu ketiak, bulu kemaluan, dan kumis mayat yang tidak sedang berihram.",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Menurut pendapat al-azhar, hal itu dimakruhkan"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Menurut qaul jadid, tidak dimakruhkan memotong kuku, bulu ketiak, bulu kemaluan, dan kumis pada mayat yang tidak berihram.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00164.3",
+              "b": "Menurut qaul jadid, tidak dimakruhkan pada mayat yang tidak berihram memotong kukunya, bulu ketiaknya, bulu kemaluannya, dan kumisnya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kafan.biaya",
+      "judul": "Biaya pengafanan mayat",
+      "ar": "مؤنة تكفين الميت",
+      "padanan": [
+        "siapa yang menanggung biaya kain kafan",
+        "biaya kafan diambil dari harta warisan?",
+        "apakah suami wajib membiayai kain kafan istri"
+      ],
+      "butir": [
+        {
+          "j": "wajib",
+          "t": "Biaya kain kafan diambil dari pokok harta peninggalan mayat.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "Biaya kafan diambil dari pokok harta peninggalan"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika mayat tidak memiliki harta peninggalan, biaya kafan ditanggung oleh orang yang wajib menafkahinya, baik kerabat maupun tuan; demikian pula suami menanggung kafan istrinya menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.1",
+              "b": "jika tidak ada, maka atas orang yang wajib menafkahinya, baik kerabat maupun tuan; demikian pula suami menurut pendapat al-ashah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kafan.cara",
+      "judul": "Tata cara membungkus mayat dengan kain kafan",
+      "ar": "كيفية تكفين الميت",
+      "padanan": [
+        "urutan membentangkan kain kafan",
+        "menabur kapur barus dan hanuth pada kain kafan",
+        "meletakkan kapas di lubang tubuh jenazah",
+        "kapan tali kafan dilepas di kuburan"
+      ],
+      "butir": [
+        {
+          "j": "cara",
+          "t": "Lembaran pembungkus yang paling bagus dan paling lebar dibentangkan terlebih dahulu, disusul lembar kedua dan ketiga di atasnya, lalu setiap lembar ditaburi hanuth.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Lembaran pembungkus yang paling bagus dan paling lebar dibentangkan, yang kedua di atasnya, demikian pula yang ketiga, dan pada setiap lembar ditaburkan hanuth"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Mayat diletakkan telentang di atas kafan, diberi hanuth dan kapur barus, kedua pantatnya diikat, dan di atas lubang-lubang tubuhnya diletakkan kapas.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Mayat diletakkan di atasnya dalam keadaan telentang, dan diberi hanuth dan kapur barus. Kedua pantatnya diikat, dan di atas lubang-lubang tubuhnya diletakkan kapas"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Lembaran-lembaran pembungkus dililitkan ke tubuh mayat lalu diikat, dan ikatan tersebut dilepas apabila mayat telah diletakkan di kuburnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00168.2",
+              "b": "Lembaran-lembaran pembungkus itu dililitkan kepadanya lalu diikat; apabila ia telah diletakkan di kuburnya, ikatan itu dilepas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.niat",
+      "judul": "Niat dalam shalat jenazah",
+      "ar": "نية صلاة الجنازة",
+      "padanan": [
+        "cara niat shalat jenazah",
+        "apakah harus menyebut fardu kifayah dalam niat shalat jenazah",
+        "salah menentukan mayat saat niat shalat jenazah",
+        "niat shalat jenazah untuk banyak mayat sekaligus"
+      ],
+      "butir": [
+        {
+          "j": "rukun",
+          "t": "Rukun pertama shalat jenazah ialah niat, dan waktunya sama seperti pada shalat lain.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00170",
+              "b": "Pertama: niat, dan waktunya sama seperti pada shalat lain"
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "t": "Cukup berniat shalat fardu tanpa harus menyebut fardu kifayah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00170",
+              "b": "Cukup berniat fardu; ada pendapat: disyaratkan berniat fardu kifayah"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah yang mensyaratkan berniat fardu kifayah dalam shalat jenazah.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00170",
+              "b": "ada pendapat: disyaratkan berniat fardu kifayah"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Tidak wajib menyebut nama mayat (cukup menentukan objeknya, misalnya dengan niat shalat atas mayat ini); namun jika ia menentukan lalu keliru, batallah shalatnya. Jika hadir beberapa mayat sekaligus, ia meniatkan semuanya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00170",
+              "b": "Tidak wajib menentukan mayatnya; jika ia menentukan lalu keliru, batallah shalatnya. Jika hadir beberapa mayat, ia meniatkan semuanya"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.doa",
+      "judul": "Doa-doa dalam shalat jenazah",
+      "ar": "الدعاء في صلاة الجنازة",
+      "padanan": [
+        "bacaan doa takbir ketiga shalat jenazah",
+        "doa shalat jenazah anak kecil",
+        "bacaan doa takbir keempat shalat jenazah"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Pada takbir ketiga ia mendahulukan doa ampunan bagi kaum muslimin (Allahummaghfir lihayyina wa mayyitina ...) sebelum doa: Ya Allah, ini hamba-Mu dan anak hamba-Mu.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "Pada takbir ketiga ia membaca: “Ya Allah, ini hamba-Mu dan anak hamba-Mu …” sampai akhir doa itu, dan sebelumnya ia membaca: “Ya Allah, ampunilah orang yang hidup di antara kami"
+            },
+            {
+              "k": "mn",
+              "p": "00177.1",
+              "b": "dan yang telah mati, yang hadir dan yang tidak hadir, yang kecil dan yang besar, yang laki-laki dan yang perempuan"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Untuk mayat anak kecil, bersama doa kedua tersebut ia membaca: Ya Allah, jadikanlah ia pendahulu bagi kedua orang tuanya, pendahulu dan simpanan pahala, nasihat dan pelajaran, serta pemberi syafaat; beratkanlah timbangan kebaikan keduanya dengannya, dan curahkanlah kesabaran ke dalam hati keduanya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Pada mayat anak kecil, bersama doa yang kedua ini ia membaca: “Ya Allah, jadikanlah ia pendahulu bagi kedua orang tuanya, pendahulu dan simpanan (pahala), nasihat dan pelajaran, serta pemberi syafaat"
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Pada takbir keempat ia membaca: Ya Allah, janganlah Engkau halangi kami dari pahalanya, dan janganlah Engkau timpakan fitnah kepada kami sesudahnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Pada takbir keempat ia membaca: “Ya Allah, janganlah Engkau halangi kami dari pahalanya, dan janganlah Engkau timpakan fitnah kepada kami sesudahnya.”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.masbuq",
+      "judul": "Makmum tertinggal dan masbuq dalam shalat jenazah",
+      "ar": "المسبوق في صلاة الجنازة",
+      "padanan": [
+        "cara makmum masbuq shalat jenazah",
+        "tertinggal takbir imam dalam shalat jenazah",
+        "imam takbir sebelum masbuq selesai al-Fatihah",
+        "masbuq menyusul takbir setelah imam salam"
+      ],
+      "butir": [
+        {
+          "j": "batal",
+          "t": "Jika makmum tertinggal tanpa uzur lalu tidak bertakbir hingga imamnya bertakbir lagi, batallah shalatnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Seandainya makmum tertinggal tanpa uzur, lalu ia tidak bertakbir hingga imamnya bertakbir lagi, batallah shalatnya"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Makmum masbuq langsung bertakbir dan membaca al-Fatihah meskipun imam sedang membaca bacaan selainnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Masbuq bertakbir dan membaca al-Fatihah meskipun imam sedang membaca selainnya"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Bila imam bertakbir lagi sebelum masbuq mulai membaca al-Fatihah, ia bertakbir bersama imam dan bacaan al-Fatihah gugur darinya; jika imam bertakbir saat ia sedang membaca al-Fatihah, ia meninggalkan bacaan itu dan mengikuti imam menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Seandainya imam bertakbir lagi sebelum masbuq mulai membaca al-Fatihah, ia bertakbir bersama imam dan bacaan itu gugur darinya"
+            },
+            {
+              "k": "mn",
+              "p": "00177.2",
+              "b": "Jika imam bertakbir ketika ia sedang membaca al-Fatihah, ia meninggalkan bacaan itu dan mengikuti imam menurut pendapat al-ashah"
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Apabila imam telah salam, masbuq menyusulkan sisa takbir beserta zikir-zikirnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Apabila imam telah salam, masbuq menyusulkan sisa takbir beserta zikir-zikirnya"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Menurut satu qaul, zikir-zikir pada sisa takbir yang disusulkan masbuq tidak disyaratkan.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "menurut satu qaul: zikir-zikir itu tidak disyaratkan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.syarat-sah",
+      "judul": "Syarat sah dan gugurnya kewajiban shalat jenazah",
+      "ar": "شروط صلاة الجنازة وسقوط فرضها",
+      "padanan": [
+        "syarat sah shalat jenazah",
+        "apakah shalat jenazah harus berjamaah",
+        "minimal berapa orang shalat jenazah",
+        "apakah shalat jenazah perempuan menggugurkan kewajiban"
+      ],
+      "butir": [
+        {
+          "j": "syarat",
+          "t": "Pada shalat jenazah disyaratkan syarat-syarat shalat lainnya, tetapi tidak disyaratkan berjamaah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Disyaratkan (pada shalat jenazah) syarat-syarat shalat (lainnya), tetapi tidak disyaratkan berjamaah"
+            }
+          ]
+        },
+        {
+          "j": "kadar",
+          "t": "Kewajiban fardhu kifayah shalat jenazah gugur dengan shalatnya satu orang.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Kewajibannya gugur dengan (shalatnya) satu orang"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah bahwa kewajiban shalat jenazah baru gugur dengan dua orang, tiga orang, atau empat orang.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "ada pendapat: wajib dua orang; ada pendapat: tiga orang; ada pendapat: empat orang"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Kewajiban shalat jenazah tidak gugur dengan shalatnya kaum perempuan sementara di sana ada kaum laki-laki, menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Kewajiban itu tidak gugur dengan (shalatnya) kaum perempuan sementara di sana ada kaum laki-laki, menurut pendapat al-ashah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.gaib-kubur",
+      "judul": "Shalat gaib dan shalat di atas kubur",
+      "ar": "الصلاة على الغائب وعلى القبر",
+      "padanan": [
+        "hukum shalat gaib jenazah di luar negeri",
+        "shalat jenazah setelah mayat dikubur",
+        "siapa yang sah shalat di atas kubur",
+        "hukum menshalatkan kubur Nabi Muhammad"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Mayat yang tidak berada di negeri itu (gaib) boleh dishalatkan dengan shalat gaib.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Mayat yang tidak berada di negeri itu (gaib) boleh dishalatkan"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Wajib mendahulukan shalat jenazah sebelum penguburan, tetapi tetap sah sesudahnya; menurut pendapat al-ashah, sahnya shalat di atas kubur khusus bagi orang yang termasuk ahli kewajiban shalat itu pada saat kematian mayat.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Wajib mendahulukan shalat jenazah sebelum penguburan, tetapi sah pula sesudahnya. Menurut pendapat al-ashah, sahnya (shalat di atas kubur) khusus bagi orang yang termasuk ahli kewajiban shalat itu pada saat kematian mayat"
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "t": "Kubur Rasulullah shallallahu 'alaihi wa sallam tidak dishalatkan dalam keadaan apa pun.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00177.3",
+              "b": "Kubur Rasulullah shallallahu ‘alaihi wa sallam tidak dishalatkan dalam keadaan apa pun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.utang-wasiat",
+      "judul": "Menyegerakan pelunasan utang dan wasiat mayat",
+      "ar": "قضاء دين الميت ووصيته",
+      "padanan": [
+        "utang orang meninggal segera dilunasi",
+        "melaksanakan wasiat mayat",
+        "kewajiban terhadap utang jenazah"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Pelunasan utang mayat dan pelaksanaan wasiatnya hendaknya disegerakan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Disegerakan pelunasan utang mayat dan (pelaksanaan) wasiatnya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.berobat-harap-mati",
+      "judul": "Berobat dan hukum mengharapkan kematian",
+      "ar": "التداوي وتمني الموت",
+      "padanan": [
+        "hukum berharap mati karena sakit atau musibah",
+        "bolehkah mengharap kematian karena takut fitnah agama",
+        "hukum berobat dan memaksa orang sakit berobat"
+      ],
+      "butir": [
+        {
+          "j": "makruh",
+          "t": "Dimakruhkan mengharapkan kematian karena kemudaratan duniawi yang menimpa diri, namun tidak makruh apabila karena takut terkena fitnah dalam agama.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Dimakruhkan mengharapkan kematian karena kemudaratan yang menimpanya, bukan karena (takut) fitnah dalam agama."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Berobat hukumnya sunah, sedangkan memaksa orang sakit untuk berobat hukumnya makruh.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Disunahkan berobat, dan dimakruhkan memaksanya untuk berobat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kewajiban.cium-kabar-wafat",
+      "judul": "Mencium wajah mayat dan memberitahukan kematian",
+      "ar": "تقبيل الميت والاعلام بموته",
+      "padanan": [
+        "bolehkah mencium wajah jenazah",
+        "hukum mengumumkan berita kematian",
+        "beda mengumumkan kematian dengan nayu jahiliah"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Keluarga mayat dan orang-orang yang semisalnya boleh mencium wajah mayat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Boleh bagi keluarga mayat dan semisal mereka mencium wajahnya."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Tidak mengapa memberitahukan kematian seseorang untuk keperluan shalat jenazah dan selainnya, berbeda dengan na'yu (pengumuman kematian) ala jahiliah.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Tidak mengapa memberitahukan kematiannya untuk (keperluan) shalat dan selainnya, berbeda dengan na‘yu jahiliah."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.mandi.adab-pemandi",
+      "judul": "Adab dan ketentuan orang yang memandikan mayat",
+      "ar": "اداب غاسل الميت واحكامه",
+      "padanan": [
+        "bolehkah orang junub atau haid memandikan jenazah",
+        "hukum menceritakan aib mayat saat memandikan",
+        "dua kerabat berebut memandikan jenazah",
+        "batasan melihat tubuh mayat saat memandikan"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Orang yang memandikan tidak boleh memandang tubuh mayat kecuali sekadar keperluan, yaitu pada bagian selain aurat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Orang yang memandikan tidak memandang tubuhnya kecuali sekadar keperluan, (yaitu bagian) selain aurat."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Orang yang sedang junub dan perempuan yang sedang haid boleh memandikan mayat tanpa makruh.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Orang junub dan perempuan haid boleh memandikan mayat tanpa makruh."
+            }
+          ]
+        },
+        {
+          "j": "wajib",
+          "t": "Orang yang memandikan hendaknya bersikap amanah: jika melihat tanda kebaikan pada mayat ia menyebutkannya, dan jika melihat keburukan haram menyebutkannya kecuali karena suatu maslahat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Hendaklah orang yang memandikan itu orang yang amanah; jika ia melihat kebaikan, ia menyebutkannya, dan jika melihat selainnya, haram menyebutkannya kecuali karena suatu maslahat."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Apabila dua saudara laki-laki atau dua istri berselisih tentang siapa yang memandikan mayat, diadakan undian di antara mereka.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.1",
+              "b": "Jika dua saudara laki-laki atau dua istri berselisih (tentang siapa yang memandikan), diadakan undian."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.imam",
+      "judul": "Yang paling berhak menjadi imam shalat jenazah",
+      "ar": "الاحق بالامامة في صلاة الجنازة",
+      "padanan": [
+        "siapa yang paling berhak menjadi imam shalat jenazah",
+        "urutan wali yang berhak menyalatkan mayat",
+        "ayah atau penguasa yang lebih berhak mengimami shalat jenazah",
+        "dua kerabat sederajat siapa yang jadi imam shalat jenazah"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Menurut qaul jadid, wali (kerabat mayat) lebih berhak menjadi imam shalat jenazah daripada wali negeri (penguasa).",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.1",
+              "b": "Menurut qaul jadid, wali (kerabat mayat) lebih berhak menjadi imam shalat jenazah daripada wali negeri (penguasa)."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Urutan wali yang paling berhak ialah ayah, kemudian kakek dan seterusnya ke atas, kemudian anak laki-laki, kemudian cucu laki-laki dari anak laki-laki, kemudian saudara laki-laki.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.1",
+              "b": "Maka didahulukan ayah, kemudian kakek dan seterusnya ke atas, kemudian anak laki-laki, kemudian cucu laki-laki (dari anak laki-laki), kemudian saudara laki-laki."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Menurut pendapat al-azhar, saudara laki-laki sekandung didahulukan atas saudara laki-laki seayah, kemudian anak laki-laki saudara sekandung, kemudian anak laki-laki saudara seayah, kemudian 'ashabah sesuai urutan dalam waris, kemudian dzawul arham.",
+          "q": "azhar",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.1",
+              "b": "Menurut pendapat al-azhar, saudara laki-laki sekandung didahulukan atas saudara laki-laki seayah; kemudian anak laki-laki saudara sekandung, kemudian anak laki-laki saudara seayah, kemudian ‘ashabah sesuai urutan dalam waris, kemudian dzawul arham."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika dua orang berada pada satu derajat kekerabatan, yang lebih tua lagi adil lebih berhak menjadi imam menurut nash asy-Syafi'i.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.1",
+              "b": "Seandainya dua orang berkumpul dalam satu derajat, yang lebih tua lagi adil lebih berhak menurut an-nash."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Orang merdeka yang jauh kekerabatannya didahulukan atas budak yang dekat kekerabatannya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.1",
+              "b": "Orang merdeka yang jauh (kekerabatannya) didahulukan atas budak yang dekat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.posisi",
+      "judul": "Posisi berdiri dalam shalat jenazah",
+      "ar": "موقف المصلي على الجنازة",
+      "padanan": [
+        "posisi imam shalat jenazah laki-laki dan perempuan",
+        "berdiri di kepala atau pinggul mayat saat shalat jenazah",
+        "bolehkah makmum berdiri lebih depan dari jenazah atau kubur"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Orang yang shalat jenazah berdiri di dekat kepala mayat laki-laki dan di dekat pantat mayat perempuan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.2",
+              "b": "Orang yang shalat berdiri di dekat kepala mayat laki-laki dan di dekat pantat mayat perempuan."
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "t": "Menurut al-madzhab, orang yang shalat jenazah disyaratkan tidak berdiri lebih depan daripada jenazah yang hadir dan tidak pula lebih depan daripada kubur.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.3",
+              "b": "Disyaratkan (orang yang shalat) tidak mendahului jenazah yang hadir dan tidak (mendahului) kubur, menurut al-madzhab pada keduanya."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.shalat.keadaan-khusus",
+      "judul": "Shalat atas potongan tubuh, korban reruntuhan, bunuh diri, dan susulan",
+      "ar": "مسائل متفرقة في صلاة الجنازة",
+      "padanan": [
+        "menemukan potongan tubuh muslim apakah dishalatkan",
+        "jenazah tertimpa reruntuhan tidak bisa dimandikan",
+        "orang bunuh diri apakah dimandikan dan dishalatkan",
+        "mengulangi atau menyusul shalat jenazah yang sudah dishalatkan",
+        "menunda shalat jenazah menunggu jamaah banyak"
+      ],
+      "butir": [
+        {
+          "j": "hukum",
+          "t": "Apabila ditemukan anggota tubuh seorang muslim yang telah diketahui kematiannya, anggota tubuh itu dishalatkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00178.2",
+              "b": "Seandainya ditemukan anggota tubuh seorang muslim yang telah diketahui kematiannya, anggota tubuh itu dishalatkan."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika seseorang meninggal karena tertimpa reruntuhan atau semisalnya lalu sulit dikeluarkan dan dimandikan, ia tidak dishalatkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.3",
+              "b": "Maka jika seseorang meninggal karena tertimpa reruntuhan dan semisalnya, lalu sulit dikeluarkan dan dimandikan, ia tidak dishalatkan."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Orang yang bunuh diri sama hukumnya seperti mayat muslim lainnya dalam hal dimandikan dan dishalatkan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.4",
+              "b": "Orang yang bunuh diri sama seperti selainnya dalam hal dimandikan dan dishalatkan."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Jika jenazah telah dishalatkan lalu datang orang yang belum shalat, ia menshalatkannya; sedangkan orang yang telah shalat tidak mengulanginya menurut pendapat ash-shahih.",
+          "q": "shahih",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.4",
+              "b": "Apabila ia telah dishalatkan, lalu datang orang yang belum shalat, ia shalat; sedangkan orang yang telah shalat tidak mengulanginya menurut pendapat ash-shahih."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Shalat jenazah tidak ditunda demi menambah jumlah orang yang shalat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.4",
+              "b": "(Shalat jenazah) tidak ditunda untuk menambah jumlah orang yang shalat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.waktu-tempat",
+      "judul": "Waktu dan tempat menguburkan mayat",
+      "ar": "وقت الدفن ومكانه",
+      "padanan": [
+        "hukum menguburkan jenazah pada malam hari",
+        "menguburkan mayat di pemakaman umum atau tanah sendiri",
+        "makruh bermalam di pemakaman",
+        "mengumpulkan kubur kerabat di satu tempat"
+      ],
+      "butir": [
+        {
+          "j": "sunah",
+          "t": "Menguburkan mayat di pemakaman lebih utama, dan dimakruhkan bermalam di sana.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.4",
+              "b": "Menguburkan di pemakaman lebih utama, dan dimakruhkan bermalam di sana."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Disunahkan mengumpulkan kubur para kerabat di satu tempat dalam pemakaman.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "Disunahkan memerciki kubur dengan air, meletakkan kerikil di atasnya, dan (meletakkan) batu atau kayu di dekat kepalanya, mengumpulkan (kubur) para kerabat di satu tempat"
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Boleh menguburkan mayat pada malam hari dan pada waktu dimakruhkannya shalat selama tidak sengaja memilih waktu tersebut, namun menguburkan di selain kedua waktu itu lebih utama.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.5",
+              "b": "Boleh menguburkan pada malam hari dan pada waktu dimakruhkannya shalat selama ia tidak sengaja memilih (waktu itu), dan selain keduanya lebih utama."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.adab-usung-iring",
+      "judul": "Adab mengusung dan mengiringi jenazah",
+      "ar": "حمل الجنازة واتباعها",
+      "padanan": [
+        "siapa yang boleh mengusung keranda jenazah perempuan",
+        "memakai keranda bertutup untuk jenazah perempuan",
+        "hukum naik kendaraan saat pulang mengantar jenazah",
+        "larangan gaduh atau membawa api mengiringi jenazah"
+      ],
+      "butir": [
+        {
+          "j": "wajib",
+          "t": "Jenazah tidak boleh diusung kecuali oleh kaum laki-laki meskipun mayatnya perempuan, dan haram mengusungnya dengan cara yang menghinakan atau cara yang dikhawatirkan membuatnya terjatuh.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Jenazah tidak diusung kecuali oleh laki-laki, meskipun (mayatnya) perempuan. Haram mengusungnya dengan cara yang menghinakan dan cara yang dikhawatirkan ia terjatuh."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Untuk jenazah perempuan disunahkan penutup yang menutupinya, seperti keranda bertutup (tabut).",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Disunahkan bagi (jenazah) perempuan sesuatu yang menutupinya, seperti keranda bertutup (tabut)."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "t": "Tidak makruh berkendaraan ketika pulang dari mengantar jenazah.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Tidak makruh berkendaraan ketika pulang dari (mengantar) jenazah."
+            }
+          ]
+        },
+        {
+          "j": "makruh",
+          "t": "Dimakruhkan bersuara gaduh ketika mengiringi jenazah dan mengiringinya dengan membawa api.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.2",
+              "b": "Dimakruhkan bersuara gaduh ketika (mengiringi) jenazah dan mengiringinya dengan api."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.ziarah",
+      "judul": "Ziarah kubur dan larangan duduk atau menginjak kubur",
+      "ar": "زيارة القبور واحكام القبر",
+      "padanan": [
+        "hukum ziarah kubur bagi laki-laki dan perempuan",
+        "hukum duduk di atas kubur atau menginjak makam",
+        "adab peziarah kubur salam dan membaca al-quran",
+        "jarak peziarah dengan kubur"
+      ],
+      "butir": [
+        {
+          "j": "haram",
+          "t": "Tidak boleh duduk di atas kubur dan tidak boleh menginjaknya; peziarah kubur hendaknya mendekat kepada kubur sebagaimana dekatnya ia kepada mayat itu semasa hidupnya.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00181",
+              "b": "Tidak boleh duduk di atas kubur dan tidak boleh menginjaknya. Peziarah kubur mendekat (kepada kubur) sebagaimana dekatnya ia kepada mayat itu semasa hidupnya."
+            }
+          ]
+        },
+        {
+          "j": "sunah",
+          "t": "Ziarah kubur hukumnya sunah bagi laki-laki dan dimakruhkan bagi perempuan.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "serta ziarah kubur bagi laki-laki; (ziarah itu) dimakruhkan bagi perempuan."
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah yang mengharamkan ziarah kubur bagi perempuan, dan ada pula pendapat yang memubahkannya.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "serta ziarah kubur bagi laki-laki; (ziarah itu) dimakruhkan bagi perempuan. Ada pendapat: haram. Ada pendapat: mubah."
+            }
+          ]
+        },
+        {
+          "j": "cara",
+          "t": "Peziarah kubur mengucapkan salam kepada ahli kubur, membaca Al-Qur'an, dan berdoa.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.6",
+              "b": "Peziarah mengucapkan salam, membaca (Al-Qur’an), dan berdoa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jenazah.kubur.pindah-bongkar",
+      "judul": "Memindahkan mayat dan membongkar kubur",
+      "ar": "نقل الميت ونبش القبر",
+      "padanan": [
+        "hukum memindahkan jenazah ke daerah lain",
+        "hukum membongkar kuburan untuk dipindahkan",
+        "kapan kubur boleh dibongkar karena darurat",
+        "mayat dikubur belum dikafani atau belum dimandikan apakah dibongkar"
+      ],
+      "butir": [
+        {
+          "j": "haram",
+          "t": "Haram memindahkan mayat ke negeri lain; ada pendapat lemah yang menyatakan hukumnya makruh.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "Haram memindahkan mayat ke negeri lain, dan ada pendapat: makruh"
+            }
+          ]
+        },
+        {
+          "j": "khilaf",
+          "t": "Ada pendapat lemah bahwa memindahkan mayat ke negeri lain hukumnya makruh, bukan haram.",
+          "q": "qil",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "Haram memindahkan mayat ke negeri lain, dan ada pendapat: makruh"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "t": "Dikecualikan dari larangan memindahkan mayat apabila ia meninggal di dekat Mekah (yaitu seluruh tanah haram), Madinah, atau Baitul Maqdis; hal ini dinashkan oleh asy-Syafi'i.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "kecuali jika (ia meninggal) di dekat Mekah, Madinah, atau Baitul Maqdis; hal ini dinashkan asy-Syafi‘i."
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "t": "Membongkar kubur sesudah mayat dikuburkan untuk dipindahkan atau keperluan selainnya hukumnya haram, kecuali karena darurat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "Membongkar (kubur)nya sesudah dikuburkan untuk dipindahkan dan selainnya hukumnya haram, kecuali karena darurat"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "t": "Darurat yang membolehkan membongkar kubur antara lain apabila mayat dikuburkan tanpa dimandikan, dikuburkan di tanah atau dengan kain hasil ghashab (rampasan), ada harta yang terjatuh ke dalamnya, atau dikuburkan tidak menghadap kiblat.",
+          "q": "mutamad",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "seperti ia dikuburkan tanpa dimandikan, atau di tanah atau dengan kain yang (keduanya) hasil ghashab (rampasan), atau ada harta yang terjatuh ke dalamnya, atau ia dikuburkan tidak menghadap kiblat"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "t": "Kubur tidak boleh dibongkar hanya untuk mengafani mayat yang belum dikafani menurut pendapat al-ashah.",
+          "q": "ashah",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00182.7",
+              "b": "tidak (boleh dibongkar) untuk dikafani menurut pendapat al-ashah."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

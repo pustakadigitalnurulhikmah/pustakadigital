@@ -1,5 +1,30 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 1 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
+
+- **Cakupan**: **1.755 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 1 di 7 inti (`thaharah`, `shalat`, `jenazah`, `zakat`, `shiyam`, `itikaf`, `hajj`) dalam 7 batch paralel — **mukaddimah (`00003`–`00005`) dikecualikan**.
+- **Sumber acuan**: `Kitab/minhaj/terjemah-jilid-1/minhaj.terjemah.txt` (memuat 295 blok `⟪M:` dan 154 catatan kaki `⟦...⟧` yang sebelumnya belum ikut terpakai di `tanya/data/`).
+- **Hasil penyelarasan**: **105 `ubah`**, **14 `tambah`**, **0 `ganti_usul`** (`Validation errors: 0`):
+  - `b1_thaharah` (345 diperiksa): 29 `ubah`, 1 `tambah`
+  - `b2_shalat_a` (339 diperiksa): 2 `ubah`, 10 `tambah`
+  - `b3_shalat_b` (339 diperiksa): 20 `ubah`, 0 `tambah`
+  - `b4_jenazah` (148 diperiksa): 4 `ubah`, 0 `tambah`
+  - `b5_zakat` (204 diperiksa): 12 `ubah`, 3 `tambah`
+  - `b6_shiyam_itikaf` (166 diperiksa): 24 `ubah`, 0 `tambah`
+  - `b7_hajj` (214 diperiksa): 14 `ubah`, 0 `tambah`
+- **Contoh perbaikan penting**:
+  - `thaharah.air.qullah#2` (`00009.1`): ukuran modern (±204 l; ±270 l kehati-hatian; 1 rithl Baghdad ≈ 408 g).
+  - `thaharah.wudhu.batal.keluar-dua-jalan.insidad` (`00012.1`): memperjelas *mi'dah* = **pusar**.
+  - `shalat.rukun.tasyahud-akhir.doa#2` (`00076.2`): "boleh" → "wajib" mengucapkan terjemah bagi yang tidak mampu berbahasa Arab.
+  - `shalat.syarat-sah.suci` (`00083`): koreksi an-Nawawi terhadap *al-Muharrar* (darah bisul/luka/bekam dimaafkan; cairan luka tak berbau hukumnya suci).
+  - `shalat.sunah.azan-iqamah#5` (`00056`): diselaraskan menjadi sunah kifayah.
+  - `zakat.tanaman.syarat#3` (`00192.2`) & `zakat.emas-perak.nisab#5` (`00194.1`): batasan waktu wajib vs waktu keluar, serta konversi gram emas/perak.
+  - `hajj.larangan-ihram.wangi#4`: batasan definisi wewangian yang dilarang.
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1219 simpul, 6716 butir, 8674 rujukan, 0 galat, 0 peringatan`**, `1219 id dikunci`, `hal.json` diperbarui.
+- **Status berikutnya**: lanjut audit & penyelarasan **Jilid 2** di obrolan baru (`Kitab/minhaj/terjemah-jilid-2/minhaj.terjemah.txt`, 343 `⟪M:` + 141 `⟦...⟧`).
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 4 (*Rubu' Jinayat*) — **SELURUH KITAB SELESAI**
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
