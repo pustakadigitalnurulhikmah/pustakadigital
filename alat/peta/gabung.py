@@ -12,8 +12,17 @@ for f in berkas:
         if i not in peta: peta[i] = s; urut.append(i); continue
         a = peta[i]
         a['butir'] = a.get('butir', []) + s.get('butir', [])
-        a['tali'] = a.get('tali', []) + s.get('tali', [])
-        a['padanan'] = list(dict.fromkeys(a.get('padanan', []) + s.get('padanan', [])))
+        tali_gab = a.get('tali', []) + s.get('tali', [])
+        if tali_gab:
+            unik_t, dilihat_t = [], set()
+            for t in tali_gab:
+                kt = (t.get('j'), t.get('ke'))
+                if kt not in dilihat_t:
+                    dilihat_t.add(kt); unik_t.append(t)
+            a['tali'] = unik_t
+        pad_gab = list(dict.fromkeys(a.get('padanan', []) + s.get('padanan', [])))
+        if pad_gab:
+            a['padanan'] = pad_gab
         for k in ('judul', 'ar'):
             if not a.get(k) and s.get(k): a[k] = s[k]
 keluar = os.path.join(AKAR, 'tanya', 'peta', inti + '.json')

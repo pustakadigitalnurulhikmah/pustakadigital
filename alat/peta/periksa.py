@@ -18,6 +18,18 @@ DATA = os.path.join(AKAR, 'tanya', 'data')
 KITAB = {
     'mt': {'slug': 'matan-taqrib', 'peran': 'matan', 'syarah_dari': None, 'derajat': 1.0, 'judul': 'Matan Taqrib'},
     'fq': {'slug': 'fathul-qarib', 'peran': 'syarah', 'syarah_dari': 'mt', 'derajat': 1.0, 'judul': 'Fathul Qarib'},
+    'mn': {
+        'slug': [
+            'minhajut-thalibin-jilid-1',
+            'minhajut-thalibin-jilid-2',
+            'minhajut-thalibin-jilid-3',
+            'minhajut-thalibin-jilid-4',
+        ],
+        'peran': 'matan',
+        'syarah_dari': None,
+        'derajat': 1.5,
+        'judul': 'Minhaj ath-Thalibin',
+    },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
 JENIS_TALI = set('syarat kecuali khilaf dalil contoh lihat sebab akibat sama'.split())
@@ -33,12 +45,32 @@ def lat(t):
 
 
 _P = {}
+def muat_paragraf_kitab(kode):
+    k = KITAB[kode]
+    slugs = k['slug'] if isinstance(k['slug'], list) else [k['slug']]
+    per_jilid, hitung = [], {}
+    for idx, s in enumerate(slugs, 1):
+        rows = []
+        for f in sorted(glob.glob(os.path.join(DATA, s, 'p*.json'))):
+            rows.extend(json.load(open(f, encoding='utf-8')))
+        per_jilid.append((idx, s, rows))
+        for r in rows:
+            pid = str(r[0])
+            hitung[pid] = hitung.get(pid, 0) + 1
+    bentrok = len(slugs) > 1 and any(n > 1 for n in hitung.values())
+    hasil = []
+    for idx, s, rows in per_jilid:
+        for r in rows:
+            pid = f'{idx}:{r[0]}' if bentrok else str(r[0])
+            hasil.append((pid, s, r))
+    return hasil
+
+
 def paragraf(kode):
     if kode in _P: return _P[kode]
-    k = KITAB[kode]; d = {}
-    for f in sorted(glob.glob(os.path.join(DATA, k['slug'], 'p*.json'))):
-        for r in json.load(open(f, encoding='utf-8')):
-            d[r[0]] = {'tr': r[5], 'trn': lat(r[5]), 'hal': r[3], 'bab': r[1], 'sub': r[2]}
+    d = {}
+    for pid, s, r in muat_paragraf_kitab(kode):
+        d[pid] = {'tr': r[5], 'trn': lat(r[5]), 'ar': r[4], 'hal': r[3], 'bab': r[1], 'sub': r[2], 'slug': s}
     _P[kode] = d
     return d
 
@@ -75,10 +107,15 @@ def periksa(simpul, keras=True):
         if i in ids: galat.append(f'{s["_f"]}: id ganda "{i}" (juga di {ids[i]["_f"]})')
         ids[i] = s
     semua_id = set(ids) | kids
+    fk = os.path.join(PETA, 'kunci-terkunci.txt')
+    terkunci = set()
+    if os.path.exists(fk):
+        terkunci = {line.strip() for line in open(fk, encoding='utf-8') if line.strip()}
+    induk_sah = semua_id if keras else (semua_id | terkunci)
     nb = nr = 0
     for i, s in ids.items():
         induk = i.rsplit('.', 1)[0] if '.' in i else None
-        if induk and induk not in semua_id: galat.append(f'{i}: induk "{induk}" tidak ada')
+        if induk and induk not in induk_sah: galat.append(f'{i}: induk "{induk}" tidak ada')
         if i.split('.')[0] not in {x.split('.')[0] for x in kids}: galat.append(f'{i}: inti tidak dikenal')
         if not s.get('judul'): galat.append(f'{i}: judul kosong')
         if s.get('alih'): continue
@@ -110,11 +147,35 @@ def periksa(simpul, keras=True):
             if t.get('ke') not in semua_id:
                 (galat if keras else peringatan).append(f'{i}: tali {t.get("j")} ke "{t.get("ke")}" tidak ada')
     # id terkunci tidak boleh hilang
-    fk = os.path.join(PETA, 'kunci-terkunci.txt')
-    if os.path.exists(fk):
-        for line in open(fk, encoding='utf-8'):
-            x = line.strip()
-            if x and x not in semua_id: galat.append(f'id terkunci hilang: {x}')
+    if keras and terkunci:
+        for x in sorted(terkunci):
+            if x not in semua_id: galat.append(f'id terkunci hilang: {x}')
+    # periksa ganti.json bila ada
+    fg = os.path.join(PETA, 'ganti.json')
+    if keras and os.path.exists(fg):
+        try:
+            dg = json.load(open(fg, encoding='utf-8'))
+            daftar_g = dg if isinstance(dg, list) else dg.get('ganti', [])
+            for idx_g, g in enumerate(daftar_g, 1):
+                tg = f'ganti.json[{idx_g}]'
+                for wajib in ('tanggal', 'simpul', 'dari', 'ke', 'alasan'):
+                    if not str(g.get(wajib, '')).strip():
+                        galat.append(f'{tg}: kolom "{wajib}" kosong')
+                if g.get('simpul') and g.get('simpul') not in semua_id:
+                    galat.append(f'{tg}: simpul "{g.get("simpul")}" tidak ada')
+                rs_g = g.get('rujuk') or []
+                if not rs_g:
+                    galat.append(f'{tg}: tanpa rujuk ibarat tarjih')
+                for r in rs_g:
+                    k = r.get('k')
+                    if k not in KITAB: galat.append(f'{tg}: kitab "{k}" tidak terdaftar'); continue
+                    P = paragraf(k); p = r.get('p')
+                    if p not in P: galat.append(f'{tg}: paragraf {k} {p} tidak ada'); continue
+                    bk = lat(r.get('b', ''))
+                    if len(bk.split()) < 3 or bk not in P[p]['trn']:
+                        galat.append(f'{tg}: bukti tidak ditemukan persis di {k} {p}')
+        except Exception as e:
+            galat.append(f'ganti.json: JSON rusak: {e}')
     return galat, peringatan, len(ids), nb, nr
 
 
