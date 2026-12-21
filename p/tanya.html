@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="/assets/t.css?v=99">
+<link rel="stylesheet" href="/assets/t.css?v=100">
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
@@ -85,6 +85,10 @@
 @keyframes tkSorot{0%,40%{box-shadow:0 0 0 3px #c9a24a66;border-color:#c9a24a}100%{box-shadow:none}}
 .tk-catat{max-width:820px;margin:26px auto 0;font:13.5px/1.7 var(--sans);color:var(--muted);text-align:center}
 .tk-paham{margin:20px 2px 0;font:14px/1.55 var(--sans);color:var(--ink,#1e2a24)}.tk-paham span{display:inline-block;margin-right:8px;padding:2px 9px;border-radius:99px;background:#eaf3ee;color:#14523d;font-size:12px;font-weight:600;letter-spacing:.02em}.tk-info-dekat{margin-top:6px}.tk-dekat{opacity:.92;border-style:dashed}.tk-modern{background:#fff8e8;border:1px solid #ecd9a8;border-radius:10px;padding:10px 14px;color:#5a4a1f}
+.tk-pohon{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 2px 0;font:13px/1.5 var(--sans);color:var(--muted)}
+.tk-pohon b{color:#14523d;font-weight:600}
+.tk-pohon a{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#f2faf5;border:1px solid #c7e2d3;color:#0c3a28;font-weight:600;text-decoration:none}
+.tk-pohon a:hover{background:#14523d;border-color:#14523d;color:#fff}
 </style>
 </head>
 <body class="over">
@@ -139,14 +143,14 @@
 <div class="copy">© <span id="thn">2026</span> Pustaka Digital Nurul Hikmah. Hak cipta dilindungi.</div>
 </div>
 </footer>
-<script src="/assets/a.js?v=49"></script>
+<script src="/assets/a.js?v=50"></script>
 <script>
 (function(){
-var CTX='';var F=document.getElementById('tkForm'),Q=document.getElementById('tkQ'),B=document.getElementById('tkCari'),H=document.getElementById('tkHasil'),P=document.getElementById('tkPil'),S=document.getElementById('tkKitab'),bidang='',grup='',akhir=null,lalu=null,HS=[];
+var CTX='',PETA_Q=(new URLSearchParams(location.search).get('peta')||'');var F=document.getElementById('tkForm'),Q=document.getElementById('tkQ'),B=document.getElementById('tkCari'),H=document.getElementById('tkHasil'),P=document.getElementById('tkPil'),S=document.getElementById('tkKitab'),bidang='',grup='',akhir=null,lalu=null,HS=[];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function tebal(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
 function konteks(q){return lalu&&lalu.q!==q&&Date.now()-lalu.w<900000?'&sebelum='+encodeURIComponent(lalu.q):''}
-function saring(){return (bidang?'&bidang='+encodeURIComponent(bidang):'')+(grup?'&grup='+encodeURIComponent(grup):'')}
+function saring(){return (bidang?'&bidang='+encodeURIComponent(bidang):'')+(grup?'&grup='+encodeURIComponent(grup):'')+(PETA_Q?'&peta='+encodeURIComponent(PETA_Q):'')}
 var URUT=['Fikih','Tauhid','Tasawuf','Hadis','Sirah','Adab Ilmu','Nahwu'],DATA=[];
 function isiKitab(){var g={},o='<option value="">Semua kitab'+(bidang?' '+esc(bidang):'')+'</option>';DATA.forEach(function(k){if(bidang&&k.bidang!==bidang)return;if(!g[k.grup])g[k.grup]=0;g[k.grup]++});Object.keys(g).sort().forEach(function(n){o+='<option value="'+esc(n)+'"'+(n===grup?' selected':'')+'>'+esc(n)+(g[n]>1?' ('+g[n]+' jilid/kitab)':'')+'</option>'});S.innerHTML=o;if(grup&&!g[grup]){grup='';S.value=''}}
 fetch('/api/tanya/daftar').then(function(r){return r.json()}).then(function(d){DATA=d;var ada={};d.forEach(function(k){ada[k.bidang]=1});URUT.concat(Object.keys(ada).filter(function(b){return URUT.indexOf(b)<0})).forEach(function(b){if(!ada[b])return;var x=document.createElement('button');x.type='button';x.dataset.b=b;x.textContent=b;if(b===bidang)x.className='on';P.appendChild(x)});if(bidang)P.firstElementChild.classList.remove('on');isiKitab()}).catch(function(){});
@@ -164,7 +168,8 @@ function kartu(x,i,tanda){var jalur=[x.bab,x.sub].filter(function(t){return t&&!
   return '<article class="tk-k'+(tanda?' tk-dekat':'')+'" id="tk'+(i+1)+'" style="animation-delay:'+(i*70)+'ms"><header><b>'+esc(x.judul)+'</b><span class="lbl">'+esc(x.bidang)+'</span><span>'+esc(jalur)+'</span></header><div class="isi'+(pjg?' ringkas':'')+'">'+(x.ar?'<p class="ar" lang="ar">'+esc(x.ar)+'</p>':'')+'<p class="tr">'+tebal(x.tr)+'</p></div>'+(pjg?'<button type="button" class="buka">Tampilkan seluruhnya</button>':'')+'<footer><small>'+esc(x.penulis)+'</small>'+(x.hal?'<a href="'+esc(x.url)+'">Lihat di halaman '+x.hal+' →</a>':'')+'</footer></article>'}
 function tampil(d){if(d.galat){H.innerHTML='<p class="tk-info">'+esc(d.galat)+'</p>';return}
  var h=d.hasil||[];if(!h.length){var t=d.terdekat||[],s0=paham(d)+'<p class="tk-info"><b>Tidak ada pembahasan langsung dalam koleksi.</b> Kitab-kitab di Pustaka Digital'+(bidang||grup?' (pada pilihan '+esc(grup||bidang)+')':'')+' belum membahas pertanyaan ini secara langsung. Coba tulis dengan kata lain atau istilah kitabnya'+(bidang||grup?', atau pilih semua kitab':'')+'.</p>';if(t.length){s0+='<p class="tk-info tk-info-dekat">Pembahasan terdekat yang mungkin berkaitan (bukan jawaban langsung):</p>';t.forEach(function(x,i){s0+=kartu(x,i,1)})}H.innerHTML=s0+'<div id="tkLuar"></div>';luar();return}
- var s=paham(d)+'<p class="tk-info">'+h.length+' kutipan kitab yang paling dekat dengan pertanyaan Anda:</p><div class="tk-ai" id="tkAi"><h3>Ringkasan jawaban <small>Disusun AI dari kutipan di bawah, lalu diperiksa</small></h3><div class="tk-muat"><i></i>Menyusun ringkasan dari kutipan…</div><p class="tk-ai-cat">Ringkasan ini bukan fatwa. Periksa kutipan aslinya, dan untuk perkara yang Anda hadapi, tanyakan kepada guru/teungku.</p></div>';
+ var ph=(d.pohon&&d.pohon.simpul&&d.pohon.simpul.length)?'<div class="tk-pohon"><b>Cabang Pohon Pengetahuan:</b>'+d.pohon.simpul.map(function(x){return '<a href="/p/peta-ilmu#'+esc(x.id)+'">'+esc(x.judul)+' →</a>'}).join('')+'</div>':'';
+ var s=paham(d)+ph+'<p class="tk-info">'+h.length+' kutipan kitab yang paling dekat dengan pertanyaan Anda:</p><div class="tk-ai" id="tkAi"><h3>Ringkasan jawaban <small>'+(ph?'Disusun dari Pohon Pengetahuan &amp; kutipan kitab, lalu diperiksa':'Disusun AI dari kutipan di bawah, lalu diperiksa')+'</small></h3><div class="tk-muat"><i></i>Menyusun ringkasan dari kutipan…</div><p class="tk-ai-cat">Ringkasan ini bukan fatwa. Periksa kutipan aslinya, dan untuk perkara yang Anda hadapi, tanyakan kepada guru/teungku.</p></div>';
  h.forEach(function(x,i){s+=kartu(x,i)});
  HS=h;H.innerHTML=s+'<div id="tkLuar"></div>';ringkas(h.length)}
 function ringkas(n){var box=document.getElementById('tkAi'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box)return;

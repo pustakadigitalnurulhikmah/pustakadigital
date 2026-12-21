@@ -1,0 +1,515 @@
+// Pohon Pengetahuan Tanya Kitab (src/tanya-peta.js)
+// Menyambungkan jaringan masalah di D1 (peta_simpul, peta_butir, peta_rujuk, peta_tali, peta_ganti)
+// dan vektor simpul 1-bit di KV (peta-b, peta-m) ke mesin Tanya Kitab.
+// Saklar: aktif bila parameter URL &peta=1, atau env.PETA === '1' (kecuali &peta=0).
+
+import { llm, ambilJSON } from './tanya-llm.js';
+
+const EMB = '@cf/baai/bge-m3';
+const DIM = 1024, NB = 128, POTONG_VEK = 200;
+const QAUL_LABEL = {
+  mutamad: 'muktamad',
+  ashah: 'al-ashah (kuat)',
+  azhar: 'al-azhar (kuat)',
+  shahih: 'ash-shahih (kuat)',
+  qil: 'pendapat lemah (qil)',
+  qadim: 'qaul qadim',
+  dhaif: 'pendapat lemah (dhaif)',
+  'mazhab-lain': 'mazhab lain',
+};
+const KITAB_URUT = { mn: 1, fm: 2, mt: 3, fq: 4 };
+
+const json = (d, s = 200, h = {}) =>
+  new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
+
+const lat = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’'`ʿʾ]/g, '');
+
+export function petaAktif(env, url) {
+  const p = url.searchParams.get('peta');
+  if (p === '1') return true;
+  if (p === '0') return false;
+  return env.PETA === '1';
+}
+
+// ---------- Cek kesiapan tabel D1 (di-cache 5 menit di memori Worker) ----------
+let D1_STATUS = null, D1_WAKTU = 0;
+async function cekD1Peta(env, paksa = false) {
+  if (!env.DB) return null;
+  if (!paksa && D1_STATUS && Date.now() - D1_WAKTU < 300000) return D1_STATUS;
+  try {
+    const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM peta_simpul').first();
+    D1_STATUS = r && r.n > 0 ? { siap: true, n: r.n } : { siap: false, n: 0 };
+  } catch (e) {
+    D1_STATUS = { siap: false, n: 0 };
+  }
+  D1_WAKTU = Date.now();
+  return D1_STATUS;
+}
+
+function bit(vs) {
+  const out = new Uint8Array(vs.length * NB);
+  vs.forEach((x, i) => {
+    const o = i * NB;
+    for (let t = 0; t < DIM; t++) if (x[t] > 0) out[o + (t >> 3)] |= 1 << (t & 7);
+  });
+  return out;
+}
+
+// ---------- Endpoint /api/tanya/peta (status & pembangunan vektor simpul 1-bit) ----------
+export async function apiPeta(env, url) {
+  const st = await cekD1Peta(env, true);
+  if (!st || !st.siap) {
+    return json({ siap: false, pesan: 'Tabel peta_simpul di D1 belum dimuat. Jalankan alat/peta/bangun.py terlebih dahulu.' });
+  }
+  const total = st.n;
+  const jmlBag = Math.ceil(total / POTONG_VEK);
+
+  if (url.searchParams.has('vektor')) {
+    const no = +url.searchParams.get('vektor');
+    if (isNaN(no) || no < 0 || no >= jmlBag) return json({ galat: 'bagian di luar batas', jmlBag }, 404);
+    const offset = no * POTONG_VEK;
+    const { results: simpuls } = await env.DB.prepare(
+      'SELECT id, judul, ar, padanan, bobot, samping FROM peta_simpul WHERE alih IS NULL ORDER BY id LIMIT ? OFFSET ?'
+    ).bind(POTONG_VEK, offset).all();
+    if (!simpuls.length) return json({ no, status: 'kosong' });
+
+    // Ambil hingga 2 butir pertama per simpul untuk memperkaya makna vektor
+    const ids = simpuls.map(s => s.id);
+    const tanda = ids.map(() => '?').join(',');
+    const { results: butirs } = await env.DB.prepare(
+      `SELECT simpul, teks FROM peta_butir WHERE simpul IN (${tanda}) AND urut <= 2 ORDER BY simpul, urut`
+    ).bind(...ids).all();
+    const perS = {};
+    for (const b of butirs) (perS[b.simpul] = perS[b.simpul] || []).push(b.teks);
+
+    const teksMasuk = simpuls.map(s => {
+      const bt = (perS[s.id] || []).join(' ');
+      return [s.judul, s.ar || '', (s.padanan || '').replace(/\s*\|\s*/g, ', '), bt].filter(Boolean).join('. ').slice(0, 1400);
+    });
+    const vek = [];
+    for (let i = 0; i < teksMasuk.length; i += 50) {
+      const r = await env.AI.run(EMB, { text: teksMasuk.slice(i, i + 50) });
+      vek.push(...r.data);
+    }
+    const buf = bit(vek);
+    const meta = simpuls.map(s => [s.id, s.judul, s.ar || '', s.bobot, s.samping]);
+    await env.TANYA.put(`peta-b:${no}`, buf, { metadata: { total, n: simpuls.length } });
+    await env.TANYA.put(`peta-m:${no}`, JSON.stringify(meta));
+    return json({ no, jmlBag, diindeks: simpuls.length, total });
+  }
+
+  if (url.searchParams.has('gabung')) {
+    const blok = [], metaAll = [];
+    let nTot = 0;
+    for (let i = 0; i < jmlBag; i++) {
+      const [b, m] = await Promise.all([
+        env.TANYA.get(`peta-b:${i}`, { type: 'arrayBuffer' }),
+        env.TANYA.get(`peta-m:${i}`, { type: 'json' }),
+      ]);
+      if (!b || !m) return json({ galat: 'bagian belum siap', bagian: i, jmlBag }, 409);
+      const u = new Uint8Array(b);
+      blok.push(u);
+      metaAll.push(...m);
+      nTot += m.length;
+    }
+    const out = new Uint8Array(nTot * NB);
+    let pos = 0;
+    for (const u of blok) { out.set(u, pos); pos += u.length; }
+    await env.TANYA.put('peta-b', out, { metadata: { total, n: nTot } });
+    await env.TANYA.put('peta-m', JSON.stringify({ total, n: nTot, s: metaAll }));
+    VEK_PETA = null;
+    return json({ selesai: true, digabung: nTot, total });
+  }
+
+  const [jmlB, jmlR, jmlG, pm] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM peta_butir').first(),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM peta_rujuk').first(),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM peta_ganti').first(),
+    env.TANYA.get('peta-m', { type: 'json' }),
+  ]);
+  return json({
+    siap: true,
+    saklar_produksi: env.PETA === '1',
+    d1: { simpul: total, butir: jmlB && jmlB.n, rujuk: jmlR && jmlR.n, ganti: jmlG && jmlG.n },
+    vektor: { siap: !!(pm && pm.total === total), n: pm ? pm.n : 0, jmlBag },
+  });
+}
+
+// Dipanggil otomatis() bila paragraf & topik sudah mutakhir
+export async function otoPeta(env) {
+  const st = await cekD1Peta(env);
+  if (!st || !st.siap) return null;
+  const pm = await env.TANYA.get('peta-m', { type: 'json' });
+  if (pm && pm.total === st.n) return null;
+  const jmlBag = Math.ceil(st.n / POTONG_VEK);
+  for (let i = 0; i < jmlBag; i++) {
+    const g = await env.TANYA.getWithMetadata(`peta-b:${i}`, { type: 'stream' });
+    if (g.value) await g.value.cancel();
+    if (!g.metadata || g.metadata.total !== st.n) {
+      await apiPeta(env, new URL(`https://pustakadigital.com/api/tanya/peta?vektor=${i}`));
+      return `peta vektor ${i + 1}/${jmlBag}`;
+    }
+  }
+  await apiPeta(env, new URL('https://pustakadigital.com/api/tanya/peta?gabung=1'));
+  return 'peta vektor digabung';
+}
+
+let VEK_PETA = null;
+async function muatVektorPeta(env) {
+  if (VEK_PETA && Date.now() - VEK_PETA.w < 600000) return VEK_PETA;
+  const [buf, meta] = await Promise.all([
+    env.TANYA.get('peta-b', { type: 'arrayBuffer', cacheTtl: 3600 }),
+    env.TANYA.get('peta-m', { type: 'json', cacheTtl: 3600 }),
+  ]);
+  if (!buf || !meta || !meta.s || buf.byteLength !== meta.s.length * NB) return null;
+  VEK_PETA = { bit: new Uint8Array(buf), s: meta.s, w: Date.now() };
+  return VEK_PETA;
+}
+
+// ---------- Penelusuran simpul pohon & penyusunan kutipan ----------
+export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, info, pilih, kataFn, asetFn }) {
+  // Bila pengguna sedang membatasi bidang non-Fikih yang belum ada di pohon fikih, biarkan alur lama bekerja
+  const bidSaring = (url.searchParams.get('bidang') || '').trim();
+  if (bidSaring && bidSaring !== 'Fikih') return null;
+  if (P && P.bidang && !['Fikih', ''].includes(P.bidang)) {
+    // Cek apakah hasil teratas alur lama didominasi non-Fikih
+    const nonFikih = (hasilLama || []).filter(h => h.bidang !== 'Fikih').length;
+    if (nonFikih >= 2 && nonFikih > (hasilLama.length / 2)) return null;
+  }
+
+  const st = await cekD1Peta(env);
+  if (!st || !st.siap) return null;
+
+  const pilihSet = new Set(pilih.map(k => k.slug));
+  const skorSimpul = new Map();
+  const tambahSkor = (sid, v) => { if (sid) skorSimpul.set(sid, (skorSimpul.get(sid) || 0) + v); };
+
+  // 1. Suara dari paragraf kitab fikih terpilih (mt, fq, mn, fm)
+  const parKandidat = (calon || []).filter(c => c.d && c.d[0] && (c.kait || c.nilai >= 0.56)).slice(0, 14);
+  if (parKandidat.length) {
+    const klausul = parKandidat.map(() => '(r.slug = ? AND r.pid = ?)').join(' OR ');
+    const ikat = [];
+    const bobotPar = {};
+    parKandidat.forEach((c, idx) => {
+      const pid = String(c.d[0]);
+      ikat.push(c.slug, pid);
+      bobotPar[`${c.slug}:${pid}`] = Math.max(0.25, (c.nilai || 0.6)) * (1 - idx * 0.035);
+    });
+    const { results: suara } = await env.DB.prepare(
+      `SELECT r.simpul, r.slug, r.pid, MAX(b.bobot) AS mb
+       FROM peta_rujuk r JOIN peta_butir b ON b.id = r.butir
+       WHERE ${klausul}
+       GROUP BY r.simpul, r.slug, r.pid`
+    ).bind(...ikat).all();
+    for (const row of suara) {
+      const bp = bobotPar[`${row.slug}:${row.pid}`] || 0.4;
+      tambahSkor(row.simpul, bp * (0.75 + 0.2 * Math.min(row.mb || 1, 1.5)));
+    }
+  }
+
+  // 2. Kemiripan vektor simpul 1-bit (bila tersedia di KV peta-b)
+  const VP = TA ? await muatVektorPeta(env).catch(() => null) : null;
+  if (VP && TA) {
+    let maxV = -1e9;
+    const sv = new Float32Array(VP.s.length);
+    for (let i = 0; i < VP.s.length; i++) {
+      const o = i * NB; let a = 0;
+      for (let z = 0; z < NB; z++) a += TA[(z << 8) | VP.bit[o + z]];
+      const s = a / 25.5;
+      sv[i] = s;
+      if (s > maxV) maxV = s;
+    }
+    const batasV = Math.max(0.58, maxV - 0.09);
+    for (let i = 0; i < VP.s.length; i++) {
+      if (sv[i] >= batasV) {
+        const [sid, , , , samping] = VP.s[i];
+        if (sid.includes('.')) tambahSkor(sid, sv[i] * (samping ? 0.85 : 1.05));
+      }
+    }
+  }
+
+  // 3. Pencocokan kata & padanan pada peta_simpul (urutkan menurut jumlah kecocokan kata di SQL agar inti di akhir abjad seperti thaharah/shalat/zakat tidak terpotong LIMIT)
+  const kataCari = kataFn(q + (P ? ' ' + P.ulang + ' ' + (P.istilah || []).join(' ') : '')).slice(0, 8);
+  if (kataCari.length) {
+    const qkAsli = new Set(kataFn(q));
+    const skorSQL = kataCari.map(w => `(CASE WHEN lower(judul) LIKE ? THEN ${qkAsli.has(w) ? 3 : 2} WHEN lower(COALESCE(padanan, '')) LIKE ? THEN ${qkAsli.has(w) ? 2 : 1} ELSE 0 END)`).join(' + ');
+    const likeK = kataCari.map(() => '(lower(judul) LIKE ? OR lower(COALESCE(padanan, \'\')) LIKE ?)').join(' OR ');
+    const bindSkor = [], bindWhere = [];
+    for (const w of kataCari) {
+      const pat = `%${w}%`;
+      bindSkor.push(pat, pat);
+      bindWhere.push(pat, pat);
+    }
+    const { results: cocokS } = await env.DB.prepare(
+      `SELECT id, judul, padanan, tingkat, samping, (${skorSQL}) AS hit
+       FROM peta_simpul
+       WHERE tingkat >= 1 AND alih IS NULL AND (${likeK})
+       ORDER BY hit DESC, bobot DESC
+       LIMIT 35`
+    ).bind(...bindSkor, ...bindWhere).all();
+    for (const s of cocokS) {
+      const teksJ = ' ' + lat(s.judul) + ' ';
+      const teksS = teksJ + lat(s.padanan || '') + ' ';
+      let hit = 0, hitAsli = 0, hitJudul = 0;
+      for (const w of kataCari) if (teksS.includes(w)) hit++;
+      for (const w of qkAsli) {
+        if (teksS.includes(w)) hitAsli++;
+        if (teksJ.includes(w)) hitJudul++;
+      }
+      const rasio = hit / kataCari.length
+        + (qkAsli.size ? 0.65 * (hitAsli / qkAsli.size) + 0.35 * (hitJudul / qkAsli.size) : 0);
+      if (rasio >= 0.5) tambahSkor(s.id, rasio * (VP ? 0.45 : 0.95) * (s.samping ? 0.85 : 1));
+    }
+  }
+
+  if (!skorSimpul.size) return null;
+
+  // Urutkan kandidat simpul (utamakan simpul spesifik tingkat >= 2 dibanding cabang umum tingkat 1)
+  const urutKandidat = [...skorSimpul.entries()]
+    .filter(([sid]) => sid.includes('.'))
+    .map(([sid, sk]) => [sid, sk * (sid.split('.').length >= 3 ? 1.06 : 0.94)])
+    .sort((a, b) => b[1] - a[1]);
+
+  if (!urutKandidat.length || urutKandidat[0][1] < 0.48) return null;
+  const puncakSkor = urutKandidat[0][1];
+  const utamaIds = urutKandidat
+    .filter(([, sk], idx) => idx === 0 || (idx < 3 && sk >= puncakSkor * 0.78))
+    .map(([sid]) => sid);
+
+  // Ambil metadata simpul utama, anak langsung, tali penting, dan catatan ganti/tarjih
+  const tandaU = utamaIds.map(() => '?').join(',');
+  const [resSimpul, resAnak, resTali] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, judul, ar, bobot, samping, alih FROM peta_simpul WHERE id IN (${tandaU})`).bind(...utamaIds),
+    env.DB.prepare(`SELECT id, induk, judul, ar, bobot FROM peta_simpul WHERE induk IN (${tandaU}) AND samping = 0 AND alih IS NULL ORDER BY urut ASC LIMIT 5`).bind(...utamaIds),
+    env.DB.prepare(`SELECT dari, jenis, ke FROM peta_tali WHERE dari IN (${tandaU}) AND jenis IN ('syarat','kecuali','khilaf','sama') LIMIT 4`).bind(...utamaIds),
+  ]);
+
+  // Pertahankan urutan peringkat skor utamaIds (jangan terurut abjad PRIMARY KEY SQLite!)
+  const mapUtama = Object.fromEntries((resSimpul.results || []).map(s => [s.id, s]));
+  const alihIds = [...new Set(utamaIds.map(id => mapUtama[id] && (mapUtama[id].alih || mapUtama[id].id)).filter(Boolean))];
+  const kumpulIds = [...new Set([...alihIds, ...(resAnak.results || []).map(a => a.id), ...(resTali.results || []).map(t => t.ke)])].slice(0, 8);
+  const tandaK = kumpulIds.map(() => '?').join(',');
+
+  const [resMetaAll, resButir, resRujuk, resGanti] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, judul, ar, bobot, samping FROM peta_simpul WHERE id IN (${tandaK})`).bind(...kumpulIds),
+    env.DB.prepare(`SELECT id, simpul, urut, jenis, teks, qaul, bobot FROM peta_butir WHERE simpul IN (${tandaK}) ORDER BY urut ASC`).bind(...kumpulIds),
+    env.DB.prepare(`SELECT butir, simpul, kode, slug, pid, unit, bukti FROM peta_rujuk WHERE simpul IN (${tandaK})`).bind(...kumpulIds),
+    env.DB.prepare(`SELECT simpul, dari, ke, alasan FROM peta_ganti WHERE simpul IN (${tandaK})`).bind(...kumpulIds),
+  ]);
+
+  const metaSimpul = Object.fromEntries((resMetaAll.results || []).map(s => [s.id, s]));
+  const rujukPerButir = {};
+  for (const r of (resRujuk.results || [])) {
+    if (!pilihSet.has(r.slug)) continue;
+    (rujukPerButir[r.butir] = rujukPerButir[r.butir] || []).push(r);
+  }
+
+  // Susun butir terpilih: simpul utama didahulukan, dibatasi <= 18 butir paling berbobot & relevan
+  const pangkatSimpul = id => {
+    const idx = alihIds.indexOf(id);
+    return idx >= 0 ? idx : 10 + kumpulIds.indexOf(id);
+  };
+  const tanyaKhilaf = /khilaf|beda pendapat|perbedaan|qaul|mazhab|lemah/i.test(q);
+  const semuaButir = (resButir.results || [])
+    .filter(b => rujukPerButir[b.id] && rujukPerButir[b.id].length)
+    .sort((a, b) => (pangkatSimpul(a.simpul) - pangkatSimpul(b.simpul)) || (a.urut - b.urut));
+
+  const butirDipakai = [];
+  for (const b of semuaButir) {
+    const lemah = ['qil', 'qadim', 'dhaif', 'mazhab-lain'].includes(b.qaul);
+    if (lemah && !tanyaKhilaf && butirDipakai.length >= 10) continue;
+    butirDipakai.push(b);
+    if (butirDipakai.length >= 18) break;
+  }
+  if (!butirDipakai.length) return null;
+
+  // Pilih <= 4 paragraf kutipan terbaik dari rujukan butir (O(1) lookup lewat kolom unit!)
+  const skorPar = new Map();
+  butirDipakai.forEach((b, idxB) => {
+    const rs = (rujukPerButir[b.id] || []).slice().sort((x, y) => (KITAB_URUT[x.kode] || 9) - (KITAB_URUT[y.kode] || 9));
+    rs.forEach(r => {
+      const k = `${r.slug}:${r.pid}`;
+      const prev = skorPar.get(k) || { slug: r.slug, pid: r.pid, unit: r.unit, kode: r.kode, skor: 0 };
+      prev.skor += (b.bobot || 1) * (idxB < 6 ? 1.3 : 0.8);
+      skorPar.set(k, prev);
+    });
+  });
+  const urutPar = [...skorPar.values()].sort((a, b) => b.skor - a.skor);
+  const perSlug = {}, parTerpilih = [];
+  for (const p of urutPar) {
+    if (!info[p.slug] || (perSlug[p.slug] || 0) >= 2) continue;
+    perSlug[p.slug] = (perSlug[p.slug] || 0) + 1;
+    parTerpilih.push(p);
+    if (parTerpilih.length >= 4) break;
+  }
+
+  const berkasCache = {};
+  await Promise.all(parTerpilih.map(async p => {
+    const f = `/tanya/data/${p.slug}/p${String(Math.floor(p.unit / 20)).padStart(3, '0')}.json`;
+    berkasCache[f] = berkasCache[f] || asetFn(env, url, f);
+    const blok = await berkasCache[f];
+    p.d = blok[p.unit % 20];
+  }));
+
+  const kutipanPohon = parTerpilih.filter(p => p.d).map(p => {
+    const k = info[p.slug], [pid, bab, sub, hal, ar, tr] = p.d;
+    return {
+      kitab: p.slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis,
+      pid: String(pid), bab, sub, hal, ar, tr,
+      url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman,
+      skor: Math.round(Math.min(0.999, 0.8 + p.skor * 0.03) * 1000) / 1000,
+    };
+  });
+  if (!kutipanPohon.length) return null;
+
+  // Tambahkan <= 2 kutipan pelengkap dari alur lama yang belum ada di kutipanPohon
+  const sudahAda = new Set(kutipanPohon.map(h => `${h.kitab}:${h.pid}`));
+  const tambahan = (hasilLama || []).filter(h => !sudahAda.has(`${h.kitab}:${h.pid}`)).slice(0, 2);
+  const hasilGabung = kutipanPohon.concat(tambahan);
+
+  const gantiSet = new Set((resGanti.results || []).map(g => g.simpul));
+  const simpulInfo = alihIds.map(id => metaSimpul[id]).filter(Boolean).map(s => ({
+    id: s.id,
+    judul: s.judul,
+    ar: s.ar || '',
+    tarjih: gantiSet.has(s.id),
+  }));
+
+  return {
+    hasil: hasilGabung,
+    pohon: {
+      simpul: simpulInfo,
+      ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
+      butir: butirDipakai.map((b, i) => ({
+        no: i + 1,
+        simpul: b.simpul,
+        j: b.jenis,
+        q: b.qaul,
+        t: b.teks,
+        r: (rujukPerButir[b.id] || []).map(r => [r.slug, String(r.pid), r.bukti]),
+      })),
+    },
+  };
+}
+
+// ---------- Penyusunan jawaban AI berbasis Butir Pohon ----------
+const SIS_JAWAB_PETA = `Anda adalah guru fikih mazhab Syafi'i yang menyusun jawaban di Pustaka Digital Nurul Hikmah.
+Anda diberikan daftar BUTIR POHON PENGETAHUAN yang telah ditashih dari kitab-kitab pokok (Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu'in), beserta CATATAN TARJIH bila ada.
+
+Aturan mutlak:
+- Susun jawaban HANYA dari informasi yang tertulis di dalam Butir Pohon bernomor (dan Catatan Tarjih). Jangan menambah hukum, syarat, angka, atau dalil dari luar butir.
+- Kalimat pertama langsung menjawab inti pertanyaan secara jernih menurut pendapat muktamad/kuat (atau sesuai Catatan Tarjih bila ada).
+- Kalimat berikutnya menjelaskan syarat, rukun, rincian, kadar, atau pengecualian yang ada pada butir. Pendapat lemah (qil/qaul qadim/dhaif) hanya disebut bila relevan sebagai perbandingan, dengan tetap menyebut status lemahnya.
+- SETIAP kalimat WAJIB mencantumkan "n": daftar nomor Butir Pohon yang menjadi sandarannya (mis. [1] atau [1, 3]). Kalimat tanpa nomor butir yang sah akan dibuang mesin.
+- 2–6 kalimat bahasa Indonesia baku yang mengalir seperti penjelasan guru, hangat dan mudah dipahami. Jangan menulis nomor [1] atau tanda bintang di dalam teks kalimat. Jangan berfatwa untuk kasus pribadi.
+- "tegas" = true bila butir-butir tersebut menjawab pertanyaan secara langsung; false bila hanya membahas masalah yang berdekatan.
+
+Balas HANYA dengan JSON:
+{"tegas": true, "kalimat": [{"k": "kalimat jawaban yang jernih", "n": [1, 2]}]}`;
+
+export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn }) {
+  const ph = d.pohon;
+  if (!ph || !Array.isArray(ph.butir) || !ph.butir.length) return null;
+
+  const petaKut = new Map(); // "slug:pid" -> nomor kutipan 1-based
+  kut.forEach((h, idx) => petaKut.set(`${h.kitab}:${h.pid}`, idx + 1));
+
+  const teksTarjih = (ph.ganti && ph.ganti.length)
+    ? 'Catatan Tarjih Mazhab:\n' + ph.ganti.map(g => `- [${g.simpul}] Pegangan tarjih: ${g.ke} (Alasan: ${g.alasan})`).join('\n') + '\n\n'
+    : '';
+  const teksButir = 'Butir Pohon Pengetahuan:\n' + ph.butir.map(b => {
+    const ql = QAUL_LABEL[b.q] || b.q;
+    return `${b.no}. [${b.j.toUpperCase()} · ${ql}] ${b.t}`;
+  }).join('\n');
+
+  const pesan = `Pertanyaan: ${d.q}` +
+    (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') +
+    (d.paham && d.paham.langsung === false ? '\nCatatan: persoalan spesifik ini belum ada di zaman pengarang kitab klasik; nyatakan hal itu di kalimat pertama lalu terangkan kaidah/masalah terdekat dari butir yang tersedia tanpa menetapkan hukum baru.' : '') +
+    `\n\n${teksTarjih}${teksButir}`;
+
+  const petakanKeKutipan = (kalimatMentah) => {
+    const lulus = [];
+    for (const x of kalimatMentah) {
+      const k = String(x.k || '').replace(/\s*\[\d+(?:[,\s]+\d+)*\]/g, '').replace(/[*_#`]+/g, '').trim();
+      if (k.length <= 8) continue;
+      const ns = (Array.isArray(x.n) ? x.n : [x.n]).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= ph.butir.length);
+      if (!ns.length) continue; // Pagar mesin: kalimat tanpa butir pohon dibuang!
+      const sSet = new Set(), buktiList = [];
+      for (const n of ns) {
+        const bt = ph.butir[n - 1];
+        for (const [slug, pid, bk] of (bt.r || [])) {
+          const noK = petaKut.get(`${slug}:${pid}`);
+          if (noK) {
+            sSet.add(noK);
+            if (bk) buktiList.push([noK, bk]);
+          }
+        }
+      }
+      const s = sSet.size ? [...sSet].sort((a, b) => a - b) : [1];
+      lulus.push({ k, n: ns, s, b: buktiList[0] ? buktiList[0][1] : '', buktiList, persis: buktiList.length > 0 });
+    }
+    return lulus.slice(0, 7);
+  };
+
+  let terbaik = null;
+  const coba = async (mulai, lewati) => {
+    const o = await llm(env, {
+      sistem: SIS_JAWAB_PETA, pesan, tingkat: 'mutu', tahap: 'ringkas-peta', json: true, maks: 3500, suhu: 0.15, mulai, lewati,
+      cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.kalimat) && j.kalimat.length); },
+    }, ctx);
+    const j = ambilJSON(o.teks);
+    const lulusMesin = petakanKeKutipan(j.kalimat);
+    const bahanPeriksa = `${teksTarjih}${teksButir}\n\n${kutTeks}`;
+    const p = await periksaJawabanFn(env, ctx, d.paham ? d.paham.ulang : d.q, bahanPeriksa, lulusMesin);
+    const hasil = { model: o.model, ke: o.ke, tegas: j.tegas !== false, kal: j.kalimat, akhir: p.lulus, buang: p.buang, tegasP: p.tegas, pemeriksa: p.model, periksaGagal: !!p.gagal };
+    if (!terbaik || hasil.akhir.length > terbaik.akhir.length) terbaik = hasil;
+    return hasil;
+  };
+
+  try {
+    const h1 = await coba(0);
+    if (!h1.akhir.length || h1.akhir.length < h1.kal.length / 2) await coba(h1.ke + 1, [h1.model]).catch(() => {});
+  } catch (e) {}
+
+  // Cadangan sesuai POHON.md §3.2: bila AI tidak tersedia, tampilkan butir utama simpul puncak apa adanya
+  if (!terbaik || !terbaik.akhir.length) {
+    const simpulUtama = ph.simpul && ph.simpul[0] && ph.simpul[0].id;
+    const butirPokok = ph.butir.filter(b => (!simpulUtama || b.simpul === simpulUtama) && !['qil', 'qadim', 'dhaif', 'mazhab-lain'].includes(b.q)).slice(0, 4);
+    if (!butirPokok.length) return null;
+    const sorotCad = {}, sumberCad = new Set();
+    for (const b of butirPokok) {
+      for (const [slug, pid, bk] of (b.r || [])) {
+        const noK = petaKut.get(`${slug}:${pid}`);
+        if (noK) { sumberCad.add(noK); if (bk) (sorotCad[noK] = sorotCad[noK] || []).push(bk); }
+      }
+    }
+    return {
+      ringkas: butirPokok.map(b => b.t.replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')).join(' '),
+      n: kut.length, model: 'pohon-langsung', pemeriksa: null, tegas: true,
+      sumber: [...sumberCad].sort((a, b) => a - b), sorot: sorotCad,
+      pohon: ph.simpul,
+      cek: { kalimat: butirPokok.length, lolos: butirPokok.length, ai: false, buang: [] },
+    };
+  }
+
+  const t = terbaik;
+  const teks = t.akhir.map(x => x.k.replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')).join(' ');
+  const sorot = {};
+  for (const x of t.akhir) {
+    for (const [noK, bk] of (x.buktiList || [])) {
+      (sorot[noK] = sorot[noK] || []).push(bk);
+    }
+  }
+  const tegas = t.tegas && t.tegasP !== false && !(d.paham && d.paham.langsung === false);
+  return {
+    ringkas: teks,
+    n: kut.length,
+    model: t.model,
+    pemeriksa: t.pemeriksa,
+    tegas,
+    sumber: [...new Set(t.akhir.flatMap(x => x.s))].sort((a, b) => a - b),
+    sorot,
+    pohon: ph.simpul,
+    cek: { kalimat: t.kal.length, lolos: t.akhir.length, ai: !t.periksaGagal, buang: t.buang.filter(Boolean).slice(0, 6) },
+  };
+}

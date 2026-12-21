@@ -2,14 +2,14 @@
 <html lang="id"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Peta Ilmu – Pohon Pengetahuan Fikih – Pustaka Digital Nurul Hikmah</title>
-<meta name="description" content="Peta pemahaman fikih Syafi'i dari Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, dan Fathul Mu'in: inti, cabang, tarjih, dan rincian masalah beserta halaman kitab sumbernya.">
+<title>Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah</title>
+<meta name="description" content="Koleksi Pohon Pengetahuan Pustaka Digital: Pohon Utama Fikih Syafi'i (gabungan dan tarjih lintas kitab) serta Pohon tiap kitab (Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu'in) dalam tampilan rincian maupun bagan pohon interaktif.">
 <link rel="canonical" href="https://pustakadigital.com/p/peta-ilmu">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pustaka Kitab Digital">
 <meta property="og:url" content="https://pustakadigital.com/p/peta-ilmu">
-<meta property="og:title" content="Peta Ilmu – Pohon Pengetahuan Fikih – Pustaka Digital Nurul Hikmah">
-<meta property="og:description" content="Peta pemahaman fikih Syafi'i dari Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, dan Fathul Mu'in: inti, cabang, tarjih, dan rincian masalah beserta halaman kitab sumbernya.">
+<meta property="og:title" content="Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah">
+<meta property="og:description" content="Koleksi Pohon Pengetahuan Pustaka Digital: Pohon Utama Fikih Syafi'i (gabungan dan tarjih lintas kitab) serta Pohon tiap kitab (Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu'in) dalam tampilan rincian maupun bagan pohon interaktif.">
 <meta property="og:image" content="https://pustakadigital.com/assets/og-pustaka.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c3a28">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="/assets/t.css?v=99">
+<link rel="stylesheet" href="/assets/t.css?v=100">
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
@@ -44,29 +44,115 @@
 <main>
 <div class="pg-hero" aria-hidden="true"></div>
 <div class="wrap">
-<div class="pg-head"><small>Peta Ilmu</small><h1>Pohon Pengetahuan Fikih</h1><p>Inti, cabang, dan rincian masalah, lengkap dengan halaman kitab sumbernya.</p></div>
+<div class="pg-head"><small>Koleksi Pohon Pengetahuan</small><h1 id="ptJudulHal">Pohon Pengetahuan Fikih</h1><p id="ptSubHal">Pohon Utama gabungan seluruh kitab fikih yang sudah dicerna beserta koleksi pohon masing-masing kitab.</p></div>
 <div class="pg-body">
-<p class="pt-stat" id="ptStat">Memuat peta…</p>
-<div class="pt-cari"><input id="ptCari" type="search" placeholder="Cari masalah, mis. batal wudhu, qashar, zakat fitrah" autocomplete="off" aria-label="Cari di peta"></div>
+
+<section class="pt-kol" aria-label="Koleksi Pohon Pengetahuan">
+  <div class="pt-kol-kep"><h2>Pilih Pohon Koleksi</h2><span>1 Pohon Utama · <em id="ptJmlKitab">4</em> Pohon Kitab</span></div>
+  <div id="ptKoleksi" class="pt-kol-grid"></div>
+</section>
+
+<section class="pt-bar" aria-label="Pengaturan tampilan pohon">
+  <div class="pt-bar-info">
+    <span class="pt-badge-aktif" id="ptBadgeAktif">Pohon Utama</span>
+    <h2 id="ptNamaAktif">Pohon Utama Fikih Syafi'i</h2>
+    <p class="pt-stat" id="ptStat">Memuat peta…</p>
+  </div>
+  <div class="pt-bar-aksi">
+    <div class="pt-seg" id="ptSegSusun" role="group" aria-label="Susunan cabang" hidden>
+      <button type="button" data-susun="masalah" class="on">Kerangka Masalah</button>
+      <button type="button" data-susun="bab">Urutan Bab Kitab</button>
+    </div>
+    <div class="pt-seg" id="ptSegMode" role="group" aria-label="Bentuk tampilan">
+      <button type="button" data-mode="daftar" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Daftar Rincian</button>
+      <button type="button" data-mode="bagan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7.2 12H12m0 0V6h4.8M12 12v6h4.8"/></svg>Bagan Pohon</button>
+    </div>
+  </div>
+</section>
+
+<div class="pt-cari"><input id="ptCari" type="search" placeholder="Cari masalah, mis. batal wudhu, tindik telinga, qashar, wakaf" autocomplete="off" aria-label="Cari di peta"></div>
 <div id="ptHasil" class="pt-hasil" hidden></div>
+
 <div id="ptRubu"></div>
-<p class="pt-ket">Kitab yang sudah dipetakan: <span id="ptKitab">…</span>. Label <b>tarjih</b> menandai penguatan pendapat pada kitab rujukan yang lebih tinggi; label <b>pendapat lemah</b> dan <b>qaul qadim</b> menandai pendapat yang tidak difatwakan dalam mazhab dan tetap dicatat sebagai cabang samping.</p>
+
+<section id="ptBaganWrap" class="pt-bagan-wrap" hidden aria-label="Visualisasi Bagan Pohon">
+  <div class="pt-bg-bar">
+    <span class="pt-bg-petunjuk">Ketuk lingkaran <b>+</b> untuk membuka cabang, ketuk kotak masalah untuk membaca butir hukumnya. Geser untuk berpindah.</span>
+    <div class="pt-bg-alat">
+      <button type="button" id="bgZoomIn" title="Perbesar" aria-label="Perbesar">+</button>
+      <button type="button" id="bgZoomOut" title="Perkecil" aria-label="Perkecil">−</button>
+      <button type="button" id="bgReset" title="Pusatkan ke akar">Pusatkan</button>
+      <button type="button" id="bgTutupSemua" title="Lipat cabang">Lipat</button>
+      <button type="button" id="bgPenuh" title="Layar penuh">Layar Penuh</button>
+    </div>
+  </div>
+  <div class="pt-bg-arena" id="bgArena">
+    <div class="pt-bg-kanvas" id="bgKanvas">
+      <svg id="bgSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <aside class="pt-bg-panel" id="bgPanel" hidden aria-live="polite">
+      <div class="pt-bgp-kep">
+        <div><small id="bgpJalur"></small><h3 id="bgpJudul"></h3><span id="bgpAr" class="ar" lang="ar" dir="rtl"></span></div>
+        <button type="button" id="bgpTutup" aria-label="Tutup rincian">×</button>
+      </div>
+      <div class="pt-bgp-isi" id="bgpIsi"></div>
+    </aside>
+  </div>
+</section>
+
+<p class="pt-ket">Kitab yang sudah dipetakan: <span id="ptKitab">…</span>. <b>Pohon Utama</b> menggabungkan seluruh kitab untuk pencarian Tanya Kitab lengkap dengan derajat qaul dan tarjih; <b>Pohon Kitab</b> menampilkan isi murni masing-masing kitab. Label <b>tarjih</b> menandai penguatan pendapat pada kitab rujukan yang lebih tinggi; label <b>pendapat lemah</b> dan <b>qaul qadim</b> menandai cabang samping.</p>
 </div>
 </div>
 </main>
 <style>
-.pt-stat{font-size:14px;color:var(--muted);text-align:center;margin:0 0 12px}
-.pt-cari{max-width:640px;margin:0 auto 28px}
-.pt-cari input{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:999px;font:15px var(--sans);background:var(--paper);box-shadow:var(--sh);outline:0}
+.pt-kol{margin:0 0 26px}
+.pt-kol-kep{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.pt-kol-kep h2{font:600 18px var(--serif);color:var(--g8);margin:0}
+.pt-kol-kep span{font-size:12.5px;color:var(--muted)}
+.pt-kol-kep em{font-style:normal;font-weight:600;color:var(--g6)}
+.pt-kol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+.pt-kartu{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-decoration:none;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .18s;position:relative;text-align:left}
+.pt-kartu:hover{border-color:var(--au);transform:translateY(-1px)}
+.pt-kartu.on{border-color:#14523d;box-shadow:0 0 0 2px rgba(20,82,61,.16);background:linear-gradient(180deg,#f5fbf7,var(--paper))}
+.pt-kartu-utama{background:linear-gradient(135deg,#0f3f2d,#185c43);color:#fff;border-color:#0f3f2d}
+.pt-kartu-utama:hover{border-color:var(--au-l)}
+.pt-kartu-utama.on{background:linear-gradient(135deg,#0c3526,#14523d);border-color:var(--au);box-shadow:0 0 0 2.5px rgba(201,162,74,.45)}
+.pt-k-ikon{flex:0 0 46px;height:66px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#f3d999}
+.pt-k-ikon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pt-k-cov{flex:0 0 46px;width:46px;height:68px;border-radius:6px;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.14);background:var(--g1)}
+.pt-k-teks{min-width:0;flex:1}
+.pt-k-teks small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--au-d);margin-bottom:2px}
+.pt-kartu-utama .pt-k-teks small{color:#f3d999}
+.pt-k-teks b{display:block;font:600 16px/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-k-teks span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pt-kartu-utama .pt-k-teks span{color:rgba(255,255,255,.82)}
+.pt-k-angka{display:block;font-size:11.5px;font-weight:600;color:var(--g6);margin-top:4px}
+.pt-kartu-utama .pt-k-angka{color:#f6e3b4}
+
+.pt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;margin:0 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.pt-bar-info h2{font:600 clamp(20px,2.4vw,24px)/1.25 var(--serif);color:var(--ink);margin:4px 0 3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.pt-bar-info h2 a{font:500 13px var(--sans);color:var(--g6);text-decoration:none;border-bottom:1px dotted var(--g6)}
+.pt-badge-aktif{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#14523d;background:#e5f2eb;border-radius:999px;padding:2px 9px}
+.pt-stat{font-size:13.5px;color:var(--muted);margin:0}
+.pt-bar-aksi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pt-seg{display:inline-flex;background:var(--g0,#f2f6f3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.pt-seg[hidden]{display:none!important}
+.pt-seg button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink2);font:600 13px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .18s}
+.pt-seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-seg button.on{background:#14523d;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.pt-cari{max-width:680px;margin:0 auto 24px}
+.pt-cari input{width:100%;padding:13px 18px;border:1px solid var(--line);border-radius:999px;font:15px var(--sans);background:var(--paper);box-shadow:var(--sh);outline:0}
 .pt-cari input:focus{border-color:var(--au)}
-.pt-rubu{margin:0 0 30px}
-.pt-rubu>h2{font:600 22px var(--serif);color:var(--g8);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.pt-rubu{margin:0 0 28px}
+.pt-rubu>h2{font:600 21px var(--serif);color:var(--g8);margin:0 0 12px;display:flex;align-items:center;gap:10px}
 .pt-rubu>h2:after{content:"";flex:1;height:1px;background:var(--line)}
 .pt-inti{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin:0 0 10px;overflow:hidden}
-.pt-inti>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:baseline;gap:10px}
+.pt-inti>summary{list-style:none;cursor:pointer;padding:13px 18px;display:flex;align-items:baseline;gap:10px}
 .pt-inti>summary::-webkit-details-marker,.pt-s>summary::-webkit-details-marker,.pt-g-det>summary::-webkit-details-marker{display:none}
-.pt-inti>summary b{font:600 19px var(--serif);color:var(--ink)}
-.pt-inti>summary .ar,.pt-s>summary .ar{font-family:var(--arab);color:var(--au-d);font-size:17px}
+.pt-inti>summary b{font:600 18.5px var(--serif);color:var(--ink)}
+.pt-inti>summary .hal-bab{font-size:12px;color:var(--au-d);font-weight:500}
+.pt-inti>summary .ar,.pt-s>summary .ar,.pt-bgp-kep .ar{font-family:var(--arab);color:var(--au-d);font-size:17px}
 .pt-inti>summary .n{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
 .pt-inti[open]>summary{border-bottom:1px solid var(--line2)}
 .pt-isi{padding:8px 14px 14px}
@@ -79,6 +165,8 @@
 .pt-s>summary .j{font-weight:600;color:var(--ink)}
 .pt-s>summary .tj{font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#6e4e10;background:#fbf3df;border:1px solid var(--au-l);border-radius:999px;padding:1px 7px}
 .pt-s.sorot>summary{background:#fbf3df}
+.pt-banding{margin:4px 10px 6px 22px;font-size:12.5px}
+.pt-banding a{color:#14523d;font-weight:600;text-decoration:none;border-bottom:1px dotted #14523d;cursor:pointer}
 .pt-g{margin:6px 10px 8px 22px;padding:10px 13px;background:#fcf8ee;border:1px solid var(--au-l);border-left:3px solid var(--au-d);border-radius:8px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
 .pt-g .lbl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6e4e10;background:#f5e7c4;border-radius:5px;padding:1px 7px;margin-right:6px}
 .pt-g-det{margin-top:4px;font-size:12.5px;color:var(--muted)}
@@ -95,90 +183,618 @@
 .pt-b .q.lemah{color:#8a5a2b;border-color:#e2c4a4;background:#fbf4ec}
 .pt-tali{margin:0 10px 8px 22px;font-size:13px;color:var(--muted)}
 .pt-tali a{color:var(--g6);text-decoration:none;border-bottom:1px solid var(--g2);margin-right:8px;cursor:pointer}
-.pt-hasil{max-width:760px;margin:-12px auto 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.pt-hasil{max-width:760px;margin:-12px auto 24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--sh)}
 .pt-hasil a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer}
 .pt-hasil a:hover{background:var(--g0)}
-.pt-hasil small{display:block;color:var(--muted);font-size:12px}
+.pt-hasil a.pt-lintas{background:#fcf8ee;border:1px dashed var(--au-l);color:#6e4e10;font-weight:600;margin-top:4px}
+.pt-hasil small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+
+/* Mode Bagan Pohon Visual (Tashjir) */
+.pt-bagan-wrap{border:1px solid var(--line);border-radius:var(--r);background:#faf7ef;overflow:hidden;margin:0 0 24px;box-shadow:var(--sh)}
+.pt-bagan-wrap.penuh{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;display:flex;flex-direction:column}
+.pt-bg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+.pt-bg-petunjuk{font-size:12.5px;color:var(--muted)}
+.pt-bg-alat{display:flex;flex-wrap:wrap;gap:6px}
+.pt-bg-alat button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 11px;font:600 12.5px var(--sans);cursor:pointer}
+.pt-bg-alat button:hover{border-color:#14523d;color:#14523d}
+.pt-bg-arena{position:relative;height:clamp(460px,68vh,740px);display:flex;overflow:hidden}
+.pt-bagan-wrap.penuh .pt-bg-arena{flex:1;height:auto}
+.pt-bg-kanvas{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(#dfd7c5 1px,transparent 1px);background-size:20px 20px}
+.pt-bg-kanvas.geser{cursor:grabbing}
+.pt-bg-kanvas svg{width:100%;height:100%;display:block;user-select:none}
+.bg-link{fill:none;stroke:#c8bea6;stroke-width:1.6}
+.bg-node{cursor:pointer}
+.bg-node rect.kotak{rx:10;ry:10;stroke-width:1.5;transition:stroke .15s,fill .15s}
+.bg-node.lv0 rect.kotak{fill:#14523d;stroke:#0c3a28}
+.bg-node.lv1 rect.kotak{fill:#eef6f1;stroke:#9ec3ae}
+.bg-node.lv2 rect.kotak{fill:#fffdf8;stroke:#d5cbb4}
+.bg-node.lv3 rect.kotak{fill:#ffffff;stroke:#dfd8c8}
+.bg-node.aktif rect.kotak{stroke:#c9a24a;stroke-width:2.6;fill:#fff9e8}
+.bg-node.lv0.aktif rect.kotak{fill:#14523d;stroke:#e6c167}
+.bg-node text.jdl{font:600 12.5px Inter,system-ui,sans-serif;fill:#1b2821}
+.bg-node.lv0 text.jdl{fill:#ffffff;font-size:13.5px}
+.bg-node text.arab{font:13.5px 'ArabKitab','Traditional Arabic',serif;fill:#8b6914}
+.bg-node.lv0 text.arab{fill:#f3d999}
+.bg-node text.sub{font:500 10.5px Inter,system-ui,sans-serif;fill:#6b7870}
+.bg-node.lv0 text.sub{fill:#cfe5d8}
+.bg-exp circle{fill:#f5efe0;stroke:#b7a57a;stroke-width:1.3}
+.bg-exp:hover circle{fill:#14523d;stroke:#14523d}
+.bg-exp text{font:700 10.5px Inter,system-ui,sans-serif;fill:#4e3b10;text-anchor:middle;dominant-baseline:central}
+.bg-exp:hover text{fill:#ffffff}
+
+.pt-bg-panel{width:min(400px,100%);background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:100%;z-index:3;box-shadow:-4px 0 18px rgba(0,0,0,.06)}
+.pt-bg-panel[hidden]{display:none!important}
+.pt-bgp-kep{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2);background:#fbfaf6}
+.pt-bgp-kep small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.pt-bgp-kep h3{font:600 18px/1.3 var(--serif);color:var(--ink);margin:0 0 2px}
+.pt-bgp-kep button{border:0;background:var(--g0);color:var(--ink);width:30px;height:30px;border-radius:999px;font-size:19px;line-height:1;cursor:pointer;flex:0 0 30px}
+.pt-bgp-isi{padding:10px 14px 18px;overflow-y:auto;flex:1}
+.pt-bgp-isi .pt-b,.pt-bgp-isi .pt-g,.pt-bgp-isi .pt-tali,.pt-bgp-isi .pt-banding{margin-left:0;margin-right:0}
+
+@media(max-width:760px){
+  .pt-bar{padding:14px}
+  .pt-kol-grid{grid-template-columns:1fr}
+  .pt-bg-arena{flex-direction:column;height:74vh}
+  .pt-bg-panel{width:100%;max-height:52%;border-left:0;border-top:1px solid var(--line)}
+}
 .pt-ket{font-size:13px;color:var(--muted);margin-top:24px}
 </style>
 <script>
 (function(){
-var B='/tanya/peta/',K,H,H_PR,R,GANTI={},JUDUL={},DATA={},PR={},SIM={},ANAK={},RUBU_NAMA={ibadat:"Ibadat",muamalat:"Muamalat",munakahat:"Munakahat",jinayat:"Jinayat",pengantar:"Pengantar"};
+var B='/tanya/peta/',K,H,H_PR,R,GANTI={},JUDUL={},ARAB={},KODE_SIM={},KOL_MAP={},DATA={},PR={},SIM={},ANAK={};
+var RUBU_NAMA={ibadat:"Ibadat",muamalat:"Muamalat",munakahat:"Munakahat",jinayat:"Jinayat",pengantar:"Pengantar"};
 var Q={ashah:'al-ashah',azhar:'al-azhar',shahih:'ash-shahih',mutamad:'',qil:'pendapat lemah',dhaif:'pendapat lemah',qadim:'qaul qadim','mazhab-lain':'mazhab lain'};
+
+var sp0=new URLSearchParams(location.search);
+var pohonAktif=sp0.get('kitab')||''; // '' = Pohon Utama, atau 'mt'|'fq'|'mn'|'fm'
+var modeTampil=sp0.get('tampil')==='bagan'?'bagan':'daftar';
+var modeSusun=sp0.get('susun')==='bab'?'bab':'masalah';
+
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ambil(u){return fetch(B+u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function induk(id){var i=id.lastIndexOf('.');return i<0?'':id.slice(0,i)}
 function pastikanHal(){return H?Promise.resolve(H):(H_PR||(H_PR=ambil('hal.json').then(function(d){H=d;return d}).catch(function(){H={};return H})))}
+
 function muatInti(n){
   if(DATA[n])return pastikanHal().then(function(){return DATA[n]});
   if(PR[n])return PR[n];
   return (PR[n]=Promise.all([ambil(n+'.json'),pastikanHal()]).then(function(res){
-    var d=res[0];DATA[n]=d;d.simpul.forEach(function(s){SIM[s.id]=s;JUDUL[s.id]=s.judul;var p=induk(s.id),arr=(ANAK[p]=ANAK[p]||[]);if(arr.indexOf(s.id)<0)arr.push(s.id)});return d}).catch(function(){DATA[n]={simpul:[]};return DATA[n]}));
+    var d=res[0];DATA[n]=d;d.simpul.forEach(function(s){
+      SIM[s.id]=s;JUDUL[s.id]=s.judul;if(s.ar)ARAB[s.id]=s.ar;
+      var p=induk(s.id),arr=(ANAK[p]=ANAK[p]||[]);if(arr.indexOf(s.id)<0)arr.push(s.id);
+    });return d}).catch(function(){DATA[n]={simpul:[]};return DATA[n]}));
 }
+
+function simpulAdaDiPohon(id,kd){
+  if(!kd)return true;
+  var ks=KODE_SIM[id];
+  if(ks)return ks.indexOf(kd)>=0;
+  var s=SIM[id];
+  if(s&&s.butir)return s.butir.some(function(b){return (b.r||[]).some(function(r){return r.k===kd})});
+  return false;
+}
+function cabangAdaDiPohon(id,kd){
+  if(!kd)return true;
+  if(simpulAdaDiPohon(id,kd))return true;
+  var pref=id+'.';
+  return Object.keys(KODE_SIM).some(function(x){return x.indexOf(pref)===0&&KODE_SIM[x].indexOf(kd)>=0});
+}
+
 function namaKitab(k,slug){
   var m=/jilid-(\d+)$/.exec(slug||'');
   return k.judul+(m?' Jilid '+m[1]:'');
 }
-function rujuk(r){
-  return (r||[]).map(function(x){var k=H&&H[x.k];if(!k)return '';var h=k.hal[x.p];if(!h)return '<a>'+esc(k.judul)+'</a>';
-    var nm=namaKitab(k,h[0]),u=(k.baca[h[0]]||'')+(h[1]?'#hal-'+h[1]:'');return '<a href="'+esc(u)+'">'+esc(nm)+(h[1]?' hlm. '+h[1]:'')+' →</a>'}).filter(function(v,i,a){return a.indexOf(v)==i}).join('');
+function rujuk(r,saringKd){
+  return (r||[]).filter(function(x){return !saringKd||x.k===saringKd}).map(function(x){
+    var k=H&&H[x.k];if(!k)return '';var h=k.hal[x.p];if(!h)return '<a>'+esc(k.judul)+'</a>';
+    var nm=namaKitab(k,h[0]),u=(k.baca[h[0]]||'')+(h[1]?'#hal-'+h[1]:'');
+    return '<a href="'+esc(u)+'">'+esc(nm)+(h[1]?' hlm. '+h[1]:'')+' →</a>';
+  }).filter(function(v,i,a){return v&&a.indexOf(v)==i}).join('');
 }
-function judul(id){var p=id.split('.'),i=K.inti[p[0]];if(p.length==1&&i)return i[0];var s=SIM[id];if(s&&s.judul)return s.judul;if(JUDUL[id])return JUDUL[id];return p[p.length-1].replace(/-/g,' ')}
-function gantiHTML(id){
+function judul(id){
+  var p=id.split('.'),i=K&&K.inti[p[0]];if(p.length==1&&i)return i[0];
+  var s=SIM[id];if(s&&s.judul)return s.judul;if(JUDUL[id])return JUDUL[id];
+  return p[p.length-1].replace(/-/g,' ');
+}
+function arab(id){var s=SIM[id];return (s&&s.ar)||ARAB[id]||''}
+
+function butirTersaring(s,kd){
+  return ((s&&s.butir)||[]).filter(function(x){
+    if(x.ragu)return false;
+    if(!kd)return true;
+    return (x.r||[]).some(function(r){return r.k===kd});
+  });
+}
+function gantiHTML(id,kd){
+  if(kd)return ''; // catatan tarjih lintas kitab khusus Pohon Utama
   var gs=GANTI[id];if(!gs||!gs.length)return '';
   return gs.map(function(g){
     return '<div class="pt-g"><span class="lbl">Tarjih</span>'+esc(g.ke)+'<span class="r">'+rujuk(g.rujuk)+'</span>'+
       '<details class="pt-g-det"><summary>Lihat perbandingan pendapat sebelumnya</summary><p><b>Sebelumnya:</b> '+esc(g.dari)+'</p><p><b>Alasan tarjih:</b> '+esc(g.alasan)+'</p></details></div>';
   }).join('');
 }
-function simpulHTML(id){
-  var s=SIM[id]||{id:id},a=(ANAK[id]||[]),adaG=GANTI[id]&&GANTI[id].length;
-  var b=(s.butir||[]).filter(function(x){return !x.ragu}).map(function(x){
+function isiSimpulHTML(id,kd){
+  var s=SIM[id]||{id:id},bs=butirTersaring(s,kd);
+  var b=bs.map(function(x){
     var q=x.q&&Q[x.q]?'<span class="q'+(/qil|dhaif|qadim|mazhab/.test(x.q)?' lemah':'')+'">'+esc(Q[x.q])+'</span>':'';
-    return '<li><span class="jn">'+esc(x.j)+'</span>'+q+esc(x.t)+'<span class="r">'+rujuk(x.r)+'</span></li>'}).join('');
-  var t=(s.tali||[]).map(function(x){return '<a data-ke="'+esc(x.ke)+'">'+esc(x.j)+': '+esc(judul(x.ke))+'</a>'}).join('');
-  return '<details class="pt-s" id="s-'+esc(id)+'" data-id="'+esc(id)+'"><summary><span class="j">'+esc(judul(id))+'</span>'+(s.ar?'<span class="ar" lang="ar" dir="rtl">'+esc(s.ar)+'</span>':'')+(adaG?'<span class="tj">tarjih</span>':'')+'</summary>'+
-    gantiHTML(id)+(b?'<ul class="pt-b">'+b+'</ul>':'')+(t?'<div class="pt-tali">Terkait: '+t+'</div>':'')+a.map(simpulHTML).join('')+'</details>';
+    return '<li><span class="jn">'+esc(x.j)+'</span>'+q+esc(x.t)+'<span class="r">'+rujuk(x.r,kd)+'</span></li>';
+  }).join('');
+  var t=(s.tali||[]).filter(function(x){return cabangAdaDiPohon(x.ke,kd)}).map(function(x){
+    return '<a data-ke="'+esc(x.ke)+'">'+esc(x.j)+': '+esc(judul(x.ke))+'</a>';
+  }).join('');
+  var band=kd?'<div class="pt-banding"><a data-utama="'+esc(id)+'">Bandingkan masalah ini di Pohon Utama (4 kitab) →</a></div>':'';
+  return gantiHTML(id,kd)+(b?'<ul class="pt-b">'+b+'</ul>':'')+band+(t?'<div class="pt-tali">Terkait: '+t+'</div>':'');
 }
-function intiHTML(n){
+
+function simpulHTML(id,kd,tanpaAnak){
+  if(!tanpaAnak&&!cabangAdaDiPohon(id,kd))return '';
+  var s=SIM[id]||{id:id},a=tanpaAnak?[]:(ANAK[id]||[]).filter(function(c){return cabangAdaDiPohon(c,kd)});
+  var adaG=!kd&&GANTI[id]&&GANTI[id].length,ar=arab(id);
+  var isi=isiSimpulHTML(id,kd),anakH=a.map(function(c){return simpulHTML(c,kd,false)}).join('');
+  if(!isi&&!anakH)return '';
+  return '<details class="pt-s" id="s-'+esc(id)+'" data-id="'+esc(id)+'"><summary><span class="j">'+esc(judul(id))+'</span>'+(ar?'<span class="ar" lang="ar" dir="rtl">'+esc(ar)+'</span>':'')+(adaG?'<span class="tj">tarjih</span>':'')+'</summary>'+
+    isi+anakH+'</details>';
+}
+function intiHTML(n,kd){
   var akar=SIM[n],html='';
-  if(akar&&akar.butir&&akar.butir.length)html+=gantiHTML(n)+'<ul class="pt-b">'+akar.butir.map(function(x){return '<li><span class="jn">'+esc(x.j)+'</span>'+esc(x.t)+'<span class="r">'+rujuk(x.r)+'</span></li>'}).join('')+'</ul>';
+  if(akar){
+    var bs=butirTersaring(akar,kd);
+    if(bs.length)html+=gantiHTML(n,kd)+'<ul class="pt-b">'+bs.map(function(x){return '<li><span class="jn">'+esc(x.j)+'</span>'+esc(x.t)+'<span class="r">'+rujuk(x.r,kd)+'</span></li>'}).join('')+'</ul>';
+  }
   var cab=(K.inti[n]||['',[]])[1].map(function(c){return n+'.'+c});
   (ANAK[n]||[]).forEach(function(id){if(cab.indexOf(id)<0)cab.push(id)});
-  return html+cab.filter(function(id){return SIM[id]||ANAK[id]}).map(simpulHTML).join('');
+  return html+cab.filter(function(id){return (SIM[id]||ANAK[id])&&cabangAdaDiPohon(id,kd)}).map(function(id){return simpulHTML(id,kd,false)}).join('');
 }
-function bukaInti(el){var n=el.dataset.inti,isi=el.querySelector('.pt-isi');if(isi.dataset.ok)return Promise.resolve();
-  if(el._pr)return el._pr;
-  isi.textContent='Memuat…';return (el._pr=muatInti(n).then(function(){isi.innerHTML=intiHTML(n);isi.dataset.ok=1}))}
+
+function bukaInti(el){
+  var n=el.dataset.inti,isi=el.querySelector('.pt-isi'),kunci=pohonAktif||'_utama';
+  if(isi.dataset.ok===kunci)return Promise.resolve();
+  if(el._pr&&el._prK===kunci)return el._pr;
+  isi.textContent='Memuat…';
+  el._prK=kunci;
+  return (el._pr=muatInti(n).then(function(){isi.innerHTML=intiHTML(n,pohonAktif);isi.dataset.ok=kunci}));
+}
+function bukaBabAsli(el){
+  var sids=(el.dataset.sids||'').split(',').filter(Boolean),isi=el.querySelector('.pt-isi'),kunci=(pohonAktif||'')+':bab';
+  if(isi.dataset.ok===kunci)return Promise.resolve();
+  if(el._pr&&el._prK===kunci)return el._pr;
+  var intis=[];sids.forEach(function(id){var n=id.split('.')[0];if(intis.indexOf(n)<0)intis.push(n)});
+  isi.textContent='Memuat…';el._prK=kunci;
+  return (el._pr=Promise.all(intis.map(muatInti)).then(function(){
+    isi.innerHTML=sids.map(function(id){return simpulHTML(id,pohonAktif,true)}).join('');
+    isi.dataset.ok=kunci;
+  }));
+}
+
+function sinkronURL(hashBaru){
+  var u=new URL(location.href);
+  if(pohonAktif)u.searchParams.set('kitab',pohonAktif);else u.searchParams.delete('kitab');
+  if(modeTampil==='bagan')u.searchParams.set('tampil','bagan');else u.searchParams.delete('tampil');
+  if(pohonAktif&&modeSusun==='bab')u.searchParams.set('susun','bab');else u.searchParams.delete('susun');
+  if(hashBaru!==undefined)u.hash=hashBaru?'#'+hashBaru:'';
+  try{history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+}
+
+function renderKoleksi(){
+  var box=document.getElementById('ptKoleksi');if(!box||!R)return;
+  var kol=R.koleksi||[];
+  document.getElementById('ptJmlKitab').textContent=kol.length;
+  var html='<a class="pt-kartu pt-kartu-utama'+(pohonAktif===''?' on':'')+'" data-pilih="" href="/p/peta-ilmu">'+
+    '<span class="pt-k-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="19" r="2.2"/><circle cx="6" cy="7" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M12 16.8V7.2M12 13 6 9.2M12 13l6-3.8"/></svg></span>'+
+    '<span class="pt-k-teks"><small>Pohon Utama · Rujukan Tanya Kitab</small><b>Fikih Mazhab Syafi\'i</b><span>Gabungan &amp; Tarjih '+kol.length+' Kitab</span>'+
+    '<em class="pt-k-angka">'+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir · '+(R.tarjih||42)+' tarjih</em></span></a>';
+  kol.forEach(function(k){
+    var on=pohonAktif===k.kode?' on':'';
+    var peran=k.peran==='matan'?'Pohon Matan':'Pohon Syarah';
+    html+='<a class="pt-kartu'+on+'" data-pilih="'+esc(k.kode)+'" href="/p/peta-ilmu?kitab='+esc(k.kode)+'">'+
+      (k.sampul?'<img class="pt-k-cov" src="'+esc(k.sampul)+'" alt="'+esc(k.judul)+'" width="46" height="68" loading="lazy">':'')+
+      '<span class="pt-k-teks"><small>'+esc(peran)+'</small><b>'+esc(k.judul)+'</b><span>'+esc(k.penulis)+'</span>'+
+      '<em class="pt-k-angka">'+k.simpul.toLocaleString('id-ID')+' masalah · '+k.butir.toLocaleString('id-ID')+' butir</em></span></a>';
+  });
+  box.innerHTML=html;
+}
+
+function renderKepalaDanDaftar(){
+  if(!K)return;
+  var kd=pohonAktif,kk=kd&&KOL_MAP[kd];
+  if(kd&&!kk){pohonAktif='';kd='';}
+  var bdg=document.getElementById('ptBadgeAktif'),nm=document.getElementById('ptNamaAktif'),st=document.getElementById('ptStat'),inp=document.getElementById('ptCari');
+  var segSusun=document.getElementById('ptSegSusun');
+  if(kk){
+    bdg.textContent='Koleksi Pohon Kitab · '+(kk.peran==='matan'?'Matan':'Syarah');
+    nm.innerHTML='Pohon Kitab '+esc(kk.judul)+(kk.url?' <a href="'+esc(kk.url)+'">Buka halaman kitab →</a>':'');
+    st.textContent=kk.penulis+' · '+Object.keys(kk.inti||{}).length+' inti · '+kk.simpul.toLocaleString('id-ID')+' masalah · '+kk.butir.toLocaleString('id-ID')+' butir ('+(kk.bab||[]).length+' bab asli)';
+    inp.placeholder='Cari masalah di Pohon '+kk.judul+'…';
+    segSusun.hidden=false;
+  }else{
+    bdg.textContent='Pohon Utama · Gabungan & Tarjih';
+    nm.textContent="Pohon Utama Fikih Syafi'i";
+    if(R)st.textContent=Object.keys(K.inti).length+' inti · '+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir · '+(R.tarjih||42)+' catatan tarjih';
+    inp.placeholder='Cari masalah, mis. batal wudhu, tindik telinga, qashar, wakaf';
+    segSusun.hidden=true;
+  }
+  document.querySelectorAll('#ptSegSusun button').forEach(function(b){b.classList.toggle('on',b.dataset.susun===modeSusun)});
+  document.querySelectorAll('#ptSegMode button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===modeTampil)});
+  document.querySelectorAll('#ptKoleksi .pt-kartu').forEach(function(a){a.classList.toggle('on',a.dataset.pilih===pohonAktif)});
+
+  var box=document.getElementById('ptRubu'),baganWrap=document.getElementById('ptBaganWrap');
+  if(modeTampil==='bagan'){
+    box.hidden=true;baganWrap.hidden=false;
+    siapkanBagan(true);
+    return;
+  }
+  baganWrap.hidden=true;box.hidden=false;
+
+  var html='';
+  if(kk&&modeSusun==='bab'&&kk.bab&&kk.bab.length){
+    var grupJil={};var urutanJil=[];
+    kk.bab.forEach(function(b,idx){
+      var j=b[0]?'Jilid '+b[0]:'Susunan Bab Asli '+kk.judul;
+      if(!grupJil[j]){grupJil[j]=[];urutanJil.push(j)}
+      grupJil[j].push({idx:idx,jil:b[0],nama:b[1],hal:b[2],sids:b[3]});
+    });
+    urutanJil.forEach(function(j){
+      html+='<section class="pt-rubu"><h2>'+esc(j)+'</h2>'+grupJil[j].map(function(b){
+        return '<details class="pt-inti" data-bab="'+b.idx+'" data-sids="'+esc(b.sids.join(','))+'"><summary><b>'+esc(b.nama)+'</b>'+(b.hal?'<span class="hal-bab">hlm. '+b.hal+'</span>':'')+'<span class="n">'+b.sids.length+' masalah</span></summary><div class="pt-isi"></div></details>';
+      }).join('')+'</section>';
+    });
+    box.innerHTML=html;
+    box.querySelectorAll('.pt-inti').forEach(function(el){el.addEventListener('toggle',function(){if(el.open)bukaBabAsli(el)})});
+  }else{
+    Object.keys(K.rubu).forEach(function(ru){
+      var daftarInti=K.rubu[ru].filter(function(n){
+        if(!K.inti[n])return false;
+        if(kk)return !!(kk.inti&&kk.inti[n]&&kk.inti[n][0]>0);
+        return true;
+      });
+      if(!daftarInti.length)return;
+      html+='<section class="pt-rubu"><h2>'+esc(RUBU_NAMA[ru]||ru)+'</h2>'+daftarInti.map(function(n){
+        var stI=kk?(kk.inti&&kk.inti[n]):(R&&R.inti&&R.inti[n]);
+        var jml=stI?stI[0]+' masalah':'';
+        return '<details class="pt-inti" data-inti="'+esc(n)+'"><summary><b>'+esc(K.inti[n][0])+'</b><span class="n" data-n="'+esc(n)+'">'+esc(jml)+'</span></summary><div class="pt-isi"></div></details>';
+      }).join('')+'</section>';
+    });
+    box.innerHTML=html;
+    box.querySelectorAll('.pt-inti').forEach(function(el){el.addEventListener('toggle',function(){if(el.open)bukaInti(el)})});
+  }
+}
+
+/* ==================== BAGAN POHON VISUAL (TASHJIR SVG) ==================== */
+var BG={mekar:{},aktif:'',zoom:1,tx:36,ty:36,pohon:null,peta:{}};
+function bangunDataBagan(){
+  var kd=pohonAktif,kk=kd&&KOL_MAP[kd],peta={};
+  // Indeks anak dari daftar cari di ringkas.json agar seluruh 1.299 simpul langsung siap tanpa unduh 5 MB
+  var anakR={};
+  if(R&&R.cari){
+    R.cari.forEach(function(it){
+      var id=it[0];if(!simpulAdaDiPohon(id,kd))return;
+      var p=induk(id);(anakR[p]=anakR[p]||[]).push(id);
+    });
+  }
+  function buatSimpul(id,lv){
+    var ch=(anakR[id]||[]).slice();
+    // Tambahkan cabang tingkat 1 dari kerangka yang mungkin hanya berupa induk tanpa baris simpul sendiri
+    if(lv===1&&K.inti[id]){
+      (K.inti[id][1]||[]).forEach(function(c){
+        var cid=id+'.'+c;
+        if(ch.indexOf(cid)<0&&cabangAdaDiPohon(cid,kd))ch.push(cid);
+      });
+    }
+    var anakNodes=ch.map(function(cid){return buatSimpul(cid,lv+1)}).filter(Boolean);
+    if(!simpulAdaDiPohon(id,kd)&&!anakNodes.length)return null;
+    var nd={id:id,judul:judul(id),ar:arab(id),lv:lv,tarjih:!kd&&!!(GANTI[id]&&GANTI[id].length),murni:simpulAdaDiPohon(id,kd),anak:anakNodes};
+    peta[id]=nd;return nd;
+  }
+
+  var akarJudul=kk?'Pohon '+kk.judul:"Fikih Mazhab Syafi'i";
+  var akarAr=kk?(kk.ar||''):'الفقه الشافعي';
+  var akarSub=kk?(kk.simpul+' masalah · '+kk.butir+' butir'):(R?(R.simpul+' masalah · '+R.butir+' butir'):'');
+  var akar={id:'_akar',judul:akarJudul,ar:akarAr,sub:akarSub,lv:0,anak:[]};
+  peta._akar=akar;
+
+  if(kk&&modeSusun==='bab'&&kk.bab&&kk.bab.length){
+    var perJ={};var urJ=[];
+    kk.bab.forEach(function(b,idx){
+      var jk=b[0]?'_jil_'+b[0]:'_bab_semua';
+      if(!perJ[jk]){perJ[jk]={id:jk,judul:b[0]?'Jilid '+b[0]:'Daftar Bab',ar:'',lv:1,anak:[]};peta[jk]=perJ[jk];urJ.push(perJ[jk])}
+      var bid='_bab_'+idx;
+      var sNodes=(b[3]||[]).map(function(sid){
+        var nd={id:sid,judul:judul(sid),ar:arab(sid),lv:3,tarjih:false,murni:true,anak:[]};
+        peta[sid]=nd;return nd;
+      });
+      var bNode={id:bid,judul:b[1],ar:'',sub:b[2]?'hlm. '+b[2]+' · '+sNodes.length+' masalah':sNodes.length+' masalah',lv:2,anak:sNodes};
+      peta[bid]=bNode;perJ[jk].anak.push(bNode);
+    });
+    akar.anak=urJ.length===1&&urJ[0].id==='_bab_semua'?urJ[0].anak:urJ;
+  }else{
+    Object.keys(K.rubu).forEach(function(ru){
+      var rid='_rubu_'+ru;
+      var intis=K.rubu[ru].filter(function(n){return K.inti[n]&&(kk?!!(kk.inti&&kk.inti[n]&&kk.inti[n][0]):true)}).map(function(n){
+        var nd=buatSimpul(n,2);
+        if(nd){var stI=kk?(kk.inti&&kk.inti[n]):(R&&R.inti&&R.inti[n]);if(stI)nd.sub=stI[0]+' masalah'}
+        return nd;
+      }).filter(Boolean);
+      if(!intis.length)return;
+      var rNode={id:rid,judul:RUBU_NAMA[ru]||ru,ar:'',sub:intis.length+' kitab/inti',lv:1,anak:intis};
+      peta[rid]=rNode;akar.anak.push(rNode);
+    });
+  }
+  BG.pohon=akar;BG.peta=peta;
+}
+
+function potong(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s}
+function siapkanBagan(resetKamera){
+  if(!K||!R)return;
+  bangunDataBagan();
+  if(!Object.keys(BG.mekar).length||resetKamera){
+    BG.mekar={_akar:true};
+    // Mekarkan tingkat Rubu'/Jilid pertama agar langsung tampak bercabang indah
+    if(BG.pohon&&BG.pohon.anak.length){BG.mekar[BG.pohon.anak[0].id]=true}
+  }
+  gambarBagan(resetKamera);
+}
+
+function gambarBagan(pusatkanAkar){
+  var akar=BG.pohon;if(!akar)return;
+  var W_BOX=224,H_BOX=58,GAP_X=72,GAP_Y=14;
+  var barisan=[],tautan=[],urutY=0;
+  function ukur(nd,depth){
+    nd.x=depth*(W_BOX+GAP_X);
+    var terbuka=!!BG.mekar[nd.id]&&nd.anak&&nd.anak.length>0;
+    if(!terbuka){
+      nd.y=urutY*(H_BOX+GAP_Y);
+      urutY++;
+    }else{
+      nd.anak.forEach(function(c){ukur(c,depth+1);tautan.push([nd,c])});
+      nd.y=(nd.anak[0].y+nd.anak[nd.anak.length-1].y)/2;
+    }
+    barisan.push(nd);
+  }
+  ukur(akar,0);
+
+  var svg=document.getElementById('bgSvg');
+  var gLinks=tautan.map(function(pair){
+    var a=pair[0],b=pair[1],x1=a.x+W_BOX+11,y1=a.y+H_BOX/2,x2=b.x,y2=b.y+H_BOX/2,mx=(x1+x2)/2;
+    return '<path class="bg-link" d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'"/>';
+  }).join('');
+
+  var gNodes=barisan.map(function(nd){
+    var lvCls='lv'+Math.min(nd.lv,3)+(BG.aktif===nd.id?' aktif':'');
+    var adaAnak=nd.anak&&nd.anak.length>0,terbuka=!!BG.mekar[nd.id];
+    var sub=nd.sub||(nd.tarjih?'★ Ada catatan tarjih':(adaAnak?nd.anak.length+' cabang':'Ketuk untuk rincian'));
+    var jdl=potong(nd.judul,nd.ar?24:30);
+    var ar=potong(nd.ar||'',18);
+    var tombol=adaAnak&&nd.id!=='_akar'?
+      '<g class="bg-exp" data-exp="'+esc(nd.id)+'" transform="translate('+(W_BOX+1)+','+(H_BOX/2)+')"><circle r="11"/><text>'+(terbuka?'−':'+'+nd.anak.length)+'</text></g>':'';
+    return '<g class="bg-node '+lvCls+'" data-nid="'+esc(nd.id)+'" transform="translate('+nd.x+','+nd.y+')">'+
+      '<rect class="kotak" width="'+W_BOX+'" height="'+H_BOX+'"/>'+
+      '<text class="jdl" x="12" y="22">'+esc(jdl)+'</text>'+
+      (ar?'<text class="arab" x="'+(W_BOX-16)+'" y="44" text-anchor="end">'+esc(ar)+'</text>':'')+
+      '<text class="sub" x="12" y="43">'+esc(potong(sub,ar?18:32))+'</text>'+
+      tombol+'</g>';
+  }).join('');
+
+  svg.innerHTML='<g id="bgG" transform="translate('+BG.tx+','+BG.ty+') scale('+BG.zoom+')">'+gLinks+gNodes+'</g>';
+  if(pusatkanAkar){pusatkanSimpul('_akar')}
+}
+
+function terapkanTransform(){
+  var g=document.getElementById('bgG');
+  if(g)g.setAttribute('transform','translate('+BG.tx+','+BG.ty+') scale('+BG.zoom+')');
+}
+function pusatkanSimpul(id){
+  var nd=BG.peta[id]||BG.pohon;if(!nd)return;
+  var arena=document.getElementById('bgKanvas');
+  var cw=arena.clientWidth||800,ch=arena.clientHeight||500;
+  BG.tx=Math.round((id==='_akar'?44:cw*0.28)-nd.x*BG.zoom);
+  BG.ty=Math.round(ch*0.45-(nd.y+29)*BG.zoom);
+  terapkanTransform();
+}
+function bukaRincianBagan(id){
+  var nd=BG.peta[id];if(!nd)return;
+  if(id.indexOf('_')===0){
+    if(id!=='_akar'){BG.mekar[id]=!BG.mekar[id];gambarBagan(false)}
+    return;
+  }
+  BG.aktif=id;gambarBagan(false);
+  var panel=document.getElementById('bgPanel'),isi=document.getElementById('bgpIsi');
+  document.getElementById('bgpJalur').textContent=id.split('.').map(function(p,i,a){return judul(a.slice(0,i+1).join('.'))}).join(' › ');
+  document.getElementById('bgpJudul').textContent=judul(id);
+  document.getElementById('bgpAr').textContent=arab(id);
+  isi.innerHTML='<p class="pt-stat" style="text-align:left">Memuat butir hukum…</p>';
+  panel.hidden=false;
+  sinkronURL(id);
+  var inti=id.split('.')[0];
+  muatInti(inti).then(function(){
+    var html=isiSimpulHTML(id,pohonAktif);
+    var anak=(ANAK[id]||[]).filter(function(c){return cabangAdaDiPohon(c,pohonAktif)});
+    if(anak.length){
+      html+='<div class="pt-tali" style="margin-top:10px"><b>Sub-masalah ('+anak.length+'):</b> '+anak.map(function(c){return '<a data-ke="'+esc(c)+'">'+esc(judul(c))+'</a>'}).join('')+'</div>';
+    }
+    isi.innerHTML=html||'<p class="pt-stat" style="text-align:left">Pilih salah satu sub-cabang di samping untuk membaca rincian butirnya.</p>';
+  });
+}
+
+(function siapkanInteraksiBagan(){
+  var kanvas=document.getElementById('bgKanvas'),geser=false,sx=0,sy=0,stx=0,sty=0,pindah=0;
+  kanvas.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.bg-exp')||e.target.closest('.bg-node'))pindah=0;
+    geser=true;pindah=0;sx=e.clientX;sy=e.clientY;stx=BG.tx;sty=BG.ty;
+    kanvas.classList.add('geser');
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!geser)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>5)pindah=1;
+    if(pindah){BG.tx=stx+dx;BG.ty=sty+dy;terapkanTransform()}
+  });
+  window.addEventListener('pointerup',function(){if(geser){geser=false;kanvas.classList.remove('geser')}});
+  kanvas.addEventListener('click',function(e){
+    if(pindah)return;
+    var ex=e.target.closest('[data-exp]');
+    if(ex){var id=ex.getAttribute('data-exp');BG.mekar[id]=!BG.mekar[id];gambarBagan(false);return}
+    var nd=e.target.closest('[data-nid]');
+    if(nd){
+      var nid=nd.getAttribute('data-nid');
+      var obj=BG.peta[nid];
+      if(obj&&obj.anak&&obj.anak.length&&!BG.mekar[nid])BG.mekar[nid]=true;
+      bukaRincianBagan(nid);
+    }
+  });
+  kanvas.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var f=e.deltaY<0?1.12:0.89,nz=Math.max(0.35,Math.min(2.2,BG.zoom*f));
+    var r=kanvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    BG.tx=mx-(mx-BG.tx)*(nz/BG.zoom);BG.ty=my-(my-BG.ty)*(nz/BG.zoom);BG.zoom=nz;
+    terapkanTransform();
+  },{passive:false});
+  document.getElementById('bgZoomIn').onclick=function(){BG.zoom=Math.min(2.2,BG.zoom*1.18);terapkanTransform()};
+  document.getElementById('bgZoomOut').onclick=function(){BG.zoom=Math.max(0.35,BG.zoom/1.18);terapkanTransform()};
+  document.getElementById('bgReset').onclick=function(){BG.zoom=1;pusatkanSimpul('_akar')};
+  document.getElementById('bgTutupSemua').onclick=function(){BG.mekar={_akar:true};gambarBagan(true)};
+  document.getElementById('bgPenuh').onclick=function(){
+    var w=document.getElementById('ptBaganWrap'),on=w.classList.toggle('penuh');
+    this.textContent=on?'Keluar Penuh':'Layar Penuh';
+    pusatkanSimpul(BG.aktif||'_akar');
+  };
+  document.getElementById('bgpTutup').onclick=function(){document.getElementById('bgPanel').hidden=true};
+})();
+
+/* ==================== NAVIGASI KE SIMPUL & PENCARIAN ==================== */
+function mekarkanJalurBagan(id){
+  if(!BG.pohon)bangunDataBagan();
+  BG.mekar._akar=true;
+  if(pohonAktif&&modeSusun==='bab'){
+    Object.keys(BG.peta).forEach(function(k){
+      var nd=BG.peta[k];
+      if(nd.anak&&nd.anak.some(function(c){return c.id===id||(c.anak&&c.anak.some(function(g){return g.id===id}))}))BG.mekar[k]=true;
+    });
+  }else{
+    var inti=id.split('.')[0];
+    Object.keys(K.rubu).forEach(function(ru){if(K.rubu[ru].indexOf(inti)>=0)BG.mekar['_rubu_'+ru]=true});
+    var seg=id.split('.');
+    for(var i=1;i<seg.length;i++)BG.mekar[seg.slice(0,i).join('.')]=true;
+  }
+}
+
 function tuju(id,gantiHash){
+  if(!id)return;
+  if(pohonAktif&&!cabangAdaDiPohon(id,pohonAktif)){
+    pohonAktif='';modeSusun='masalah';renderKepalaDanDaftar();
+  }
+  if(modeTampil==='bagan'){
+    mekarkanJalurBagan(id);
+    bukaRincianBagan(id);
+    pusatkanSimpul(id);
+    return;
+  }
+  if(pohonAktif&&modeSusun==='bab'){
+    var targetBab=null;
+    document.querySelectorAll('#ptRubu .pt-inti[data-sids]').forEach(function(el){
+      var arr=(el.dataset.sids||'').split(',');
+      if(!targetBab&&arr.indexOf(id)>=0)targetBab=el;
+    });
+    if(targetBab){
+      targetBab.open=true;
+      bukaBabAsli(targetBab).then(function(){
+        var x=targetBab.querySelector('[data-id="'+CSS.escape(id)+'"]')||document.getElementById('s-'+id);
+        if(!x)return;x.open=true;
+        document.querySelectorAll('.pt-s.sorot').forEach(function(e){e.classList.remove('sorot')});x.classList.add('sorot');
+        x.scrollIntoView({behavior:'smooth',block:'center'});
+        if(gantiHash!==false)sinkronURL(id);
+      });
+      return;
+    }
+  }
   var n=id.split('.')[0],el=document.querySelector('.pt-inti[data-inti="'+n+'"]');if(!el)return;
   el.open=true;bukaInti(el).then(function(){
     var x=document.getElementById('s-'+id);if(!x){el.scrollIntoView({behavior:'smooth',block:'start'});return}
     for(var p=x;p&&p.classList;p=p.parentElement)if(p.tagName=='DETAILS')p.open=true;
     document.querySelectorAll('.pt-s.sorot').forEach(function(e){e.classList.remove('sorot')});x.classList.add('sorot');
-    x.scrollIntoView({behavior:'smooth',block:'center'});if(gantiHash!==false)history.replaceState(null,'','#'+id);
+    x.scrollIntoView({behavior:'smooth',block:'center'});if(gantiHash!==false)sinkronURL(id);
   });
 }
+
 function lat(t){return String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/['‘’`]/g,'')}
 var semua=null;
 function siapkanCari(){
   if(R&&R.cari)return Promise.resolve(R.cari);
   return (semua||(semua=Promise.all(Object.keys(K.inti).map(muatInti)))).then(function(){
-    return Object.keys(SIM).map(function(id){var s=SIM[id];return [id,s.judul||'',(s.padanan||[]).join(' ')]});
+    return Object.keys(SIM).map(function(id){var s=SIM[id];return [id,s.judul||'',(s.padanan||[]).join(' '),'',s.ar||'']});
   });
 }
 function cari(q){
   var box=document.getElementById('ptHasil');q=lat(q).trim();if(q.length<3){box.hidden=true;return}
   siapkanCari().then(function(daftar){
-    var kata=q.split(/\s+/),hasil=[];
-    daftar.forEach(function(it){var id=it[0],jd=it[1],teks=lat(jd+' '+it[2]+' '+id.replace(/[.-]/g,' '));
-      var skor=kata.filter(function(k){return teks.indexOf(k)>=0}).length;if(skor==kata.length)hasil.push([skor+(lat(jd).indexOf(q)>=0?2:0),id,jd])});
+    var kata=q.split(/\s+/),hasil=[],hasilUtama=[];
+    daftar.forEach(function(it){
+      var id=it[0],jd=it[1],teks=lat(jd+' '+it[2]+' '+id.replace(/[.-]/g,' '));
+      var skor=kata.filter(function(k){return teks.indexOf(k)>=0}).length;
+      if(skor!==kata.length)return;
+      var sTot=skor+(lat(jd).indexOf(q)>=0?2:0);
+      hasilUtama.push([sTot,id,jd]);
+      if(!pohonAktif||simpulAdaDiPohon(id,pohonAktif))hasil.push([sTot,id,jd]);
+    });
     hasil.sort(function(a,b){return b[0]-a[0]});
-    box.innerHTML=hasil.slice(0,12).map(function(h){var id=h[1];return '<a data-ke="'+esc(id)+'">'+esc(h[2]||judul(id))+'<small>'+esc(id.split('.').map(function(p,i,a){return judul(a.slice(0,i+1).join('.'))}).join(' › '))+'</small></a>'}).join('')||'<a>Belum ada di peta.</a>';
+    var html=hasil.slice(0,12).map(function(h){
+      var id=h[1];
+      return '<a data-ke="'+esc(id)+'">'+esc(h[2]||judul(id))+'<small>'+esc(id.split('.').map(function(p,i,a){return judul(a.slice(0,i+1).join('.'))}).join(' › '))+'</small></a>';
+    }).join('');
+    if(pohonAktif&&hasilUtama.length>hasil.length){
+      var selisih=hasilUtama.length-hasil.length,kk=KOL_MAP[pohonAktif];
+      html+='<a class="pt-lintas" data-pindah-utama="'+esc(q)+'">'+(hasil.length?'Lihat juga '+selisih+' masalah lain di Pohon Utama →':'Belum dibahas di '+(kk?kk.judul:'kitab ini')+' — ditemukan '+hasilUtama.length+' masalah di Pohon Utama. Buka di Pohon Utama →')+'</a>';
+    }
+    box.innerHTML=html||'<a>Belum ada masalah yang cocok di peta.</a>';
     box.hidden=false;
   });
 }
-document.addEventListener('click',function(e){var a=e.target.closest('[data-ke]');if(a){e.preventDefault();document.getElementById('ptHasil').hidden=true;tuju(a.dataset.ke)}});
+
+document.addEventListener('click',function(e){
+  var pk=e.target.closest('#ptKoleksi [data-pilih]');
+  if(pk){
+    e.preventDefault();
+    pohonAktif=pk.dataset.pilih||'';
+    if(!pohonAktif)modeSusun='masalah';
+    BG.mekar={};BG.aktif='';
+    document.getElementById('bgPanel').hidden=true;
+    sinkronURL('');
+    renderKepalaDanDaftar();
+    var qv=document.getElementById('ptCari').value;if(qv.trim().length>=3)cari(qv);
+    return;
+  }
+  var bu=e.target.closest('[data-utama]');
+  if(bu){
+    e.preventDefault();
+    var tid=bu.getAttribute('data-utama');
+    pohonAktif='';modeSusun='masalah';
+    sinkronURL(tid);
+    renderKepalaDanDaftar();
+    tuju(tid,false);
+    return;
+  }
+  var pu=e.target.closest('[data-pindah-utama]');
+  if(pu){
+    e.preventDefault();
+    pohonAktif='';modeSusun='masalah';
+    sinkronURL('');
+    renderKepalaDanDaftar();
+    cari(document.getElementById('ptCari').value);
+    return;
+  }
+  var a=e.target.closest('[data-ke]');
+  if(a){e.preventDefault();document.getElementById('ptHasil').hidden=true;tuju(a.dataset.ke);return}
+});
+
+document.getElementById('ptSegMode').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-mode]');if(!b||b.dataset.mode===modeTampil)return;
+  modeTampil=b.dataset.mode;sinkronURL();renderKepalaDanDaftar();
+  if(location.hash.length>1)tuju(decodeURIComponent(location.hash.slice(1)),false);
+});
+document.getElementById('ptSegSusun').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-susun]');if(!b||b.dataset.susun===modeSusun)return;
+  modeSusun=b.dataset.susun;BG.mekar={};sinkronURL();renderKepalaDanDaftar();
+});
+
 Promise.all([
   ambil('kerangka.json'),
   ambil('ringkas.json').catch(function(){return null}),
@@ -187,26 +803,18 @@ Promise.all([
   K=r[0];R=r[1];
   var dg=Array.isArray(r[2])?r[2]:((r[2]&&r[2].ganti)||[]);
   dg.forEach(function(g){if(g&&g.simpul)(GANTI[g.simpul]=GANTI[g.simpul]||[]).push(g)});
-  if(R&&R.cari)R.cari.forEach(function(it){JUDUL[it[0]]=it[1]});
-  var box=document.getElementById('ptRubu'),html='';
-  Object.keys(K.rubu).forEach(function(ru){
-    html+='<section class="pt-rubu"><h2>'+esc(RUBU_NAMA[ru]||ru)+'</h2>'+K.rubu[ru].filter(function(n){return K.inti[n]}).map(function(n){
-      var jml=R&&R.inti&&R.inti[n]?R.inti[n][0]+' masalah':'';
-      return '<details class="pt-inti" data-inti="'+esc(n)+'"><summary><b>'+esc(K.inti[n][0])+'</b><span class="n" data-n="'+esc(n)+'">'+esc(jml)+'</span></summary><div class="pt-isi"></div></details>'}).join('')+'</section>'});
-  box.innerHTML=html;
-  box.querySelectorAll('.pt-inti').forEach(function(el){el.addEventListener('toggle',function(){if(el.open)bukaInti(el)})});
-  document.getElementById('ptCari').addEventListener('input',function(e){clearTimeout(this.t);var v=e.target.value;this.t=setTimeout(function(){cari(v)},200)});
   if(R){
-    document.getElementById('ptKitab').textContent=(R.kitab||[]).join(', ')||'—';
-    document.getElementById('ptStat').textContent=Object.keys(K.inti).length+' inti · '+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir';
-  }else{
-    pastikanHal().then(function(){document.getElementById('ptKitab').textContent=H?Object.keys(H).map(function(k){return H[k].judul}).join(', '):'—'});
-    semua=Promise.all(Object.keys(K.inti).map(muatInti)).then(function(){
-      var nb=0;Object.keys(SIM).forEach(function(i){nb+=(SIM[i].butir||[]).length});
-      document.getElementById('ptStat').textContent=Object.keys(K.inti).length+' inti · '+Object.keys(SIM).length.toLocaleString('id-ID')+' masalah · '+nb.toLocaleString('id-ID')+' butir';
-      document.querySelectorAll('[data-n]').forEach(function(e){var n=e.dataset.n;e.textContent=(DATA[n]?DATA[n].simpul.length:0)+' masalah'});
+    (R.koleksi||[]).forEach(function(k){KOL_MAP[k.kode]=k});
+    (R.cari||[]).forEach(function(it){
+      JUDUL[it[0]]=it[1];
+      if(it[3])KODE_SIM[it[0]]=it[3].split(',');
+      if(it[4])ARAB[it[0]]=it[4];
     });
+    document.getElementById('ptKitab').textContent=(R.kitab||[]).join(', ')||'—';
+    renderKoleksi();
   }
+  document.getElementById('ptCari').addEventListener('input',function(e){clearTimeout(this.t);var v=e.target.value;this.t=setTimeout(function(){cari(v)},180)});
+  renderKepalaDanDaftar();
   if(location.hash.length>1)tuju(decodeURIComponent(location.hash.slice(1)),false);
   window.addEventListener('hashchange',function(){if(location.hash.length>1)tuju(decodeURIComponent(location.hash.slice(1)),false)});
 }).catch(function(){document.getElementById('ptStat').textContent='Peta belum dapat dimuat.'});
@@ -223,7 +831,7 @@ Promise.all([
 <div class="copy">© <span id="thn">2026</span> Pustaka Digital Nurul Hikmah. Hak cipta dilindungi.</div>
 </div>
 </footer>
-<script src="/assets/a.js?v=49"></script>
+<script src="/assets/a.js?v=50"></script>
 <script defer src="/assets/lib/lenis.min.js?v=1328"></script><script defer src="/assets/lib/gsap.min.js?v=3151"></script><script defer src="/assets/lib/ScrollTrigger.min.js?v=3151"></script><script defer src="/assets/lib/motion.min.js?v=14140"></script><script defer src="/assets/gerak.js?v=1"></script>
 <script defer src="/assets/akun.js?v=5"></script>
 <script defer src="/assets/pro.js?v=2"></script>

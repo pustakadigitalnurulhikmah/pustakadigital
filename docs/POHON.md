@@ -20,32 +20,28 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
 - **Bobot dan tukar cabang** (SKEMA.md §3): bobot butir = derajat kitab × faktor qaul; bobot simpul = butir + ½ anak. Cabang hanya bertukar posisi
   lewat entri tertulis di `tanya/peta/ganti.json` (bobot lebih tinggi + ibarat tarjih), bisa dibatalkan, inti tidak pernah ikut ditukar.
 
-## 2. Yang sudah selesai (21 Des 2026)
+## 2. Yang sudah selesai (22 Des 2026)
 
-- Matan Taqrib + Fathul Qarib dicerna utuh: **21 inti, 779 simpul, 2.385 butir, 3.746 rujukan**, 0 galat.
-  Semua 189 paragraf mt dirujuk; fq 1.341 dari 1.354 (13 sisanya judul/peralihan/doa tanpa hukum).
-- Berkas: `tanya/peta/<inti>.json`, kerangka, SKEMA.md, `kunci-terkunci.txt` (779 id dikunci; id terkunci tidak boleh hilang).
-- Alat: `alat/peta/periksa.py` (pemeriksa bukti, induk, tali, kunci; `--kunci <inti>` daftar id; `--kunci-simpan`), `alat/peta/gabung.py`.
-- Tashih 21 Des 2026 (thaharah): tali haid → junub.masjid; label qaul `qadim` (sentuh-dubur, diat.pembayaran); kalimat wajah butir 5 dirapikan.
-- Halaman publik **/p/peta-ilmu** (21 Des 2026): membaca langsung `tanya/peta/*.json` + `hal.json`, jadi otomatis ikut berkembang setiap pohon di-push. Kitab baru: jalankan `alat/peta/hal.py`.
-- Penumbuhan pohon oleh Antigravity: `docs/BRIEF-ANTIGRAVITY.md`.
-- Belum: pemuatan ke D1, vektor simpul, sambungan ke Tanya Kitab, uji. Situs belum berubah sama sekali.
+- **4 kitab fikih pokok dicerna utuh ke dalam satu Pohon Utama**:
+  - *Matan Taqrib* (`mt`, derajat 1,0): 676 masalah · 1.084 butir
+  - *Fathul Qarib* (`fq`, derajat 1,0): 772 masalah · 2.364 butir
+  - *Minhaj ath-Thalibin* (`mn` Jilid 1–4 + audit *Maksudnya* & catatan kaki, derajat 1,5): 1.111 masalah · 4.425 butir
+  - *Fathul Mu'in* (`fm` Jilid 1–2 + 2.244 catatan kaki, derajat 1,2): 798 masalah · 1.938 butir
+  - **Total Pohon Utama**: **21 inti, 1.299 simpul (100% ber-`ar` & `padanan`, semuanya dikunci), 8.748 butir (`0 ragu`), 10.759 rujukan, 1.034 tali (134 lintas inti), 42 entri `ganti.json`**, `0 galat, 0 peringatan`.
+- **Koleksi Pohon Pengetahuan & Mode Bagan Visual (*Tashjir*) di `/p/peta-ilmu`**:
+  - Prinsip **Satu Sumber, Banyak Tampilan**: dari satu sumber `tanya/peta/*.json`, `alat/peta/hal.py` otomatis membangun `hal.json` + `ringkas.json` yang menyajikan **Pohon Utama Fikih Syafi'i** sekaligus **Pohon masing-masing kitab** (`?kitab=mt|fq|mn|fm`), lengkap dengan pilihan **Kerangka Masalah** maupun **Urutan Bab Asli Kitab**, serta dua mode baca: **Daftar Rincian** dan **Bagan Pohon Visual SVG (`?tampil=bagan`)**.
+  - Terhubung dengan halaman Koleksi (`/p/daftar-kitab`), Beranda (`/`), kolom cari cepat, dan tombol otomatis **"Lihat Pohon Kitab"** di halaman masing-masing kitab (`assets/a.js` v50, `assets/t.css` v100, `sw.js` pd-5).
+- **Pemuat D1 & Sambungan Worker Tanya Kitab (`alat/peta/bangun.py` & `src/tanya-peta.js`)**:
+  - `alat/peta/bangun.py`: membangun SQL ke-6 tabel D1 (`peta_kitab, peta_simpul, peta_butir, peta_rujuk, peta_tali, peta_ganti`), menghitung bobot rekursif & cabang samping, mengangkat status qaul butir tarjih dari `ganti.json`, serta lulus `--uji-sqlite` (`1.311` baris `peta_simpul` termasuk induk kerangka).
+  - `src/tanya-peta.js` (tersambung ke `src/tanya.js` & `p/tanya.html` di balik saklar `&peta=1` / `env.PETA === '1'`): mendukung pembangunan vektor simpul 1-bit (`/api/tanya/peta?vektor=0..6` & `?gabung=1` + otomatis lewat `otomatis()`), pemilihan simpul gabungan suara paragraf + vektor + padanan, dan penyusunan jawaban AI berpagar nomor butir pohon + pemeriksa kedua (`c5` / `r9`).
 
-## 3. Titik lanjut (urut)
+## 3. Titik lanjut (saat tayang produksi)
 
-1. **`alat/peta/bangun.py`**: baca `tanya/peta/*.json` → SQL D1: tabel `peta_kitab, peta_simpul, peta_butir, peta_rujuk, peta_tali, peta_ganti`
-   (kolom di SKEMA.md §4). Hitung bobot dan `samping`. Lewati butir `ragu`. Muat ke D1 `pustakadigital` (32c3ac27-b069-431f-b706-67d5e4aa9744)
-   lewat API Cloudflare D1 (akun ef9c456ad479d3936e48136390d51140), per kelompok ±500 baris.
-2. **`src/tanya-peta.js`**:
-   - `/api/tanya/peta?vektor=N`: bge-m3 untuk teks simpul (judul + padanan + 2 butir pertama), 1 bit (seperti topik), simpan KV `peta-b` per bagian lalu gabung.
-   - Saat mencari (`hasilCari`, saklar `env.PETA==='1'` atau `&peta=1`): skor simpul = kemiripan vektor + suara dari paragraf mt/fq yang terpilih
-     (D1 `peta_rujuk` where slug,pid). Ambil 1–3 simpul + anak + tujuan tali dari D1.
-   - Kutipan: paragraf persis dari rujukan butir yang dipakai (mt dulu, lalu fq), ≤4, ditambah ≤2 kutipan kitab lain dari alur lama.
-   - Ringkasan: AI menulis jawaban **hanya dari butir** bernomor (tiap kalimat menyebut nomor butir), kalimat tanpa butir dibuang mesin,
-     lalu pemeriksa kalimat yang sudah ada (`periksaJawaban`) menimbang kalimat terhadap butir + kutipan. AI gagal → butir simpul utama tampil apa adanya.
-     `sorot` = bukti butir yang dipakai. Kunci cache baru (mis. `c5`, `r9`) supaya alur lama tidak tercampur.
-3. **Uji sebelum-sesudah**: soal fikih ibadah/muamalah dari `tanya/uji.json` + 10 soal kata-lain, dengan `&peta=1` vs tanpa. Hemat jatah AI gratis
-   (pulih 07.00 WIB). Tayang (`PETA=1` di wrangler.jsonc `vars`) hanya bila jawaban lebih baik dan tidak ada kalimat tanpa butir.
+1. **Push ke GitHub (`origin/main`)**: Workers Builds otomatis menayangkan `/p/peta-ilmu` (Koleksi Pohon & Bagan Visual), `/p/daftar-kitab`, tombol halaman kitab, dan endpoint `/api/tanya/peta`.
+2. **Muat SQL ke D1 `pustakadigital`**:
+   - Jalankan `python3 alat/peta/bangun.py --sql /tmp/peta.sql` lalu muat ke D1 (`npx wrangler d1 execute pustakadigital --remote --file=/tmp/peta.sql`, atau `CLOUDFLARE_API_TOKEN=... python3 alat/peta/bangun.py --muat-d1`).
+   - Bangun vektor simpul 1-bit di KV: buka `/api/tanya/peta?vektor=0` s.d. `6`, lalu `/api/tanya/peta?gabung=1` (atau biarkan `otomatis()` menyicilnya).
+3. **Uji A/B produksi (`&peta=1` vs alur lama)** di `/p/tanya?q=...&peta=1` dan `/tanya/uji`, lalu aktifkan `"PETA": "1"` di `wrangler.jsonc` (`vars`) bila hasil sudah memuaskan; selanjutnya tumbuhkan akar baru untuk kitab non-fikih (*Kifayatul Awam*, *Bidayatul Hidayah*, *Al-Jurumiyah*).
 
 ## 4. Memakai ulang yang sudah ada (bukan mengganti)
 

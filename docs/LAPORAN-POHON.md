@@ -1,5 +1,23 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-22 — Koleksi Pohon (Pohon Utama + Pohon per Kitab), Bagan Visual *Tashjir*, & Integrasi D1/Worker Tanya Kitab
+
+- **Arsitektur Satu Sumber → Koleksi Pohon (`alat/peta/periksa.py`, `alat/peta/hal.py`, `tanya/peta/ringkas.json`)**:
+  - Dari satu sumber kebenaran `tanya/peta/*.json`, `hal.py` menurunkan proyeksi utuh untuk **Pohon Utama Fikih Syafi'i** (`1.299 masalah · 8.748 butir · 42 tarjih`) sekaligus **4 Pohon Kitab**: *Matan Taqrib* (`676 masalah · 1.084 butir · 18 bab asli`), *Fathul Qarib* (`772 masalah · 2.364 butir · 17 bab asli`), *Minhaj ath-Thalibin* (`1.111 masalah · 4.425 butir · 71 bab asli`), dan *Fathul Mu'in* (`798 masalah · 1.938 butir · 61 bab asli`) tanpa duplikasi data sumber.
+- **Antarmuka Koleksi Pohon & Bagan Pohon Visual (`p/peta-ilmu.html`)**:
+  - Deretan kartu koleksi di atas `/p/peta-ilmu` untuk berpindah antara Pohon Utama (`/p/peta-ilmu`) dan Pohon tiap kitab (`?kitab=mt|fq|mn|fm`).
+  - Pada Pohon Kitab tersedia dua susunan: **Kerangka Masalah** (4 Rubu' + tautan 1-klik *"Bandingkan masalah ini di Pohon Utama"*) dan **Urutan Bab Kitab** (mengikuti Bab/Fasal dan halaman asli kitab per jilid).
+  - Menambahkan mode **Bagan Pohon Visual (*Tashjir* SVG)** (`?tampil=bagan`) interaktif dengan *pan/zoom*, layar penuh, tombol mekar/lipat cabang `+N`/`−`, dan laci samping rincian butir + tarjih + tautan flipbook.
+- **Integrasi Situs (`p/daftar-kitab.html`, `index.html`, `assets/a.js` v50, `assets/t.css` v100, `sw.js` pd-5)**:
+  - Menambahkan rak **Koleksi Pohon Pengetahuan** di halaman Koleksi (`/p/daftar-kitab`), tautan di Beranda & kolom cari cepat, serta tombol otomatis **"Lihat Pohon Kitab"** di bawah *"Mulai Baca"* pada seluruh halaman edisi kitab yang sudah dipetakan.
+- **Pemuat D1 & Modul Worker Tanya Kitab (`alat/peta/bangun.py`, `src/tanya-peta.js`, `src/tanya.js`, `p/tanya.html`)**:
+  - `alat/peta/bangun.py`: menghasilkan SQL 6 tabel D1 (`1.311` baris `peta_simpul`, `8.748` `peta_butir`, `10.759` `peta_rujuk` berindeks `unit` O(1), `1.034` `peta_tali`, `42` `peta_ganti`), lulus penuh `--uji-sqlite`.
+  - `src/tanya-peta.js`: endpoint `/api/tanya/peta` (`?vektor=0..6` & `?gabung=1` + pencicilan lewat `otomatis()`), pemilihan simpul gabungan suara paragraf + vektor 1-bit + padanan, dan penyusunan jawaban AI berpagar nomor butir pohon + pemeriksa kedua dengan cache terpisah (`c5`, `r9`) di balik saklar aman `&peta=1` / `env.PETA === '1'`.
+  - **Uji integrasi Node + SQLite (10 pertanyaan fikih nyata)**: **10 / 10 tepat** memilih simpul utama, catatan tarjih, dan kutipan halaman lintas 4 kitab.
+  - **Uji browser lokal (PC `1280×850` & HP `390×780`)**: seluruh kartu koleksi, susunan bab asli *Fathul Mu'in*, lompatan perbandingan Pohon Utama, Bagan Pohon SVG (`0` tumpang tindih label Arab, `0` overflow HP), rak Koleksi, dan tombol halaman kitab lulus `0` galat JS.
+
+---
+
 ## 2026-12-22 — Penyempurnaan Pohon, Indeks Ringan `ringkas.json`, & Tampilan `/p/peta-ilmu`
 
 - **Kelengkapan simpul (`100%`)**: melengkapi **35 simpul** baru dari `fm` Jilid 2 yang sebelumnya belum memiliki istilah Arab (`ar`, tanpa harakat) dan kata kunci pertanyaan awam (`padanan`, 3–4 ungkapan sehari-hari per simpul) pada inti `hudud`, `itq`, `jihad`, `jinayah`, `muamalah`, `nikah`, dan `qadha`. Kini seluruh **1.299 / 1.299 simpul** memiliki `judul`, `ar`, dan `padanan` lengkap.

@@ -23,6 +23,7 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
+import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -461,7 +462,13 @@ async function hasilCari(env, url, ctx) {
       url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman, skor: Math.round(c.nilai * 1000) / 1000 };
   };
   const hasil = pilihan.map(bentuk);
-  const data = { q, hasil, kitab: pilih.length };
+  let data = { q, hasil, kitab: pilih.length };
+  if (petaAktif(env, url)) {
+    const hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
+    if (hp && hp.hasil && hp.hasil.length) {
+      data = { q, hasil: hp.hasil, kitab: pilih.length, pohon: hp.pohon };
+    }
+  }
   if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
   if (!hasil.length) { // pembahasan terdekat (diberi label di halaman)
     const sudah = {};
@@ -561,16 +568,17 @@ function catat(env, ctx, q, sp, hasil, puncak, P) {
 function kunciCache(url, jalur) {
   const sp = url.searchParams, u = new URL(url.origin + jalur);
   u.searchParams.set('q', (sp.get('q') || '').replace(/\s+/g, ' ').trim().toLowerCase());
-  for (const k of ['bidang', 'grup', 'kitab', 'sebelum', 'mesin', 'debug']) if (sp.get(k)) u.searchParams.set(k, k === 'sebelum' ? sp.get(k).replace(/\s+/g, ' ').trim().toLowerCase() : sp.get(k));
+  for (const k of ['bidang', 'grup', 'kitab', 'sebelum', 'mesin', 'debug', 'peta']) if (sp.get(k)) u.searchParams.set(k, k === 'sebelum' ? sp.get(k).replace(/\s+/g, ' ').trim().toLowerCase() : sp.get(k));
   return new Request(u.toString());
 }
 
 async function cari(env, url, ctx) {
-  const kunci = kunciCache(url, '/api/tanya/c4'), c = caches.default;
+  const pakaiPeta = petaAktif(env, url);
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c5' : '/api/tanya/c4'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
-  const arsip = url.searchParams.has('segar') ? null : await arsipCari(env, url).catch(() => null);
+  const arsip = (url.searchParams.has('segar') || pakaiPeta) ? null : await arsipCari(env, url).catch(() => null);
   const { status, data } = arsip ? { status: 200, data: arsip } : await hasilCari(env, url, ctx);
   const res = json(data, status, { 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store' });
   if (status === 200 && !data.cadangan && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
@@ -665,14 +673,16 @@ async function ringkas(env, url, ctx) {
   // ?penyedia=mistral (dst.): uji satu penyedia saja, tanpa cache dan tanpa menyimpan (untuk /tanya/uji)
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
-  const kunci = kunciCache(url, '/api/tanya/r8'), c = caches.default;
+  const pakaiPeta = petaAktif(env, url);
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r9' : '/api/tanya/r8'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
   const q0 = d.arsip || d.q;
-  const kv = 'r8:' + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
+  const awalanKV = (d.pohon ? 'r9:' : 'r8:');
+  const kv = awalanKV + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = uji ? null : await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
     const res = json(o, 200, { 'cache-control': uji ? 'no-store' : 'public, max-age=' + umur });
@@ -683,6 +693,14 @@ async function ringkas(env, url, ctx) {
 
   const kut = d.hasil.map(h => ({ ...h, tr: String(h.tr || '').replace(/\*\*/g, '') }));
   const kutTeks = kut.map((h, i) => `Kutipan ${i + 1} — ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}${h.hal ? ' (hlm ' + h.hal + ')' : ''}:\nArab: ${String(h.ar || '').slice(0, 900)}\nTerjemah: ${h.tr.slice(0, 1800)}`).join('\n\n');
+
+  if (d.pohon && d.pohon.butir && d.pohon.butir.length) {
+    const hp = await ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn: periksaJawaban }).catch(() => null);
+    if (hp && hp.ringkas) {
+      if (ctx && !uji) ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(hp), { expirationTtl: 60 * 86400 }));
+      return kirim(hp, 86400);
+    }
+  }
   const pesan = `Pertanyaan: ${d.q}` + (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') +
     (d.paham && d.paham.langsung === false ? '\nCatatan: persoalan ini tidak ada di zaman para pengarang kitab sehingga tidak dibahas secara langsung. Mulailah dengan menyatakan bahwa kitab-kitab ini tidak membahasnya secara langsung, lalu jelaskan apa yang dibahas kutipan yang berkaitan, tanpa menyimpulkan hukum persoalan itu.' : '') +
     `\n\n${kutTeks}`;
@@ -900,7 +918,8 @@ export async function otomatis(env) {
   if (tm && tm.versi === D.versi) {
     // tanda versi peta topik per kitab (sekali saja), agar kitab baru nanti cukup diperiksa dari tanda kecil ini
     if ((await env.TANYA.get('tkv-siap')) !== D.versi) { for (const k of D.kitab) await env.TANYA.put('tkv:' + k.slug, k.versi); await env.TANYA.put('tkv-siap', D.versi); }
-    return 'sudah terbaru';
+    const stPeta = await otoPeta(env).catch(() => null);
+    return stPeta || 'sudah terbaru';
   }
   for (let no = 0; no < D.kitab.length; no++) {
     const k = D.kitab[no];
@@ -924,6 +943,7 @@ export async function tanya(req, env, url, ctx) {
     if (no !== null) return topikKitab(env, url, D, +no);
     return json({ kitab: D.kitab.length, versi: D.versi }, 200, { 'cache-control': 'no-store' });
   }
+  if (p === '/api/tanya/peta') return apiPeta(env, url);
   if (p === '/api/tanya/ringkas') return ringkas(env, url, ctx);
   if (p === '/api/tanya/luar') return luar(env, url, ctx);
   if (p === '/api/tanya/oto') return json({ status: await otomatis(env) }, 200, { 'cache-control': 'no-store' });

@@ -16,8 +16,28 @@ DATA = os.path.join(AKAR, 'tanya', 'data')
 
 # kode -> slug di tanya/data, peran, syarah_dari, derajat (lihat SKEMA.md §3)
 KITAB = {
-    'mt': {'slug': 'matan-taqrib', 'peran': 'matan', 'syarah_dari': None, 'derajat': 1.0, 'judul': 'Matan Taqrib'},
-    'fq': {'slug': 'fathul-qarib', 'peran': 'syarah', 'syarah_dari': 'mt', 'derajat': 1.0, 'judul': 'Fathul Qarib'},
+    'mt': {
+        'slug': 'matan-taqrib',
+        'peran': 'matan',
+        'syarah_dari': None,
+        'derajat': 1.0,
+        'judul': 'Matan Taqrib',
+        'ar': 'متن الغاية والتقريب',
+        'penulis': 'Abu Syuja\'',
+        'sampul': '/assets/sampul-matan-taqrib-v4.webp',
+        'url': '/2026/11/matan-taqrib',
+    },
+    'fq': {
+        'slug': 'fathul-qarib',
+        'peran': 'syarah',
+        'syarah_dari': 'mt',
+        'derajat': 1.0,
+        'judul': 'Fathul Qarib',
+        'ar': 'فتح القريب المجيب',
+        'penulis': 'Ibnu Qasim al-Ghazzi',
+        'sampul': '/assets/sampul-fathul-qarib-v2.webp',
+        'url': '/2026/12/fathul-qarib',
+    },
     'mn': {
         'slug': [
             'minhajut-thalibin-jilid-1',
@@ -29,6 +49,10 @@ KITAB = {
         'syarah_dari': None,
         'derajat': 1.5,
         'judul': 'Minhaj ath-Thalibin',
+        'ar': 'منهاج الطالبين',
+        'penulis': 'Imam an-Nawawi',
+        'sampul': '/assets/sampul-minhajut-thalibin-jilid-1.webp',
+        'url': '/2026/11/minhajut-thalibin-jilid-1',
     },
     'fm': {
         'slug': [
@@ -39,6 +63,10 @@ KITAB = {
         'syarah_dari': None,
         'derajat': 1.2,
         'judul': 'Fathul Mu\'in',
+        'ar': 'فتح المعين',
+        'penulis': 'Zainuddin al-Malibari',
+        'sampul': '/assets/sampul-fathul-muin-jilid-1.webp',
+        'url': '/2026/11/fathul-muin-jilid-1',
     },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())

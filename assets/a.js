@@ -50,7 +50,7 @@ var y=$('#thn');if(y)y.textContent=new Date().getFullYear();
 var nav=$('#nav'),bm=$('#btnMenu');
 var nd=null;if(bm&&nav){nd=document.createElement('div');nd.className='nav-drop';nd.id='navDrop';nd.innerHTML=nav.innerHTML;var hb=$('.top .hd-baca');if(hb){var c=hb.cloneNode(true);nd.appendChild(c)}bm.parentNode.appendChild(nd);nd.addEventListener('click',function(e){if(e.target.closest('a'))nd.classList.remove('open')});bm.onclick=function(e){e.stopPropagation();nd.classList.toggle('open')};document.addEventListener('click',function(e){if(!nd.contains(e.target))nd.classList.remove('open')})}
 var P=location.pathname.replace(/\.html$/,''),act='';
-if(P==='/'||P==='/index')act='home';else if(P.indexOf('/search/label/Penulis')===0)act='penulis';else if(P.indexOf('/p/daftar-kitab')===0||P.indexOf('/search')===0||/^\/\d{4}\//.test(P))act='daftar';else if(P.indexOf('/p/penulis')===0)act='penulis';else if(P.indexOf('/p/tentang')===0)act='tentang';else if(P.indexOf('/p/donasi')===0)act='donasi';else if(P.indexOf('/p/kontak')===0)act='kontak';
+if(P==='/'||P==='/index')act='home';else if(P.indexOf('/search/label/Penulis')===0)act='penulis';else if(P.indexOf('/p/daftar-kitab')===0||P.indexOf('/p/peta-ilmu')===0||P.indexOf('/search')===0||/^\/\d{4}\//.test(P))act='daftar';else if(P.indexOf('/p/penulis')===0)act='penulis';else if(P.indexOf('/p/tentang')===0)act='tentang';else if(P.indexOf('/p/donasi')===0)act='donasi';else if(P.indexOf('/p/kontak')===0)act='kontak';
 $$('#nav a,#navDrop a').forEach(function(a){if(a.getAttribute('data-nav')===act)a.classList.add('on')});
 
 /* ===== Katalog di beranda ===== */
@@ -85,6 +85,15 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
   t.onclick=function(){var a=!on();try{LS.setItem(K,JSON.stringify({on:a?1:0,w:Date.now(),t:h1?h1.textContent.trim():document.title}))}catch(e){}tulis();
     if(a&&window.pdAjak)pdAjak('Kitab ini tersimpan di Favorit pada perangkat ini.',true)};
   tulis()})();
+
+/* revisi 100: tombol Lihat Pohon Kitab di halaman kitab yang sudah dipetakan */
+(function(){var b=document.querySelector('.kh-bacaan');if(!b)return;
+  var p=location.pathname.replace(/\.html$/,''),P=[[/\/matan-taqrib(?:-arab)?$/,'mt'],[/\/fathul-qarib(?:-tahqiq)?$/,'fq'],[/\/minhajut-thalibin(?:-jilid-\d+|-arab)?$/,'mn'],[/\/fathul-muin(?:-jilid-\d+|-arab)?$/,'fm']],kd='';
+  for(var i=0;i<P.length;i++)if(P[i][0].test(p)){kd=P[i][1];break}
+  if(!kd)return;
+  var a=document.createElement('a');a.className='kh-pohon';a.href='/p/peta-ilmu?kitab='+kd;
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="19" r="2.1"/><circle cx="6" cy="7" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="18" cy="7" r="2.1"/><path d="M12 16.9V7.1M12 13 6 9.1M12 13l6-3.9"/></svg><span>Lihat Pohon Kitab</span>';
+  b.insertBefore(a,b.querySelector('.kh-fav')||b.querySelector('.kh-bagi'))})();
 
 /* revisi: ajakan login yang lembut (tidak di awal) — hanya bila sudah ada riwayat/favorit di perangkat, paling sering sekali seminggu */
 (function(){var LS,d=document;try{LS=localStorage}catch(e){return}
@@ -174,7 +183,7 @@ if(dp){
       if(!q){
         var kat={};d.forEach(function(p){if(p.kategori)kat[p.kategori]=(kat[p.kategori]||0)+1});
         var ks=Object.keys(kat).sort(function(a,b){return kat[b]-kat[a]}).slice(0,10);
-        list.innerHTML='<p class="cr-jdl">Bidang ilmu</p><div class="cr-chip">'+ks.map(function(k){return '<a href="'+labelUrl(k)+'">'+esc(k)+'</a>'}).join('')+'</div><p class="cr-jdl">Kitab pilihan</p>'+d.slice(0,6).map(baris).join('');
+        list.innerHTML='<a class="cr-h cr-tanya" href="/p/peta-ilmu"><i>❖</i><span><b>Koleksi Pohon Pengetahuan</b><small>Pohon Utama Fikih Syafi‘i &amp; Pohon per Kitab (Rincian &amp; Bagan)</small></span><em>›</em></a><p class="cr-jdl">Bidang ilmu</p><div class="cr-chip">'+ks.map(function(k){return '<a href="'+labelUrl(k)+'">'+esc(k)+'</a>'}).join('')+'</div><p class="cr-jdl">Kitab pilihan</p>'+d.slice(0,6).map(baris).join('');
         return;
       }
       var tq='<a class="cr-h cr-tanya" href="/p/tanya?q='+encodeURIComponent(inp.value.trim())+'"><i>?</i><span><b>Tanya Kitab: “'+esc(inp.value.trim())+'”</b><small>Cari jawabannya di dalam isi kitab</small></span><em>›</em></a>';
