@@ -1,5 +1,51 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 3 (`nikah`)
+
+- **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
+- **Bagian yang dicerna**: seluruh Jilid 3 (*Rubu' Munakahat*, `00547`–`00729.2`): **190 paragraf** dalam 10 batch (`b1`–`b10`):
+  - `b1`–`b2`: *Kitab Nikah* (`00547`–`00592.3`, 46 par)
+  - `b3`: *Kitab Mahar* (`00594.1`–`00614.2`, 19 par)
+  - `b4`: *Kitab Giliran dan Nusyuz* + *Kitab Khulu'* (`00616.1`–`00628`, 16 par)
+  - `b5`–`b6`: *Kitab Talak* + *Kitab Rujuk* (`00630.1`–`00659`, 36 par)
+  - `b7`: *Kitab Ila'*, *Zhihar*, *Kafarat*, *Li'an* (`00661.1`–`00683`, 23 par)
+  - `b8`: *Kitab Idah* + *Bab Istibra'* (`00685.1`–`00704`, 20 par)
+  - `b9`: *Kitab Persusuan* (`00706.1`–`00710.2`, 9 par)
+  - `b10`: *Kitab Nafkah* & *Hadhanah* (`00712`–`00729.2`, 21 par)
+- **Cakupan Jilid 3**: **190 / 190 paragraf (100%)**, 0 `ragu`, 0 paragraf terlewat.
+- **Audit otomatis & perbaikan**: `b1`, `b2`, `b3`, `b6`, `b7`, `b9` dikerjakan subagen; `b4`, `b5`, `b8`, `b10` diselesaikan langsung setelah subagen `flash` mengalami error kuota/model. Normalisasi format `tali` dari daftar string menjadi objek `{"j":"lihat","ke":"..."}` diterapkan pada `b1` (60), `b2` (56), `b3` (31), dan `b7` (38). Seluruh bukti `b` cocok persis, tanpa diakritik di `t`, tanpa harakat di `ar`, seluruh cabang tingkat 1 valid di `kerangka.json`, dan seluruh `j`/`q` valid.
+
+### 1. Pertumbuhan Simpul dan Butir
+
+| Inti | Simpul (lama → baru) | Butir (lama → baru) | Tambahan `mn` Jilid 3 |
+|---|---|---|---|
+| `nikah` | 79 → 131 (**+52**) | 324 → 934 | +610 butir (+680 rujukan) |
+| **Total pohon (21 inti)** | **1.103 → 1.155 (+52)** | **5.416 → 6.026 (+610)** | **`7.898` rujukan, 1.155 ID dikunci** |
+
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1155 simpul, 6026 butir, 7898 rujukan, 0 galat, 0 peringatan`**.
+- **Halaman (`hal.json`)**: `{'mt': 189, 'fq': 1354, 'mn': 1147}`.
+
+### 2. Entri Baru `tanya/peta/ganti.json` (+8 entri; total 23 entri)
+
+1. **`nikah.nazhar.ajnabiyah`** (`mn 00549`): lewat *Qultu*, haram bagi perempuan memandang laki-laki ajnabi selain antara pusar dan lutut (*al-ashah*).
+2. **`nikah.rukun-syarat.shighat`** (`mn 00553`): lewat *Qultu*, tidak disunahkan menyelingi ijab-qabul nikah dengan hamdalah dan shalawat (*ash-shahih*).
+3. **`nikah.nusyuz`** (`mn 00618`): lewat *Qultu*, suami boleh memukul istri pada nusyuz nyata yang tidak berulang (*al-azhar*).
+4. **`nikah.talak.sharih`** (`mn 00630.1`): lewat *Qultu*, lafaz masyhur talak (*yang halal haram atasku*) adalah kinayah (*al-ashah*).
+5. **`nikah.zhihar.aud`** (`mn 00668.2`): lewat *Qultu*, menyentuh istri dengan syahwat sebelum membayar kafarat zhihar boleh (*al-azhar*).
+6. **`nikah.iddah.talak`** (`mn 00685.3`): lewat *Qultu*, acuan usia putus haid adalah usia putus haid seluruh wanita (*al-azhar*).
+7. **`nikah.nafkah.fasakh`** (`mn 00720`): lewat *Qultu*, tidak ada fasakh karena ketidakmampuan suami menyediakan lauk (*al-ashah*).
+8. **`nikah.nafkah.kerabat`** (`mn 00724`): lewat *Qultu*, ayah tidak boleh melarang istri menyusui anaknya (*al-ashah*).
+
+### 3. Butir `ragu`
+
+- **0 butir**.
+
+### 4. Hasil Sampel Tashih 20 Butir Acak terhadap Teks Arab (`seed=20261225`)
+
+20/20 sampel acak (`nikah.hukum.nikah-musyrik.pilih-istri#2`, `nikah.mahar.tafwidh#17`, `nikah.lian.akibat#8`, `nikah.talak.bilangan#6`, `nikah.nafkah.kerabat#7`, `nikah.talak.bilangan#5`, `nikah.khiyar-aib.suami#8`, `nikah.wali.tawkil#4`, `nikah.radha.fasakh-istri#14`, `nikah.lian.cara#9`, `nikah.hukum#3`, `nikah.hukum.budak-menikah#4`, `nikah.mahar.syarat#1`, `nikah.khiyar-aib.syarat-kafaah#4`, `nikah.mahar.tafwidh#18`, `nikah.zhihar.kafarat#10`, `nikah.radha.iqrar#3`, `nikah.talak.tidak-jatuh#6`, `nikah.rujuk#10`, `nikah.iddah.talak#11`) **seluruhnya tepat** secara hukum, syarat, dan label `qaul` saat dicocokkan langsung dengan teks Arab *Minhaj*.
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 2 (`muamalah`, `faraidh`, `wasiat`, `jihad`, `zakat`)
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).

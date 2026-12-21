@@ -228,5 +228,117 @@
         "b": "Aku katakan: Radhkh hanya diberikan kepada dzimmi yang hadir tanpa upah dan dengan izin imam, menurut pendapat ash-shahih."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.nazhar.ajnabiyah",
+    "dari": "Pendapat sebelumnya membolehkan perempuan memandang badan laki-laki ajnabi selain antara pusar dan lutut bila aman dari fitnah.",
+    "ke": "Haram bagi perempuan memandang laki-laki ajnabi selain antara pusar dan lutut menurut pendapat al-ashah sebagaimana haramnya laki-laki memandang perempuan.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik hukum lewat Qultu berderajat al-ashah.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00549",
+        "b": "Aku katakan: Menurut pendapat al-ashah, haram, sebagaimana (haramnya) laki-laki memandangnya."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.rukun-syarat.shighat",
+    "dari": "Pendapat al-Muharrar menyunahkan pembacaan hamdalah dan shalawat di antara ijab dan qabul nikah.",
+    "ke": "Menurut pendapat ash-shahih tidak disunahkan menyelingi ijab dan qabul nikah dengan hamdalah dan shalawat.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) mengoreksi kesunahan itu lewat Qultu berderajat ash-shahih.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00553",
+        "b": "Aku katakan: Menurut pendapat ash-shahih, tidak disunahkan."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.nusyuz",
+    "dari": "Pada nusyuz nyata yang tidak berulang, al-Muharrar menyebut al-azhar bahwa suami tidak memukul istri.",
+    "ke": "Suami boleh memukul istri menurut pendapat al-azhar pada nusyuz nyata meski tidak berulang.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik tarjih al-azhar ar-Rafi'i melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00618",
+        "b": "dan tidak memukul menurut pendapat al-azhar. Aku katakan: Pendapat al-azhar ialah ia (boleh) memukul."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.talak.sharih",
+    "dari": "Lafaz masyhur talak seperti yang halal haram atasku dinilai sharih menurut al-ashah dalam al-Muharrar.",
+    "ke": "Lafaz masyhur talak tersebut adalah kinayah menurut pendapat al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik tarjih al-ashah melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00630.1",
+        "b": "maka lafaz itu sharih menurut pendapat al-ashah. Aku katakan: Pendapat al-ashah ialah lafaz itu kinayah."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.zhihar.aud",
+    "dari": "Menyentuh istri dengan syahwat sebelum membayar kafarat zhihar dinilai haram menurut al-azhar dalam al-Muharrar.",
+    "ke": "Menyentuh istri dengan syahwat sebelum membayar kafarat zhihar hukumnya boleh menurut pendapat al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik tarjih al-azhar melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00668.2",
+        "b": "demikian pula menyentuh dan semisalnya dengan syahwat menurut pendapat al-azhar. Aku katakan: Pendapat al-azhar ialah boleh."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.iddah.talak",
+    "dari": "Acuan usia putus haid (menopause) dalam al-Muharrar adalah usia putus haid wanita-wanita kerabatnya.",
+    "ke": "Acuan usia putus haid adalah usia putus haid seluruh wanita menurut pendapat al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik acuan usia menopause lewat Qultu berderajat al-azhar.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00685.3",
+        "b": "menurut satu qaul: (usia putus haid) seluruh wanita. Aku katakan: Qaul inilah yang lebih azhar."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.nafkah.fasakh",
+    "dari": "Ketidakmampuan suami menyediakan lauk disebut membolehkan fasakh menurut al-ashah dalam al-Muharrar.",
+    "ke": "Tidak ada hak fasakh karena ketidakmampuan suami menyediakan lauk menurut pendapat al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik tarjih al-ashah melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00720",
+        "b": "Aku katakan: Menurut pendapat al-ashah, tidak ada fasakh dalam hal lauk."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.nafkah.kerabat",
+    "dari": "Suami disebut boleh melarang istrinya menyusui anaknya menurut al-ashah dalam al-Muharrar.",
+    "ke": "Ayah tidak boleh melarang istri menyusui anaknya menurut pendapat al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) membalik tarjih al-ashah melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00724",
+        "b": "Aku katakan: Menurut pendapat al-ashah, ayah tidak boleh melarangnya, dan pendapat ini dinilai sahih oleh mayoritas ulama."
+      }
+    ]
   }
 ]
