@@ -40,5 +40,62 @@
         "b": "Jika ada penutup, ia tidak mengqadha menurut pendapat al-azhar jika (penutup itu) diletakkan dalam keadaan suci. Jika diletakkan dalam keadaan berhadas, wajib melepasnya; jika sulit, ia mengqadha menurut pendapat al-masyhur."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shalat.fardhu-waktu.maghrib",
+    "dari": "Waktu Maghrib hanya satu seukuran azan, wudhu atau tayamum, menutup aurat, iqamah, dan shalat lima rakaat menurut qaul jadid (mt 0045 / fq 00181.2), sedangkan qaul qadim dicatat sebagai khilaf.",
+    "ke": "Waktu Maghrib berlangsung sejak terbenamnya matahari hingga hilangnya mega merah menurut qaul qadim yang ditarjih sebagai al-azhar oleh Imam an-Nawawi.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan qaul qadim secara eksplisit melalui ibarat Qultu (\"Aku katakan: Qaul qadim lebih kuat [azhar]\") atas qaul jadid.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00050",
+        "b": "Magrib (masuk) dengan terbenamnya (matahari), dan tetap ada hingga hilangnya mega merah menurut qaul qadim; menurut qaul jadid, waktunya habis dengan berlalunya kadar (waktu untuk) wudhu, menutup aurat, azan, iqamah, dan lima rakaat."
+      },
+      {
+        "k": "mn",
+        "p": "00050",
+        "b": "Aku katakan: Qaul qadim lebih kuat (azhar)."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shalat.rukun",
+    "dari": "Rukun shalat dihitung delapan belas dengan menjadikan thuma'ninah pada empat tempat dan niat keluar shalat sebagai rukun tersendiri (mt 0052 / fq 00207.1), sementara penggabungan thuma'ninah ke dalam rukun dicatat sebagai khilaf (fq 00213).",
+    "ke": "Rukun shalat berjumlah tiga belas dengan menjadikan thuma'ninah sebagai sifat wajib yang menyertai masing-masing rukun terkait dan tidak mewajibkan niat keluar dari shalat menurut pendapat al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menetapkan secara jazm tiga belas rukun shalat (mn 00063) serta menegaskan tidak wajibnya niat keluar shalat menurut al-ashah (mn 00078).",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00063",
+        "b": "Rukun-rukunnya ada tiga belas. (Pertama:) niat."
+      },
+      {
+        "k": "mn",
+        "p": "00078",
+        "b": "(Menurut pendapat al-ashah pula) tidak wajib niat keluar (dari shalat)"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shalat.id.takbir",
+    "dari": "Takbir muqayyad Idul Adha ditetapkan sejak Subuh hari Arafah hingga Ashar akhir hari Tasyrik sebagai butir utama (mt 0072 / fq 00305).",
+    "ke": "Takbir muqayyad Idul Adha bagi orang berhaji dimulai dari Zuhur hari Nahar hingga Subuh akhir hari Tasyrik, dan selain orang berhaji sama seperti dia menurut pendapat al-azhar; sedangkan permulaan Subuh hari Arafah hingga Asar akhir Tasyrik disebut sebagai satu qaul yang diamalkan kaum muslimin.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menetapkan dengan ibarat tarjih eksplisit al-azhar bahwa selain orang berhaji mengikuti waktu orang berhaji, dan menempatkan Subuh Arafah–Asar akhir Tasyrik dengan shighat wa fi qaulin (disertai catatan wal-'amal 'ala hadza).",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00151.1",
+        "b": "Orang yang berhaji bertakbir mulai dari Zuhur hari Nahar (hari raya kurban) dan mengakhirinya pada Subuh hari tasyrik terakhir; selain orang yang berhaji sama seperti dia menurut pendapat al-azhar."
+      },
+      {
+        "k": "mn",
+        "p": "00151.1",
+        "b": "menurut satu qaul: mulai dari Subuh hari Arafah dan diakhiri pada Asar hari tasyrik terakhir, dan amalan (kaum muslimin) berjalan di atas pendapat ini."
+      }
+    ]
   }
 ]

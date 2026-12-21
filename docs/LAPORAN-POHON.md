@@ -1,5 +1,61 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Inti `shalat`
+
+- **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
+- **Bagian yang dicerna**: *Kitab Shalat* (60 paragraf: `00050`–`00100`) dan *Kitab Shalat Berjamaah* (58 paragraf: `00105`–`00160.1`) di Jilid 1.
+- **Cakupan paragraf**: **118 / 118 paragraf (100%)** terrujuk penuh hingga seluruh kalimat hukum, syarat, *istitsna'*, khilaf, dan tarjih *Qultu* («قُلْتُ»).
+- **Penguatan pemeriksa**: `alat/peta/periksa.py` kini juga menolak cabang tingkat 1 yang tidak terdaftar di `tanya/peta/kerangka.json`.
+
+### 1. Pertumbuhan Simpul dan Butir
+
+| Ukuran | Sebelum (`+ mn thaharah`) | Sesudah (`+ mn shalat`) | Pertambahan |
+|---|---:|---:|---:|
+| Simpul `shalat` | 102 | 187 | **+85 simpul baru** (93 simpul lama diperkaya) |
+| Butir `shalat` | 331 | 1.009 | **+678 butir baru `mn`** (+763 rujukan `mn`) |
+| Total pohon (21 inti) | 824 simpul / 2.730 butir | 909 simpul / 3.408 butir | +85 simpul / +678 butir (`4.870` rujukan, **909 ID dikunci**) |
+
+- **Sebaran derajat qaul butir `mn` (`shalat`)**: jazm/tanpa label `120`, `mutamad` (*al-mazhab* / *al-masyhur* / *qaul jadid* / *an-nash*) `297`, `ashah` `108`, `azhar` `43`, `shahih` `38`, `qil` `52`, `dhaif` `18`, `qadim` `2`.
+- **Simpul baru utama (85 simpul)**: mencakup waktu *ikhtiyar/ibrad/qadha* & ijtihad waktu, hilang penghalang wajib shalat di akhir waktu, rincian azan/muazin/menjawab azan, shalat di dalam Ka'bah & ijtihad kiblat, niat shalat sunah, uzur bahasa Arab pada takbir/Fatihah/tasyahud, tertib-muwalah & pengganti Fatihah, qunut nazilah, duduk istirahah, lupa rukun & beberapa sujud, adab khusyuk & zikir usai shalat, samar najis, menyambung tulang najis, rincian najis dimaafkan dalam shalat, kurang penutup aurat, uzur bicara, tasbih-tepuk tangan, sutrah, hal & tempat makruh shalat, sujud sahwi makmum & larangan lupa, sujud tilawah & sujud syukur, tahiyatul masjid, qadha shalat sunah berwaktu, seluruh rincian berjamaah (*i'adah*, uzur, keutamaan imam, *ummi*, jarak dua bangunan, *mutaba'ah*, *masbuq*, *mufaraqah*, beda shalat imam-makmum), titik awal safar & batas mukim 4/18 hari, *ta'addud* Jumat, safar hari Jumat, *istikhlaf* & *ziham* sujud, shalat khauf Bathn Nakhl, rincian hari raya/gerhana/istisqa', serta `shalat.tinggal-shalat` (tersambung tali `sama` ke `hudud.tarik-shalat`).
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **0 galat, 0 peringatan**.
+
+### 2. Entri Baru `tanya/peta/ganti.json` (+3 entri; total 6 entri)
+
+1. **`shalat.fardhu-waktu.maghrib`** (`mn 00050`): di pohon `mt`/`fq`, *qaul jadid* (waktu Maghrib hanya sekadar wudhu, menutup aurat, azan, iqamah, dan 5 rakaat) menjadi butir utama dan *qaul qadim* dicatat sebagai `khilaf`; di `mn`, Imam an-Nawawi menarjihkan *qaul qadim* (memanjang hingga hilangnya mega merah) melalui *«قُلْتُ: الْقَدِيْمُ أَظْهَرُ»*.
+2. **`shalat.rukun`** (`mn 00063`, `00078`): di `mt 0052` / `fq 00207.1`, rukun shalat dihitung 18 (dengan 4 *thuma'ninah* dan niat keluar shalat sebagai rukun tersendiri); di `mn`, rukun shalat ditetapkan 13 dengan menyertakan *thuma'ninah* pada rukun terkait dan tidak mewajibkan niat keluar shalat menurut *al-ashah*.
+3. **`shalat.id.takbir`** (`mn 00151.1`): di `mt 0072` / `fq 00305`, takbir muqayyad Idul Adha sejak Subuh hari Arafah hingga Asar akhir Tasyrik menjadi butir utama; di `mn`, ditetapkan menurut *al-azhar* bahwa selain orang berhaji mengikuti waktu orang berhaji (Zuhur hari Nahar hingga Subuh akhir Tasyrik), sedangkan permulaan Subuh Arafah–Asar akhir Tasyrik disebut dengan *shighat* *«وَفِيْ قَوْلٍ ... وَالْعَمَلُ عَلَى هٰذَا»*.
+
+### 3. Butir `ragu`
+
+- **0 butir**.
+
+### 4. Hasil Sampel Tashih 20 Butir Acak terhadap Teks Arab (`seed=20261222`)
+
+| # | Simpul | Rujukan | Jenis / Qaul | Hasil Tashih Teks Arab |
+|---|---|---|---|---|
+| 1 | `shalat.jamaah.keringanan` (#5) | `mn 00106` | `makruh` / `mutamad` | **Diperbaiki nuansa hukumnya** (*«وَلَا يَنْتَظِرُ فِيْ غَيْرِهِمَا»* — setelah *«وَيُكْرَهُ التَّطْوِيْلُ»*; diubah dari "tidak boleh menunggu" menjadi `makruh`: imam tidak menunggu/dimakruhkan memanjangkan rukun selain ruku & tasyahud akhir). |
+| 2 | `shalat.jamaah.niat` (#9) | `mn 00121.1` | `tafsil` / `mutamad` | **Tepat** (*«فَإِنْ فَرَغَ الْإِمَامُ أَوَّلًا فَهُوَ كَمَسْبُوْقٍ، أَوْ هُوَ فَإِنْ شَاۤءَ فَارَقَهُ، وَإِنْ شَاۤءَ انْتَظَرَهُ لِيُسَلِّمَ مَعَهُ»*). |
+| 3 | `shalat.rukun.salam` (#5) | `mn 00078` | `cara` / — | **Tepat** (*«وَأَكْمَلُهُ: السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ مَرَّتَيْنِ يَمِيْنًا وَشِمَالًا...»*). |
+| 4 | `shalat.jamaah.keutamaan-imam` (#1) | `mn 00110` | `hukum` / `mutamad` | **Tepat** (*«وَالْعَدْلُ أَوْلَى مِنَ الْفَاسِقِ»*). |
+| 5 | `shalat.qashar.niat-makmum` (#7) | `mn 00128.2` | `wajib` / `mutamad` | **Tepat** (*«وَلَوْ لَزِمَ الْإِتْمَامُ مُقْتَدِيًا فَفَسَدَتْ صَلَاتُهُ أَوْ صَلَاةُ إِمَامِهِ أَوْ بَانَ إِمَامُهُ مُحْدِثًا أَتَمَّ»*). |
+| 6 | `shalat.sunah-rawatib.tahiyat-masjid` (#1) | `mn 00098` | `kadar` / `mutamad` | **Tepat** (*«وَتَحِيَّةُ الْمَسْجِدِ رَكْعَتَانِ»*). |
+| 7 | `shalat.jamaah.keutamaan-imam` (#4) | `mn 00110` | `tafsil` / `mutamad` | **Tepat** (*«فَإِنِ اسْتَوَيَا فَنَظَافَةُ الثَّوْبِ وَالْبَدَنِ، وَحُسْنُ الصَّوْتِ، وَطِيْبُ الصَّنْعَةِ، وَنَحْوُهَا»*). |
+| 8 | `shalat.jamaah.mutabaah` (#1) | `mn 00119.1` | `wajib` / `mutamad` | **Tepat** (*«تَجِبُ مُتَابَعَةُ الْإِمَامِ فِيْ أَفْعَالِ الصَّلَاةِ؛ بِأَنْ يَتَأَخَّرَ ابْتِدَاۤءُ فِعْلِهِ عَنِ ابْتِدَاۤئِهِ، وَيَتَقَدَّمَ عَلَى فَرَاغِهِ مِنْهُ»*). |
+| 9 | `shalat.batal.aurat` (#3) | `mn 00082.2` | `kecuali` / `mutamad` | **Tepat** (*«فَإِنْ أَمْكَنَ بِأَنْ كَشَفَتْهُ رِيْحٌ فَسَتَرَ فِي الْحَالِ لَمْ تَبْطُلْ»*). |
+| 10 | `shalat.id.sunah` (#3) | `mn 00148.2` | `hukum` / — | **Tepat** (*«وَفِعْلُهَا بِالْمَسْجِدِ أَفْضَلُ... وَيَسْتَخْلِفُ مَنْ يُصَلِّيْ بِالضَّعَفَةِ»*). |
+| 11 | `shalat.rukun.tasyahud-akhir.doa` (#3) | `mn 00076.2` | `tafsil` / — | **Tepat** (*«وَمَنْ عَجَزَ عَنْهُمَا تَرْجَمَ»*). |
+| 12 | `shalat.rukun.tertib` (#4) | `mn 00079.1` | `tafsil` / — | **Tepat** (*«وَإِنْ سَهَا فَمَا بَعْدَ الْمَتْرُوْكِ لَغْوٌ»*). |
+| 13 | `shalat.sujud-sahwi` (#8) | `mn 00091.3` | `hukum` / `ashah` | **Tepat** (*«وَإِذَا سَجَدَ صَارَ عَاۤئِدًا إِلَى الصَّلَاةِ فِي الْأَصَحِّ»*). |
+| 14 | `shalat.sunah.azan-iqamah.muazin` (#6) | `mn 00057.2` | `syarat` / — | **Tepat** (*«وَشَرْطُهُ الْوَقْتُ إِلَّا الصُّبْحَ فَمِنْ نِصْفِ اللَّيْلِ»*). |
+| 15 | `shalat.jumat.taaddud` (#1) | `mn 00134.2` | `syarat` / `mutamad` | **Tepat** (*«الثَّالِثُ: أَنْ لَا يَسْبِقَهَا وَلَا يُقَارِنَهَا جُمُعَةٌ فِيْ بَلْدَتِهَا، إِلَّا إِذَا كَبُرَتْ وَعَسُرَ اجْتِمَاعُهُمْ فِيْ مَكَانٍ»*). |
+| 16 | `shalat.sujud-sahwi` (#6) | `mn 00091.3` | `kadar` / `mutamad` | **Tepat** (*«وَسُجُوْدُ السَّهْوِ وَإِنْ كَثُرَ سَجْدَتَانِ كَسُجُوْدِ الصَّلَاةِ، وَالْجَدِيْدُ أَنَّ مَحَلَّهُ بَيْنَ تَشَهُّدِهِ وَسَلَامِهِ»*). |
+| 17 | `shalat.tinggal-shalat` (#2) | `mn 00160.1` | `hukum` / — | **Tepat** (*«أَوْ كَسَلًا قُتِلَ حَدًّا»*). |
+| 18 | `shalat.sunah-rawatib.qadha` (#1) | `mn 00098` | `sunah` / `azhar` | **Tepat** (*«وَلَوْ فَاتَ النَّفْلُ الْمُؤَقَّتُ نُدِبَ قَضَاۤؤُهُ فِي الْأَظْهَرِ»*). |
+| 19 | `shalat.jamak.hujan` (#6) | `mn 00131` | `syarat` / `ashah` | **Tepat** (*«وَشَرْطُ التَّقْدِيْمِ وُجُوْدُهُ أَوَّلَهُمَا، وَالْأَصَحُّ اشْتِرَاطُهُ عِنْدَ سَلَامِ الْأُوْلَى»*). |
+| 20 | `shalat.rukun.niat-keluar` (#3) | `mn 00078` | `hukum` / `ashah` | **Tepat, gaya dirapikan** (*«وَأَنَّهُ لَا تَجِبُ نِيَّةُ الْخُرُوْجِ»* — awalan meta "Minhaj ath-Thalibin menegaskan bahwa" dibuang agar langsung berbunyi kaidah hukum). |
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Inti `thaharah`
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).

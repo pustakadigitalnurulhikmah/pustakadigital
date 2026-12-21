@@ -117,6 +117,7 @@ def periksa(simpul, keras=True):
         induk = i.rsplit('.', 1)[0] if '.' in i else None
         if induk and induk not in induk_sah: galat.append(f'{i}: induk "{induk}" tidak ada')
         if i.split('.')[0] not in {x.split('.')[0] for x in kids}: galat.append(f'{i}: inti tidak dikenal')
+        elif '.' in i and '.'.join(i.split('.')[:2]) not in kids: galat.append(f'{i}: cabang pokok "{i.split(".")[1]}" tidak ada di kerangka.json')
         if not s.get('judul'): galat.append(f'{i}: judul kosong')
         if s.get('alih'): continue
         if not s.get('butir') and i not in kids and not any(x.startswith(i + '.') for x in ids):
