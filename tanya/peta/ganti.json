@@ -564,5 +564,47 @@
         "b": "Aku katakan: Bahkan menurut pendapat al-azhar, (bagian itu langsung) merdeka."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "muamalah.hibah.barang",
+    "dari": "Hibah piutang kepada selain debitur batal menurut pendapat al-ashah (al-Minhaj mn:00462.2).",
+    "ke": "Hibah piutang kepada selain debitur sah apabila keduanya mengetahui kadarnya (pegangan nash asy-Syafi'i dalam Fathul Mu'in fm:2:00230).",
+    "alasan": "Fathul Mu'in (derajat 1,2, pegangan fatwa muta'akhkhirin) secara tegas menyelisihi tarjih al-Minhaj dengan ibarat 'berbeda dengan pendapat yang disahihkan al-Minhaj' (khilafan li ma shahhahahul Minhaj) dan mengikuti nash Imam asy-Syafi'i.",
+    "rujuk": [
+      {
+        "k": "fm",
+        "p": "2:00230",
+        "b": "dan kepada selainnya, yakni selain orang yang berutang, merupakan hibah yang sah jika keduanya mengetahui kadarnya"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "muamalah.wakaf.penerima",
+    "dari": "Wakaf kepada orang tertentu disyaratkan adanya qabul darinya menurut pendapat al-ashah (al-Minhaj mn:00454.3).",
+    "ke": "Qabul tidak disyaratkan pada wakaf bahkan dari penerima tertentu, yang disyaratkan ialah tidak adanya penolakan (dinukil dari mayoritas ulama, ar-Raudhah, dan Syarh al-Wasith dalam Fathul Mu'in fm:2:00252).",
+    "alasan": "Fathul Mu'in (derajat 1,2) menguatkan pendapat mayoritas ulama dari nash asy-Syafi'i, ar-Raudhah, dan Syarh al-Wasith bahwa qabul tidak disyaratkan, berbeda dengan tarjih al-Minhaj.",
+    "rujuk": [
+      {
+        "k": "fm",
+        "p": "2:00252",
+        "b": "Apa yang aku sebutkan tentang penerima tertentu inilah yang dinukil dari mayoritas ulama"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nikah.talak.kinayah",
+    "dari": "Syarat niat kinayah talak adalah menyertai seluruh lafaz (al-Minhaj mn:00631).",
+    "ke": "Niat kinayah talak cukup menyertai awal lafaz (muqtarinah bi awwaliha), pendapat yang diunggulkan banyak ulama, al-Isnawi, dan Syaikh Zakariya (Fathul Mu'in fm:2:00533).",
+    "alasan": "Fathul Mu'in (derajat 1,2) secara tegas mengunggulkan pendapat yang mencukupkan niat menyertai awal lafaz (muqtarinah bi awwaliha) dan menyebutnya pegangan banyak ulama, al-Isnawi, dan Syaikh Zakariya.",
+    "rujuk": [
+      {
+        "k": "fm",
+        "p": "2:00533",
+        "b": "Ungkapan saya “yang menyertai awalnya” itulah yang diunggulkan oleh banyak ulama, dan dipegang oleh al-Isnawi dan Syaikh Zakariya"
+      }
+    ]
   }
 ]

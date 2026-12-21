@@ -1,5 +1,20 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Tinjauan 11 `ganti_usul` Fathul Mu'in (`fm` J1–J2)
+
+- **Diperiksa**: 11 usulan `ganti_usul` (6 dari Jilid 1, 5 dari Jilid 2) dicocokkan terhadap butir `mt`/`fq`/`mn`/`fm` di pohon dan teks Arab *Fathul Mu'in*.
+- **Dimasukkan ke `tanya/peta/ganti.json` (3 entri; total menjadi 42 entri)**:
+  1. `muamalah.hibah.barang` (`fm:2:00230`): hibah piutang kepada selain debitur sah bila kadarnya diketahui (nash asy-Syafi'i; tegas menyelisihi `mn:00462.2` yang menyatakannya batal *al-ashah*).
+  2. `muamalah.wakaf.penerima` (`fm:2:00252`): qabul tidak disyaratkan pada wakaf bahkan dari penerima tertentu, cukup tidak menolak (mayoritas ulama, *ar-Raudhah*, *Syarh al-Wasith*; berbeda dari `mn:00454.3`).
+  3. `nikah.talak.kinayah` (`fm:2:00533`): niat kinayah talak cukup menyertai awal lafaz (*muqtarinah bi awwaliha*; pegangan banyak ulama, al-Isnawi, Syaikh Zakariya; berbeda dari `mn:00631` yang mensyaratkan seluruh lafaz).
+- **Tidak dimasukkan ke `ganti.json` (8 usulan)**:
+  - **6 dari Jilid 1** (`shalat.jamaah`, `shiyam.qadha-fidyah.menunda-qadha`, `shiyam.sunah.ihtiraz`, `hajj`, `hajj.wajib.miqat.sejajar-lewat`, `shayd.udhhiyah.cacat`): sudah sejalan dengan `mn` di pohon atau tidak ada butir lama yang dibalik; masing-masing sudah tercatat rapi di butir `fm`.
+  - **2 dari Jilid 2**: `nikah.talak.tafwidh` (`fm:2:00546`) hanya memperjelas cabang rincian *mata syi'ti* (searah `mn:00633`); `nikah.nafkah.fasakh` (`fm:2:00627`) adalah *al-mukhtar* muta'akhkhirin di luar mazhab ar-Rafi'i/an-Nawawi (tetap disimpan sebagai `khilaf`).
+- **Validasi**: `python alat/peta/periksa.py` → **`1299 simpul, 8748 butir, 10759 rujukan, 0 galat, 0 peringatan`**.
+- **Status berikutnya**: seluruh 4 kitab fikih utama (`mt`, `fq`, `mn` J1–J4, `fm` J1–J2) + tinjauan `ganti.json` selesai. Siap **push ke GitHub** setelah izin pengguna (disarankan lewat Claude bila GCM macet), lalu merapikan `padanan`/`tali` lintas inti atau mulai kitab non-fikih (`kifayatul-awam`).
+
+---
+
 ## 2026-12-21 — Fathul Mu'in (`fm`), Jilid 2 (926 / 926 paragraf hukum + 984 catatan kaki) — **SELURUH `fm` J1–J2 SELESAI**
 
 - **Kitab**: *Fathul Mu'in* — Syaikh Zainuddin al-Malibari (kode `fm`, `fathul-muin-jilid-2`, peran `syarah`, derajat `1,2`). Semua rujukan Jilid 2 memakai awalan **`2:`** (`2:00001`–`2:00926`) agar tidak bentrok dengan Jilid 1.
