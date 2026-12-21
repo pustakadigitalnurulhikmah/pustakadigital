@@ -1,505 +1,794 @@
 {
-  "inti": "nadzar",
-  "simpul": [
+ "inti": "nadzar",
+ "simpul": [
+  {
+   "id": "nadzar.macam",
+   "judul": "Pengertian dan macam nazar",
+   "ar": "النذر",
+   "padanan": [
+    "apa itu nazar",
+    "macam-macam nazar",
+    "arti nazar secara bahasa dan istilah"
+   ],
+   "butir": [
     {
-      "id": "nadzar.macam",
-      "judul": "Pengertian dan macam nazar",
-      "ar": "النذر",
-      "padanan": [
-        "apa itu nazar",
-        "macam-macam nazar",
-        "arti nazar secara bahasa dan istilah"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Nazar secara bahasa berarti janji untuk berbuat baik atau buruk; secara syarak ialah mewajibkan atas diri sendiri suatu ibadah (qurbah) yang tidak wajib menurut asal syarak.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00902",
-              "b": "Secara bahasa, nazar berarti janji untuk berbuat baik atau buruk. Secara syarak, nazar ialah mewajibkan atas diri sendiri suatu ibadah (qurbah) yang tidak wajib menurut asal syarak"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Nazar ada dua macam: nadzr al-lajaj (nazar karena pertengkaran) dan nadzr al-mujazah (nazar balasan).",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00903.1",
-              "b": "Nazar ada dua macam. Pertama, nadzr al-lajaj"
-            },
-            {
-              "k": "fq",
-              "p": "00903.2",
-              "b": "Kedua, nadzr al-mujazah (nazar balasan)"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Nazar secara bahasa berarti janji untuk berbuat baik atau buruk; secara syarak ialah mewajibkan atas diri sendiri suatu ibadah (qurbah) yang tidak wajib menurut asal syarak.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00902",
+       "b": "Secara bahasa, nazar berarti janji untuk berbuat baik atau buruk. Secara syarak, nazar ialah mewajibkan atas diri sendiri suatu ibadah (qurbah) yang tidak wajib menurut asal syarak"
+      }
+     ]
     },
     {
-      "id": "nadzar.macam.lajaj",
-      "judul": "Nazar lajaj (nazar dalam pertengkaran)",
-      "ar": "نذر اللجاج",
-      "padanan": [
-        "nazar karena marah",
-        "nazar untuk mencegah diri dari sesuatu",
-        "nazar seperti sumpah",
-        "nazar lajaj bayar kafarat?"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Nadzr al-lajaj ialah nazar karena berlarut-larut dalam pertengkaran, diucapkan seperti sumpah, dengan maksud mencegah diri dari sesuatu, bukan mendekatkan diri kepada Allah.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00903.1",
-              "b": "Yang dimaksud dengan nazar ini ialah nazar yang diucapkan seperti sumpah, yaitu orang yang bernazar bermaksud mencegah dirinya dari sesuatu, bukan bermaksud mendekatkan diri kepada Allah"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Dalam nazar lajaj ia wajib membayar kafarat sumpah atau melakukan apa yang ia wajibkan dengan nazarnya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00903.1",
-              "b": "Dalam nazar ini, ia wajib membayar kafarat sumpah atau melakukan apa yang ia wajibkan dengan nazarnya"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Nazar lajaj (nazar saat marah atau berbantah): ada qaul wajib kafarat sumpah, ada qaul wajib apa yang diwajibkan atas dirinya; menurut Qultu an-Nawawi (qaul ketiga, al-azhar dan ditarjih ulama Irak) ia boleh memilih salah satunya.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00889",
-              "b": "Pada nazar ini (wajib) kafarat sumpah; menurut satu qaul: (wajib) apa yang ia wajibkan atas dirinya; dan menurut satu qaul: mana saja dari keduanya yang ia kehendaki. Aku katakan: (Qaul) ketiga lebih azhar, dan ditarjih oleh ulama Irak."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "sama",
-          "ke": "aiman.lafaz.lajaj"
-        },
-        {
-          "j": "lihat",
-          "ke": "aiman.kafarat"
-        }
-      ]
+     "j": "tafsil",
+     "t": "Nazar ada dua macam: nadzr al-lajaj (nazar karena pertengkaran) dan nadzr al-mujazah (nazar balasan).",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00903.1",
+       "b": "Nazar ada dua macam. Pertama, nadzr al-lajaj"
+      },
+      {
+       "k": "fq",
+       "p": "00903.2",
+       "b": "Kedua, nadzr al-mujazah (nazar balasan)"
+      }
+     ]
     },
     {
-      "id": "nadzar.macam.mujazah",
-      "judul": "Nazar mujazah (nazar balasan)",
-      "ar": "نذر المجازاة",
-      "padanan": [
-        "nazar kalau sembuh akan puasa",
-        "nazar jika lulus akan sedekah",
-        "nazar tanpa syarat",
-        "nazar digantungkan pada nikmat wajib dipenuhi?"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Nazar mujazah ada dua jenis: yang tidak digantungkan pada sesuatu (seperti \"Wajib atasku karena Allah berpuasa\") dan yang digantungkan pada sesuatu.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00903.2",
-              "b": "Pertama, orang yang bernazar tidak menggantungkannya pada sesuatu, seperti ucapannya tanpa didahului apa pun, “Wajib atasku karena Allah berpuasa,” atau “… memerdekakan budak.” Kedua, ia menggantungkannya pada sesuatu"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Nazar menjadi wajib dalam bentuk mujazah pada perkara mubah dan ketaatan, seperti ucapan \"Jika Allah menyembuhkan orangku yang sakit (atau aku diselamatkan dari musuh), maka wajib atasku karena Allah shalat, puasa, atau sedekah.\"",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Nazar menjadi wajib dalam bentuk mujazah (balasan atas suatu nikmat) pada perkara yang mubah dan ketaatan"
-            },
-            {
-              "k": "fq",
-              "p": "00903.3",
-              "b": "atau “Bila aku diselamatkan dari kejahatan musuhku,” (maka wajib atasku karena Allah shalat, berpuasa, atau bersedekah"
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Nazar tabarrur adalah mewajibkan ibadah bila mendapat nikmat atau terhindar bencana, sehingga wajib bila syarat terwujud; bila tanpa digantungkan (nazar mutlak) seperti karena Allah wajib atasku puasa, tetap wajib menurut al-azhar.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00889",
-              "b": "Jika ia tidak menggantungkannya pada sesuatu, seperti: “Karena Allah wajib atasku puasa,” maka wajib atasnya menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum",
-      "judul": "Hukum memenuhi nazar",
-      "ar": "حكم النذر",
-      "padanan": [
-        "nazar wajib ditunaikan?",
-        "hukum nazar dalam Islam"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Nazar ketaatan dalam bentuk mujazah wajib dipenuhi, sedangkan nazar maksiat dan nazar meninggalkan perkara mubah tidak sah.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Nazar menjadi wajib dalam bentuk mujazah (balasan atas suatu nikmat) pada perkara yang mubah dan ketaatan"
-            },
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Tidak ada nazar dalam maksiat"
-            },
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Nazar tidak menjadi wajib untuk meninggalkan perkara mubah"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum.kadar",
-      "judul": "Kadar minimal yang wajib dalam nazar",
-      "ar": "ما يقع عليه الاسم",
-      "padanan": [
-        "nazar shalat berapa rakaat",
-        "nazar puasa berapa hari",
-        "nazar sedekah berapa",
-        "nazar sedekah harta yang besar"
-      ],
-      "butir": [
-        {
-          "j": "kadar",
-          "t": "Orang yang bernazar wajib melakukan kadar paling sedikit yang sudah disebut dengan nama itu: shalat paling sedikit dua rakaat, puasa paling sedikit satu hari, dan sedekah paling sedikit sesuatu yang dianggap harta.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Ia wajib melaksanakan dari hal itu kadar paling sedikit yang dapat disebut dengan nama tersebut"
-            },
-            {
-              "k": "fq",
-              "p": "00903.4",
-              "b": "Untuk shalat, paling sedikit dua rakaat; untuk puasa, paling sedikit satu hari; dan untuk sedekah, paling sedikit sesuatu yang dianggap harta"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Demikian pula bila ia bernazar menyedekahkan harta yang besar, sebagaimana dikatakan al-Qadhi Abu ath-Thayyib.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00903.4",
-              "b": "Demikian pula bila ia bernazar menyedekahkan harta yang besar, sebagaimana dikatakan al-Qadhi Abu ath-Thayyib"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Nazar puasa mutlak wajib satu hari, beberapa hari wajib tiga hari, sedekah berapa pun, shalat dua rakaat berdiri (qil: satu rakaat). Untuk nazar memerdekakan budak, menurut Qultu an-Nawawi (al-azhar) cukup budak apa saja tanpa syarat kafarat.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00899",
-              "b": "dan berdasarkan (qaul) yang kedua (cukup) budak apa saja. Aku katakan: (Qaul) yang kedua di sini lebih azhar. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Menurut ash-shahih, nazar sah pada setiap amal ibadah (qurbah) yang tidak wajib sejak awalnya seperti menjenguk orang sakit, mengantar jenazah, dan mengucapkan salam.",
-          "q": "shahih",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00899",
-              "b": "Menurut pendapat ash-shahih, nazar sah dengan setiap qurbah (amal ibadah) yang tidak wajib sejak awalnya, seperti menjenguk orang sakit, mengantar jenazah, dan mengucapkan salam."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum.maksiat",
-      "judul": "Nazar maksiat, makruh, dan fardu",
-      "ar": "لا نذر في معصية",
-      "padanan": [
-        "nazar berbuat maksiat",
-        "nazar puasa setahun penuh",
-        "nazar shalat lima waktu sah?",
-        "nazar membunuh orang",
-        "nazar fardu kifayah"
-      ],
-      "butir": [
-        {
-          "j": "batal",
-          "t": "Nazar maksiat tidak sah, seperti ucapan \"Jika aku membunuh si fulan (tanpa hak), maka wajib atasku karena Allah begini.\"",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Tidak ada nazar dalam maksiat, seperti perkataannya: “Jika aku membunuh si Fulan, maka wajib atasku karena Allah begini.”"
-            },
-            {
-              "k": "fq",
-              "p": "00904.1",
-              "b": "yakni nazar maksiat tidak sah"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Nazar perkara makruh, seperti puasa sepanjang tahun, sah dan wajib dipenuhi.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00904.1",
-              "b": "dikecualikan nazar perkara makruh, seperti nazar seseorang untuk berpuasa sepanjang tahun; nazarnya sah dan ia wajib memenuhinya"
-            }
-          ]
-        },
-        {
-          "j": "batal",
-          "t": "Tidak sah nazar sesuatu yang fardu ain, seperti shalat lima waktu.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00904.1",
-              "b": "Tidak sah pula nazar sesuatu yang fardu ain, seperti shalat lima waktu"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Nazar fardu kifayah wajib dipenuhi, sebagaimana dikehendaki ucapan ar-Raudhah dan kitab asalnya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00904.1",
-              "b": "Adapun fardu kifayah, nazar itu wajib ia penuhi, sebagaimana dikehendaki ucapan ar-Raudhah dan kitab asalnya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tidak sah nazar maksiat dan nazar melakukan perkara wajib.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00889",
-              "b": "Tidak sah nazar maksiat dan tidak pula (nazar melakukan) yang wajib."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum.mubah",
-      "judul": "Nazar melakukan atau meninggalkan perkara mubah",
-      "ar": "النذر على ترك مباح",
-      "padanan": [
-        "nazar tidak makan daging",
-        "nazar tidak minum susu",
-        "nazar memakai baju tertentu",
-        "melanggar nazar mubah kena kafarat?"
-      ],
-      "butir": [
-        {
-          "j": "batal",
-          "t": "Nazar meninggalkan perkara mubah (seperti \"Aku tidak akan makan daging dan tidak akan minum susu\") atau melakukannya (seperti \"Aku akan makan ini\") tidak sah.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0295",
-              "b": "Nazar tidak menjadi wajib untuk meninggalkan perkara mubah, seperti perkataannya: “Aku tidak akan makan daging, tidak akan minum susu,”"
-            },
-            {
-              "k": "fq",
-              "p": "00904.2",
-              "b": "yakni tidak sah, (untuk meninggalkan perkara mubah) atau melakukannya"
-            },
-            {
-              "k": "fq",
-              "p": "00904.3",
-              "b": "Contoh yang kedua seperti, “Aku akan makan ini, minum ini, dan memakai ini.”"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Bila ia menyalahi nazar mubah itu, ia wajib membayar kafarat sumpah menurut pendapat yang diunggulkan al-Baghawi, diikuti al-Muharrar dan al-Minhaj.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00904.3",
-              "b": "Bila ia menyalahi nazar perkara mubah itu, ia wajib membayar kafarat sumpah menurut pendapat yang diunggulkan al-Baghawi, diikuti oleh al-Muharrar dan al-Minhaj"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Yang dikehendaki ucapan ar-Raudhah dan kitab asalnya ialah tidak wajib kafarat.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00904.3",
-              "b": "Namun, yang dikehendaki ucapan ar-Raudhah dan kitab asalnya ialah tidak wajib (kafarat)"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Nazar melakukan atau meninggalkan perkara mubah tidak wajib dipenuhi, tetapi jika dilanggar wajib membayar kafarat sumpah menurut pendapat yang dirajihkan.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00889",
-              "b": "Seandainya ia bernazar melakukan yang mubah atau meninggalkannya, maka tidak wajib atasnya; tetapi jika ia menyalahinya, maka wajib atasnya kafarat sumpah menurut pendapat yang dirajihkan (al-murajjah)."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "khilaf",
-          "ke": "aiman.kafarat"
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum.puasa",
-      "judul": "Nazar puasa",
-      "ar": "نذر الصوم",
-      "padanan": [
-        "nazar puasa setahun",
-        "nazar puasa senin",
-        "nazar puasa saat datang"
-      ],
-      "butir": [
-        {
-          "j": "khilaf",
-          "t": "Nazar puasa setahun tertentu: tidak perlu qadha hari raya, tasyriq, dan Ramadan. Menurut Qultu an-Nawawi (al-azhar, dipastikan jumhur), perempuan yang haid atau nifas tidak wajib mengqadhanya (mengoreksi pendapat sebelumnya).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00890",
-              "b": "Aku katakan: Menurut pendapat al-azhar, tidak wajib (qadha), dan inilah yang dipastikan oleh jumhur. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Nazar puasa hari Senin selamanya: tidak mengqadha Senin di Ramadan/id/tasyriq (perempuan wajib mengqadha Senin haid/nifas menurut al-azhar). Bila terkena kafarat dua bulan berturut-turut, menurut Qultu an-Nawawi (al-azhar) tidak mengqadha Seninnya jika kewajiban kafarat mendahului nazar.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00891",
-              "b": "menurut satu qaul: ia tidak mengqadha (hari-hari Senin itu) jika (kewajiban) kafarat itu mendahului nazar. Aku katakan: Qaul ini lebih azhar. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Memulai puasa sunah lalu bernazar menyempurnakannya wajib menurut ash-shahih; nazar puasa sebagian hari tidak sah; nazar puasa pada hari kedatangan Zaid terjadi menurut al-azhar (bila datang malam/id/Ramadan tak wajib; bila siang saat tak puasa, puasa qadha/nazar, atau sunah wajib qadha hari lain).",
-          "q": "shahih",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00892",
-              "b": "Barang siapa telah memulai puasa sunah lalu bernazar menyempurnakannya, maka wajib atasnya (menyempurnakannya) menurut pendapat ash-shahih."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nadzar.hukum.haji-dan-tempat",
-      "judul": "Nazar haji, berjalan kaki, dan tempat tertentu",
-      "ar": "نذر الحج والمشي والمكان",
-      "padanan": [
-        "nazar jalan kaki ke makkah",
-        "nazar shalat di masjid tertentu"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Nazar berjalan kaki ke Baitullah atau mendatanginya mewajibkan haji atau umrah menurut al-madzhab; bila bernazar berjalan kaki maka wajib berjalan menurut al-azhar (dari tempat ihram untuk haji berjalan, dari rumah keluarga untuk jalan ke Baitullah menurut al-ashah).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00895",
-              "b": "Jika ia bernazar berjalan kaki, atau bernazar berhaji atau berumrah dengan berjalan kaki, maka menurut pendapat al-azhar wajib berjalan kaki."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila wajib berjalan kaki lalu berkendaraan karena uzur tetap sah dan wajib dam (menyembelih kambing) menurut al-azhar (tanpa uzur sah menurut al-masyhur dan wajib dam); nazar haji/umrah wajib dilakukan sendiri kecuali madhub (tak mampu duduk di kendaraan karena tua/sakit menahun).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00896",
-              "b": "Apabila kita mewajibkan berjalan kaki, lalu ia berkendaraan karena uzur, maka hal itu memadai baginya dan wajib atasnya dam menurut pendapat al-azhar;"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Nazar shalat di suatu tempat tidak mengkhususkan tempat itu kecuali Masjidil Haram; menurut Qultu an-Nawawi (al-azhar), Masjid Nabawi dan Masjidil Aqsha juga menjadi tertentu seperti Masjidil Haram.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00897",
-              "b": "Menurut satu qaul: dan (kecuali pula) Masjid Madinah dan Masjidil Aqsha. Aku katakan: Pendapat al-azhar ialah keduanya menjadi tertentu seperti Masjidil Haram. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "q": "azhar",
-          "t": "Nazar haji tahun itu yang terhalang sakit wajib diqadha, tetapi bila terhalang musuh tidak wajib qadha menurut al-azhar. Nazar hadyu (hewan hadiah) wajib dibawa ke Mekah dan disedekahkan kepada orang di sana.",
-          "ar": "فان منعه مرض وجب القضاء او عدو فلا في الاظهر",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00897",
-              "b": "Jika ia terhalang oleh sakit, wajib qadha; atau (terhalang) oleh musuh, maka tidak (wajib qadha) menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Nazar adalah tindakan muslim mukalaf lagi rasyid (cakap mengelola harta) mewajibkan atas dirinya ibadah yang tidak wajib secara 'ain (sunah atau fardu kifayah), seperti witir, menjenguk orang sakit, ziarah kubur bagi laki-laki, puasa ayyamul bidh/Senin (tidak wajib qadha bila bertepatan tasyrik/haid/sakit), dan shalat jenazah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00907",
+       "b": "Nazar ialah [tindakan] seorang muslim yang mukalaf lagi rasyīd() mewajibkan atas dirinya suatu ibadah yang tidak wajib secara ‘ain"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "nadzar.macam.lajaj",
+   "judul": "Nazar lajaj (nazar dalam pertengkaran)",
+   "ar": "نذر اللجاج",
+   "padanan": [
+    "nazar karena marah",
+    "nazar untuk mencegah diri dari sesuatu",
+    "nazar seperti sumpah",
+    "nazar lajaj bayar kafarat?"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Nadzr al-lajaj ialah nazar karena berlarut-larut dalam pertengkaran, diucapkan seperti sumpah, dengan maksud mencegah diri dari sesuatu, bukan mendekatkan diri kepada Allah.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00903.1",
+       "b": "Yang dimaksud dengan nazar ini ialah nazar yang diucapkan seperti sumpah, yaitu orang yang bernazar bermaksud mencegah dirinya dari sesuatu, bukan bermaksud mendekatkan diri kepada Allah"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Dalam nazar lajaj ia wajib membayar kafarat sumpah atau melakukan apa yang ia wajibkan dengan nazarnya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00903.1",
+       "b": "Dalam nazar ini, ia wajib membayar kafarat sumpah atau melakukan apa yang ia wajibkan dengan nazarnya"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Nazar lajaj (nazar saat marah atau berbantah): ada qaul wajib kafarat sumpah, ada qaul wajib apa yang diwajibkan atas dirinya; menurut Qultu an-Nawawi (qaul ketiga, al-azhar dan ditarjih ulama Irak) ia boleh memilih salah satunya.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00889",
+       "b": "Pada nazar ini (wajib) kafarat sumpah; menurut satu qaul: (wajib) apa yang ia wajibkan atas dirinya; dan menurut satu qaul: mana saja dari keduanya yang ia kehendaki. Aku katakan: (Qaul) ketiga lebih azhar, dan ditarjih oleh ulama Irak."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Nazar adalah qurbah (ibadah) menurut asy-Syaikhan dan mayoritas ulama; hadis larangan nazar diarahkan pada nazar lajaj (nazar dalam pertengkaran/marah yang menggantungkan ibadah pada suatu perbuatan). Pelanggar nazar lajaj boleh memilih antara menunaikan yang dinazarkan atau kafarat sumpah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00906",
+       "b": "Mayoritas ulama membawa larangan itu kepada nazar lajāj(), karena ia adalah menggantungkan suatu ibadah pada dilakukannya sesuatu atau ditinggalkannya,"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "sama",
+     "ke": "aiman.lafaz.lajaj"
+    },
+    {
+     "j": "lihat",
+     "ke": "aiman.kafarat"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.macam.mujazah",
+   "judul": "Nazar mujazah (nazar balasan)",
+   "ar": "نذر المجازاة",
+   "padanan": [
+    "nazar kalau sembuh akan puasa",
+    "nazar jika lulus akan sedekah",
+    "nazar tanpa syarat",
+    "nazar digantungkan pada nikmat wajib dipenuhi?"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Nazar mujazah ada dua jenis: yang tidak digantungkan pada sesuatu (seperti \"Wajib atasku karena Allah berpuasa\") dan yang digantungkan pada sesuatu.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00903.2",
+       "b": "Pertama, orang yang bernazar tidak menggantungkannya pada sesuatu, seperti ucapannya tanpa didahului apa pun, “Wajib atasku karena Allah berpuasa,” atau “… memerdekakan budak.” Kedua, ia menggantungkannya pada sesuatu"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Nazar menjadi wajib dalam bentuk mujazah pada perkara mubah dan ketaatan, seperti ucapan \"Jika Allah menyembuhkan orangku yang sakit (atau aku diselamatkan dari musuh), maka wajib atasku karena Allah shalat, puasa, atau sedekah.\"",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Nazar menjadi wajib dalam bentuk mujazah (balasan atas suatu nikmat) pada perkara yang mubah dan ketaatan"
+      },
+      {
+       "k": "fq",
+       "p": "00903.3",
+       "b": "atau “Bila aku diselamatkan dari kejahatan musuhku,” (maka wajib atasku karena Allah shalat, berpuasa, atau bersedekah"
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Nazar tabarrur adalah mewajibkan ibadah bila mendapat nikmat atau terhindar bencana, sehingga wajib bila syarat terwujud; bila tanpa digantungkan (nazar mutlak) seperti karena Allah wajib atasku puasa, tetap wajib menurut al-azhar.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00889",
+       "b": "Jika ia tidak menggantungkannya pada sesuatu, seperti: “Karena Allah wajib atasku puasa,” maka wajib atasnya menurut pendapat al-azhar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum",
+   "judul": "Hukum memenuhi nazar",
+   "ar": "حكم النذر",
+   "padanan": [
+    "nazar wajib ditunaikan?",
+    "hukum nazar dalam Islam"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Nazar ketaatan dalam bentuk mujazah wajib dipenuhi, sedangkan nazar maksiat dan nazar meninggalkan perkara mubah tidak sah.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Nazar menjadi wajib dalam bentuk mujazah (balasan atas suatu nikmat) pada perkara yang mubah dan ketaatan"
+      },
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Tidak ada nazar dalam maksiat"
+      },
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Nazar tidak menjadi wajib untuk meninggalkan perkara mubah"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.kadar",
+   "judul": "Kadar minimal yang wajib dalam nazar",
+   "ar": "ما يقع عليه الاسم",
+   "padanan": [
+    "nazar shalat berapa rakaat",
+    "nazar puasa berapa hari",
+    "nazar sedekah berapa",
+    "nazar sedekah harta yang besar"
+   ],
+   "butir": [
+    {
+     "j": "kadar",
+     "t": "Orang yang bernazar wajib melakukan kadar paling sedikit yang sudah disebut dengan nama itu: shalat paling sedikit dua rakaat, puasa paling sedikit satu hari, dan sedekah paling sedikit sesuatu yang dianggap harta.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Ia wajib melaksanakan dari hal itu kadar paling sedikit yang dapat disebut dengan nama tersebut"
+      },
+      {
+       "k": "fq",
+       "p": "00903.4",
+       "b": "Untuk shalat, paling sedikit dua rakaat; untuk puasa, paling sedikit satu hari; dan untuk sedekah, paling sedikit sesuatu yang dianggap harta"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Demikian pula bila ia bernazar menyedekahkan harta yang besar, sebagaimana dikatakan al-Qadhi Abu ath-Thayyib.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00903.4",
+       "b": "Demikian pula bila ia bernazar menyedekahkan harta yang besar, sebagaimana dikatakan al-Qadhi Abu ath-Thayyib"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Nazar puasa mutlak wajib satu hari, beberapa hari wajib tiga hari, sedekah berapa pun, shalat dua rakaat berdiri (qil: satu rakaat). Untuk nazar memerdekakan budak, menurut Qultu an-Nawawi (al-azhar) cukup budak apa saja tanpa syarat kafarat.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00899",
+       "b": "dan berdasarkan (qaul) yang kedua (cukup) budak apa saja. Aku katakan: (Qaul) yang kedua di sini lebih azhar. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Menurut ash-shahih, nazar sah pada setiap amal ibadah (qurbah) yang tidak wajib sejak awalnya seperti menjenguk orang sakit, mengantar jenazah, dan mengucapkan salam.",
+     "q": "shahih",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00899",
+       "b": "Menurut pendapat ash-shahih, nazar sah dengan setiap qurbah (amal ibadah) yang tidak wajib sejak awalnya, seperti menjenguk orang sakit, mengantar jenazah, dan mengucapkan salam."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Nazar puasa hari tertentu tak boleh didahulukan dan haram diakhirkan tanpa uzur (bila ditunda dihitung qadha). Nazar shalat minimal 2 rakaat berdiri; puasa minimal 1 hari ('beberapa hari' = 3 hari); sedekah minimal sesuatu bernilai harta kepada fakir miskin merdeka. Tempat yang ditentukan untuk puasa/shalat (selain tiga masjid) dan waktu sedekah tidak mengikat.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00908",
+       "b": "Jika ia bernazar shalat, maka wajib dua rakaat dengan berdiri bagi yang mampu(); atau [bernazar] puasa, maka puasa satu hari;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.maksiat",
+   "judul": "Nazar maksiat, makruh, dan fardu",
+   "ar": "لا نذر في معصية",
+   "padanan": [
+    "nazar berbuat maksiat",
+    "nazar puasa setahun penuh",
+    "nazar shalat lima waktu sah?",
+    "nazar membunuh orang",
+    "nazar fardu kifayah"
+   ],
+   "butir": [
+    {
+     "j": "batal",
+     "t": "Nazar maksiat tidak sah, seperti ucapan \"Jika aku membunuh si fulan (tanpa hak), maka wajib atasku karena Allah begini.\"",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Tidak ada nazar dalam maksiat, seperti perkataannya: “Jika aku membunuh si Fulan, maka wajib atasku karena Allah begini.”"
+      },
+      {
+       "k": "fq",
+       "p": "00904.1",
+       "b": "yakni nazar maksiat tidak sah"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Nazar perkara makruh, seperti puasa sepanjang tahun, sah dan wajib dipenuhi.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00904.1",
+       "b": "dikecualikan nazar perkara makruh, seperti nazar seseorang untuk berpuasa sepanjang tahun; nazarnya sah dan ia wajib memenuhinya"
+      }
+     ]
+    },
+    {
+     "j": "batal",
+     "t": "Tidak sah nazar sesuatu yang fardu ain, seperti shalat lima waktu.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00904.1",
+       "b": "Tidak sah pula nazar sesuatu yang fardu ain, seperti shalat lima waktu"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Nazar fardu kifayah wajib dipenuhi, sebagaimana dikehendaki ucapan ar-Raudhah dan kitab asalnya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00904.1",
+       "b": "Adapun fardu kifayah, nazar itu wajib ia penuhi, sebagaimana dikehendaki ucapan ar-Raudhah dan kitab asalnya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tidak sah nazar maksiat dan nazar melakukan perkara wajib.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00889",
+       "b": "Tidak sah nazar maksiat dan tidak pula (nazar melakukan) yang wajib."
+      }
+     ]
+    },
+    {
+     "j": "haram",
+     "t": "Tidak sah nazar dari kafir (ada pendapat sah), anak kecil, orang gila, atau safih; tidak sah nazar maksiat (puasa tasyrik, shalat tanpa sebab di waktu makruh), perkara makruh (shalat di kubur, mengistimewakan satu orang tua/anak), perkara mubah (tanpa kafarat menurut al-ashah), serta perkara yang sudah wajib secara 'ain.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00909",
+       "b": "Dengan [kata] “muslim yang mukalaf” dikecualikan orang kafir, anak kecil, dan orang gila; maka nazar mereka tidak sah,"
+      }
+     ],
+     "q": "ashah"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.mubah",
+   "judul": "Nazar melakukan atau meninggalkan perkara mubah",
+   "ar": "النذر على ترك مباح",
+   "padanan": [
+    "nazar tidak makan daging",
+    "nazar tidak minum susu",
+    "nazar memakai baju tertentu",
+    "melanggar nazar mubah kena kafarat?"
+   ],
+   "butir": [
+    {
+     "j": "batal",
+     "t": "Nazar meninggalkan perkara mubah (seperti \"Aku tidak akan makan daging dan tidak akan minum susu\") atau melakukannya (seperti \"Aku akan makan ini\") tidak sah.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0295",
+       "b": "Nazar tidak menjadi wajib untuk meninggalkan perkara mubah, seperti perkataannya: “Aku tidak akan makan daging, tidak akan minum susu,”"
+      },
+      {
+       "k": "fq",
+       "p": "00904.2",
+       "b": "yakni tidak sah, (untuk meninggalkan perkara mubah) atau melakukannya"
+      },
+      {
+       "k": "fq",
+       "p": "00904.3",
+       "b": "Contoh yang kedua seperti, “Aku akan makan ini, minum ini, dan memakai ini.”"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Bila ia menyalahi nazar mubah itu, ia wajib membayar kafarat sumpah menurut pendapat yang diunggulkan al-Baghawi, diikuti al-Muharrar dan al-Minhaj.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00904.3",
+       "b": "Bila ia menyalahi nazar perkara mubah itu, ia wajib membayar kafarat sumpah menurut pendapat yang diunggulkan al-Baghawi, diikuti oleh al-Muharrar dan al-Minhaj"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Yang dikehendaki ucapan ar-Raudhah dan kitab asalnya ialah tidak wajib kafarat.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00904.3",
+       "b": "Namun, yang dikehendaki ucapan ar-Raudhah dan kitab asalnya ialah tidak wajib (kafarat)"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Nazar melakukan atau meninggalkan perkara mubah tidak wajib dipenuhi, tetapi jika dilanggar wajib membayar kafarat sumpah menurut pendapat yang dirajihkan.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00889",
+       "b": "Seandainya ia bernazar melakukan yang mubah atau meninggalkannya, maka tidak wajib atasnya; tetapi jika ia menyalahinya, maka wajib atasnya kafarat sumpah menurut pendapat yang dirajihkan (al-murajjah)."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "khilaf",
+     "ke": "aiman.kafarat"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.puasa",
+   "judul": "Nazar puasa",
+   "ar": "نذر الصوم",
+   "padanan": [
+    "nazar puasa setahun",
+    "nazar puasa senin",
+    "nazar puasa saat datang"
+   ],
+   "butir": [
+    {
+     "j": "khilaf",
+     "t": "Nazar puasa setahun tertentu: tidak perlu qadha hari raya, tasyriq, dan Ramadan. Menurut Qultu an-Nawawi (al-azhar, dipastikan jumhur), perempuan yang haid atau nifas tidak wajib mengqadhanya (mengoreksi pendapat sebelumnya).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00890",
+       "b": "Aku katakan: Menurut pendapat al-azhar, tidak wajib (qadha), dan inilah yang dipastikan oleh jumhur. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Nazar puasa hari Senin selamanya: tidak mengqadha Senin di Ramadan/id/tasyriq (perempuan wajib mengqadha Senin haid/nifas menurut al-azhar). Bila terkena kafarat dua bulan berturut-turut, menurut Qultu an-Nawawi (al-azhar) tidak mengqadha Seninnya jika kewajiban kafarat mendahului nazar.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00891",
+       "b": "menurut satu qaul: ia tidak mengqadha (hari-hari Senin itu) jika (kewajiban) kafarat itu mendahului nazar. Aku katakan: Qaul ini lebih azhar. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Memulai puasa sunah lalu bernazar menyempurnakannya wajib menurut ash-shahih; nazar puasa sebagian hari tidak sah; nazar puasa pada hari kedatangan Zaid terjadi menurut al-azhar (bila datang malam/id/Ramadan tak wajib; bila siang saat tak puasa, puasa qadha/nazar, atau sunah wajib qadha hari lain).",
+     "q": "shahih",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00892",
+       "b": "Barang siapa telah memulai puasa sunah lalu bernazar menyempurnakannya, maka wajib atasnya (menyempurnakannya) menurut pendapat ash-shahih."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.haji-dan-tempat",
+   "judul": "Nazar haji, berjalan kaki, dan tempat tertentu",
+   "ar": "نذر الحج والمشي والمكان",
+   "padanan": [
+    "nazar jalan kaki ke makkah",
+    "nazar shalat di masjid tertentu"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Nazar berjalan kaki ke Baitullah atau mendatanginya mewajibkan haji atau umrah menurut al-madzhab; bila bernazar berjalan kaki maka wajib berjalan menurut al-azhar (dari tempat ihram untuk haji berjalan, dari rumah keluarga untuk jalan ke Baitullah menurut al-ashah).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00895",
+       "b": "Jika ia bernazar berjalan kaki, atau bernazar berhaji atau berumrah dengan berjalan kaki, maka menurut pendapat al-azhar wajib berjalan kaki."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila wajib berjalan kaki lalu berkendaraan karena uzur tetap sah dan wajib dam (menyembelih kambing) menurut al-azhar (tanpa uzur sah menurut al-masyhur dan wajib dam); nazar haji/umrah wajib dilakukan sendiri kecuali madhub (tak mampu duduk di kendaraan karena tua/sakit menahun).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00896",
+       "b": "Apabila kita mewajibkan berjalan kaki, lalu ia berkendaraan karena uzur, maka hal itu memadai baginya dan wajib atasnya dam menurut pendapat al-azhar;"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Nazar shalat di suatu tempat tidak mengkhususkan tempat itu kecuali Masjidil Haram; menurut Qultu an-Nawawi (al-azhar), Masjid Nabawi dan Masjidil Aqsha juga menjadi tertentu seperti Masjidil Haram.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00897",
+       "b": "Menurut satu qaul: dan (kecuali pula) Masjid Madinah dan Masjidil Aqsha. Aku katakan: Pendapat al-azhar ialah keduanya menjadi tertentu seperti Masjidil Haram. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "q": "azhar",
+     "t": "Nazar haji tahun itu yang terhalang sakit wajib diqadha, tetapi bila terhalang musuh tidak wajib qadha menurut al-azhar. Nazar hadyu (hewan hadiah) wajib dibawa ke Mekah dan disedekahkan kepada orang di sana.",
+     "ar": "فان منعه مرض وجب القضاء او عدو فلا في الاظهر",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00897",
+       "b": "Jika ia terhalang oleh sakit, wajib qadha; atau (terhalang) oleh musuh, maka tidak (wajib qadha) menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Nazar shalat atau iktikaf di salah satu tiga masjid dapat digantikan oleh masjid yang lebih utama (Haram mencukupi Nabawi dan Aqsa; Nabawi mencukupi Aqsa), bukan sebaliknya. Seribu shalat di tempat lain tak mencukupi satu shalat yang dinazarkan di Masjid Nabawi, sebagaimana al-Ikhlas tak mencukupi sepertiga Al-Qur'an. Nazar shalat sunah di masjid lain boleh di mana saja termasuk rumah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00920",
+       "b": "Jika ia bernazar shalat di salah satu dari tiga masjid, [shalat di] sebagiannya mencukupi dari sebagian yang lain(), sebagaimana iktikaf."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadzar.macam.lafaz-syarat",
+   "judul": "Syarat lafaz nazar, qabul, qabdh, dan waktu penunaian",
+   "ar": "صيغة النذر وشروطه",
+   "padanan": [
+    "lafaz nazar",
+    "nazar tabarrur",
+    "nazar niat",
+    "qabul nazar"
+   ],
+   "butir": [
+    {
+     "j": "syarat",
+     "t": "Nazar munajjaz (nazar tabarrur/kebajikan) sah dengan lafaz langsung tanpa syarat seperti 'Karena Allah wajib atasku...', 'Wajib atasku...', atau 'Aku bernazar...' (walau tanpa menyebut 'karena Allah' menurut mu'tamad).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00910",
+       "b": "Nazar dari mukalaf hanya sah dengan lafaz yang munajjaz (langsung), yaitu ia mewajibkan suatu ibadah atas dirinya dengan lafaz itu tanpa digantungkan pada sesuatu,"
+      }
+     ],
+     "q": "mutamad"
+    },
+    {
+     "j": "syarat",
+     "t": "Nazar mujazah (balasan) sah dengan lafaz mu'allaq (digantungkan pada nikmat atau tertolaknya bencana). Nazar tidak sah dengan niat semata tanpa lafaz (kecuali isyarat bagi orang bisu).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00911",
+       "b": "Atau dengan lafaz yang digantungkan (mu‘allaq), dan dinamakan nazar mujāzāh (nazar balasan),"
+      }
+     ]
+    },
+    {
+     "j": "wajib",
+     "t": "Nazar wajib ditunaikan seketika pada nazar munajjaz dan segera setelah syarat terwujud pada nazar mu'allaq (berbeda dengan konsekuensi perkataan Ibnu 'Abdis Salam). Tidak disyaratkan qabul maupun qabdh dari penerima, tetapi disyaratkan ia tidak menolaknya (kecuali pada harta yang sudah ditentukan).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00912",
+       "b": "Maka wajib atasnya apa yang ia wajibkan atas dirinya: seketika pada nazar munajjaz (langsung berlaku), dan ketika terwujudnya sifat [yang digantungkan] pada nazar mu‘allaq"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "syarat",
+     "ke": "nadzar.macam"
+    },
+    {
+     "j": "lihat",
+     "ke": "nadzar.macam.mujazah"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.utang-dan-harta",
+   "judul": "Nazar dengan utang, harta menjelang wafat, dan barang majhul",
+   "ar": "النذر بالدين والمجهول",
+   "padanan": [
+    "nazar utang",
+    "nazar sehari sebelum sakit",
+    "nazar barang majhul"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Sah bernazar menggugurkan utang (walau tak diketahui kadarnya) sehingga pengutang bebas seketika. Sah bernazar harta untuk selain orang tua/anak ahli waris sehari sebelum sakit menjelang wafat sehingga harta berpindah penuh tanpa ditarik kembali oleh orang tua; janji tanpa lafaz nazar/kewajiban tidak sah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00913",
+       "b": "Sah bernazar dengan [utang] yang ada dalam tanggungan orang yang berutang, walaupun tidak diketahui [kadarnya];"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Sah dua orang saling bernazar dengan barang yang tidak sah dijual (misal majhul) untuk tujuan perpindahan milik. Penerima nazar juga sah membebaskan penazar dari apa yang ada dalam tanggungannya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00914",
+       "b": "Sekelompok ulama berfatwa tentang dua orang yang hendak berjual beli, lalu keduanya bersepakat agar masing-masing bernazar untuk yang lain dengan barangnya,"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Menurut al-Qadhi Husain, tidak disyaratkan penazar mengetahui kadar barang yang dinazarkan (seperti seperlima hasil panen tanaman mu'asysyar); tidak ada zakat padanya bila dinazarkan sebelum mengerasnya biji (isytidad).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00915",
+       "b": "Tidak disyaratkan penazar mengetahui apa yang ia nazarkan, seperti seperlima dari hasil tanaman mu‘asysyar"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "nadzar.hukum"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.tujuan-khusus",
+   "judul": "Nazar untuk janin, mayit, makam wali, Ka'bah, dan masjid",
+   "ar": "النذر للجنين والكعبة والمساجد",
+   "padanan": [
+    "nazar untuk nabi",
+    "nazar untuk kabah",
+    "nazar makam wali",
+    "nazar masjid"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Sah bernazar untuk janin, tidak untuk mayit kecuali untuk makam wali bila dimaksudkan ibadah/kemaslahatan atau sesuai 'urf. Ucapan awam 'Aku jadikan ini untuk Nabi shallallahu 'alaihi wa sallam' sah sebagai nazar dan disalurkan untuk kemaslahatan al-Hujrah an-Nabawiyyah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00916",
+       "b": "Sah bernazar untuk janin, sebagaimana wasiat untuknya, bahkan lebih patut; tidak [sah] untuk mayit, kecuali untuk makam syekh anu,"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Nazar harta untuk Ka'bah, al-Hujrah asy-Syarifah, tiga masjid, atau masjid lainnya disalurkan sesuai kebiasaan setempat; bila tidak ada kebiasaan, dikembalikan kepada pertimbangan nazhir (pengelola).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00917",
+       "b": "Jika kebiasaan tidak menghendaki sesuatu, maka pendapat yang kuat ialah bahwa penentuan penyalurannya dikembalikan kepada pertimbangan nāẓir"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Nazar untuk Ka'bah dikhususkan untuk kemaslahatannya (bukan fakir miskin Tanah Haram); bila diniatkan untuk penerangan tetapi tidak dibutuhkan, barangnya dijual untuk kemaslahatan Ka'bah. Nazar lilin/minyak lampu di masjid sah bila ada yang memanfaatkannya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00918",
+       "b": "Jika ia bernazar sesuatu untuk Ka‘bah dan berniat menyalurkannya untuk ibadah tertentu, seperti penerangan, wajib disalurkan untuk itu jika memang dibutuhkan;"
+      }
+     ]
+    },
+    {
+     "j": "wajib",
+     "t": "Nazar menghadiahkan barang yang dapat dipindahkan ke Makkah wajib dikirim (dengan biaya penazar; boleh menjual sebagian untuk ongkos) dan disedekahkan kepada fakir miskin Tanah Haram (kecuali ditentukan tujuan lain). Barang sulit dipindahkan seperti tanah/bangunan dijual tanpa izin hakim lalu harganya dibawa ke sana.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00919",
+       "b": "Jika ia bernazar menghadiahkan barang yang dapat dipindahkan ke Makkah, ia wajib membawanya [ke sana] dan menyedekahkan barang itu sendiri kepada fakir miskin Tanah Haram,"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Nazar sedekah 1 dirham (sekitar 2,975 g perak) tidak cukup diganti jenis lain. Nazar harta tertentu (misal 20 dinar, 1 dinar sekitar 4,25 g emas) untuk si fulan langsung menjadi miliknya meski belum qabdh/qabul atau bahkan menolak, dan haul zakatnya mulai sejak nazar; bila rusak tanpa lalai, penazar tak menanggung.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00921",
+       "b": "Jika ia bernazar menyedekahkan satu dirham(), jenis [harta] lain tidak mencukupi darinya. Jika ia bernazar menyedekahkan harta tertentu,"
+      }
+     ]
+    },
+    {
+     "j": "wajib",
+     "t": "Nazar membangun masjid tertentu atau di tempat tertentu tidak boleh diganti masjid atau tempat lain, sebagaimana nazar 1 dirham perak tidak boleh diganti 1 dinar karena perbedaan tujuan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00922",
+       "b": "Jika ia bernazar memakmurkan (membangun) masjid tertentu, atau [membangun masjid] di tempat tertentu, ia tidak boleh memakmurkan [masjid] lain sebagai gantinya,"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "nadzar.hukum.haji-dan-tempat"
+    }
+   ]
+  },
+  {
+   "id": "nadzar.hukum.peminjam",
+   "judul": "Nazar peminjam kepada pemberi pinjaman dan pemanfaatan tanah gadai",
+   "ar": "نذر المقترض للمقرض",
+   "padanan": [
+    "nazar peminjam",
+    "gadai sawah nazar",
+    "riba nasiah"
+   ],
+   "butir": [
+    {
+     "j": "khilaf",
+     "t": "Para guru pengarang berbeda pendapat tentang nazar peminjam memberi harta tertentu kepada pemberi pinjaman selama utang belum lunas: sebagian menyatakan tidak sah karena jadi jalan riba nasi'ah, sebagian lagi menyatakan sah sebagai balasan kebaikan; namun bila disyaratkan dalam akad pinjaman, semua sepakat itu riba.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00923",
+       "b": "Sekelompok guru dari guru-guru kami berbeda pendapat tentang nazar orang yang meminjam (muqtariḍ) [untuk memberikan] harta tertentu kepada pemberi pinjamannya selama utangnya masih ada"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Ulama Yaman generasi belakangan (al-Qammath dan al-Ahdal, dinukil ath-Thunbudawi) menegaskan sahnya nazar pengutang memberikan manfaat tanah gadai kepada pemberi utang selama utang belum lunas—selama didasarkan pada nazar sukarela, bukan disyaratkan dalam akad utang/gadai.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "1:00924",
+       "b": "Yang aku lihat dari para ulama mazhab kita generasi belakangan dari Yaman ialah [keterangan] yang tegas tentang sahnya."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "nadzar.hukum"
+    }
+   ]
+  }
+ ]
 }

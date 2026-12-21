@@ -30,6 +30,16 @@ KITAB = {
         'derajat': 1.5,
         'judul': 'Minhaj ath-Thalibin',
     },
+    'fm': {
+        'slug': [
+            'fathul-muin-jilid-1',
+            'fathul-muin-jilid-2',
+        ],
+        'peran': 'syarah',
+        'syarah_dari': None,
+        'derajat': 1.2,
+        'judul': 'Fathul Mu\'in',
+    },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
 JENIS_TALI = set('syarat kecuali khilaf dalil contoh lihat sebab akibat sama'.split())

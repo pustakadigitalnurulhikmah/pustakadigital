@@ -1,5 +1,27 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Fathul Mu'in (`fm`), Jilid 1 (889 / 889 paragraf hukum + 1.260 catatan kaki)
+
+- **Kitab**: *Fathul Mu'in* — Syaikh Zainuddin al-Malibari (kode `fm`, `fathul-muin-jilid-1..2`, peran `syarah`, derajat `1,2`). Didaftarkan di `alat/peta/periksa.py`. ID Jilid 1 memakai awalan **`1:`** (`1:00036`–`1:00924`) karena 923 ID bentrok dengan Jilid 2.
+- **Catatan kaki**: diekstrak dari `Kitab/fath-al-muin/hasil/Terjemah_Fathul_Muin_Jilid1.docx` (1.408 catatan kaki total; **1.260** dipetakan ke paragraf hukum sebagai `[CK-n]` dan dipakai memperjelas `t`). Bukti `b` tetap disalin persis dari terjemah utama `tanya/data/fathul-muin-jilid-1/`.
+- **Eksekusi 8 batch paralel (`b1`–`b8`)** (`b1`–`b4` gelombang 1, `b5`–`b8` gelombang 2; biografi & mukadimah `1:00001`–`1:00035` dikecualikan):
+  - `b1_shalat_syarat_a` (`1:00036`–`1:00145`, 110 par, 139 CK): 98 `tambah`, 5 `simpul_baru`
+  - `b2_shalat_syarat_b` (`1:00146`–`1:00241`, 96 par, 141 CK): 93 `tambah`, 6 `simpul_baru`
+  - `b3_shalat_tatacara` (`1:00242`–`1:00382`, 141 par, 177 CK): 139 `tambah`, 1 `simpul_baru`
+  - `b4_shalat_abadh_batal_azan` (`1:00383`–`1:00460`, 78 par, 88 CK): 91 `tambah`, 4 `simpul_baru`
+  - `b5_shalat_sunah_jamaah` (`1:00461`–`1:00576`, 116 par, 125 CK): 109 `tambah`, 5 `simpul_baru`, 1 `ganti_usul`
+  - `b6_shalat_jumat_jenazah` (`1:00577`–`1:00697`, 121 par, 171 CK): 120 `tambah`, 5 `simpul_baru`
+  - `b7_zakat` (`1:00698`–`1:00775`, 78 par, 118 CK): 87 `tambah`, 3 `simpul_baru`
+  - `b8_puasa_haji` (`1:00776`–`1:00924`, 149 par, 283 CK): 118 `tambah`, 16 `simpul_baru`, 5 `ganti_usul`
+- **Pertumbuhan**: **+45 simpul baru**, **+855 `tambahan_butir`**, total pohon **`1264 simpul, 7763 butir, 9721 rujukan`**, **0 galat, 0 peringatan**, `1264 id dikunci`, `hal.json` diperbarui (`{'mt': 189, 'fq': 1354, 'mn': 1147, 'fm': 1849}`).
+- **Cakupan**: **889 / 889 paragraf hukum (100%)**, 0 dilewati, 0 `ragu`.
+- **Perbaikan audit**: 1 bukti `b7_zakat.json tambah[18]` (`1:00711`) dipotong dari 41 menjadi 35 kata agar masuk batas 4–40 kata.
+- **Usulan `ganti.json` (6 usulan ditahan untuk ditinjau vs `mn` derajat 1,5)**: `shalat.jamaah`, `shiyam.qadha-fidyah.menunda-qadha`, `shiyam.sunah.ihtiraz`, `hajj`, `hajj.wajib.miqat.sejajar-lewat`, `shayd.udhhiyah.cacat` (belum ditulis ke `ganti.json` karena sebagian sudah memuat pendapat `ashah`/`azhar` dari `mn`).
+- **Sampel tashih 20 butir acak vs teks Arab (`seed=20261227`)**: **20 / 20 tepat** dan akurat (termasuk konversi ukuran, istilah gharib dari `[CK-n]`, serta atribusi ulama seperti `ath-Thunbudawi`).
+- **Status berikutnya**: lanjut **Fathul Mu'in Jilid 2** (`2:00001`–`2:00926`, **984 catatan kaki** dari `Terjemah_Fathul_Muin_Jilid2.docx`) di obrolan baru.
+
+---
+
 ## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 4 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`) — **SELURUH AUDIT J1–J4 SELESAI**
 
 - **Cakupan**: **676 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 4 di 9 inti (`jinayah`, `hudud`, `jihad`, `shayd`, `musabaqah`, `aiman`, `nadzar`, `qadha`, `itq`) mencakup **318 / 318 paragraf** dalam 6 batch paralel (`b1`–`b6`).
