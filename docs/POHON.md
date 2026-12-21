@@ -35,13 +35,14 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
   - `alat/peta/bangun.py`: membangun SQL ke-6 tabel D1 (`peta_kitab, peta_simpul, peta_butir, peta_rujuk, peta_tali, peta_ganti`), menghitung bobot rekursif & cabang samping, mengangkat status qaul butir tarjih dari `ganti.json`, serta lulus `--uji-sqlite` (`1.311` baris `peta_simpul` termasuk induk kerangka).
   - `src/tanya-peta.js` (tersambung ke `src/tanya.js` & `p/tanya.html` di balik saklar `&peta=1` / `env.PETA === '1'`): mendukung pembangunan vektor simpul 1-bit (`/api/tanya/peta?vektor=0..6` & `?gabung=1` + otomatis lewat `otomatis()`), pemilihan simpul gabungan suara paragraf + vektor + padanan, dan penyusunan jawaban AI berpagar nomor butir pohon + pemeriksa kedua (`c5` / `r9`).
 
-## 3. Titik lanjut (saat tayang produksi)
+## 3. Status tayang produksi (22 Des 2026)
 
-1. **Push ke GitHub (`origin/main`)**: Workers Builds otomatis menayangkan `/p/peta-ilmu` (Koleksi Pohon & Bagan Visual), `/p/daftar-kitab`, tombol halaman kitab, dan endpoint `/api/tanya/peta`.
-2. **Muat SQL ke D1 `pustakadigital`**:
-   - Jalankan `python3 alat/peta/bangun.py --sql /tmp/peta.sql` lalu muat ke D1 (`npx wrangler d1 execute pustakadigital --remote --file=/tmp/peta.sql`, atau `CLOUDFLARE_API_TOKEN=... python3 alat/peta/bangun.py --muat-d1`).
-   - Bangun vektor simpul 1-bit di KV: buka `/api/tanya/peta?vektor=0` s.d. `6`, lalu `/api/tanya/peta?gabung=1` (atau biarkan `otomatis()` menyicilnya).
-3. **Uji A/B produksi (`&peta=1` vs alur lama)** di `/p/tanya?q=...&peta=1` dan `/tanya/uji`, lalu aktifkan `"PETA": "1"` di `wrangler.jsonc` (`vars`) bila hasil sudah memuaskan; selanjutnya tumbuhkan akar baru untuk kitab non-fikih (*Kifayatul Awam*, *Bidayatul Hidayah*, *Al-Jurumiyah*).
+1. **Tayang produksi aktif (`"PETA": "1"` di `wrangler.jsonc`)**:
+   - `/p/peta-ilmu` (Koleksi Pohon Utama & per Kitab + Bagan Visual *Tashjir* SVG), `/p/daftar-kitab`, dan tombol *Lihat Pohon Kitab* sudah tayang di `pustakadigital.com`.
+   - D1 `pustakadigital` sudah dimuat penuh (`4` kitab, `1.311` simpul, `8.748` butir, `10.759` rujukan, `1.034` tali, `42` tarjih).
+   - Indeks vektor simpul 1-bit di KV (`peta-b` & `peta-m`) sudah dibangun utuh (`1.311 / 1.311`, 7 bagian).
+   - Uji A/B produksi 8 soal fikih & tarjih lulus (8/8 tepat simpul & tarjih); kutipan di bawah jawaban murni dari rujukan butir pohon (tanpa 2 paragraf pelengkap alur lama); AI tetap jalur gratis (Gemini → Groq).
+2. **Titik lanjut berikutnya**: tumbuhkan akar baru untuk kitab non-fikih (*Kifayatul Awam*, *Bidayatul Hidayah*, *Al-Jurumiyah*, *Ihya' 'Ulumiddin*).
 
 ## 4. Memakai ulang yang sudah ada (bukan mengganti)
 

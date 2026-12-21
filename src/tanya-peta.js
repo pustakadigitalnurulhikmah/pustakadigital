@@ -363,10 +363,8 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   });
   if (!kutipanPohon.length) return null;
 
-  // Tambahkan <= 2 kutipan pelengkap dari alur lama yang belum ada di kutipanPohon
-  const sudahAda = new Set(kutipanPohon.map(h => `${h.kitab}:${h.pid}`));
-  const tambahan = (hasilLama || []).filter(h => !sudahAda.has(`${h.kitab}:${h.pid}`)).slice(0, 2);
-  const hasilGabung = kutipanPohon.concat(tambahan);
+  // Kutipan di bawah jawaban murni dari rujukan butir pohon (tanpa pelengkap alur lama; keputusan pengguna 22 Des 2026)
+  const hasilGabung = kutipanPohon;
 
   const gantiSet = new Set((resGanti.results || []).map(g => g.simpul));
   const simpulInfo = alihIds.map(id => metaSimpul[id]).filter(Boolean).map(s => ({
