@@ -108,7 +108,7 @@ function muatInti(n){
 }
 function rujuk(r){
   return (r||[]).map(function(x){var k=H&&H[x.k];if(!k)return '';var h=k.hal[x.p];if(!h)return '<a>'+esc(k.judul)+'</a>';
-    var u=(k.baca[h[0]]||'')+(h[1]?'#hal-'+h[1]:'');return '<a href="'+esc(u)+'">'+esc(k.judul)+(h[1]?' hlm. '+h[1]:'')+' →</a>'}).join('');
+    var u=(k.baca[h[0]]||'')+(h[1]?'#hal-'+h[1]:'');return '<a href="'+esc(u)+'">'+esc(k.judul)+(h[1]?' hlm. '+h[1]:'')+' →</a>'}).filter(function(v,i,a){return a.indexOf(v)==i}).join('');
 }
 function judul(id){var p=id.split('.'),i=K.inti[p[0]];if(p.length==1&&i)return i[0];var s=SIM[id];return s?s.judul:p[p.length-1].replace(/-/g,' ')}
 function simpulHTML(id){
