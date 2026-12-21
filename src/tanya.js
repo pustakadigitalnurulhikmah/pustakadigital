@@ -362,8 +362,9 @@ async function hasilCari(env, url, ctx) {
   let ev;
   try { ev = await benam(env, masuk); }
   catch (e) {
-    if (/4006|neurons/i.test(String(e && e.message))) return { status: 503, data: { galat: 'Jatah pencarian gratis hari ini sudah habis. Silakan coba lagi setelah pukul 07.00 WIB.', jatah: true } };
-    throw e;
+    // jatah Workers AI habis / galat: tetap mencari tanpa vektor (peta topik + kecocokan kata), tanpa neuron
+    console.log('benam gagal, pakai cariKata:', String(e && e.message).slice(0, 160));
+    return cariKata(env, url, q, P, S, TP, pilih, info, sp, ctx);
   }
   const vA = P ? normal(ev[0].map((x, i) => 0.35 * x + 0.65 * ev[1][i])) : ev[0];
   const vS = ev[2] ? normal(vA.map((x, i) => 0.6 * x + 0.4 * ev[2][i])) : vA; // + dugaan bunyi teks kitab
@@ -471,6 +472,73 @@ async function hasilCari(env, url, ctx) {
   return { status: 200, data };
 }
 
+// ---------- cadangan tanpa AI vektor: peta topik + kecocokan kata/istilah/Arab ----------
+async function cariKata(env, url, q, P, S, TP, pilih, info, sp, ctx) {
+  const qk = kata(q + (P ? ' ' + P.ulang + ' ' + P.istilah.join(' ') : ''));
+  const qkAsli = kata(q);
+  const ist = P ? P.istilah : [];
+  if (!TP || !qk.length) return { status: 200, data: { q, hasil: [], kitab: pilih.length, cadangan: true } };
+  if (!TP.lt) TP.lt = TP.t.map(x => ' ' + lat(x[1] + ' ' + (x[2] || '')).replace(/[^a-z0-9]+/g, ' ') + ' ');
+  const nilaiT = [];
+  for (const k of pilih) {
+    const r = TP.r[k.slug]; if (!r) continue;
+    for (let t = r[0]; t < r[1]; t++) {
+      const L = TP.lt[t]; let a = 0, b = 0;
+      for (const w of qk) if (L.includes(w)) a++;
+      for (const f of ist) { const w = kata(f); if (w.length && w.every(x => L.includes(x))) b++; }
+      const s = a / qk.length + (ist.length ? 0.8 * b / ist.length : 0);
+      if (s > 0) nilaiT.push([s, t]);
+    }
+  }
+  nilaiT.sort((x, y) => y[0] - x[0]);
+  const topT = new Map(nilaiT.slice(0, 8).map(([s, t]) => [t, s]));
+  if (!topT.size) return { status: 200, data: { q, hasil: [], kitab: pilih.length, cadangan: true } };
+  const slugDari = i => { for (const k of S.kepala) { const r = S.pos[k.slug]; if (i >= r[0] && i < r[1]) return k.slug; } };
+  const unit = new Map(), perT = new Map();
+  for (const k of pilih) {
+    const r = S.pos[k.slug]; if (!r) continue;
+    for (let i = r[0]; i < r[1]; i++) {
+      const t = TP.tv[i]; if (!topT.has(t)) continue;
+      const n = perT.get(t) || 0; if (n >= 6) continue;
+      const u = S.unit[i], key = k.slug + ':' + u;
+      if (unit.has(key)) continue;
+      perT.set(t, n + 1); unit.set(key, { slug: k.slug, u, ti: t, st: topT.get(t) });
+    }
+  }
+  const calon = [...unit.values()].slice(0, 40);
+  const berkas = {};
+  await Promise.all(calon.map(async c => {
+    const f = `/tanya/data/${c.slug}/p${String(Math.floor(c.u / 20)).padStart(3, '0')}.json`;
+    berkas[f] = berkas[f] || aset(env, url, f);
+    c.d = (await berkas[f])[c.u % 20];
+  }));
+  for (const c of calon) {
+    c.kt = cocokKata(qk, c.d[5]);
+    c.kq = cocokKata(qkAsli, c.d[5]);
+    c.ki = ist.length ? cocokFrasa(ist, c.d[5]) : 0;
+    c.ka = P ? cocokArab(P.arab, c.d[4]) : 0;
+    c.nilai = 0.5 * c.st + 0.3 * c.kt + 0.2 * c.kq + 0.3 * c.ki + 0.2 * c.ka;
+  }
+  calon.sort((a, b) => b.nilai - a.nilai);
+  const perK = {}, pilihan = [], puncak = calon.length ? calon[0].nilai : 0;
+  for (const c of calon) {
+    if (c.nilai < puncak * 0.6 || (c.kt === 0 && c.ki === 0 && c.ka === 0)) continue;
+    if ((perK[c.slug] || 0) >= 2) continue;
+    perK[c.slug] = (perK[c.slug] || 0) + 1;
+    pilihan.push(c); if (pilihan.length === 6) break;
+  }
+  const hasil = pilihan.map(c => {
+    const k = info[c.slug], [pid, bab, sub, hal, ar, tr] = c.d;
+    return { kitab: c.slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis, pid, bab, sub, hal, ar, tr,
+      url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman, skor: Math.round(c.nilai * 1000) / 1000 };
+  });
+  const data = { q, hasil, kitab: pilih.length, cadangan: true };
+  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
+  if (sp.get('debug') === '1') data.debug = calon.slice(0, 10).map(c => [c.slug, c.d[2] || c.d[1], +c.st.toFixed(2), +c.kt.toFixed(2), +c.ki.toFixed(2), +c.ka.toFixed(2), +c.nilai.toFixed(3)]);
+  catat(env, ctx, q, sp, hasil, pilihan[0] || null, P);
+  return { status: 200, data };
+}
+
 let LOG_SIAP = false;
 function catat(env, ctx, q, sp, hasil, puncak, P) {
   if (!env.DB || !ctx) return;
@@ -505,7 +573,7 @@ async function cari(env, url, ctx) {
   const arsip = url.searchParams.has('segar') ? null : await arsipCari(env, url).catch(() => null);
   const { status, data } = arsip ? { status: 200, data: arsip } : await hasilCari(env, url, ctx);
   const res = json(data, status, { 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store' });
-  if (status === 200 && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
+  if (status === 200 && !data.cadangan && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
   return res;
 }
 
