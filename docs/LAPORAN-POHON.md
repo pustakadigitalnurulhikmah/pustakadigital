@@ -1,5 +1,32 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 4 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`) — **SELURUH AUDIT J1–J4 SELESAI**
+
+- **Cakupan**: **676 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 4 di 9 inti (`jinayah`, `hudud`, `jihad`, `shayd`, `musabaqah`, `aiman`, `nadzar`, `qadha`, `itq`) mencakup **318 / 318 paragraf** dalam 6 batch paralel (`b1`–`b6`).
+- **Sumber acuan**: `Kitab/minhaj/terjemah-jilid-4/minhaj.terjemah.txt` (memuat 318 blok `⟪M:` dan 147 catatan kaki `⟦...⟧`).
+- **Hasil penyelarasan**: **165 `ubah`**, **43 `tambah`**, **0 `ganti_usul`** (`Validation errors: 0`):
+  - `b1_jinayah` (170 diperiksa): 26 `ubah`, 3 `tambah`
+  - `b2_hudud_a` (104 diperiksa): 18 `ubah`, 20 `tambah`
+  - `b3_hudud_b` (99 diperiksa): 24 `ubah`, 5 `tambah`
+  - `b4_jihad_shayd_musabaqah` (149 diperiksa): 33 `ubah`, 5 `tambah`
+  - `b5_qadha` (77 diperiksa): 34 `ubah`, 5 `tambah`
+  - `b6_aiman_nadzar_itq` (77 diperiksa): 30 `ubah`, 5 `tambah`
+- **Catatan validasi**: 22 entri `tambah` yang mengirim `"q": ""` dinormalisasi menjadi tanpa field `q` pada `terapkan.py` sebelum verifikasi ulang (`0 galat`).
+- **Contoh perbaikan penting**:
+  - `jinayah.qasamah.pembuktian#4` (`00776.2`): koreksi fatal makna saksi ganda pada qasamah (putusan hanya dari dua saksi **pertama** bila wali membenarkan keduanya).
+  - `jinayah.qishash.pemaafan#3` (`00750.3`): koreksi subjek terbalik ("Jika pelaku memotong anggota tubuh korban lalu korban memaafkan").
+  - `itq.hukum.sirayah#6` (`00970`): koreksi fatal makna (`musir` → `mu'sir` / tidak mampu sesuai `والميت معسر`).
+  - `aiman.lafaz.dua-perkara#2` (`00881.1`): koreksi pencampuran kasus (sumpah memakan kurma tertentu yang tercampur).
+  - `qadha.adab.surat-qadhi#5` (`00916.2`): menghapus duplikasi isi `00917` dan label `q: "shahih"` yang bukan milik `00916.2`.
+  - Perbaikan label `q`/`j` menyesatkan pada `jinayah.diat.mudhihah-gigi#7`, `hudud.zina.budak#2`, `hudud.riddah.istitabah#3`, `hudud.bughat.kesaksian-peradilan#2`, `hudud.bughat.tanggungan#0`, `hudud.riddah.harta#4`, dan `hudud.zina.pelaksanaan#4`.
+  - Konversi ukuran modern dari `MAKSUDNYA`: 1.000 dinar (`±4,25 kg emas`), ½ dinar (`±2,125 g`), ¼ dinar (`±1,06 g`), 1 dinar (`±4,25 g`), 20 dinar (`±85 g`), jarak qashar/dua marhalah (`±89 km`), dan 1 mud (`±0,7 l` / `±0,6 kg`).
+  - Qayid & wewenang imam/hakim, pengecualian serta padanan istilah gharib (`hadar`, `muhshan`, `mukafa'ah`, `hayat mustaqirrah`, `zindiq`, `hirz`, `mukhtalis`/`muntahib`, `salab`, `lihzimah`, `jallalah`, `muhallil`, `tahkim`, `istifadhah`, `nukul`, `tahammul`, `lajaj`, `ta'jiz`, dkk.).
+  - 43 butir `tambah` penting: rincian bughat/Khawarij (7), riddah (2), sariqah/hirz/nisab/cara potong (9), khamar (5), shayd/buruan/daftar burung & serangga (4), munadhalah (1), qadha/sumpah/qiyafah/tobat saksi (5), aiman/nadzar/itq (5), dan jinayah/diat (3).
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1219 simpul, 6810 butir, 8768 rujukan, 0 galat, 0 peringatan`**, `1219 id dikunci`, `hal.json` diperbarui (`{'mt': 189, 'fq': 1354, 'mn': 1147}`).
+- **Status berikutnya**: seluruh audit & penyelarasan `mn` Jilid 1–4 selesai; siap **push ke GitHub** setelah izin pengguna.
+
+---
+
 ## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 3 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
 
 - **Cakupan**: **610 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 3 di inti `nikah` mencakup **190 / 190 paragraf** dalam 4 batch paralel (`b1`–`b4`).
