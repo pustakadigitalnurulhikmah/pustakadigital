@@ -4,10 +4,19 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-22, Antigravity
-- Tahap: Penyempurnaan Koleksi Pohon (penamaan "Pohon …", statistik inti/cabang/masalah, tampilan fokus 1 pohon & 2 tingkat opsi), Koleksi Kitab, dan Tanya Kitab (`revisi 103`, `t.css?v=104`)
-- Posisi terakhir: Uji visual Desktop (`1440×900`) & Mobile (`390×844`) lulus; siap/sudah commit & push ke `main`
+- Tahap: Optimasi SEO teknis (`_redirects` 301 www→apex, `robots.txt`, `sitemap.xml` dengan `<lastmod>`, `search.html` noindex, title/JSON-LD beranda & halaman utama, 75 tautan statis kitab di `p/daftar-kitab.html`) + pembersihan sitemap lama & pengindeksan di Google Search Console
+- Posisi terakhir: Perbaikan SEO di-commit & push ke `main`; dilanjutkan kirim ulang sitemap & minta indeks URL prioritas di Google Search Console
 
 ## Sudah selesai
+- **Optimasi SEO & Pengindeksan Google (22 Des 2026)**:
+  - `_redirects`: tambah redirect 301 `https://www.pustakadigital.com/*` → `https://pustakadigital.com/:splat` untuk mencegah duplikasi `www` vs apex.
+  - `robots.txt`: tambah `Disallow: /api/` dan `Disallow: /tanya/data/`.
+  - `search.html`: tambah `<meta name="robots" content="noindex,follow">` agar halaman pencarian/label tipis tidak menguras crawl budget.
+  - `index.html`: perluas `<title>` & `og:title` (*Pustaka Digital Nurul Hikmah – Perpustakaan Kitab Islam & Terjemah Online*) dan `alternateName` di JSON-LD `WebSite`.
+  - Tambah JSON-LD terstruktur (`Book`, `CollectionPage`, `WebApplication`, `AboutPage`, `BreadcrumbList`) pada `2026/12/al-quran.html`, `p/daftar-kitab.html`, `p/peta-ilmu.html`, `p/tanya.html`, `p/tentang.html`, dan `p/penulis.html`.
+  - `p/daftar-kitab.html`: lengkapi 20 tautan statis kitab yang sebelumnya belum masuk blok `<!--kitab-statis-->` sehingga seluruh 75 kitab tertaut statis.
+  - `sitemap.xml`: rapikan 1 URL per baris dengan `<lastmod>` akurat dari riwayat git (84 URL).
+  - Google Search Console (`sc-domain:pustakadigital.com`): 5 entri sitemap lama 2016 yang error telah dihapus.
 - **Revisi 103 (22 Des 2026)**:
   - Penamaan seragam seluruh pohon menjadi **Pohon Utama Fikih Syafi‘i**, **Pohon Matan Taqrib**, **Pohon Fathul Qarib**, **Pohon Minhaj ath-Thalibin**, dan **Pohon Fathul Mu‘in** di Beranda, `/p/daftar-kitab`, dan `/p/peta-ilmu`.
   - Statistik tiap pohon diubah ke format **inti · cabang · masalah** (dihitung akurat dari `kerangka.json` & `ringkas.json`: mis. Pohon Utama `5 inti · 21 cabang · 1.299 masalah`, Pohon Fathul Mu‘in `4 inti · 19 cabang · 798 masalah`).

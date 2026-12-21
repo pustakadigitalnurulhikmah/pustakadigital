@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /tanya/data/
 
 Sitemap: https://pustakadigital.com/sitemap.xml
