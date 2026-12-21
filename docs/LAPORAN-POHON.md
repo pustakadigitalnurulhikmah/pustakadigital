@@ -1,5 +1,27 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 3 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
+
+- **Cakupan**: **610 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 3 di inti `nikah` mencakup **190 / 190 paragraf** dalam 4 batch paralel (`b1`–`b4`).
+- **Sumber acuan**: `Kitab/minhaj/terjemah-jilid-3/minhaj.terjemah.txt` (memuat 190 blok `⟪M:` dan 81 catatan kaki `⟦...⟧`).
+- **Hasil penyelarasan**: **57 `ubah`**, **16 `tambah`**, **0 `ganti_usul`** (`Validation errors: 0`):
+  - `b1_nikah_a` (155 diperiksa): 12 `ubah`, 0 `tambah` (selesai langsung setelah subagen kena kuota 429)
+  - `b2_nikah_b` (154 diperiksa): 11 `ubah`, 7 `tambah`
+  - `b3_nikah_c` (152 diperiksa): 10 `ubah`, 2 `tambah`
+  - `b4_nikah_d` (149 diperiksa): 24 `ubah`, 7 `tambah`
+- **Contoh perbaikan penting**:
+  - `nikah.khulu.wakil#0` (`00621.2`): koreksi makna terbalik (`melebihkan atas izin istri` → `melebihi batas yang diizinkan istri`).
+  - `nikah.nazhar.ajnabiyah#2` (`00548`): meluruskan makna *fahl* sesuai `CATATAN_KAKI[1]` (utuh, tidak dikebiri dan tidak terpotong zakarnya).
+  - `nikah.talak.sharih#5` (`00630.1`): menghilangkan ambiguitas `"kecuali orang mabuk"` menjadi `"kecuali orang mabuk (talaknya tetap berlaku)"`.
+  - `nikah.zhihar.aud` (#5, #7, `00668.2`) & `nikah.lian.cara#9` (`00680.2`): menghapus label `q` (`qil`/`qadim`) yang menyesatkan pada hukum pokok/tafsil.
+  - `nikah.mahar.mutah#2` (`00610`), `nikah.zhihar.kafarat.puasa-makan#2` (`00674.3`), `nikah.nafkah.istri#9` (`00712`), & `nikah.wali.adhal-ghaib#1` (`00563.1`): menambahkan konversi modern dari `MAKSUDNYA` (30 dirham ≈ ±89 g perak; 1 mud ≈ ±0,7 l / ±0,6 kg; 1,5 mud ≈ ±1,05 l; 2 mud ≈ ±1,4 l; dua marhalah ≈ ±89 km).
+  - Melengkapi qayid & catatan kaki penting: *tashrih*/*ta'ridh*, *hasyiyah an-nasab*, *sultan*, *pemilik air susu*, *syubhat*, *khuntsa*, *iwadh*, izin mutlak tuan budak khulu‘, ayah berkhulu‘ dengan harta anak, *quru'*, *lahzhah*, *mut'ah*, *tahaluf*, *fulus*, *wathi' syubhat*, *rabibah*, dan rincian *nafkah*/*hadhanah*.
+  - Penambahan `tambah` penting (16 butir): hukum pokok lafaz khulu‘/fasakh/mufadah (`00623.1`), larangan rujuk & riddah dalam khulu‘ (`00623.3`), khulu‘ ajnabi/ayah (`00626`), tafwidh bersyarat waktu (`00633`), jawaban `"Ya"` pada talak (`00654.2`), isyarat jari talak (`00654.1`), lafaz ila‘ (`00661.2`–`00661.3`), syarat budak kafarat zhihar (`00672`), talak mubham lalu wafat (`00696.1`), pengganti biji-bijian nafkah (`00712`), nafkah idah (`00717.3`), dan fasakh bila harta suami jauh (`00720`).
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1219 simpul, 6767 butir, 8725 rujukan, 0 galat, 0 peringatan`**, `1219 id dikunci`, `hal.json` diperbarui.
+- **Status berikutnya**: lanjut audit & penyelarasan **Jilid 4** (`Kitab/minhaj/terjemah-jilid-4/minhaj.terjemah.txt`).
+
+---
+
 ## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 2 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
 
 - **Cakupan**: **1.253 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 2 di 5 inti (`muamalah`, `faraidh`, `wasiat`, `jihad`, `zakat`) covering **343 / 343 paragraf** dalam 6 batch paralel (`b1`–`b6`).
