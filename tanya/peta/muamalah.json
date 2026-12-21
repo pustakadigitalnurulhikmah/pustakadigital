@@ -125,7 +125,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Lafaz pembeli boleh didahulukan sebelum lafaz penjual; apabila pembeli berkata \"Juallah kepadamu\" lalu penjual menjawab \"Aku jual kepadamu\", jual beli terlaksana menurut pendapat al-azhar.",
+          "t": "Lafaz pembeli boleh didahulukan sebelum lafaz penjual; apabila pembeli berkata \"Juallah kepadaku\" lalu penjual menjawab \"Aku jual kepadamu\", jual beli terlaksana menurut pendapat al-azhar.",
           "q": "azhar",
           "r": [
             {
@@ -578,7 +578,7 @@
         },
         {
           "j": "hukum",
-          "t": "Sah menjual satu sha' dari suatu tumpukan makanan (shubrah) yang diketahui jumlah sha'-nya, demikian pula sah jika jumlah sha'-nya tidak diketahui menurut pendapat al-ashah.",
+          "t": "Sah menjual satu sha' (sekitar 2,75 liter) dari suatu tumpukan makanan (shubrah) yang diketahui jumlah sha'-nya, demikian pula sah jika jumlah sha'-nya tidak diketahui menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -868,7 +868,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Tidak cukup kesamaan ukuran pada tepung, sawiq, dan roti; kesamaan ukuran pada biji-bijian diperhitungkan dalam keadaan biji, pada biji berminyak (seperti wijen) dalam keadaan biji atau minyak, pada anggur dalam keadaan kismis atau cuka anggur serta perasan anggur menurut pendapat al-ashah, dan pada susu dalam keadaan susu, minyak samin, atau susu kocok murni.",
+          "t": "Tidak cukup kesamaan ukuran pada tepung, sawiq (tepung gandum atau jelai yang disangrai), dan roti; kesamaan ukuran pada biji-bijian diperhitungkan dalam keadaan biji, pada biji berminyak (seperti wijen) dalam keadaan biji atau minyak, pada anggur dalam keadaan kismis atau cuka anggur serta perasan anggur menurut pendapat al-ashah, dan pada susu dalam keadaan susu, minyak samin, atau susu kocok murni.",
           "q": "ashah",
           "r": [
             {
@@ -880,7 +880,7 @@
         },
         {
           "j": "batal",
-          "t": "Tidak cukup kesamaan ukuran pada keadaan susu selain susu, minyak samin, dan susu kocok murni, seperti keju dan aqith; tidak cukup pula kesamaan pada barang yang telah dipengaruhi api dengan dimasak, digoreng, atau dipanggang.",
+          "t": "Tidak cukup kesamaan ukuran pada keadaan susu selain susu, minyak samin, dan susu kocok murni, seperti keju dan aqith (susu yang dikeringkan hingga membeku); tidak cukup pula kesamaan pada barang yang telah dipengaruhi api dengan dimasak, digoreng, atau dipanggang.",
           "r": [
             {
               "k": "mn",
@@ -897,6 +897,19 @@
               "k": "mn",
               "p": "00290.3",
               "b": "dan tidak merusak pengaruh (api) untuk memisahkan, seperti pada madu dan minyak samin."
+            }
+          ]
+        },
+        {
+          "j": "batal",
+          "q": "mutamad",
+          "t": "Satu transaksi (masalah mud ajwah) yang menghimpun barang ribawi sejenis di kedua pihak disertai barang lain yang berbeda jenis atau macamnya hukumnya batal, seperti menukar satu mud kurma ajwah dan satu dirham dengan satu mud dan satu dirham atau dengan dua mud/dua dirham.",
+          "ar": "مد عجوة",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00290.4",
+              "b": "Apabila satu shafqah menghimpun barang ribawi dari kedua pihak dan jenisnya berbeda dari keduanya, seperti satu mud kurma ‘ajwah dan satu dirham dengan satu mud dan satu dirham"
             }
           ]
         }
@@ -1325,6 +1338,32 @@
               "b": "Tidak sah menjual muslam fih dan tidak sah pula meminta penggantinya (i‘tiyadh)"
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Menurut qaul jadid, harga dalam akad salam boleh diganti dengan barang lain (istibdal): bila sejenis illat ribanya (seperti dirham ganti dinar) wajib diterima di majelis tanpa disyaratkan penentuannya dalam akad; bila berbeda illat ribanya (seperti kain ganti dirham) tidak wajib serah terima di majelis. Hal yang sama berlaku pada penggantian utang qardh dan nilai barang yang dirusak.",
+          "ar": "استبدال الثمن",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00308.3",
+              "b": "Menurut qaul jadid, boleh istibdal (mengganti) harga (dengan barang lain). Jika ia mengganti dengan sesuatu yang sama dalam ‘illat riba, seperti dirham sebagai ganti dinar, disyaratkan menerima pengganti itu di majelis."
+            }
+          ]
+        },
+        {
+          "j": "batal",
+          "q": "azhar",
+          "t": "Menjual piutang kepada selain orang yang berutang hukumnya batal menurut pendapat al-azhar; menukar piutang dengan piutang orang lain atas pihak ketiga juga batal secara pasti.",
+          "ar": "بيع الدين لغير من هو عليه",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00308.3",
+              "b": "Menjual utang kepada selain orang yang berutang batal menurut pendapat al-azhar, seperti ia membeli budak Zaid dengan seratus (dirham) miliknya yang menjadi utang atas Amr."
+            }
+          ]
         }
       ]
     },
@@ -1396,6 +1435,19 @@
               "k": "mn",
               "p": "00292.1",
               "b": "munabadzah, dengan cara keduanya menjadikan lemparan (barang) sebagai jual beli; dan jual beli hashah (kerikil)"
+            }
+          ]
+        },
+        {
+          "j": "haram",
+          "q": "ashah",
+          "t": "Dilarang jual beli asbul fahl (sewa atau penjualan pejantan untuk mengawini betina): harga mani pejantan haram, dan upah mengawinkannya juga haram menurut pendapat al-ashah.",
+          "ar": "عسب الفحل",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00292.1",
+              "b": "Maka haram harga maninya, demikian pula upahnya menurut pendapat al-ashah."
             }
           ]
         }
@@ -1889,7 +1941,7 @@
         },
         {
           "j": "cara",
-          "t": "Jika penjual berada di negeri yang sama, barang dikembalikan kepada penjual atau wakilnya atau kepada wakil penjual (dan membawa ke hakim lebih kuat); jika penjual tidak berada di negeri itu, perkara diajukan kepada hakim.",
+          "t": "Jika penjual berada di negeri yang sama, barang dikembalikan kepada penjual atau wakilnya (dan membawa perkara kepada hakim lebih kuat); jika penjual tidak berada di negeri itu, perkara diajukan kepada hakim.",
           "r": [
             {
               "k": "mn",
@@ -2366,8 +2418,8 @@
           ]
         },
         {
-          "j": "haram",
-          "t": "Haram menjual tanaman yang masih hijau di tanah kecuali dengan syarat dipotong; jika dijual bersama tanahnya atau setelah bijinya mengeras, hukumnya boleh tanpa syarat.",
+          "j": "batal",
+          "t": "Tidak sah menjual tanaman yang masih hijau di tanah kecuali dengan syarat dipotong; jika dijual bersama tanahnya atau setelah bijinya mengeras, hukumnya boleh tanpa syarat.",
           "r": [
             {
               "k": "mn",
@@ -2744,7 +2796,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah memesan buah dengan akad salam dari sebuah desa kecil.",
           "r": [
             {
@@ -2767,7 +2819,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah salam pada barang yang tidak dapat dibatasi sifat tujuannya, seperti barang campuran yang unsur-unsurnya dituju, misalnya harisah, ma'jun, ghaliyah, khuf, dan tiryaq campuran.",
           "r": [
             {
@@ -2790,7 +2842,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah akad salam pada roti menurut mayoritas ulama.",
           "q": "ashah",
           "r": [
@@ -2802,7 +2854,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah salam pada barang yang jarang didapati, seperti daging buruan di tempat yang langka buruannya, atau barang yang bila dirinci sifatnya menjadi langka, seperti mutiara besar, permata yaqut, dan budak perempuan bersama saudara perempuannya atau anaknya.",
           "r": [
             {
@@ -2813,7 +2865,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah salam pada makanan yang dimasak dan yang dipanggang, sedangkan pengaruh panas matahari tidak merusak keabsahan salam.",
           "r": [
             {
@@ -2824,7 +2876,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Akad salam dilarang pada kepala-kepala hewan.",
           "q": "azhar",
           "r": [
@@ -3309,7 +3361,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Salam pada kain yang dicelup setelah ditenun dilarang menurut pendapat al-ashah yang dipastikan oleh jumhur (meskipun qiyas memandang lebih dekat pada keabsahan).",
           "q": "ashah",
           "r": [
@@ -3624,7 +3676,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak sah gadai untuk angsuran kitabah, dan tidak pula untuk upah ji'alah sebelum pekerjaan selesai.",
           "r": [
             {
@@ -3658,7 +3710,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Tidak boleh menggadaikan kembali barang yang sudah tergadai kepada murtahinnya untuk utang yang lain menurut qaul jadid.",
           "q": "mutamad",
           "r": [
@@ -3867,7 +3919,7 @@
         },
         {
           "j": "hukum",
-          "t": "Barang gadai berstatus amanah di tangan murtahin, rusaknya tidak menggugurkan sedikit pun dari utang, dan hukum akad fasid sama dengan akad sahih dalam hal tanggungan.",
+          "t": "Barang gadai berstatus amanah di tangan murtahin, rusaknya tidak menggugurkan sedikit pun dari utang, dan akad fasid sama dengan akad sahih dalam hal tanggungan (bila sahih tidak menimbulkan tanggungan, maka fasid juga tidak menimbulkannya).",
           "r": [
             {
               "k": "mn",
@@ -4264,7 +4316,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika orang safih berihram untuk haji sunah dengan biaya melebihi nafkah biasanya dan tanpa penghasilan di jalan, wali berhak melarangnya; ia dihukumi seperti orang terhalang (muhshar) sehingga ber-tahallul dengan puasa bila dam ihshar memiliki pengganti.",
+          "t": "Jika orang safih berihram untuk haji sunah dengan biaya melebihi nafkah biasanya dan tanpa penghasilan di jalan, wali berhak melarangnya; ia dihukumi seperti orang terhalang (muhshar) sehingga ber-tahallul dengan puasa bila dam ihshar (sembelihan akibat terhalang menyempurnakan haji/umrah) memiliki pengganti.",
           "q": "mutamad",
           "r": [
             {
@@ -5073,7 +5125,7 @@
         },
         {
           "j": "kadar",
-          "t": "Pada jalan tembus (umum) tidak boleh dibuat janah maupun sabath yang merugikan orang lewat; ketinggiannya harus cukup agar orang lewat tegak, atau agar tandu di atas unta beserta kayu naungannya dapat lewat bila dilalui penunggang kuda dan kafilah.",
+          "t": "Pada jalan tembus (umum) tidak boleh dibuat janah (bagian bangunan menjorok seperti balkon atau tritisan) maupun sabath (atap atau bangunan penghubung di atas jalan yang bertumpu pada dinding kedua sisi) yang merugikan orang lewat; ketinggiannya harus cukup agar orang lewat tegak, atau agar tandu di atas unta beserta kayu naungannya dapat lewat bila dilalui penunggang kuda dan kafilah.",
           "q": "mutamad",
           "r": [
             {
@@ -5581,6 +5633,18 @@
               "k": "mn",
               "p": "00371.3",
               "b": "Jika muhtal mendustakan keduanya dan tidak ada bayyinah, keduanya memintanya bersumpah atas ketidaktahuannya, kemudian ia mengambil harta itu dari pembeli."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Jika orang yang berutang mengklaim hanya mewakilkan penagihan sedangkan pemilik piutang mengklaim hawalah, atau orang yang berutang mengaku memaksudkan wakalah dengan ucapan hawalahnya, maka orang yang berutang dibenarkan dengan sumpahnya (pada gambaran kedua ada satu wajah lain); jika yang berutang mengklaim hawalah dan pihak lain mengklaim wakalah, pihak kedua dibenarkan dengan sumpahnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00371.3",
+              "b": "Jika ia berkata, “Aku memindahkan kepadamu,” lalu yang lain berkata, “Engkau mewakilkan kepadaku,” maka pihak kedua dibenarkan dengan sumpahnya."
             }
           ]
         }
@@ -6155,7 +6219,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika makful tidak hadir (gaib), kafil wajib menghadirkannya bila mengetahui tempatnya dengan diberi tenggang waktu pergi dan pulang lalu dipenjara jika lewat tanpa menghadirkannya, dan tidak wajib bila tidak mengetahui tempatnya (ada pendapat jika sejauh jarak qashar tidak wajib menghadirkannya).",
+          "t": "Jika makful tidak hadir (gaib), kafil wajib menghadirkannya bila mengetahui tempatnya dengan diberi tenggang waktu pergi dan pulang lalu dipenjara jika lewat tanpa menghadirkannya, dan tidak wajib bila tidak mengetahui tempatnya (ada pendapat jika sejauh jarak qashar, sekitar 89 km, tidak wajib menghadirkannya).",
           "q": "mutamad",
           "r": [
             {
@@ -6489,7 +6553,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Masing-masing sekutu berwenang bertasharruf tanpa menimbulkan mudarat; ia tidak boleh menjual secara bertempo, tidak dengan selain mata uang negeri setempat, tidak dengan ghabn fahisy, tidak bepergian membawa harta itu, dan tidak menyerahkannya sebagai bidha'ah tanpa izin.",
+          "t": "Masing-masing sekutu berwenang bertasharruf tanpa menimbulkan mudarat; ia tidak boleh menjual secara bertempo, tidak dengan selain mata uang negeri setempat, tidak dengan ghabn fahisy (selisih harga mencolok yang biasanya tidak ditoleransi), tidak bepergian membawa harta itu, dan tidak menyerahkannya sebagai bidha'ah (harta yang diserahkan untuk diperdagangkan dengan seluruh laba bagi pemilik) tanpa izin.",
           "r": [
             {
               "k": "mn",
@@ -7053,6 +7117,30 @@
               "b": "Ucapan wakil tentang rusaknya harta diterima dengan sumpahnya, demikian pula tentang pengembalian; ada pendapat: jika ia diberi upah, tidak diterima."
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "qil",
+          "t": "Jika wakil berkata \"Aku telah melaksanakan tasharruf yang diizinkan\" sedangkan muwakkil mengingkarinya, maka muwakkil yang dibenarkan; menurut satu qaul, wakil yang dibenarkan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00390.4",
+              "b": "Jika wakil berkata: “Aku telah melaksanakan tasaruf yang diizinkan”, sedangkan muwakkil mengingkarinya, muwakkil yang dibenarkan; menurut satu qaul: wakil (yang dibenarkan)."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "q": "shahih",
+          "t": "Jika wakil mengaku telah mengembalikan harta kepada utusan muwakkil sedangkan utusan itu mengingkarinya, utusan itulah yang dibenarkan dan muwakkil tidak wajib membenarkan wakil.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00390.4",
+              "b": "Jika wakil mengaku telah mengembalikan (harta) kepada utusan muwakkil, sedangkan utusan itu mengingkarinya, utusan itulah yang dibenarkan, dan muwakkil tidak wajib membenarkan wakil menurut pendapat ash-shahih."
+            }
+          ]
         }
       ]
     },
@@ -7169,7 +7257,7 @@
           ]
         },
         {
-          "j": "haram",
+          "j": "hukum",
           "t": "Wakil pembelian tidak boleh membeli barang yang cacat.",
           "r": [
             {
@@ -7752,7 +7840,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Iqrar budak diterima tentang perkara yang mewajibkan hukuman; jika ia mengakui utang jinayah yang tidak mewajibkan hukuman dan didustakan tuannya, utang itu terkait dengan tanggungannya (dzimmah) bukan dirinya; jika ia mengakui utang muamalah, tidak diterima atas tuannya kecuali ia diizinkan berdagang dan dibayar dari usahanya serta harta di tangannya.",
+          "t": "Iqrar budak diterima tentang perkara yang mewajibkan hukuman; jika ia mengakui utang jinayah yang tidak mewajibkan hukuman dan didustakan tuannya, utang itu terkait dengan tanggungannya (dzimmah, ditagih setelah ia merdeka) bukan dirinya (raqabah, dibayar dengan menjual budak); jika ia mengakui utang muamalah, tidak diterima atas tuannya kecuali ia diizinkan berdagang dan dibayar dari usahanya serta harta di tangannya.",
           "r": [
             {
               "k": "mn",
@@ -8065,6 +8153,30 @@
               "b": "Jika ia menjelaskannya lalu muqarr lah mendustakannya, hendaklah muqarr lah menjelaskan (klaimnya) dan menggugat, dan yang dipegang adalah ucapan muqirr dalam penafiannya."
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika muqirr berkata \"Atasku hak dari satu dirham sampai sepuluh\", wajib sembilan dirham; jika ia berkata \"Satu dirham dalam sepuluh\", bila memaksudkan bersama wajib sebelas, bila perkalian wajib sepuluh, dan bila tidak memaksudkan apa pun wajib satu dirham.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00397.4",
+              "b": "Jika ia berkata: “Atasku (hak) dari satu dirham sampai sepuluh”, wajib atasnya sembilan menurut pendapat al-ashah."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Ucapan \"satu dirham satu dirham\" mewajibkan satu dirham, dan \"satu dirham dan satu dirham\" mewajibkan dua; pada pengulangan ketiga dengan kata \"dan\", dua yang pertama wajib, sedangkan yang ketiga tidak wajib bila dimaksudkan menguatkan yang kedua, dan wajib dirham ketiga bila diniatkan permulaan baru, menguatkan yang pertama, atau dimutlakkan.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00399.2",
+              "b": "Jika ia berkata: “Ia punya hak atasku satu dirham satu dirham”, wajib atasnya satu dirham; jika ia berkata: “dan satu dirham”, wajib dua dirham."
+            }
+          ]
         }
       ]
     },
@@ -8121,7 +8233,7 @@
         },
         {
           "j": "kadar",
-          "t": "Pengecualian (istitsna') sah bila bersambung dan tidak menghabiskan seluruhnya; jika muqirr berkata \"Ia punya hak atasku sepuluh kecuali sembilan kecuali delapan\", wajib atasnya sembilan.",
+          "t": "Pengecualian (istitsna') sah bila bersambung dan tidak menghabiskan seluruhnya; jika muqirr berkata \"Ia punya hak atasku sepuluh kecuali sembilan kecuali delapan\", wajib atasnya sembilan (sepuluh dikurangi sembilan tersisa satu, lalu pengecualian kedua menetapkan delapan sehingga berjumlah sembilan).",
           "r": [
             {
               "k": "mn",
@@ -8137,8 +8249,8 @@
         },
         {
           "j": "khilaf",
-          "t": "Pengecualian sah dari selain jenis seperti \"seribu kecuali sehelai kain\" yang nilainya kurang dari seribu, dan sah pula dari barang tertentu seperti \"rumah ini kecuali kamar ini\"; mengenai barang tertentu terdapat satu wajah yang syadz.",
-          "q": "dhaif",
+          "t": "Pengecualian sah dari selain jenis seperti \"seribu kecuali sehelai kain\" yang nilainya kurang dari seribu, dan sah pula dari barang tertentu seperti \"rumah ini kecuali kamar ini\"; mengenai barang tertentu terdapat satu wajah yang syadz (ganjil).",
+          "q": "mutamad",
           "r": [
             {
               "k": "mn",
@@ -8488,6 +8600,30 @@
               "b": "tidak sah meminjamkan tanah secara mutlak, tetapi disyaratkan menentukan jenis manfaatnya"
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Peminjam tanah untuk menanam gandum boleh menanam gandum atau yang semisal bila tidak dilarang; untuk jelai ia tidak boleh menanam yang lebih berat dampaknya seperti gandum; jika penanaman dimutlakkan, pinjaman sah dan ia boleh menanam apa saja.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00405.2",
+              "b": "Jika ia memutlakkan penanaman, sah menurut pendapat al-ashah, dan peminjam boleh menanam apa saja yang ia mau."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "shahih",
+          "t": "Peminjam tanah untuk bangunan atau tanaman keras boleh menanam tanaman semusim dan tidak sebaliknya; peminjam untuk bangunan tidak boleh menanam tanaman keras, demikian pula sebaliknya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00405.3",
+              "b": "Apabila ia meminjam untuk bangunan atau tanaman keras, ia boleh menanam tanaman semusim, dan tidak sebaliknya."
+            }
+          ]
         }
       ]
     },
@@ -8574,6 +8710,42 @@
               "b": "menurut satu qaul: mu‘ir boleh mencabut secara cuma-cuma pada ‘ariyah berjangka apabila ia menariknya kembali"
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika tanah dipinjamkan untuk bangunan atau tanaman keras tanpa batas waktu lalu ditarik kembali: bila dulu disyaratkan pencabutan cuma-cuma, peminjam wajib mencabutnya; bila tidak disyaratkan dan peminjam memilih mencabut, ia mencabutnya dan menurut tarjih Imam an-Nawawi wajib meratakan tanahnya (al-Muharrar menyatakan tidak wajib).",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00407",
+              "b": "Aku katakan: Menurut pendapat al-ashah, ia wajib meratakannya."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika peminjam tidak memilih mencabut bangunan atau tanaman, mu'ir memilih antara membiarkannya dengan upah atau mencabutnya dengan menanggung arasy kekurangan (ada pendapat boleh memilikinya dengan nilai); bila mu'ir tidak memilih, tidak dicabut cuma-cuma baik peminjam mau membayar upah maupun tidak, dan hakim berpaling dari keduanya hingga mereka memilih.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00408.1",
+              "b": "Jika peminjam tidak memilih (mencabut), (bangunan dan tanaman itu) tidak dicabut secara cuma-cuma, tetapi mu‘ir boleh memilih antara membiarkannya dengan upah, atau mencabutnya dan menanggung arasy kekurangan (nilainya)"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "shahih",
+          "t": "Jika tanah dipinjamkan untuk penanaman lalu ditarik kembali sebelum tanaman matang, mu'ir wajib membiarkannya sampai panen dengan berhak atas upah; jika ada masa tertentu lalu tidak matang karena kelalaian peminjam menunda tanam, mu'ir boleh mencabutnya cuma-cuma. Adapun benih yang terbawa banjir lalu tumbuh adalah milik pemilik benih dan ia dipaksa mencabutnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00408.2",
+              "b": "Apabila ia meminjamkan untuk penanaman lalu menariknya kembali sebelum tanaman matang, menurut pendapat ash-shahih ia wajib membiarkannya sampai panen, dan ia berhak atas upah."
+            }
+          ]
         }
       ]
     },
@@ -8647,7 +8819,7 @@
         },
         {
           "j": "kecuali",
-          "t": "Peminjam tidak menanggung bagian barang yang habis atau aus karena pemakaian yang diizinkan.",
+          "t": "Peminjam tidak menanggung bagian barang yang habis seluruhnya (yanmahiq) atau berkurang/aus sebagiannya (yansahiq) karena pemakaian yang diizinkan.",
           "q": "ashah",
           "r": [
             {
@@ -8996,6 +9168,42 @@
               "b": "Apabila ia telah mengembalikan tanah itu seperti semula dan tidak tersisa kekurangan, tidak ada arasy, tetapi wajib atasnya upah sepadan selama masa pengembalian"
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika ghashib mengaku barang rusak dan pemilik mengingkari, ghashib dibenarkan dengan sumpahnya lalu pemilik membebaninya ganti; dalam perselisihan nilai, pakaian budak rampasan, atau cacat bawaan, ghashib dibenarkan dengan sumpahnya; dalam perselisihan cacat baru, pemilik dibenarkan dengan sumpahnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00414.1",
+              "b": "Jika ghashib mengaku barang itu rusak dan pemilik mengingkarinya, ghashib dibenarkan dengan sumpahnya menurut pendapat ash-shahih; apabila ia telah bersumpah, pemilik membebaninya ganti menurut pendapat al-ashah."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Jika budak yang dighashab melakukan jinayah sehingga harta terkait pada dirinya, ghashib wajib menebusnya dengan yang lebih sedikit antara nilai budak dan harta itu; jika budak binasa di tangannya, pemilik menuntut ganti darinya dan korban boleh menuntut ghashib atau mengambil dari ganti milik pemilik lalu pemilik menuntut kembali kepada ghashib; jika sudah dikembalikan lalu dijual karena jinayah, pemilik menuntut harta itu kepada ghashib.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00415.1",
+              "b": "Seandainya (budak) yang dighashab melakukan jinayah sehingga suatu harta terkait pada dirinya, wajib atas ghashib (orang yang mengghashab) membebaskannya dengan (membayar) yang paling sedikit di antara nilai budak itu dan harta tersebut."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika ghashib memanaskan minyak zaitun rampasan sehingga berkurang zatnya tanpa berkurang nilainya, ia mengembalikannya dan mengganti yang hilang dengan semisalnya; jika hanya nilainya berkurang, wajib arasy; jika keduanya berkurang, ia mengganti yang hilang dan mengembalikan sisanya beserta arasy bila kekurangan nilainya lebih besar.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00415.2",
+              "b": "Seandainya ia mengghashab minyak zaitun dan semisalnya lalu memanaskannya sehingga berkurang zatnya tanpa berkurang nilainya, ia mengembalikannya dan wajib atasnya (mengganti) yang semisal dengan bagian yang hilang menurut pendapat al-ashah"
+            }
+          ]
         }
       ]
     },
@@ -9106,7 +9314,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Hewan selain budak ditanggung dengan nilainya, sedangkan barang mitsli (seperti air, tanah, tembaga, emas murni, kesturi, kapur barus, kapas, anggur, dan tepung; tidak termasuk ghaliyah dan ma'jun) ditanggung dengan semisalnya; jika barang semisal sulit didapat, ditanggung dengan nilai tertinggi sejak waktu ghashab hingga barang semisal sulit didapat.",
+          "t": "Hewan selain budak ditanggung dengan nilainya, sedangkan barang mitsli (yang dibatasi takaran atau timbangan dan boleh diakadkan salam, seperti air, tanah, tembaga, emas murni, kesturi, kapur barus, kapas, anggur, dan tepung; tidak termasuk ghaliyah yaitu wewangian campuran dari kesturi, 'anbar, dan semisalnya serta ma'jun) ditanggung dengan semisalnya; jika barang semisal sulit didapat, ditanggung dengan nilai tertinggi sejak waktu ghashab hingga barang semisal sulit didapat.",
           "q": "ashah",
           "r": [
             {
@@ -9152,7 +9360,7 @@
         },
         {
           "j": "hukum",
-          "t": "Khamar tidak ditanggung, dan khamar milik dzimmi tidak ditumpahkan kecuali ia menampakkan meminum atau menjualnya, serta dikembalikan kepadanya jika barangnya masih ada; demikian pula khamar muhtaramah apabila dighashab dari seorang muslim.",
+          "t": "Khamar tidak ditanggung, dan khamar milik dzimmi tidak ditumpahkan kecuali ia menampakkan meminum atau menjualnya, serta dikembalikan kepadanya jika barangnya masih ada; demikian pula khamar muhtaramah (yang diperas bukan untuk dijadikan khamar, misalnya untuk dijadikan cuka) apabila dighashab dari seorang muslim.",
           "r": [
             {
               "k": "mn",
@@ -9198,7 +9406,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika terjadi kekurangan yang terus menjalar sampai kerusakan, misalnya gandum dijadikan harisah, hukumnya seperti barang yang rusak.",
+          "t": "Jika terjadi kekurangan yang terus menjalar sampai kerusakan, misalnya gandum dijadikan harisah (makanan dari gandum yang ditumbuk lalu dimasak hingga lumat sehingga tidak dapat kembali seperti semula), hukumnya seperti barang yang rusak.",
           "r": [
             {
               "k": "mn",
@@ -9564,7 +9772,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Bila pembeli membeli dengan harga juzaf (taksiran) lalu barang harga itu rusak, terhalanglah pengambilan dengan syuf'ah; bila syafi' menentukan kadarnya dan pembeli menyatakan tidak diketahui kadarnya, pembeli bersumpah atas ketidaktahuannya; bila syafi' mendakwa pembeli mengetahuinya tanpa menentukan kadar, gugatannya tidak didengar.",
+          "t": "Bila pembeli membeli dengan harga juzaf (barang yang tidak diketahui kadarnya dengan takaran atau timbangan, hanya diketahui dengan dilihat) lalu barang harga itu rusak, terhalanglah pengambilan dengan syuf'ah; bila syafi' menentukan kadarnya dan pembeli menyatakan tidak diketahui kadarnya, pembeli bersumpah atas ketidaktahuannya; bila syafi' mendakwa pembeli mengetahuinya tanpa menentukan kadar, gugatannya tidak didengar.",
           "q": "ashah",
           "r": [
             {
@@ -10083,7 +10291,7 @@
         },
         {
           "j": "syarat",
-          "t": "Modal qiradh disyaratkan berupa dirham atau dinar murni, diketahui kadarnya, tertentu, dan diserahkan kepada pekerja; tidak sah atas emas batangan (tibr), perhiasan, uang campuran, maupun barang dagangan, dan tidak boleh mensyaratkan harta tetap di tangan pemilik atau pemilik ikut bekerja.",
+          "t": "Modal qiradh disyaratkan berupa dirham atau dinar murni, diketahui kadarnya, tertentu, dan diserahkan kepada pekerja; tidak sah atas emas atau perak batangan yang belum dicetak menjadi uang (tibr), perhiasan, uang campuran, maupun barang dagangan, dan tidak boleh mensyaratkan harta tetap di tangan pemilik atau pemilik ikut bekerja.",
           "r": [
             {
               "k": "mn",
@@ -10228,7 +10436,7 @@
         },
         {
           "j": "hukum",
-          "t": "Pekerja tidak boleh melakukan qiradh dengan orang lain meski atas izin pemilik agar orang itu bersekutu dalam kerja dan untung; jika tanpa izin akad itu fasid dan tasharruf pekerja kedua adalah tasharruf ghashib, namun jika membeli dalam tanggungan menurut qaul jadid keuntungan milik pekerja pertama yang menanggung upah pekerja kedua.",
+          "t": "Pekerja tidak boleh melakukan qiradh dengan orang lain meski atas izin pemilik agar orang itu bersekutu dalam kerja dan untung; jika tanpa izin akad itu fasid dan tasharruf pekerja kedua adalah tasharruf ghashib, namun jika membeli dalam tanggungan menurut qaul jadid (ghashib yang berdagang dalam tanggungan memiliki keuntungannya) keuntungan milik pekerja pertama yang menanggung upah pekerja kedua.",
           "q": "ashah",
           "r": [
             {
@@ -10327,6 +10535,32 @@
               "k": "mn",
               "p": "00428.2",
               "b": "dalam kadar modal, dalam pengakuan rusaknya (harta), demikian pula pengakuan telah mengembalikan (harta), menurut pendapat al-ashah"
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "q": "ashah",
+          "t": "Pekerja qiradh wajib bertindak hati-hati: tanpa izin pemilik ia tidak boleh menjual dengan harga merugikan atau tempo, tidak boleh bertransaksi dengan pemilik, membeli melebihi modal, membeli kerabat pemilik yang otomatis merdeka, maupun suami/istri pemilik. Jika melanggar, pembeliannya tidak berlaku untuk pemilik dan jatuh untuk pekerja bila membeli dalam tanggungan.",
+          "ar": "تصرف العامل في القراض",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00426.2",
+              "b": "Pekerja bertasharruf dengan berhati-hati, tidak dengan ghabn (harga yang merugikan) dan tidak dengan tempo tanpa izin."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "q": "azhar",
+          "t": "Tanpa izin pemilik, pekerja qiradh tidak boleh bepergian membawa modal dan tidak boleh menafkahi dirinya dari modal baik saat mukim maupun saat safar menurut pendapat al-azhar. Ia wajib melakukan pekerjaan ringan kebiasaan pedagang, tetapi boleh menyewa orang dari modal untuk pekerjaan berat.",
+          "ar": "نفقة العامل وسفره",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00426.3",
+              "b": "Ia tidak boleh bepergian dengan harta itu tanpa izin, dan tidak boleh menafkahi dirinya darinya ketika mukim, demikian pula ketika safar menurut pendapat al-azhar."
             }
           ]
         }
@@ -11034,7 +11268,7 @@
         },
         {
           "j": "batal",
-          "t": "Mensyaratkan membawa perlengkapan gantung (ma'aliq) secara mutlak tanpa penjelasan merusak akad sewa hewan menurut pendapat al-ashah, dan jika tidak disyaratkan penyewa tidak berhak membawanya.",
+          "t": "Mensyaratkan membawa perlengkapan gantung (ma'aliq, seperti kantong air, wadah bekal, dan periuk) secara mutlak tanpa penjelasan merusak akad sewa hewan menurut pendapat al-ashah, dan jika tidak disyaratkan penyewa tidak berhak membawanya.",
           "r": [
             {
               "k": "mn",
@@ -11506,7 +11740,7 @@
         },
         {
           "j": "hukum",
-          "t": "Penyewa wajib menanggung benda sewaan bila melampaui batas: memukul hewan atau menarik kekangnya melebihi kebiasaan, menaikkan orang lebih berat darinya, menempatkan pandai besi atau tukang penatu, atau mengangkut jelai padahal akad untuk seratus rithl gandum dan sebaliknya, atau mengangkut gandum padahal akad untuk sepuluh qafiz jelai (bukan sebaliknya).",
+          "t": "Penyewa wajib menanggung benda sewaan bila melampaui batas: memukul hewan atau menarik kekangnya melebihi kebiasaan, menaikkan orang lebih berat darinya, menempatkan pandai besi atau tukang penatu, atau mengangkut jelai padahal akad untuk seratus rithl gandum dan sebaliknya, atau mengangkut gandum padahal akad untuk sepuluh qafiz jelai (bukan sebaliknya, karena pada takaran sama gandum lebih berat daripada jelai).",
           "r": [
             {
               "k": "mn",
@@ -11566,6 +11800,19 @@
             }
           ],
           "q": "azhar"
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Jika seseorang menyerahkan kain kepada tukang penatu atau penjahit tanpa menyebut upah lalu pekerjaan itu diselesaikan, menurut pendapat utama pekerja tidak berhak upah; ada pendapat ia berhak upah, dan ada pendapat lain bahwa ia berhak jika dikenal berprofesi demikian dan tidak berhak jika tidak.",
+          "ar": "دفع الثوب للقصار والخياط بلا أجر",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00443.3",
+              "b": "Seandainya seseorang menyerahkan kain kepada tukang penatu untuk diputihkan atau kepada penjahit untuk dijahit, lalu ia mengerjakannya tanpa disebutkan upah, tidak ada upah baginya"
+            }
+          ]
         }
       ]
     },
@@ -12278,7 +12525,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Orang yang menggali sumur di tanah mati untuk irtifaq lebih berhak atas airnya sampai ia pergi, sedangkan air sumur yang digali untuk dimiliki atau berada di tanah milik menjadi miliknya menurut pendapat al-ashah.",
+          "t": "Orang yang menggali sumur di tanah mati untuk irtifaq (memanfaatkan untuk keperluan sendiri tanpa bermaksud memiliki) lebih berhak atas airnya sampai ia pergi, sedangkan air sumur yang digali untuk dimiliki atau berada di tanah milik menjadi miliknya menurut pendapat al-ashah.",
           "r": [
             {
               "k": "mn",
@@ -12342,7 +12589,7 @@
         },
         {
           "j": "cara",
-          "t": "Air pada saluran air (qanat) milik bersama dibagi dengan memasang sebatang kayu melintang di aliran itu yang memiliki lubang-lubang sama besar atau berbeda sesuai kadar bagian masing-masing, dan para pemilik boleh pula membaginya secara bergiliran (muhaya'ah).",
+          "t": "Air pada saluran air (qanat) milik bersama dibagi dengan memasang sebatang kayu melintang di aliran itu yang memiliki lubang-lubang sama besar atau berbeda sesuai kadar bagian masing-masing, dan para pemilik boleh pula membaginya secara bergiliran menurut waktu (muhaya'ah).",
           "r": [
             {
               "k": "mn",
@@ -12426,7 +12673,7 @@
         },
         {
           "j": "rukun",
-          "t": "Wakaf tidak sah kecuali dengan lafaz; lafaz sharihnya adalah \"Aku wakafkan barang ini\" atau \"Tanahku diwakafkan kepadanya\", tasbil dan tahbis menurut pendapat ash-shahih, serta \"Aku sedekahkan sebagai sedekah yang diharamkan/diwakafkan/tidak dijual/tidak dihibahkan\" menurut pendapat al-ashah.",
+          "t": "Wakaf tidak sah kecuali dengan lafaz; lafaz sharih (tegas sehingga berlaku tanpa niat) adalah \"Aku wakafkan barang ini\" atau \"Tanahku diwakafkan kepadanya\", tasbil dan tahbis menurut pendapat ash-shahih, serta \"Aku sedekahkan sebagai sedekah yang diharamkan/diwakafkan/tidak dijual/tidak dihibahkan\" menurut pendapat al-ashah.",
           "r": [
             {
               "k": "mn",
@@ -12535,7 +12782,7 @@
         },
         {
           "j": "syarat",
-          "t": "Barang yang diwakafkan disyaratkan dapat dimanfaatkan secara terus-menerus, bukan makanan dan raihan (tumbuhan harum); sah mewakafkan 'aqar, barang bergerak, dan barang musya', tetapi tidak sah mewakafkan budak atau pakaian dalam tanggungan, orang merdeka mewakafkan dirinya, serta menurut al-ashah tidak sah mewakafkan ummu walad, anjing terlatih, dan salah satu dari dua budaknya tanpa ditentukan.",
+          "t": "Barang yang diwakafkan disyaratkan dapat dimanfaatkan secara terus-menerus, bukan makanan dan raihan (tumbuhan harum); sah mewakafkan 'aqar, barang bergerak, dan barang musya' (bagian milik bersama yang belum dipisahkan), tetapi tidak sah mewakafkan budak atau pakaian dalam tanggungan, orang merdeka mewakafkan dirinya, serta menurut al-ashah tidak sah mewakafkan ummu walad, anjing terlatih, dan salah satu dari dua budaknya tanpa ditentukan.",
           "r": [
             {
               "k": "mn",
@@ -13258,7 +13505,7 @@
         },
         {
           "j": "hukum",
-          "t": "Ucapan \"A'martuka rumah ini; bila engkau mati menjadi milik ahli warismu\" adalah hibah; demikian pula ucapan \"A'martuka\" saja menurut qaul jadid, dan ucapan \"bila engkau mati kembali kepadaku\" menurut pendapat al-ashah.",
+          "t": "Ucapan umra (pemberian selama hidup penerima) \"A'martuka rumah ini; bila engkau mati menjadi milik ahli warismu\" adalah hibah; demikian pula ucapan \"A'martuka\" saja menurut qaul jadid, dan ucapan \"bila engkau mati kembali kepadaku\" menurut pendapat al-ashah.",
           "r": [
             {
               "k": "mn",
@@ -15243,7 +15490,7 @@
         },
         {
           "j": "kecuali",
-          "t": "Dikecualikan syarat yang sah: jual beli dengan syarat khiyar, bebas dari cacat, memetik buah, penetapan tempo, gadai, penjamin (kafil) yang ditentukan untuk harga dalam tanggungan, serta persaksian; dan tidak disyaratkan menentukan para saksi menurut pendapat al-ashah.",
+          "t": "Dikecualikan syarat yang sah: jual beli dengan syarat khiyar, (penjual) bebas dari tanggungan cacat, memetik buah, penetapan tempo, gadai, penjamin (kafil) yang ditentukan untuk harga dalam tanggungan (dzimmah, yakni menjadi utang pembeli), serta persaksian; dan tidak disyaratkan menentukan para saksi menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -15278,7 +15525,7 @@
         },
         {
           "j": "batal",
-          "t": "Jika penjual mensyaratkan bersama pemerdekaan itu hak wala' untuk dirinya, atau mensyaratkan tadbir, kitabah, atau pemerdekaan setelah sebulan, maka jual beli tidak sah menurut pendapat al-ashah.",
+          "t": "Jika penjual mensyaratkan bersama pemerdekaan itu hak wala' (hak waris dan perwalian atas budak merdeka) untuk dirinya, atau mensyaratkan tadbir (merdeka setelah tuannya wafat), kitabah (merdeka dengan angsuran), atau pemerdekaan setelah sebulan, maka jual beli tidak sah menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -15458,7 +15705,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Dalam tafriq ash-shafqah, pembeli memiliki khiyar jika ia tidak mengetahui cacatnya; apabila ia meneruskan akad, ia membayar bagian harga yang disebutkan berdasarkan perbandingan nilai keduanya, dan penjual tidak memiliki khiyar.",
+          "t": "Dalam tafriq ash-shafqah, pembeli memiliki khiyar jika ia tidak mengetahui adanya bagian yang batal; apabila ia meneruskan akad, ia membayar bagian harga yang disebutkan berdasarkan perbandingan nilai keduanya, dan penjual tidak memiliki khiyar.",
           "q": "mutamad",
           "r": [
             {
@@ -15506,7 +15753,7 @@
         },
         {
           "j": "khilaf",
-          "t": "Jika seseorang menghimpun jual beli dan nikah dalam satu shafqah, maka nikahnya sah secara pasti, sedangkan pada jual beli dan mahar berlaku dua qaul tentang tafriq ash-shafqah.",
+          "t": "Jika seseorang menghimpun jual beli dan nikah dalam satu shafqah, maka nikahnya sah secara pasti, sedangkan pada jual beli dan mahar berlaku dua qaul tentang penggabungan dua akad berbeda hukumnya (menurut al-azhar keduanya sah dan harga dibagi menurut nilai, dan menurut qaul lain keduanya batal).",
           "r": [
             {
               "k": "mn",
@@ -15587,7 +15834,7 @@
         },
         {
           "j": "kadar",
-          "t": "Bila pembeli mengembalikan hewan setelah susunya habis terpakai, ia wajib mengembalikan bersamanya satu sha' kurma, dan ukuran sha' ini tidak berbeda karena banyak atau sedikitnya susu menurut pendapat al-ashah.",
+          "t": "Bila pembeli mengembalikan hewan setelah susunya habis terpakai, ia wajib mengembalikan bersamanya satu sha' kurma (sekitar 2,75 liter), dan ukuran sha' ini tidak berbeda karena banyak atau sedikitnya susu menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -15772,7 +16019,7 @@
         },
         {
           "j": "cara",
-          "t": "Penerimaan barang bergerak (manqul) ialah memindahkannya: di tempat yang tidak khusus milik penjual cukup memindahkannya ke sudut lain, sedangkan di rumah penjual pemindahan tidak cukup kecuali dengan izin penjual sehingga ia menjadi peminjam tempat itu.",
+          "t": "Penerimaan barang bergerak (manqul) ialah memindahkannya: di tempat yang tidak khusus milik penjual cukup memindahkannya ke sudut lain, sedangkan di rumah penjual pemindahan tidak cukup kecuali dengan izin penjual sehingga penjual menjadi pihak yang meminjamkan sudut tempat itu.",
           "r": [
             {
               "k": "mn",
@@ -15799,7 +16046,7 @@
         },
         {
           "j": "syarat",
-          "t": "Barang yang dijual dengan ukuran seperti kain atau tanah dengan hasta, dan gandum dengan takaran atau timbangan, penerimannya mensyaratkan pengukuran, penakaran, atau penimbangan bersama pemindahan barang.",
+          "t": "Barang yang dijual dengan ukuran seperti kain atau tanah dengan hasta, dan gandum dengan takaran atau timbangan, penerimaannya mensyaratkan pengukuran, penakaran, atau penimbangan bersama pemindahan barang.",
           "r": [
             {
               "k": "mn",
@@ -15862,7 +16109,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Setelah penjual menyerahkan barang, pembeli dipaksa membayar bila harganya hadir di majelis; bila tidak mampu (mu'sir), penjual boleh membatalkan akad karena pailit; bila mampu (musir) dan hartanya berada di negeri itu atau jarak dekat, pembeli dikenai hajr atas hartanya sampai membayar; bila hartanya di jarak qashar, penjual tidak wajib bersabar dan boleh membatalkan akad menurut pendapat al-ashah.",
+          "t": "Setelah penjual menyerahkan barang, pembeli dipaksa membayar bila harganya hadir di majelis; bila tidak mampu (mu'sir), penjual boleh membatalkan akad karena pailit; bila mampu (musir) dan hartanya berada di negeri itu atau jarak dekat, pembeli dikenai hajr (larangan bertindak atas harta oleh hakim) sampai membayar; bila hartanya di jarak qashar (sekitar 89 km atau dua marhalah), penjual tidak wajib bersabar dan boleh membatalkan akad menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -15998,8 +16245,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Dalam muhathah dengan ungkapan potongan dah yazdah, yang dipotong ialah satu dari setiap sebelas; ada pendapat bahwa yang dipotong satu dari setiap sepuluh.",
-          "q": "qil",
+          "t": "Dalam muhathah dengan ungkapan potongan dah yazdah (ungkapan Persia 'sepuluh menjadi sebelas'), yang dipotong ialah satu dari setiap sebelas; ada pendapat bahwa yang dipotong satu dari setiap sepuluh.",
           "r": [
             {
               "k": "mn",
@@ -16334,7 +16580,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Buah kurma pada pohon yang dijual mengikuti syarat jika disyaratkan milik penjual atau pembeli; jika tidak disyaratkan, buah itu milik pembeli bila belum ada sedikit pun yang di-ta'bir (dikawinkan), dan milik penjual bila sudah ada yang di-ta'bir.",
+          "t": "Buah kurma pada pohon yang dijual mengikuti syarat jika disyaratkan milik penjual atau pembeli; jika tidak disyaratkan, buah itu milik pembeli bila belum ada sedikit pun yang di-ta'bir (dikawinkan serbuk jantan ke mayang betina, atau mayang pecah dengan sendirinya), dan milik penjual bila sudah ada yang di-ta'bir.",
           "r": [
             {
               "k": "mn",
@@ -16451,7 +16697,7 @@
         },
         {
           "j": "kecuali",
-          "t": "Diberi keringanan (rukhsah) dalam 'araya, yaitu menjual ruthab di pohon dengan tamr di tanah atau anggur di pohon dengan kismis, pada kadar kurang dari lima wasaq; jika lebih dari itu namun dilakukan dalam dua akad (shafqah) yang terpisah, hukumnya boleh.",
+          "t": "Diberi keringanan (rukhsah) dalam 'araya, yaitu menjual ruthab di pohon dengan tamr di tanah atau anggur di pohon dengan kismis, pada kadar kurang dari lima wasaq (sekitar 650 kg); jika lebih dari itu namun dilakukan dalam dua akad (shafqah) yang terpisah, hukumnya boleh.",
           "r": [
             {
               "k": "mn",
@@ -16669,7 +16915,7 @@
       ],
       "butir": [
         {
-          "j": "haram",
+          "j": "batal",
           "t": "Barang pesanan salam (muslam fih) tidak sah diganti dengan barang dari selain jenis dan macamnya.",
           "r": [
             {
@@ -16717,7 +16963,7 @@
         },
         {
           "j": "hukum",
-          "t": "Jika pemesan menjumpai penerima pesanan setelah jatuh tempo di selain tempat penyerahan, penerima pesanan tidak wajib menunaikan barang bila pengangkutannya berbiaya, dan pemesan tidak boleh menuntut nilainya karena hailulah.",
+          "t": "Jika pemesan menjumpai penerima pesanan setelah jatuh tempo di selain tempat penyerahan, penerima pesanan tidak wajib menunaikan barang bila pengangkutannya berbiaya, dan pemesan tidak boleh menuntut nilainya karena hailulah (terhalangnya pemilik dari hartanya, dengan nilai sementara sampai barang dapat diserahkan).",
           "q": "shahih",
           "r": [
             {
@@ -16808,7 +17054,7 @@
         },
         {
           "j": "wajib",
-          "t": "Barang qardh dikembalikan dengan yang semisal pada barang mitsli dan semisal bentuknya pada barang mutaqawwim; bila pemberi utang menjumpai penerima utang di selain tempat akad dan pengangkutannya berbiaya, ia menuntut nilai barang menurut harga negeri tempat pemberian utang.",
+          "t": "Barang qardh dikembalikan dengan yang semisal pada barang mitsli (memiliki padanan, seperti barang takaran atau timbangan) dan semisal bentuknya pada barang mutaqawwim (tidak memiliki padanan sehingga diganti nilainya); bila pemberi utang menjumpai penerima utang di selain tempat akad dan pengangkutannya berbiaya, ia menuntut nilai barang menurut harga negeri tempat pemberian utang.",
           "r": [
             {
               "k": "mn",
@@ -16854,7 +17100,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika disyaratkan tempo dalam qardh, hukumnya seperti syarat yang pecah ganti yang utuh bila pemberi utang tidak berkepentingan; bila ia berkepentingan seperti pada masa rawan perampasan, hukumnya seperti syarat yang utuh ganti yang pecah (dilarang).",
+          "t": "Jika disyaratkan tempo dalam qardh, hukumnya seperti syarat yang pecah ganti yang utuh bila pemberi utang tidak berkepentingan; bila ia berkepentingan seperti pada masa rawan perampasan, hukumnya seperti syarat yang utuh ganti yang pecah (dilarang sehingga akadnya rusak).",
           "q": "ashah",
           "r": [
             {
@@ -17003,7 +17249,7 @@
           ]
         },
         {
-          "j": "khilaf",
+          "j": "tafsil",
           "t": "Memerdekakan budak gadai berlaku sah dari rahin yang mampu (kaya) dan ia wajib menanggung nilainya pada hari dimerdekakan sebagai barang gadai menurut pendapat al-azhar; bila pemerdekaan tidak berlaku lalu gadai terlepas, pemerdekaan itu tetap tidak berlaku menurut pendapat al-ashah.",
           "q": "azhar",
           "r": [
@@ -17266,7 +17512,7 @@
         },
         {
           "j": "hukum",
-          "t": "Gadai tidak menjalar kepada tambahannya yang terpisah seperti buah dan anak; namun jika yang digadaikan sedang hamil lalu melahirkan sebelum dijual, anaknya dijual bersamanya, sedangkan bila hamil baru terjadi pada waktu penjualan maka anaknya bukan barang gadai.",
+          "t": "Gadai tidak menjalar kepada tambahannya yang terpisah seperti buah dan anak; jika yang digadaikan sedang hamil dan masih hamil saat jatuh tempo maka ia dijual dalam keadaan hamil, sedangkan jika sudah melahirkan sebelum dijual maka anaknya dijual bersamanya; bila hamil pada waktu penjualan tetapi tidak pada waktu penggadaian, anaknya bukan barang gadai menurut pendapat al-azhar.",
           "q": "azhar",
           "r": [
             {
@@ -17312,13 +17558,26 @@
         },
         {
           "j": "khilaf",
-          "t": "Ada pendapat bahwa budak pembunuh itu sendiri menjadi barang gadai (bukan harganya); jika keduanya tergadai pada satu orang untuk satu utang maka jaminan berkurang, dan jika untuk dua utang serta ada kepentingan pemindahan maka jaminan dipindahkan.",
+          "t": "Ada pendapat lemah bahwa bila budak gadai membunuh budak lain milik tuannya yang tergadai pada orang lain dan wajib harta, budak pembunuh itu sendiri menjadi barang gadai (bukan harganya).",
           "q": "qil",
           "r": [
             {
               "k": "mn",
               "p": "00347.1",
               "b": "sehingga ia dijual dan harganya menjadi barang gadai. Ada pendapat: ia sendiri menjadi barang gadai."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Jika kedua budak yang saling membunuh itu tergadai pada satu orang untuk satu utang, maka jaminan berkurang (budak yang terbunuh hilang tanpa pengganti); jika tergadai untuk dua utang dan ada kepentingan dalam pemindahan jaminan, maka jaminan dipindahkan.",
+          "ar": "",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00347.1",
+              "b": "Jika keduanya tergadai pada satu orang untuk satu utang, maka jaminan itu berkurang; jika (tergadai) untuk dua utang dan dalam pemindahan jaminan itu ada tujuan (kepentingan), jaminan itu dipindahkan."
             }
           ]
         }
@@ -18012,7 +18271,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika pembeli menanami atau membangun di atas tanah dan pihak muflis serta pemberi utang enggan mengosongkannya, penjual tidak boleh menarik kembali tanah itu dan tanaman serta bangunannya tetap milik muflis.",
+          "t": "Jika pembeli menanami atau membangun di atas tanah, lalu pihak muflis dan para pemberi utang sepakat mengosongkannya, mereka mengosongkannya dan penjual mengambil tanah itu; namun bila mereka enggan mengosongkannya, penjual tidak boleh menarik kembali tanah itu dan tanaman serta bangunannya tetap milik muflis menurut pendapat al-azhar.",
           "q": "azhar",
           "r": [
             {
@@ -18036,7 +18295,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika pembeli menggiling gandum atau memutihkan kain dan nilainya bertambah, barang itu dijual dan muflis mendapat bagian harga sebanding kadar tambahannya.",
+          "t": "Jika pembeli menggiling gandum atau memutihkan kain dan nilainya tidak bertambah, penjual menarik kembali barangnya dan muflis tidak mendapat apa-apa; jika nilainya bertambah, barang itu dijual dan muflis mendapat bagian harga sebanding kadar tambahannya menurut pendapat al-azhar.",
           "q": "azhar",
           "r": [
             {
@@ -18060,7 +18319,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika kain dan celupan dibeli dari penjual yang sama, penjual menarik kembali keduanya kecuali nilai setelah dicelup tidak melebihi nilai kain semula; jika dibeli dari dua penjual dan bertambah melebihi nilai keduanya, muflis berserikat dengan keduanya atas tambahan itu.",
+          "t": "Jika kain dan celupan dibeli dari penjual yang sama, penjual menarik kembali keduanya kecuali nilai setelah dicelup tidak melebihi nilai kain semula (penjual kehilangan celupannya dan ikut berbagi dengan harganya); jika dibeli dari dua penjual, bila nilai tercelup tidak melebihi nilai kain semula maka pemilik celupan kehilangan barangnya, bila bertambah sebesar nilai celupan keduanya berserikat, dan bila bertambah melebihi nilai keduanya maka muflis berserikat dengan keduanya atas tambahan itu menurut pendapat al-ashah.",
           "q": "ashah",
           "r": [
             {
@@ -18072,6 +18331,19 @@
               "k": "mn",
               "p": "00357.5",
               "b": "jika bertambah melebihi nilai keduanya, menurut pendapat al-ashah muflis menjadi sekutu bagi keduanya dengan tambahan itu."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Jika nilai dua budak yang dijual sama dan penjual telah menerima separuh harga sebelum pembeli pailit, penjual mengambil budak yang tersisa dengan sisa harga; menurut satu qaul, ia mengambil separuhnya dengan separuh sisa harga dan ikut berbagi dengan separuh lainnya.",
+          "ar": "",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00357.2",
+              "b": "Jika nilai keduanya sama dan ia telah menerima separuh harga, ia mengambil yang tersisa dengan sisa harga. Menurut satu qaul: ia mengambil separuhnya dengan separuh sisa harga dan ikut berbagi dengan separuhnya (yang lain)."
             }
           ]
         }
@@ -18138,7 +18410,7 @@
         },
         {
           "j": "takrif",
-          "t": "Rusyd ialah baiknya agama (tidak melakukan keharaman yang membatalkan 'adalah) dan baiknya pengelolaan harta (tidak menyia-nyiakannya dengan kerugian parah, membuang ke laut, atau membelanjakan dalam hal haram).",
+          "t": "Rusyd ialah baiknya agama (tidak melakukan keharaman yang membatalkan 'adalah, yakni sifat lurus agama tanpa dosa besar dan tanpa terus-menerus melakukan dosa kecil) dan baiknya pengelolaan harta (tidak menyia-nyiakannya dengan kerugian parah, membuang ke laut, atau membelanjakan dalam hal haram).",
           "q": "mutamad",
           "r": [
             {
@@ -18238,7 +18510,7 @@
       "butir": [
         {
           "j": "rukun",
-          "t": "Wali harta anak kecil secara berurutan ialah ayahnya, kemudian kakeknya, kemudian washi keduanya, kemudian kadi; ibu tidak menjadi wali.",
+          "t": "Wali harta anak kecil secara berurutan ialah ayahnya, kemudian kakeknya, kemudian washi (penerima wasiat untuk mengurus anak atau harta setelah kematian) keduanya, kemudian kadi; ibu tidak menjadi wali.",
           "q": "ashah",
           "r": [
             {
@@ -18250,7 +18522,7 @@
         },
         {
           "j": "cara",
-          "t": "Wali melakukan tasharruf atas harta anak kecil berdasarkan maslahat: membangun rumahnya dengan tanah liat dan bata bakar bukan bata mentah dan gipsum, tidak menjual 'aqar kecuali karena kebutuhan atau keuntungan nyata, boleh menjual dengan barang atau secara tempo dengan saksi dan gadai, mengurus syuf'ah, menzakati hartanya, dan menafkahinya secara makruf.",
+          "t": "Wali melakukan tasharruf atas harta anak kecil berdasarkan maslahat: membangun rumahnya dengan tanah liat dan bata bakar bukan bata mentah dan gipsum, tidak menjual 'aqar (tanah atau bangunan) kecuali karena kebutuhan atau keuntungan nyata, boleh menjual dengan barang atau secara tempo dengan saksi dan gadai, mengurus syuf'ah (hak sekutu mengambil alih bagian sekutu lain yang dijual dengan harga sama), menzakati hartanya, dan menafkahinya secara makruf.",
           "q": "mutamad",
           "r": [
             {
@@ -18355,7 +18627,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika tergugat mengingkari dan pihak ketiga berkata bahwa tergugat batil dalam pengingkarannya, shulh itu adalah pembelian barang ghashab sehingga dibedakan antara keadaan mampu merebutnya dan tidak mampu; jika ia tidak berkata demikian, shulh itu sia-sia.",
+          "t": "Jika tergugat mengingkari dan pihak ketiga berkata bahwa tergugat batil dalam pengingkarannya, shulh itu adalah pembelian barang ghashab sehingga dibedakan antara keadaan mampu merebutnya (sah) dan tidak mampu (tidak sah); jika ia tidak berkata demikian, shulh itu sia-sia.",
           "q": "mutamad",
           "r": [
             {
@@ -18495,7 +18767,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Dalam sengketa dinding di antara dua milik, penguasaan (yad) ditentukan oleh penyatuan bangunan bukan oleh adanya balok di atasnya, lalu diputus dengan bayyinah atau sumpah; adapun atap antara lantai atas dan bawah berada di tangan keduanya jika mungkin dibuat setelah lantai atas, dan jika tidak maka milik pemilik lantai bawah.",
+          "t": "Dalam sengketa dinding di antara dua milik, penguasaan (yad) ditentukan oleh penyatuan bangunan bukan oleh adanya balok di atasnya, lalu diputus dengan bayyinah; jika tidak ada bayyinah keduanya bersumpah, bila keduanya bersumpah atau enggan bersumpah maka milik bersama dan bila hanya satu yang bersumpah maka diputuskan untuknya; adapun atap antara lantai atas dan bawah berada di tangan keduanya jika mungkin dibuat setelah lantai atas, dan jika tidak maka milik pemilik lantai bawah.",
           "q": "mutamad",
           "r": [
             {
@@ -18550,6 +18822,18 @@
               "k": "mn",
               "p": "00371.3",
               "b": "Jika ia berkata, “Aku memindahkan kepadamu,” lalu yang lain berkata, “Engkau mewakilkan kepadaku,” maka pihak kedua dibenarkan dengan sumpahnya."
+            }
+          ]
+        },
+        {
+          "j": "batal",
+          "q": "mutamad",
+          "t": "Jika seseorang menjual budak dan memindahkan penagihan harganya (hawalah), lalu kedua pihak jual beli dan muhtal sepakat bahwa budak itu merdeka atau terbukti dengan bayyinah, hawalah batal; jika muhtal mendustakan tanpa bayyinah, ia diminta bersumpah tidak tahu lalu mengambil harta itu dari pembeli.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00371.3",
+              "b": "Jika ia menjual seorang budak dan memindahkan (orang lain untuk menagih) harganya, kemudian kedua pihak jual beli dan muhtal sepakat atas kemerdekaan budak itu, atau kemerdekaannya terbukti dengan bayyinah, batallah hawalah itu."
             }
           ]
         }
@@ -18620,6 +18904,18 @@
               "k": "mn",
               "p": "00380.1",
               "b": "Macam-macam ini batal. Adapun syirkah ‘inan sah."
+            }
+          ]
+        },
+        {
+          "j": "syarat",
+          "q": "ashah",
+          "t": "Syirkah inan mensyaratkan lafaz yang menunjukkan izin bertasharruf (ucapan \"Kita bersekutu\" saja tidak cukup menurut pendapat al-ashah), kedua pihak layak mewakilkan dan menjadi wakil, dan harta berupa barang mitsli bukan mutaqawwim (ada pendapat khusus mata uang yang dicetak).",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00380.1",
+              "b": "Disyaratkan padanya lafaz yang menunjukkan izin ber-tasharruf; jika keduanya hanya mengucapkan, “Kita bersekutu,” tidak cukup menurut pendapat al-ashah."
             }
           ]
         }
@@ -19057,6 +19353,18 @@
               "b": "Jika ia berkata: “Aku ahli warisnya”, dan orang itu membenarkannya, wajib menyerahkannya menurut al-madzhab."
             }
           ]
+        },
+        {
+          "j": "hukum",
+          "q": "mutamad",
+          "t": "Ucapan wakil tentang rusaknya harta dan tentang pengembaliannya diterima dengan sumpahnya; ada pendapat lemah bahwa ucapannya tidak diterima apabila ia diberi upah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00390.4",
+              "b": "Ucapan wakil tentang rusaknya harta diterima dengan sumpahnya, demikian pula tentang pengembalian; ada pendapat: jika ia diberi upah, tidak diterima."
+            }
+          ]
         }
       ],
       "tali": [
@@ -19294,6 +19602,30 @@
               "k": "mn",
               "p": "00399.4",
               "b": "Jika ia berkata: “Ia punya seribu di sisiku”, atau “bersamaku”, ia dibenarkan dalam pengakuan titipan, pengembalian, dan kerusakan secara pasti"
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "shahih",
+          "t": "Jika muqirr menafsirkan dirham yang diakuinya sebagai kurang timbangannya (atau campuran/maghsyusy): bila dirham negeri itu sempurna timbangannya, ucapannya diterima jika bersambung dan tidak diterima jika terpisah; bila dirham negeri itu memang kurang timbangannya, diterima baik bersambung maupun terpisah menurut an-nash.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00397.4",
+              "b": "jika dirham negeri itu sempurna timbangannya, menurut pendapat ash-shahih ucapannya diterima jika ia menyebutkannya bersambung, dan tidak diterima jika ia memisahkannya dari iqrar."
+            }
+          ]
+        },
+        {
+          "j": "tafsil",
+          "q": "shahih",
+          "t": "Siapa yang mengakui sesuatu yang samar (seperti \"sesuatu\" atau \"sehelai kain\") lalu diminta penjelasan dan menolak, ia dipenjara menurut pendapat ash-shahih; jika ia menjelaskan lalu muqarr lah mendustakannya, muqarr lah harus menjelaskan klaim dan menggugat sementara yang dipegang ialah ucapan muqirr dalam penafiannya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00399.2",
+              "b": "Kapan saja ia mengakui sesuatu yang samar, seperti “sesuatu” dan “sehelai kain”, lalu diminta penjelasannya dan ia menolak, menurut pendapat ash-shahih ia dipenjara."
             }
           ]
         }
@@ -19542,6 +19874,18 @@
               "b": "peminjam untuk bangunan tidak boleh menanam tanaman keras, demikian pula sebaliknya"
             }
           ]
+        },
+        {
+          "j": "syarat",
+          "q": "shahih",
+          "t": "Tidak sah meminjamkan tanah secara mutlak tanpa menyebut jenis pemakaiannya, melainkan disyaratkan menentukan jenis manfaatnya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00405.3",
+              "b": "tidak sah meminjamkan tanah secara mutlak, tetapi disyaratkan menentukan jenis manfaatnya."
+            }
+          ]
         }
       ]
     },
@@ -19710,6 +20054,30 @@
               "k": "mn",
               "p": "00408.2",
               "b": "Jika banjir membawa benih ke tanah seseorang lalu tumbuh, tanaman itu milik pemilik benih, dan menurut pendapat al-ashah ia dipaksa mencabutnya"
+            }
+          ]
+        },
+        {
+          "j": "kecuali",
+          "q": "mutamad",
+          "t": "Masing-masing dari peminjam dan pemberi pinjaman boleh mengakhiri ariyah kapan saja, kecuali bila tanah dipinjamkan untuk pemakaman maka tidak boleh ditarik kembali hingga bekas mayat itu hancur.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00407",
+              "b": "Masing-masing dari keduanya boleh mengakhiri ‘ariyah kapan saja ia mau, kecuali jika ia meminjamkan (tanah) untuk pemakaman, maka ia tidak boleh menariknya kembali hingga bekas mayat itu hancur."
+            }
+          ]
+        },
+        {
+          "j": "hukum",
+          "q": "mutamad",
+          "t": "Ariyah yang berjangka waktu hukumnya sama seperti ariyah mutlak; menurut satu qaul, pemberi pinjaman boleh mencabut secara cuma-cuma pada ariyah berjangka apabila ia menariknya kembali.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00408.1",
+              "b": "‘Ariyah yang berjangka seperti yang mutlak; menurut satu qaul: mu‘ir boleh mencabut secara cuma-cuma pada ‘ariyah berjangka apabila ia menariknya kembali."
             }
           ]
         }
@@ -19992,6 +20360,18 @@
               "b": "Dalam kedua keadaan itu wajib mahar, kecuali bila budak itu menurutinya, maka (mahar) tidak wajib menurut pendapat ash-shahih, dan atas budak itu had jika ia mengetahui"
             }
           ]
+        },
+        {
+          "j": "tafsil",
+          "q": "ashah",
+          "t": "Jika ghashib memindahkan lapisan atas tanah yang dighashab (atau menggali sumur), pemilik dapat memaksanya mengembalikan tanah itu atau semisalnya seperti semula; ghashib boleh mengembalikannya bila punya kepentingan, dan tidak boleh tanpa izin bila tidak punya kepentingan menurut pendapat al-ashah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00415.1",
+              "b": "Seandainya ia mengghashab sebidang tanah lalu memindahkan tanah (lapisan atas)nya, pemilik dapat memaksanya untuk mengembalikannya atau mengembalikan yang semisalnya, serta mengembalikan tanah itu seperti semula."
+            }
+          ]
         }
       ]
     },
@@ -20204,7 +20584,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Dalam penyewaan hewan tunggangan, ikaf, bardza'ah, hizam, tsafar, burah, dan khitham menjadi tanggungan pemberi sewa; mahmil, payung, alas duduk, penutup, dan kelengkapannya menjadi tanggungan penyewa; sedangkan pelana (sarj) mengikuti kebiasaan ('urf) menurut pendapat al-ashah.",
+          "t": "Dalam penyewaan hewan tunggangan, ikaf (pelana keledai atau bagal), bardza'ah (alas tebal di bawah pelana), hizam (tali pengikat di perut hewan), tsafar (tali belakang pelana di bawah ekor), burah (gelang hidung unta), dan khitham (tali kekang di kepala unta) menjadi tanggungan pemberi sewa; mahmil (tandu), payung, alas duduk, penutup, dan kelengkapannya menjadi tanggungan penyewa; sedangkan pelana (sarj) mengikuti kebiasaan ('urf) menurut pendapat al-ashah.",
           "r": [
             {
               "k": "mn",
@@ -20237,8 +20617,8 @@
           ]
         },
         {
-          "j": "wajib",
-          "t": "Makanan yang dibawa dalam perjalanan sewa untuk dimakan wajib diganti oleh penyewa apabila telah dimakan menurut pendapat al-azhar.",
+          "j": "hukum",
+          "t": "Makanan (bekal) yang dibawa dalam perjalanan sewa untuk dimakan boleh diganti (diisi ulang) apabila telah dimakan menurut pendapat al-azhar.",
           "r": [
             {
               "k": "mn",
@@ -20247,6 +20627,18 @@
             }
           ],
           "q": "azhar"
+        },
+        {
+          "j": "tafsil",
+          "q": "mutamad",
+          "t": "Ijarah ain batal dengan binasanya hewan sewaan dan penyewa berhak khiyar karena cacatnya; adapun dalam ijarah dzimmah tidak ada khiyar, melainkan pemberi sewa wajib mengganti hewannya.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00441.2",
+              "b": "Ijarah ‘ain batal dengan binasanya hewan itu, dan khiyar berlaku karena cacatnya; tidak ada khiyar dalam ijarah dzimmah, tetapi wajib atasnya menggantinya."
+            }
+          ]
         }
       ]
     },
@@ -20273,7 +20665,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Harim desa ialah tempat berkumpul warga, lapangan pacuan kuda, tempat menderumkan unta, dan tempat membuang abu; harim sumur di tanah mati ialah tempat berdiri penimba, kolam, kincir air, tempat kumpul air, dan tempat lalu-lalang hewan; harim rumah di tanah mati ialah tempat membuang abu, sampah, salju, dan jalan lewat di arah pintu; sedangkan harim sumur qanat ialah area yang jika digali airnya berkurang atau dikhawatirkan runtuh.",
+          "t": "Harim desa ialah tempat berkumpul warga, lapangan pacuan kuda, tempat menderumkan unta, dan tempat membuang abu; harim sumur di tanah mati ialah tempat berdiri penimba, kolam, kincir air, tempat kumpul air, dan tempat lalu-lalang hewan; harim rumah di tanah mati ialah tempat membuang abu, sampah, salju, dan jalan lewat di arah pintu; sedangkan harim sumur qanat (saluran air bawah tanah) ialah area yang jika digali airnya berkurang atau dikhawatirkan runtuh.",
           "r": [
             {
               "k": "mn",
@@ -20309,6 +20701,18 @@
             }
           ],
           "q": "ashah"
+        },
+        {
+          "j": "hukum",
+          "q": "ashah",
+          "t": "Menurut pendapat al-ashah, boleh menghidupkan tanah mati di Tanah Haram, tetapi tidak boleh di Arafah; an-Nawawi menambahkan bahwa Muzdalifah dan Mina sama hukumnya dengan Arafah.",
+          "r": [
+            {
+              "k": "mn",
+              "p": "00447.3",
+              "b": "Boleh menghidupkan tanah mati di Tanah Haram, tidak di Arafah, menurut pendapat al-ashah. Aku katakan: Muzdalifah dan Mina seperti Arafah."
+            }
+          ]
         }
       ]
     },
@@ -20405,7 +20809,7 @@
         },
         {
           "j": "hukum",
-          "t": "Orang yang lebih dahulu menempati tempat di ribath yang diwakafkan, atau seorang faqih di madrasah, atau seorang sufi di khanqah tidak boleh diusir, dan haknya tidak batal karena keluar untuk membeli keperluan dan semisalnya.",
+          "t": "Orang yang lebih dahulu menempati tempat di ribath (bangunan wakaf tempat singgah atau tinggal kaum muslimin) yang diwakafkan, atau seorang faqih di madrasah, atau seorang sufi di khanqah (tempat tinggal dan ibadah kaum sufi) tidak boleh diusir, dan haknya tidak batal karena keluar untuk membeli keperluan dan semisalnya.",
           "r": [
             {
               "k": "mn",
@@ -20434,7 +20838,7 @@
       "butir": [
         {
           "j": "takrif",
-          "t": "Barang tambang zhahir ialah yang keluar tanpa pengolahan (seperti minyak bumi, belerang, ter, mumia, batu biram, dan batu penggiling), sedangkan barang tambang batin ialah yang tidak keluar kecuali dengan pengolahan (seperti emas, perak, besi, dan tembaga).",
+          "t": "Barang tambang zhahir ialah yang keluar tanpa pengolahan (seperti minyak bumi, belerang, ter, mumia yaitu zat hitam serupa ter dari bebatuan untuk obat, batu biram, dan batu penggiling), sedangkan barang tambang batin ialah yang tidak keluar kecuali dengan pengolahan (seperti emas, perak, besi, dan tembaga).",
           "r": [
             {
               "k": "mn",
@@ -20991,7 +21395,7 @@
         },
         {
           "j": "tafsil",
-          "t": "Jika dua orang melakukan istilhaq terhadap laqith, orang muslim dan merdeka tidak didahulukan atas dzimmi dan budak; jika tidak ada bayyinah, anak itu dihadapkan kepada qa'if dan dinasabkan sesuai ketetapannya; bila tidak ada qa'if, bimbang, menafikan keduanya, atau menasabkan keduanya, anak itu diperintahkan setelah balig bernasab kepada salah satu yang wataknya condong kepadanya.",
+          "t": "Jika dua orang melakukan istilhaq terhadap laqith, orang muslim dan merdeka tidak didahulukan atas dzimmi dan budak; jika tidak ada bayyinah, anak itu dihadapkan kepada qa'if (ahli pengenal nasab melalui kemiripan fisik) dan dinasabkan sesuai ketetapannya; bila tidak ada qa'if, bimbang, menafikan keduanya, atau menasabkan keduanya, anak itu diperintahkan setelah balig bernasab kepada salah satu yang wataknya condong kepadanya.",
           "r": [
             {
               "k": "mn",

@@ -1,5 +1,29 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 2 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
+
+- **Cakupan**: **1.253 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 2 di 5 inti (`muamalah`, `faraidh`, `wasiat`, `jihad`, `zakat`) covering **343 / 343 paragraf** dalam 6 batch paralel (`b1`–`b6`).
+- **Sumber acuan**: `Kitab/minhaj/terjemah-jilid-2/minhaj.terjemah.txt` (memuat 343 blok `⟪M:` dan 141 catatan kaki `⟦...⟧`).
+- **Hasil penyelarasan**: **91 `ubah`**, **35 `tambah`**, **0 `ganti_usul`** (`Validation errors: 0`):
+  - `b1_muamalah_a` (202 diperiksa): 17 `ubah`, 4 `tambah` (selesai langsung setelah subagen kena kuota 429)
+  - `b2_muamalah_b` (200 diperiksa): 12 `ubah`, 13 `tambah`
+  - `b3_muamalah_c` (211 diperiksa): 9 `ubah`, 3 `tambah` (selesai langsung setelah subagen kena kuota 429)
+  - `b4_muamalah_d` (199 diperiksa): 21 `ubah`, 2 `tambah`
+  - `b5_muamalah_e` (183 diperiksa): 11 `ubah`, 11 `tambah`
+  - `b6_faraidh_wasiat_jihad_zakat` (258 diperiksa): 21 `ubah`, 2 `tambah`
+- **Contoh perbaikan penting**:
+  - `muamalah.bai.qabdh#1` (`00308.4`): koreksi makna terbalik (penjual menjadi pihak yang meminjamkan tempat, bukan peminjam).
+  - `muamalah.ijarah.kewajiban#4` (`00441.2`): `yubdalu` diselaraskan menjadi `hukum` (bekal makanan perjalanan boleh diganti/diisi ulang), bukan wajib ganti rugi.
+  - `muamalah.bai.ijab-kabul#4` (`00283`): salah tulis `"Juallah kepadamu"` → `"Juallah kepadaku"`.
+  - `muamalah.salam.syarat-barang` (#13, #15, #17–#20), `muamalah.salam.syarat-akad#35`, `muamalah.rahn.barang-utang` (#11, #14), dan `muamalah.buah.tanaman#3`: perbaikan jenis `haram` → `batal` (tidak sah).
+  - `muamalah.wakalah.jual-beli#7` (`haram` → `hukum`), `muamalah.iqrar.istitsna#4` (`dhaif` → `mutamad`), `muamalah.bai.murabahah#1` (hapus `q=qil` campuran), `muamalah.rahn.tambahan-jinayah#6` (pisahkan hukum muktamad ke butir `tambah`).
+  - Penambahan `tambah` penting: *'asbul fahl* (`00292.1`), *mud 'ajwah* (`00290.4`), *istibdal* & larangan jual piutang (`00308.3`), kehati-hatian & larangan safar/nafkah pekerja *qiradh* (`00426.2`–`00426.3`), kain ke penatu/penjahit tanpa upah (`00443.3`), *ariyah* (`00405.2`–`00408.2`), *ghashab* (`00414.1`–`00415.2`), *wasiat* (`00519.2`, `00523.1`), dkk.
+  - Klarifikasi istilah & konversi ukuran dari `MAKSUDNYA`/`CATATAN_KAKI`: *sha'* (±2,75 l), *lima wasaq* (±650 kg), *jarak qashar/dua marhalah* (±89 km), *sawiq*, *aqith*, *tibr*, *ma'aliq*, *qafiz*, *irtifaq*, *muhaya'ah*, *musya'*, *sharih*, *umra*, *dam ihshar*, *dah yazdah*, *diqq*, *demam rib'*, *al-mu'addah*.
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1219 simpul, 6751 butir, 8709 rujukan, 0 galat, 0 peringatan`**, `1219 id dikunci`, `hal.json` diperbarui.
+- **Status berikutnya**: lanjut audit & penyelarasan **Jilid 3** (`Kitab/minhaj/terjemah-jilid-3/minhaj.terjemah.txt`).
+
+---
+
 ## 2026-12-21 — Audit & Penyelarasan `mn` Jilid 1 terhadap `Maksudnya` (`⟪M:`) & Catatan Kaki (`⟦...⟧`)
 
 - **Cakupan**: **1.755 butir** *Minhaj ath-Thalibin* (`mn`) Jilid 1 di 7 inti (`thaharah`, `shalat`, `jenazah`, `zakat`, `shiyam`, `itikaf`, `hajj`) dalam 7 batch paralel — **mukaddimah (`00003`–`00005`) dikecualikan**.
