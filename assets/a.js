@@ -17,9 +17,18 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function parseLabels(arr){var p='',k='';arr.forEach(function(l){l=String(l).trim();if(l.indexOf(CFG.prefixPenulis)===0){if(!p)p=l.slice(CFG.prefixPenulis.length).trim()}else if(CFG.khusus.indexOf(l)<0&&!k)k=l});return{penulis:p,kategori:k}}
 function labelUrl(l){return '/search/label/'+encodeURIComponent(l)}
 var STORE={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function slugDasar(u){return(u||'').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop().replace(/-(arab|terjemah|tahqiq|jilid-\d+)$/,'')}
+function infoEdisi(p){
+  var u=p.url||'',t=p.t||'';
+  if(/\/al-quran$/i.test(u)||/Al-Qur[’']an/i.test(t))return{k:'arab',l:'Mushaf'};
+  if(/\bTahqiq\b/i.test(t))return{k:'arab',l:'Tahqiq'};
+  if(/\bJawi\b/i.test(t))return{k:'arab',l:'Jawi'};
+  if(/\bArab\b/i.test(t)||/-arab(\.html)?$/i.test(u))return{k:'arab',l:'Arab'};
+  return{k:'terjemah',l:'Terjemah'};
+}
 function cardHTML(p){
-  var cov=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.t)+'" loading="lazy">':'<span class="fake">'+esc(p.t)+'</span>';
-  return '<a class="card'+(p.rw?' card-rw':'')+'" href="'+esc(p.url)+'"><span class="cover">'+cov+(p.rw?'<i class="rw">'+esc(p.rw)+'</i>':'')+'</span><h3>'+esc(p.t)+'</h3>'+(p.penulis?'<p class="by">'+esc(p.penulis)+'</p>':'')+(p.kategori?'<span class="tag">'+esc(p.kategori)+'</span>':'')+'</a>';
+  var ed=infoEdisi(p),cov=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.t)+'" loading="lazy">':'<span class="fake">'+esc(p.t)+'</span>';
+  return '<a class="card'+(p.rw?' card-rw':'')+'" href="'+esc(p.url)+'"><span class="cover">'+cov+(p.rw?'<i class="rw">'+esc(p.rw)+'</i>':'')+'<em class="ed-b ed-'+ed.k+'">'+esc(ed.l)+'</em></span><h3>'+esc(p.t)+'</h3>'+(p.penulis?'<p class="by">'+esc(p.penulis)+'</p>':'')+(p.kategori?'<span class="tag">'+esc(p.kategori)+'</span>':'')+'</a>';
 }
 function kosong(t){return '<div class="kosong">'+t+'</div>'}
 function skel(n){return new Array(n+1).join('<i class="skel"></i>')}
@@ -111,17 +120,71 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
 /* ===== Koleksi kitab ===== */
 var dk=$('#daftar-kitab');
 if(dk){
-  dk.innerHTML='<div class="kb-sering" style="display:none"><div class="kb-kep"><h3>Sering Dibaca</h3></div><p class="kb-sub">Terakhir dibuka, favorit, dan paling sering dibaca.</p><div class="grid kb-strip"></div></div><div class="kb-kep kb-semua" style="display:none"><h3>Semua Kitab</h3></div><div class="tools"><label class="cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Saring koleksi" placeholder="Saring judul atau pengarang"></label><div class="chips"></div></div><div class="grid">'+(dk.querySelector('.grid')?dk.querySelector('.grid').innerHTML:skel(4))+'</div>';
+  var isHome=document.body.classList.contains('home');
+  function isIhya(p){return /\/ihya-/.test(p.url||'')}
+  dk.innerHTML='<div class="kb-sering" style="display:none"><div class="kb-kep"><h3>Sering Dibaca</h3></div><p class="kb-sub">Terakhir dibuka, favorit, dan paling sering dibaca.</p><div class="grid kb-strip"></div></div><div class="kb-kep kb-semua" style="display:none"><h3>Semua Kitab</h3></div><div class="tools"><label class="cari"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Saring koleksi" placeholder="Saring judul atau pengarang"></label><div class="ed-tabs" role="tablist" aria-label="Saring edisi"><button class="ed-tab on" data-ed="" type="button">Semua Edisi</button><button class="ed-tab" data-ed="terjemah" type="button">Terjemah</button><button class="ed-tab" data-ed="arab" type="button">Arab / Tahqiq</button></div><div class="chips"></div></div><div class="grid kb-utama">'+(dk.querySelector('.grid')?dk.querySelector('.grid').innerHTML:skel(4))+'</div><div class="ihya-rak" style="display:none"></div>';
   semua(function(all){
     var kat=[];all.forEach(function(p){if(p.kategori&&kat.indexOf(p.kategori)<0)kat.push(p.kategori)});
-    var pilih='',inp=$('input',dk),g=$('.grid:not(.kb-strip)',dk),ch=$('.chips',dk);
+    var pilih='',edPilih='',ihyaBuka=false,inp=$('input',dk),g=$('.kb-utama',dk),rak=$('.ihya-rak',dk),ch=$('.chips',dk),edT=$('.ed-tabs',dk);
+    if(isHome&&all.length){var hm=$('#koleksi .h-more a');if(hm)hm.textContent='Jelajahi Semua '+all.length+' Kitab →'}
     if(kat.length>1){var nk={};all.forEach(function(p){nk[p.kategori]=(nk[p.kategori]||0)+1});ch.innerHTML=['Semua'].concat(kat).map(function(k,i){return '<button class="chip'+(i?'':' on')+'" data-k="'+(i?esc(k):'')+'" type="button">'+esc(i?k.replace(/^Ilmu /,''):k)+'<i>'+(i?nk[k]:all.length)+'</i></button>'}).join('')}else ch.remove();
     var q0=new URLSearchParams(location.search).get('q');if(q0)inp.value=q0;
     function tampil(){var q=inp.value.toLowerCase().trim();
       var sr=urutBaca(all.slice()).filter(function(p){return p.rw}).slice(0,6),ks=$('.kb-sering',dk),ka=$('.kb-semua',dk);
       $('.kb-strip',dk).innerHTML=sr.map(cardHTML).join('');ks.style.display=ka.style.display=sr.length?'':'none';
-      var r=all.filter(function(p){return(!pilih||p.kategori===pilih)&&(!q||(p.t+' '+p.penulis+' '+p.kategori).toLowerCase().indexOf(q)>=0)});
-      g.innerHTML=r.length?r.map(function(p){return cardHTML(Object.assign({},p,{rw:''}))}).join(''):kosong(all.length?'Tidak ada kitab yang sesuai dengan pencarian Anda.':'Koleksi sedang disiapkan.')}
+      if(ch&&ch.parentNode){
+        var basisEd=all.filter(function(p){return !edPilih||infoEdisi(p).k===edPilih});
+        var nkEd={};basisEd.forEach(function(p){if(p.kategori)nkEd[p.kategori]=(nkEd[p.kategori]||0)+1});
+        if(pilih&&!nkEd[pilih]){pilih='';$$('.chip',ch).forEach(function(x,i){x.classList.toggle('on',i===0)})}
+        $$('.chip',ch).forEach(function(c){
+          var dkCat=c.getAttribute('data-k'),jml=dkCat?(nkEd[dkCat]||0):basisEd.length;
+          var ic=$('i',c);if(ic)ic.textContent=jml;
+          c.style.display=dkCat&&!jml?'none':'';
+        });
+      }
+      function cocok(p){return(!pilih||p.kategori===pilih)&&(!edPilih||infoEdisi(p).k===edPilih)&&(!q||(p.t+' '+p.penulis+' '+p.kategori).toLowerCase().indexOf(q)>=0)}
+      var r=all.filter(cocok);
+      if(isHome){
+        var ihyaR=r.filter(isIhya),nonIhya=r.filter(function(p){return !isIhya(p)});
+        var tampilUtama;
+        if(!edPilih){
+          var grup={},urutan=[];
+          nonIhya.forEach(function(p){
+            var k=slugDasar(p.url),sc=(infoEdisi(p).k==='terjemah'?0:1)+(/-jilid-[2-9]/.test(p.url||'')?2:0);
+            if(!grup[k]){grup[k]={p:p,s:sc};urutan.push(k)}
+            else if(sc<grup[k].s)grup[k]={p:p,s:sc};
+          });
+          tampilUtama=urutan.map(function(k){return grup[k].p}).slice(0,15);
+        }else{
+          var src=nonIhya;
+          if(src.length>15){
+            var gj={},uj=[];
+            src.forEach(function(p){
+              var k=(p.url||'').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop().replace(/-jilid-\d+/,''),sc=/-jilid-[2-9]/.test(p.url||'')?1:0;
+              if(!gj[k]){gj[k]={p:p,s:sc};uj.push(k)}
+              else if(sc<gj[k].s)gj[k]={p:p,s:sc};
+            });
+            src=uj.map(function(k){return gj[k].p});
+          }
+          tampilUtama=src.slice(0,15);
+        }
+        if(!tampilUtama.length&&ihyaR.length)tampilUtama=ihyaR.slice(0,10);
+        g.innerHTML=r.length?tampilUtama.map(function(p){return cardHTML(Object.assign({},p,{rw:''}))}).join(''):kosong(all.length?'Tidak ada kitab yang sesuai dengan pencarian Anda.':'Koleksi sedang disiapkan.');
+        if(ihyaR.length>0&&nonIhya.length>0){
+          rak.style.display='';
+          rak.classList.toggle('buka',ihyaBuka);
+          rak.innerHTML='<div class="ihya-head"><div class="ihya-covs" aria-hidden="true"><img src="/assets/sampul-ihya-kitab-al-ilm-v3.webp" alt="" width="56" height="84" loading="lazy"><img src="/assets/sampul-ihya-qawaid-al-aqaid.webp" alt="" width="56" height="84" loading="lazy"><img src="/assets/sampul-ihya-ajaib-al-qalb.webp" alt="" width="56" height="84" loading="lazy"></div><div class="ihya-txt"><span class="ihya-pil">Seri Lengkap · Imam al-Ghazali</span><h3>Seri Ihya’ ‘Ulumiddin</h3><p>40 kitab modular (Ibadah, Adat, Muhlikat, Munjiyat) — tersedia dalam edisi Terjemah dan Arab berharakat.</p></div><button type="button" class="ihya-btn" aria-expanded="'+(ihyaBuka?'true':'false')+'"><span>'+(ihyaBuka?'Tutup Rak Ihya’':'Lihat '+ihyaR.length+' Kitab Ihya’')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="ihya-isi"><div class="grid">'+ihyaR.map(function(p){return cardHTML(Object.assign({},p,{rw:''}))}).join('')+'</div></div>';
+          var ib=$('.ihya-btn',rak);
+          if(ib)ib.onclick=function(){ihyaBuka=!ihyaBuka;rak.classList.toggle('buka',ihyaBuka);ib.setAttribute('aria-expanded',ihyaBuka?'true':'false');$('span',ib).textContent=ihyaBuka?'Tutup Rak Ihya’':'Lihat '+ihyaR.length+' Kitab Ihya’'};
+        }else{
+          rak.style.display='none';
+        }
+      }else{
+        rak.style.display='none';
+        g.innerHTML=r.length?r.map(function(p){return cardHTML(Object.assign({},p,{rw:''}))}).join(''):kosong(all.length?'Tidak ada kitab yang sesuai dengan pencarian Anda.':'Koleksi sedang disiapkan.');
+      }
+    }
+    if(edT)edT.onclick=function(e){var b=e.target.closest('.ed-tab');if(!b)return;$$('.ed-tab',edT).forEach(function(x){x.classList.remove('on')});b.classList.add('on');edPilih=b.getAttribute('data-ed')||'';tampil()};
     ch.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',ch).forEach(function(x){x.classList.remove('on')});b.classList.add('on');pilih=b.getAttribute('data-k');tampil()};
     inp.oninput=tampil;tampil();window.pdKoleksi=tampil;
   });
@@ -381,6 +444,7 @@ function fade(to,ms,done){clearInterval(fd);var s=a.volume,n=Math.max(1,Math.rou
 var b=document.createElement('button');b.type='button';b.className='mus-situs';b.textContent='♫';
 function tampil(){b.classList.toggle('mati',!on);b.setAttribute('aria-label',on?'Matikan musik':'Nyalakan musik');b.title=b.getAttribute('aria-label')}tampil();
 document.body.appendChild(b);
+var musGulir=function(){b.classList.toggle('mus-gulir',window.pageYOffset>140)};musGulir();window.addEventListener('scroll',musGulir,{passive:true});
 function main(){if(!on||document.hidden)return Promise.resolve(false);var p=a.play();return(p&&p.then?p:Promise.resolve()).then(function(){fade(VOL,1200);return true},function(){return false})}
 function henti(ms){fade(0,ms||400,function(){a.pause()})}
 function simpan(){try{if(a.currentTime>0)sessionStorage.setItem(P,a.currentTime)}catch(e){}}
@@ -479,5 +543,5 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var Q=".h-sec .h-head,.h-sec .h-teks,.h-kolase,.h-foto,.h-fitur>li,.grid>.card,.h-ulama>*,.b-bidang>*,.h-ayat-in,.h-kontak>a,.h-more,.foot .wrap>*";
 function pasang(){var L=document.querySelectorAll(Q);for(var k=0;k<L.length;k++){var el=L[k];if(el.classList.contains("rv"))continue;var r=el.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)continue;var p=el.parentNode,ix=Array.prototype.indexOf.call(p.children,el)%6;el.style.setProperty("--rd",(ix*.08)+"s");el.classList.add("rv");io.observe(el)}}
 pasang();setTimeout(pasang,900);setTimeout(pasang,2500);
-var hb=document.querySelector(".h-bar");if(hb){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();hb.querySelectorAll("b").forEach(function(b){var v=parseInt(b.textContent,10);if(!(v>0)||String(v)!=b.textContent.trim())return;var t0=performance.now();(function f(t){var q=Math.min(1,(t-t0)/1400);b.textContent=Math.round(v*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});setTimeout(function(){io2.observe(hb)},600)}
+var hb=document.querySelector(".h-bar");if(hb){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();hb.querySelectorAll("b").forEach(function(b){var v=parseInt(b.textContent,10);if(!(v>0)||String(v)!=b.textContent.trim())return;var s0=Math.round(v*0.55),t0=performance.now();(function f(t){var q=Math.min(1,(t-t0)/750);b.textContent=Math.round(s0+(v-s0)*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});setTimeout(function(){io2.observe(hb)},80)}
 })();
