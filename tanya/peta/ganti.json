@@ -144,5 +144,89 @@
         "b": "apabila ia tidak mampu, ia membeli makanan seharga kambing lalu menyedekahkannya; jika tidak mampu, ia berpuasa satu hari untuk setiap mud."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "muamalah.bai.macam",
+    "dari": "Matan Taqrib menyebut jual beli barang gaib yang tidak dilihat dan tidak disebutkan sifatnya tidak boleh.",
+    "ke": "Menjual barang gaib tidak sah menurut al-azhar dan menyifatinya dengan sifat-sifat salam tetap tidak mencukupi menurut al-ashah.",
+    "alasan": "Tarjih eksplisit an-Nawawi dalam Minhaj ath-Thalibin (derajat 1,5) menolak anggapan bahwa menyebutkan sifat salam mengesahkan jual beli barang gaib tertentu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00288.2",
+        "b": "Menurut pendapat al-ashah, menyifatinya dengan sifat-sifat salam tidak cukup."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "muamalah.buah.sebelum-matang",
+    "dari": "Di mt/fq, menjual buah sebelum matang tanpa syarat dipetik tidak sah dan disyaratkan harus dipetik.",
+    "ke": "Apabila pohonnya milik pembeli dan disyaratkan pemetikan, pembeli tidak wajib memenuhi syarat pemetikan itu.",
+    "alasan": "Penegasan eksplisit an-Nawawi melalui redaksi Qultu yang mengecualikan kewajiban memetik saat pohon milik pembeli.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00320",
+        "b": "Aku katakan: Jika pohonnya milik pembeli dan kita mensyaratkan pemetikan, tidak wajib memenuhi (syarat) itu"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "muamalah.rahn.barang-utang",
+    "dari": "Fathul Qarib (fq 00501.3) menyatakan gadai tidak sah untuk utang yang belum tetap seperti harga barang dalam masa khiyar.",
+    "ke": "Boleh mengadakan gadai untuk harga barang dalam masa khiyar menurut penetapan jazm Minhaj ath-Thalibin.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menetapkan secara jazm kebolehan gadai atas harga barang selama masa khiyar, membalik pernyataan ketidakabsahannya di fq.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00343.1",
+        "b": "Boleh (gadai) untuk harga dalam masa khiyar, dan untuk satu utang boleh gadai demi gadai."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "faraidh.ashabah.wala",
+    "dari": "Bila tidak ada ashabah nasab maupun wala, harta langsung menjadi milik baitulmal tanpa radd dan dzawul arham (fq 00620, 00633).",
+    "ke": "Apabila urusan baitulmal tidak teratur, ulama mutaakhkhirin berfatwa dilakukan radd kepada ashabul furudh selain suami-istri, lalu kepada dzawul arham.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) memuat fatwa mutaakhkhirin yang menggeser penyaluran dari baitulmal ke radd dan dzawul arham saat baitulmal tidak teratur.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00485.3",
+        "b": "Ulama muta’akhkhirin berfatwa, apabila urusan baitulmal tidak teratur, dengan radd kepada ashabul furudh selain suami-istri atas sisa dari bagian-bagian mereka secara proporsional"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "faraidh.penghalang.hajb.nenek-kakek",
+    "dari": "Fathul Qarib (fq 00629) menyatakan para nenek secara umum gugur haknya oleh ibu saja.",
+    "ke": "Nenek dari pihak ibu hanya terhalang oleh ibu, sedangkan nenek dari pihak ayah terhalang oleh ayah atau ibu; nenek dekat pihak ayah tidak menghalangi nenek jauh pihak ibu menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) merinci penghalang nenek pihak ayah (ayah atau ibu) serta menarjihkan al-azhar terkait beda jalur nenek.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00489.2",
+        "b": "Nenek dari pihak ibu hanya terhalang oleh ibu, dan nenek dari pihak ayah terhalang oleh ayah atau ibu."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "jihad.ghanimah.radhkh",
+    "dari": "Kafir dzimmi yang hadir dalam peperangan disebut mendapat radhkh secara mutlak tanpa pembatasan syarat (mt 0274 / fq 00839.1).",
+    "ke": "Radhkh hanya diberikan kepada dzimmi yang hadir tanpa upah dan dengan izin imam menurut pendapat ash-shahih.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) memberikan taqyid eksplisit melalui ibarat Qultu berderajat ash-shahih.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00532.2",
+        "b": "Aku katakan: Radhkh hanya diberikan kepada dzimmi yang hadir tanpa upah dan dengan izin imam, menurut pendapat ash-shahih."
+      }
+    ]
   }
 ]

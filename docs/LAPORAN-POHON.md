@@ -1,5 +1,56 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 2 (`muamalah`, `faraidh`, `wasiat`, `jihad`, `zakat`)
+
+- **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
+- **Bagian yang dicerna**: seluruh Jilid 2 (*Rubu' Muamalat* + pembagian fai'/ghanimah & zakat, `00283`–`00544`): **343 paragraf** dalam 10 batch paralel (`b1`–`b10`):
+  - `b1`–`b2`: *Kitab Jual Beli* (`00283`–`00325.2`, 53 par)
+  - `b3`: *Kitab Salam* & *Kitab Gadai* (`00327`–`00351`, 34 par)
+  - `b4`: *Kitab Taflis/Hajr/Shulh/Jalan Umum/Hawalah/Dhaman/Kafalah* (`00353.1`–`00378.3`, 39 par)
+  - `b5`: *Kitab Syirkah*, *Wakalah*, *Iqrar* (`00380.1`–`00403.3`, 40 par)
+  - `b6`: *Kitab Ariyah*, *Ghashab*, *Syuf'ah*, *Qiradh*, *Musaqah* (`00405.1`–`00432.4`, 44 par)
+  - `b7`: *Kitab Ijarah*, *Ihya Mawat*, *Wakaf*, *Hibah* (`00434.1`–`00462.5`, 43 par)
+  - `b8`: *Kitab Luqathah*, *Laqith*, *Ji'alah*, *Wadi'ah* (`00464.1`–`00481.3`, `00526`–`00527.7`, 27 par)
+  - `b9`: *Kitab Faraidh* (`00483`–`00508`, 28 par)
+  - `b10`: *Kitab Wasiat* (`00510.1`–`00523.2`, 21 par), *Kitab Pembagian Fai' dan Ghanimah* (`00529.1`–`00532.2`, 7 par), *Kitab Pembagian Zakat* (`00534.1`–`00544`, 7 par)
+- **Cakupan Jilid 2**: **343 / 343 paragraf (100%)**, 0 `ragu`, 0 paragraf terlewat.
+- **Audit otomatis & perbaikan**: seluruh `t` bersih tanpa diakritik Latin, seluruh `ar` bersih tanpa harakat, seluruh cabang tingkat 1 terdaftar di `kerangka.json`, seluruh `j`/`q` valid. Saat audit ditemukan 2 salah ketik bukti `b` (`out_b1.json` `00283`: *kepadamu* → *kepadaku*; `out_b3.json` `00340.1`: *kabul* → *qabul*) dan 1 bukti panjang (`muamalah.ijarah.batal#9` `mn 00445.1`, 65 kata → diringkas menjadi 1 kalimat persis), seluruhnya sudah diperbaiki.
+
+### 1. Pertumbuhan Simpul dan Butir
+
+| Inti | Simpul (lama → baru) | Butir (lama → baru) | Tambahan `mn` Jilid 2 |
+|---|---|---|---|
+| `muamalah` | 121 → 183 (**+62**) | 397 → 1.392 | +995 butir (+1.190 rujukan) |
+| `faraidh` | 27 → 40 (**+13**) | 60 → 179 | +119 butir (+122 rujukan) |
+| `wasiat` | 8 → 15 (**+7**) | 21 → 97 | +76 butir (+91 rujukan) |
+| `jihad` | 18 → 19 (**+1**) | 75 → 100 | +25 butir (+34 rujukan) |
+| `zakat` | 66 → 70 (**+4**) | 314 → 352 | +38 butir (+47 rujukan) |
+| **Total pohon (21 inti)** | **1.016 → 1.103 (+87)** | **4.163 → 5.416 (+1.253)** | **`7.218` rujukan, 1.103 ID dikunci** |
+
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1103 simpul, 5416 butir, 7218 rujukan, 0 galat, 0 peringatan`**.
+- **Halaman (`hal.json`)**: `{'mt': 189, 'fq': 1354, 'mn': 1147}`.
+
+### 2. Entri Baru `tanya/peta/ganti.json` (+6 entri; total 15 entri)
+
+1. **`muamalah.bai.macam`** (`mn 00288.2`): jual beli barang gaib tidak sah (*al-azhar*), dan menyifatinya dengan sifat salam tetap tidak mencukupi (*al-ashah*).
+2. **`muamalah.buah.sebelum-matang`** (`mn 00320`): lewat *Qultu*, jika pohon milik pembeli dan disyaratkan pemetikan, pembeli tidak wajib memenuhi syarat pemetikan itu.
+3. **`muamalah.rahn.barang-utang`** (`mn 00343.1`): membalik `fq 00501.3` — gadai untuk harga barang dalam masa khiyar dinyatakan boleh secara jazm di *Minhaj*.
+4. **`faraidh.ashabah.wala`** (`mn 00485.3`): bila urusan baitulmal tidak teratur, ulama muta'akhkhirin berfatwa dilakukan *radd* kepada *ashabul furudh* selain suami-istri lalu *dzawul arham*.
+5. **`faraidh.penghalang.hajb.nenek-kakek`** (`mn 00489.2`): merinci `fq 00629` — nenek pihak ayah terhalang ayah atau ibu; nenek dekat pihak ayah tidak menghalangi nenek jauh pihak ibu (*al-azhar*).
+6. **`jihad.ghanimah.radhkh`** (`mn 00532.2`): lewat *Qultu*, *radhkh* hanya diberikan kepada *dzimmi* yang hadir tanpa upah dan dengan izin imam (*ash-shahih*).
+
+> Catatan: 16 kandidat *Qultu* lainnya yang mengoreksi/menambah atas *al-Muharrar* (di mana `mt`/`fq` belum menetapkan hukum berbeda) tidak dimasukkan ke `ganti.json` agar konsisten dengan konvensi Jilid 1, tetapi sudah tersimpan lengkap sebagai butir `mn` di simpul masing-masing (di antaranya: syarat bebas paksa `00283`, *tsaman mu'ayyan* `00310`, *murabahah* `00313.3`, pakaian budak `00316.3`, salam kain celup `00333.2`, jaminan satu sampai sepuluh `00373.2`, meratakan tanah pinjaman `00407`, tinta/benang/celak *ijarah* `00438`, pengumuman terpisah `00467.4`, *luqathah* Tanah Haram `00472.2`, urutan hak *tirkah* `00483`, dua jalur waris Majusi `00502`, *gharim* maksiat/jatuh tempo `00534.2`, kadar fakir-miskin `00538`, cap wajah ternak zakat `00541.2`, dan haram sedekah saat butuh nafkah/utang `00544`).
+
+### 3. Butir `ragu`
+
+- **0 butir**.
+
+### 4. Hasil Sampel Tashih 20 Butir Acak terhadap Teks Arab (`seed=20261224`)
+
+20/20 sampel acak (`muamalah.dhaman#3`, `muamalah.hajr.muflis.tarik-barang#6`, `faraidh.penghalang.murtad#3`, `zakat.mustahiq.sabilillah#2`, `faraidh.ashabah.urutan#3`, `muamalah.luqathah.memiliki#8`, `muamalah.khiyar.majelis#7`, `muamalah.bai.terlarang-sah#1`, `faraidh.ashabah.urutan#6`, `muamalah.ghashb#5`, `muamalah.bai.macam#8`, `wasiat.washi#7`, `muamalah.bai.ijab-kabul#4`, `muamalah.qiradh.hukum-akad#12`, `muamalah.rahn.barang-utang#15`, `muamalah.ijarah.batal#14`, `muamalah.bai.terlarang#3`, `muamalah.bai.syarat-aqid#4`, `faraidh.penghalang.hajb.saudara-sekandung#3`, `muamalah.qiradh.hukum-akad#9`) **seluruhnya tepat** secara hukum, syarat, dan label `qaul` saat dicocokkan langsung dengan teks Arab *Minhaj*. (Catatan kecil: pada `muamalah.dhaman#3`, label `ashah` melekat pada klausa budak tanpa izin; pada `muamalah.rahn.barang-utang#15`, redaksi Arab berbunyi *«وَلَا يَجُوْزُ»* [tidak boleh/tidak sah].)
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 1 (`ulama`, `jenazah`, `zakat`, `shiyam`, `itikaf`, `hajj`)
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
