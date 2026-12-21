@@ -74,11 +74,12 @@ export async function apiPeta(env, url) {
     if (!simpuls.length) return json({ no, status: 'kosong' });
 
     // Ambil hingga 2 butir pertama per simpul untuk memperkaya makna vektor
-    const ids = simpuls.map(s => s.id);
-    const tanda = ids.map(() => '?').join(',');
+    // (subquery, bukan IN (?,?,…): D1 membatasi 100 variabel per pernyataan)
     const { results: butirs } = await env.DB.prepare(
-      `SELECT simpul, teks FROM peta_butir WHERE simpul IN (${tanda}) AND urut <= 2 ORDER BY simpul, urut`
-    ).bind(...ids).all();
+      `SELECT simpul, teks FROM peta_butir
+       WHERE urut <= 2 AND simpul IN (SELECT id FROM peta_simpul WHERE alih IS NULL ORDER BY id LIMIT ? OFFSET ?)
+       ORDER BY simpul, urut`
+    ).bind(POTONG_VEK, offset).all();
     const perS = {};
     for (const b of butirs) (perS[b.simpul] = perS[b.simpul] || []).push(b.teks);
 
