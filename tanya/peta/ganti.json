@@ -340,5 +340,229 @@
         "b": "Aku katakan: Menurut pendapat al-ashah, ayah tidak boleh melarangnya, dan pendapat ini dinilai sahih oleh mayoritas ulama."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.dzabh.tempat",
+    "dari": "Hewan yang terjatuh ke sumur disamakan sepenuhnya dengan unta liar yang lari.",
+    "ke": "Hewan yang terjatuh ke sumur tidak halal dengan melepas anjing kepadanya menurut al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan secara eksplisit melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00839.3",
+        "b": "Menurut pendapat al-ashah, (hewan yang terjatuh ke sumur itu) tidak halal dengan melepas anjing (kepadanya);"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.udhhiyah.cacat",
+    "dari": "Cacat ringan termasuk kudis ringan tidak memudaratkan keabsahan hewan kurban.",
+    "ke": "Kudis yang ringan pun memudaratkan keabsahan hewan kurban menurut ash-shahih yang dinashkan asy-Syafi'i.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan secara eksplisit melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00848.3",
+        "b": "Aku katakan: Menurut pendapat ash-shahih yang dinashkan asy-Syafi‘i, kudis yang ringan pun membahayakan (keabsahannya)."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.udhhiyah.waktu",
+    "dari": "Syarat masuk waktu kurban adalah matahari naik setinggi tombak lalu kadar dua rakaat dan dua khutbah.",
+    "ke": "Syarat masuk waktu kurban adalah terbitnya matahari lalu kadar dua rakaat dan dua khutbah; naiknya setinggi tombak adalah keutamaan.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) mengoreksi syarat waktu masuk kurban melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00849",
+        "b": "Aku katakan: Naiknya matahari itu keutamaan, sedangkan syaratnya ialah terbitnya matahari kemudian berlalunya kadar dua rakaat dan dua khutbah."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.makanan",
+    "dari": "Daging hewan jallalah yang berubah bau/rasanya hukumnya haram.",
+    "ke": "Daging hewan jallalah yang berubah bau/rasanya hukumnya makruh menurut al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan kemakruhan melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00856",
+        "b": "Aku katakan: Menurut pendapat al-ashah, makruh."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.makanan.mudhtar",
+    "dari": "Orang darurat tidak boleh membunuh anak kecil kafir harbi untuk dimakan.",
+    "ke": "Halal membunuh anak kecil dan perempuan kafir harbi untuk dimakan saat darurat menurut al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan kebolehan melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00857",
+        "b": "Aku katakan: Menurut pendapat al-ashah, halal membunuh anak kecil dan perempuan dari kafir harbi untuk dimakan."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shayd.makanan.mudhtar",
+    "dari": "Haram memotong sebagian tubuh sendiri untuk dimakan saat darurat.",
+    "ke": "Boleh memotong sebagian tubuh sendiri untuk dimakan saat darurat bila tak ada bangkai dan bahayanya lebih ringan menurut al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan kebolehan bersyarat melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00858.2",
+        "b": "Aku katakan: Menurut pendapat al-ashah, boleh (memotong sebagian tubuhnya),"
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "aiman.lafaz",
+    "dari": "Mendahulukan kafarat selain puasa sebelum pelanggaran sumpah hanya boleh pada pelanggaran yang boleh.",
+    "ke": "Mendahulukan kafarat selain puasa sebelum pelanggaran sumpah boleh pula pada pelanggaran yang haram menurut ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan perluasan kebolehan taqdim kafarat melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00866",
+        "b": "ada pendapat: dan (atas pelanggaran) yang haram (juga). Aku katakan: Pendapat inilah yang lebih sahih."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nadzar.macam.lajaj",
+    "dari": "Nazar lajaj hanya mewajibkan kafarat sumpah atau apa yang diiltizamkan.",
+    "ke": "Nazar lajaj memberi pilihan antara kafarat sumpah atau melaksanakan yang diiltizamkan menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan qaul ketiga (pilihan) melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00889",
+        "b": "Aku katakan: (Qaul) ketiga lebih azhar, dan ditarjih oleh ulama Irak."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nadzar.hukum.puasa",
+    "dari": "Perempuan yang berbuka karena haid atau nifas pada nazar puasa setahun tertentu wajib qadha.",
+    "ke": "Perempuan yang berbuka karena haid atau nifas pada nazar puasa setahun tertentu tidak wajib qadha menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan tidak wajib qadha melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00890",
+        "b": "Aku katakan: Menurut pendapat al-azhar, tidak wajib (qadha), dan inilah yang dipastikan oleh jumhur."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nadzar.hukum.haji-dan-tempat",
+    "dari": "Nazar shalat di suatu tempat tidak mengkhususkan tempat itu kecuali Masjidil Haram.",
+    "ke": "Masjid Madinah dan Masjidil Aqsha juga menjadi tertentu seperti Masjidil Haram menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan pengkhususan ketiga masjid melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00897",
+        "b": "Aku katakan: Pendapat al-azhar ialah keduanya menjadi tertentu seperti Masjidil Haram."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "nadzar.hukum.kadar",
+    "dari": "Nazar memerdekakan budak secara mutlak wajib budak yang memenuhi syarat kafarat.",
+    "ke": "Nazar memerdekakan budak secara mutlak cukup budak apa saja menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan qaul kedua melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00899",
+        "b": "Aku katakan: (Qaul) yang kedua di sini lebih azhar."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "qadha.qadhi.syarat",
+    "dari": "Kadi yang telah dipecat lalu mengingkari gugatan dibenarkan tanpa sumpah.",
+    "ke": "Kadi yang telah dipecat lalu mengingkari gugatan dibenarkan dengan sumpah menurut al-ashah.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan keharusan sumpah melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00907.3",
+        "b": "Aku katakan: Pendapat al-ashah ialah dengan sumpah."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "qadha.syahid.adalah",
+    "dari": "Yara' (seruling gembala) tidak haram menurut al-ashah di al-Muharrar.",
+    "ke": "Yara' (seruling gembala) haram menurut al-ashah (tarjih Imam an-Nawawi).",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan keharaman yara' melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00930",
+        "b": "Aku katakan: Pendapat al-ashah ialah haramnya."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "qadha.hak",
+    "dari": "Tidak boleh bersaksi berdasarkan tasamu' pada pembebasan budak, wala', wakaf, nikah, dan kepemilikan.",
+    "ke": "Boleh bersaksi berdasarkan tasamu' pada semua perkara tersebut menurut al-ashah para muhaqqiq dan mayoritas ulama.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan kebolehan tasamu' secara umum melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00939",
+        "b": "Aku katakan: Pendapat al-ashah menurut para muhaqqiq dan mayoritas ulama ialah boleh pada semuanya."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "itq.wala",
+    "dari": "Anak yang memiliki ayahnya menarik wala' dirinya sendiri menurut al-ashah al-Muharrar.",
+    "ke": "Anak yang memiliki ayahnya tidak menarik wala' dirinya sendiri menurut al-ashah yang dinashkan asy-Syafi'i.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan tidak menarik wala' melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00977.2",
+        "b": "Aku katakan: Menurut pendapat al-ashah yang dinashkan (asy-Syafi‘i), ia tidak menarik (wala’ dirinya)."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "itq.kitabah.sifat-akad",
+    "dari": "Jika dua anak mengakui ayahnya mengkitabah budak lalu satu memerdekakan bagiannya, bagian itu ditangguhkan menurut al-ashah.",
+    "ke": "Bagian yang dimerdekakan itu langsung merdeka menurut al-azhar.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan kemerdekaan langsung melalui ibarat Qultu.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00994.2",
+        "b": "Aku katakan: Bahkan menurut pendapat al-azhar, (bagian itu langsung) merdeka."
+      }
+    ]
   }
 ]

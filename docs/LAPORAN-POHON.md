@@ -1,5 +1,70 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 4 (*Rubu' Jinayat*) — **SELURUH KITAB SELESAI**
+
+- **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
+- **Bagian yang dicerna**: seluruh Jilid 4 (*Rubu' Jinayat*, `00731.1`–`00997`): **318 paragraf** dalam 10 batch (`b1`–`b10`):
+  - `b1`: *Kitab Jinayah (Pelukaan)* (`00731.1`–`00750.4`, 32 par)
+  - `b2`: *Kitab Diat* + *Kitab Gugatan Darah dan Qasamah* (`00752.1`–`00776.2`, 35 par)
+  - `b3`: *Bughat*, *Riddah*, *Zina*, *Qadzaf*, *Sariqah* (`00778.1`–`00803`, 33 par)
+  - `b4`: *Minuman Keras* + *Shiyal dan Tanggungan Penguasa* (`00805`–`00812.3`, 13 par)
+  - `b5`: *Kitab Siyar (Jihad)* + *Kitab Jizyah* (`00814`–`00837`, 33 par)
+  - `b6`: *Buruan dan Sembelihan*, *Kurban*, *Makanan*, *Lomba Pacuan dan Memanah* (`00839.1`–`00862.3`, 31 par)
+  - `b7`: *Kitab Sumpah* + *Kitab Nazar* (`00864.1`–`00899`, 30 par)
+  - `b8`: *Kitab Peradilan* (`00902`–`00927`, 33 par)
+  - `b9`: *Kitab Kesaksian* + *Kitab Gugatan dan Bukti* (`00930`–`00967`, 42 par)
+  - `b10`: *Memerdekakan Budak*, *Tadbir*, *Kitabah*, *Ummu Walad* (`00969.1`–`00997`, 36 par)
+- **Cakupan Jilid 4**: **318 / 318 paragraf (100%)**, 0 `ragu`, 0 paragraf terlewat.
+- **Catatan eksekusi & audit otomatis**: `b1`–`b5` selesai melalui subagen `flash` (dengan pemotongan 6 bukti panjang >40 kata pada `b1`). Setelah subagen `flash` terkena batas kuota (`429`), `b6`–`b10` diselesaikan langsung tanpa mengganti model subagen secara diam-diam. Perbaikan audit meliputi 3 kutipan di `b7` (2 panjang >40 kata, 1 tanda kutip) dan 1 salah ketik di `b10` (`kepadaku` → `kepadamu`). Seluruh 10 batch lulus `audit_j4.py` (**0 galat**): bukti `b` persis dari `MATAN` sebelum `⟪M:` (4–40 kata), tanpa diakritik di `t`, tanpa harakat di `ar`, seluruh cabang tingkat 1 valid di `kerangka.json`, seluruh `tali` berbentuk objek `{"j","ke"}`, dan seluruh label `q` valid.
+
+### 1. Pertumbuhan Simpul dan Butir
+
+| Inti | Simpul (lama → baru) | Butir (lama → baru) | Rujukan (lama → baru) |
+|---|---|---|---|
+| `jinayah` | 29 → 49 (**+20**) | 84 → 254 (+170) | 138 → 335 (+197) |
+| `hudud` | 37 → 59 (**+22**) | 88 → 291 (+203) | 141 → 352 (+211) |
+| `jihad` | 19 → 33 (**+14**) | 100 → 193 (+93) | 156 → 300 (+144) |
+| `shayd` | 25 → 26 (**+1**) | 68 → 115 (+47) | 113 → 160 (+47) |
+| `musabaqah` | 5 → 5 (+0) | 10 → 19 (+9) | 16 → 25 (+9) |
+| `aiman` | 9 → 12 (**+3**) | 22 → 49 (+27) | 32 → 59 (+27) |
+| `nadzar` | 7 → 9 (**+2**) | 16 → 28 (+12) | 24 → 36 (+12) |
+| `qadha` | 26 → 28 (**+2**) | 94 → 171 (+77) | 168 → 245 (+77) |
+| `itq` | 21 → 21 (+0) | 54 → 92 (+38) | 91 → 129 (+38) |
+| **Total Jilid 4 (9 inti)** | **178 → 242 (+64)** | **536 → 1.212 (+676)** | **879 → 1.641 (+762)** |
+| **Total pohon (21 inti)** | **1.155 → 1.219 (+64)** | **6.026 → 6.702 (+676)** | **`8.660` rujukan, 1.219 ID dikunci** |
+
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1219 simpul, 6702 butir, 8660 rujukan, 0 galat, 0 peringatan`**.
+- **Halaman (`hal.json`)**: `{'mt': 189, 'fq': 1354, 'mn': 1147}`.
+
+### 2. Entri Baru `tanya/peta/ganti.json` (+16 entri; total 39 entri)
+
+1. **`shayd.dzabh.tempat`** (`mn 00839.3`): lewat *Qultu*, hewan jatuh ke sumur tidak halal dengan melepas anjing (*al-ashah*).
+2. **`shayd.udhhiyah.cacat`** (`mn 00848.3`): lewat *Qultu*, kudis ringan pun memudaratkan keabsahan hewan kurban (*ash-shahih al-manshush*).
+3. **`shayd.udhhiyah.waktu`** (`mn 00849`): lewat *Qultu*, syarat masuk waktu kurban adalah terbit matahari lalu kadar dua rakaat dan dua khutbah; naiknya setinggi tombak adalah keutamaan.
+4. **`shayd.makanan`** (`mn 00856`): lewat *Qultu*, daging jallalah yang berubah hukumnya makruh, bukan haram (*al-ashah*).
+5. **`shayd.makanan.mudhtar`** (`mn 00857`): lewat *Qultu*, halal membunuh anak kecil dan perempuan kafir harbi untuk dimakan saat darurat (*al-ashah*).
+6. **`shayd.makanan.mudhtar`** (`mn 00858.2`): lewat *Qultu*, boleh memotong sebagian tubuh sendiri untuk dimakan saat darurat bila tak ada bangkai dan bahaya lebih ringan (*al-ashah*).
+7. **`aiman.lafaz`** (`mn 00866`): lewat *Qultu*, boleh mendahulukan kafarat selain puasa sebelum pelanggaran sumpah yang haram juga (*ashah*).
+8. **`nadzar.macam.lajaj`** (`mn 00889`): lewat *Qultu*, nazar lajaj memberi pilihan antara kafarat sumpah atau melaksanakan yang diiltizamkan (*al-azhar*).
+9. **`nadzar.hukum.puasa`** (`mn 00890`): lewat *Qultu*, perempuan haid/nifas pada nazar puasa setahun tertentu tidak wajib qadha (*al-azhar*).
+10. **`nadzar.hukum.haji-dan-tempat`** (`mn 00897`): lewat *Qultu*, Masjid Madinah dan Masjidil Aqsha juga menjadi tertentu seperti Masjidil Haram (*al-azhar*).
+11. **`nadzar.hukum.kadar`** (`mn 00899`): lewat *Qultu*, nazar memerdekakan budak mutlak cukup budak apa saja (*al-azhar*).
+12. **`qadha.qadhi.syarat`** (`mn 00907.3`): lewat *Qultu*, kadi yang telah dipecat lalu mengingkari gugatan dibenarkan dengan sumpah (*al-ashah*).
+13. **`qadha.syahid.adalah`** (`mn 00930`): lewat *Qultu*, *yara'* (seruling gembala) haram (*al-ashah*).
+14. **`qadha.hak`** (`mn 00939`): lewat *Qultu*, boleh bersaksi berdasarkan *tasamu'* pada semua perkara termasuk itq, wala', wakaf, nikah, dan kepemilikan (*al-ashah*).
+15. **`itq.wala`** (`mn 00977.2`): lewat *Qultu*, anak yang memiliki ayahnya tidak menarik wala' dirinya sendiri (*al-ashah al-manshush*).
+16. **`itq.kitabah.sifat-akad`** (`mn 00994.2`): lewat *Qultu*, bagian yang dimerdekakan salah satu anak pada budak mukatab peninggalan ayah langsung merdeka (*al-azhar*).
+
+### 3. Butir `ragu`
+
+- **0 butir**.
+
+### 4. Hasil Sampel Tashih 20 Butir Acak terhadap Teks Arab (`seed=20261226`)
+
+20/20 sampel acak dari 676 butir Jilid 4 di pohon (`jinayah.qasamah.gugatan-darah#1`, `itq.kitabah.sifat-akad#8`, `jinayah.qishash-anggota.manfaat#2`, `jihad.ghanimah.tabassuth#2`, `hudud.riddah.harta#5`, `aiman.kafarat.memberi-makan#3`, `itq.kitabah.sifat-akad#4`, `jihad.hukum-syarat.fardu-kifayah#1`, `jinayah.diat.janin#6`, `qadha.syahid#5`, `jinayah.diat.pembayaran#7`, `qadha.bayyinah.cara-sumpah#5`, `shayd.dzabh.alat#2`, `jihad.hukum-syarat.tata-cara-perang#1`, `jihad.jizyah.bangunan-gereja#2`, `jinayah.qishash.syarat#9`, `jihad.hukum-syarat.sasaran-perang#3`, dkk.) **seluruhnya tepat** secara hukum, syarat, dan label `qaul` saat dicocokkan langsung dengan teks Arab *Minhaj*.
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 3 (`nikah`)
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
