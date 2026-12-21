@@ -1,5 +1,43 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Tuntas Jilid 1 (`ulama`, `jenazah`, `zakat`, `shiyam`, `itikaf`, `hajj`)
+
+- **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).
+- **Bagian yang dicerna**: seluruh sisa Jilid 1 — Mukadimah (`00003`–`00005`, 6 par), *Kitab Jenazah* (`00163.1`–`00182.8`, 26 par), *Kitab Zakat* (`00185.1`–`00209.4`, 35 par), *Kitab Puasa* (`00211.1`–`00231`, 19 par), *Kitab Iktikaf* (`00233.1`–`00235.3`, 7 par), dan *Kitab Haji* (`00237.1`–`00281`, 43 par) = **136 paragraf**.
+- **Cakupan Jilid 1 utuh** (termasuk `thaharah` 42 par + `shalat` 118 par): **296 / 296 paragraf (100%)**, 0 `ragu`, 0 paragraf terlewat.
+- **Kerangka**: menambahkan cabang tingkat 1 `ulama.nawawi` di `tanya/peta/kerangka.json` (untuk biografi/metode/istilah tarjih an-Nawawi di mukadimah *Minhaj*).
+
+### 1. Pertumbuhan Simpul dan Butir
+
+| Inti | Simpul (lama → baru) | Butir (lama → baru) | Tambahan `mn` |
+|---|---|---|---|
+| `ulama` | 11 → 15 (**+4**) | 33 → 56 | +23 butir (+30 rujukan) |
+| `itikaf` | 7 → 10 (**+3**) | 15 → 59 | +44 butir (+46 rujukan) |
+| `jenazah` | 12 → 36 (**+24**) | 45 → 193 | +148 butir (+169 rujukan) |
+| `zakat` | 37 → 66 (**+29**) | 110 → 314 | +204 butir (+234 rujukan) |
+| `shiyam` | 27 → 49 (**+22**) | 61 → 183 | +122 butir (+135 rujukan) |
+| `hajj` | 45 → 70 (**+25**) | 129 → 343 | +214 butir (+250 rujukan) |
+| **Total pohon (21 inti)** | **909 → 1.016 (+107)** | **3.408 → 4.163 (+755)** | **`5.734` rujukan, 1.016 ID dikunci** |
+
+- **Pemeriksaan mesin**: `python alat/peta/periksa.py` → **`1016 simpul, 4163 butir, 5734 rujukan, 0 galat, 0 peringatan`**.
+- **Perapian label qaul saat audit**: `jenazah.shalat.keadaan-khusus#4` (`ashah` → `shahih`), `zakat.dagang.haul#1` (`ashah` → `azhar`).
+
+### 2. Entri Baru `tanya/peta/ganti.json` (+3 entri; total 9 entri)
+
+1. **`shiyam.qadha-fidyah.mayat`** (`mn 00226`): di `mt`/`fq`, kewajiban wali mengeluarkan satu mud per hari (*qaul jadid*) menjadi butir utama; di `mn`, Imam an-Nawawi menarjihkan *qaul qadim* (wali boleh berpuasa untuk mayat) melalui *«قُلْتُ: الْقَدِيْمُ فِيْ هٰذَا أَظْهَرُ»*.
+2. **`hajj.larangan-ihram.tanah-haram`** (`mn 00277`): di `fq 00474.2`, larangan memotong tumbuhan Tanah Haram dibatasi pada tumbuhan liar; di `mn`, ditegaskan lewat *Qultu*: *«قُلْتُ: الْمُسْتَنْبَتُ كَغَيْرِهِ عَلَى الْمَذْهَبِ»* (tumbuhan yang biasa ditanam sama hukumnya menurut *al-madzhab*).
+3. **`hajj.dam.tinggal-nusuk`** (`mn 00278.1`): di `mt 0124` / `fq 00465.2`, dam meninggalkan wajib haji ditetapkan kambing lalu langsung puasa 10 hari; di `mn`, ditarjihkan *al-ashah* sebagai dam *tartib-ta'dil*: kambing → makanan seharga kambing → puasa 1 hari per mud.
+
+### 3. Butir `ragu`
+
+- **0 butir**.
+
+### 4. Hasil Sampel Tashih 20 Butir Acak terhadap Teks Arab (`seed=20261223`)
+
+20/20 sampel acak (`hajj.ihram.mandi-wangi#1`, `hajj.rukun.thawaf#3`, `shiyam.batal.terbit-fajar#1`, `hajj.ihram.niat-macam#6`, `jenazah.kewajiban.kafir#6`, `hajj.rukun.sai#3`, `hajj.fawat.tahallul-izin#3`, `jenazah.shalat#12`, `jenazah.shalat#10`, `jenazah.kubur.bentuk#3`, `jenazah.shalat.syarat-sah#2`, `hajj.rukun.thawaf#7`, `hajj.wajib.miqat.sejajar-lewat#3`, `zakat.fitrah.tanggungan#10`, `shiyam.sunah.ihtiraz#1`, `itikaf.hukum-syarat.syarat#7`, `hajj.sunah.urutan-nahar#2`, `zakat.dagang.rangkap#1`, `itikaf.batal#8`, `hajj.syarat-wajib.badal#3`) **seluruhnya tepat** secara hukum, syarat, dan label `qaul` saat dicocokkan langsung dengan teks Arab *Minhaj*.
+
+---
+
 ## 2026-12-21 — Minhaj ath-Thalibin (`mn`), Inti `shalat`
 
 - **Kitab**: *Minhaj ath-Thalibin* — Imam an-Nawawi (kode `mn`, `minhajut-thalibin-jilid-1..4`, peran `matan`, derajat `1,5`).

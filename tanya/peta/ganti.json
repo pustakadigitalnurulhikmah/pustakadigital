@@ -97,5 +97,52 @@
         "b": "menurut satu qaul: mulai dari Subuh hari Arafah dan diakhiri pada Asar hari tasyrik terakhir, dan amalan (kaum muslimin) berjalan di atas pendapat ini."
       }
     ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "shiyam.qadha-fidyah.mayat",
+    "dari": "Menurut qaul jadid, wali mengeluarkan dari harta peninggalan mayat satu mud makanan untuk setiap hari puasa yang tertinggal (tidak berpuasa untuknya).",
+    "ke": "Menurut qaul qadim yang ditarjih oleh Imam an-Nawawi sebagai pendapat yang lebih azhar, wali boleh berpuasa untuk mayat yang masih memiliki utang puasa.",
+    "alasan": "Dalam Minhaj ath-Thalibin, Imam an-Nawawi secara eksplisit mentarjih qaul qadim atas qaul jadid dengan menyatakan bahwa qaul qadim dalam masalah ini lebih azhar.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00226",
+        "b": "walinya tidak berpuasa untuknya menurut qaul jadid, tetapi dikeluarkan dari harta peninggalannya untuk setiap hari satu mud makanan; demikian pula (puasa) nazar dan kafarat. Aku katakan: Qaul qadim dalam masalah ini lebih azhar."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "hajj.larangan-ihram.tanah-haram",
+    "dari": "Larangan memotong ataupun mencabut tumbuhan Tanah Haram dibatasi hanya pada tumbuhan yang tidak ditanam oleh manusia melainkan tumbuh dengan sendirinya (fq 00474.2).",
+    "ke": "Tumbuhan Tanah Haram yang biasa ditanam oleh manusia sama hukumnya dengan tumbuhan liar dalam keharaman memotong dan kewajiban menggantinya menurut pendapat al-madzhab.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan secara eksplisit melalui ibarat Qultu (\"Aku katakan: Tumbuhan yang biasa ditanam sama seperti selainnya menurut al-madzhab\") atas pembatasan pada tumbuhan liar.",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00277",
+        "b": "Aku katakan: Tumbuhan yang biasa ditanam sama seperti selainnya menurut al-madzhab."
+      }
+    ]
+  },
+  {
+    "tanggal": "2026-12-21",
+    "simpul": "hajj.dam.tinggal-nusuk",
+    "dari": "Dam karena meninggalkan nusuk atau wajib haji (seperti tidak berihram dari miqat) ditetapkan sebagai dam tartib berupa seekor kambing, dan jika tidak mendapatkannya langsung beralih ke puasa sepuluh hari (mt 0124 / fq 00465.2), sementara pendapat al-Minhaj dicatat sebagai khilaf (fq 00465.4).",
+    "ke": "Menurut pendapat al-ashah, dam karena meninggalkan perkara yang diperintahkan (seperti berihram dari miqat) adalah dam tartib-ta'dil: seekor kambing; apabila tidak mampu, membeli makanan seharga kambing lalu menyedekahkannya; dan jika tidak mampu, berpuasa satu hari untuk setiap mud.",
+    "alasan": "Minhaj ath-Thalibin (derajat 1,5) menarjihkan secara eksplisit dengan ibarat al-ashah bahwa pengganti kambing pada dam meninggalkan perintah adalah memberi makan seharga kambing lalu puasa per mud, bukan puasa sepuluh hari (3+7 hari).",
+    "rujuk": [
+      {
+        "k": "mn",
+        "p": "00278.1",
+        "b": "Menurut pendapat al-ashah, dam karena meninggalkan perkara yang diperintahkan, seperti berihram dari miqat, adalah dam tartib"
+      },
+      {
+        "k": "mn",
+        "p": "00278.1",
+        "b": "apabila ia tidak mampu, ia membeli makanan seharga kambing lalu menyedekahkannya; jika tidak mampu, ia berpuasa satu hari untuk setiap mud."
+      }
+    ]
   }
 ]
