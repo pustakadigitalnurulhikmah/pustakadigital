@@ -1,1501 +1,1822 @@
 {
-  "inti": "wasiat",
-  "simpul": [
+ "inti": "wasiat",
+ "simpul": [
+  {
+   "id": "wasiat",
+   "judul": "Wasiat: pengertian",
+   "ar": "الوصية",
+   "padanan": [
+    "apa itu wasiat",
+    "pengertian wasiat",
+    "arti wasiat dalam Islam"
+   ],
+   "butir": [
     {
-      "id": "wasiat",
-      "judul": "Wasiat: pengertian",
-      "ar": "الوصية",
-      "padanan": [
-        "apa itu wasiat",
-        "pengertian wasiat",
-        "arti wasiat dalam Islam"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Washaya adalah bentuk jamak dari washiyyah, dari ungkapan washaitu asy-syai'a bisy-syai', yakni menyambungkan sesuatu dengan sesuatu yang lain.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00613",
-              "b": "Washaya adalah bentuk jamak dari washiyyah, dari ungkapan washaitu asy-syai’a bisy-syai’, yakni bila aku menyambungkan sesuatu dengan sesuatu yang lain"
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Secara syarak, wasiat ialah pemberian sukarela atas suatu hak yang disandarkan pada masa setelah kematian.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00613",
-              "b": "Secara syarak, wasiat ialah pemberian sukarela atas suatu hak yang disandarkan pada masa setelah kematian"
-            },
-            {
-              "k": "fq",
-              "p": "00635",
-              "b": "Makna wasiat secara bahasa dan syarak telah disebutkan pada awal Kitab Faraid"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Washaya adalah bentuk jamak dari washiyyah, dari ungkapan washaitu asy-syai'a bisy-syai', yakni menyambungkan sesuatu dengan sesuatu yang lain.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00613",
+       "b": "Washaya adalah bentuk jamak dari washiyyah, dari ungkapan washaitu asy-syai’a bisy-syai’, yakni bila aku menyambungkan sesuatu dengan sesuatu yang lain"
+      }
+     ]
     },
     {
-      "id": "wasiat.hukum-syarat",
-      "judul": "Hukum dan syarat wasiat",
-      "ar": "شروط الوصية",
-      "padanan": [
-        "syarat sah wasiat",
-        "rukun wasiat",
-        "kapan wasiat sah"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Wasiat sah dari setiap orang yang baligh dan berakal, kepada setiap orang yang dapat memiliki, dan untuk jalan Allah Ta'ala.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Wasiat sah dari setiap orang yang baligh dan berakal, kepada setiap orang yang dapat memiliki, dan untuk jalan Allah Ta'ala"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Secara syarak, wasiat ialah pemberian sukarela atas suatu hak yang disandarkan pada masa setelah kematian.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00613",
+       "b": "Secara syarak, wasiat ialah pemberian sukarela atas suatu hak yang disandarkan pada masa setelah kematian"
+      },
+      {
+       "k": "fq",
+       "p": "00635",
+       "b": "Makna wasiat secara bahasa dan syarak telah disebutkan pada awal Kitab Faraid"
+      }
+     ]
     },
     {
-      "id": "wasiat.hukum-syarat.barang",
-      "judul": "Barang yang diwasiatkan",
-      "ar": "الموصى به",
-      "padanan": [
-        "wasiat barang yang belum ada",
-        "wasiat buah yang belum berbuah",
-        "wasiat harta yang tidak diketahui jumlahnya",
-        "wasiat barang najis seperti anjing atau pupuk",
-        "wasiat seekor kambing atau unta",
-        "wasiat memerdekakan budak riqab"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Barang yang diwasiatkan tidak disyaratkan harus diketahui dan sudah ada; wasiat boleh dengan barang yang diketahui maupun yang tidak diketahui, yang sudah ada maupun yang belum ada.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Wasiat boleh dengan sesuatu yang diketahui maupun yang tidak diketahui, yang ada maupun yang belum ada"
-            },
-            {
-              "k": "fq",
-              "p": "00635",
-              "b": "Barang yang diwasiatkan tidak disyaratkan harus diketahui dan sudah ada"
-            }
-          ]
-        },
-        {
-          "j": "contoh",
-          "t": "Contoh barang yang tidak diketahui: susu yang masih di dalam ambing; contoh barang yang belum ada: buah pohon ini sebelum buahnya ada.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00635",
-              "b": "seperti susu yang masih di dalam ambing"
-            },
-            {
-              "k": "fq",
-              "p": "00635",
-              "b": "seperti wasiat dengan buah pohon ini sebelum buahnya ada"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat sah dengan janin hewan atau budak bila lahir hidup pada waktu yang diketahui keberadaannya saat wasiat, dengan manfaat, dengan salah satu dari dua budak, serta dengan barang najis yang halal dimanfaatkan seperti anjing terlatih, pupuk kandang, dan khamar muhtaramah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.4",
-              "b": "Sah (wasiat) dengan janin (hewan atau budak), dan disyaratkan janin itu lahir hidup pada waktu yang diketahui keberadaannya pada saat wasiat"
-            },
-            {
-              "k": "mn",
-              "p": "00510.4",
-              "b": "dan dengan najis yang halal dimanfaatkan, seperti anjing terlatih, pupuk kandang, dan khamar muhtaramah."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat sah dengan buah atau janin yang akan ada di kemudian hari.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.4",
-              "b": "demikian pula dengan buah atau janin yang akan ada menurut pendapat al-ashah"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika berwasiat dengan seekor dari anjing-anjingnya diberikan salah satunya dan batal bila ia tidak memiliki anjing; jika ia memiliki harta dan anjing lalu mewasiatkan anjing-anjing itu atau sebagiannya, wasiat tetap berlaku meskipun anjingnya banyak dan hartanya sedikit.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.4",
-              "b": "Jika ia mempunyai harta dan anjing-anjing lalu berwasiat dengan anjing-anjing itu atau sebagiannya, menurut pendapat al-ashah wasiat itu berlaku"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat gendang dibawa kepada gendang yang halal dimanfaatkan (seperti gendang perang atau jamaah haji) bila pewasiat juga memiliki gendang permainan; jika ia mewasiatkan gendang permainan, wasiat itu sia-sia kecuali layak dipakai untuk perang atau jamaah haji.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.4",
-              "b": "Jika ia berwasiat dengan gendang permainan, wasiat itu sia-sia, kecuali jika gendang itu layak (dipakai) untuk perang atau jamaah haji."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat seekor kambing (syah) mencakup yang kecil dan besar tubuhnya, sehat dan cacat, domba dan kambing kacang, serta yang jantan, tetapi tidak mencakup anak kambing (sakhlah dan anaq); jika ia berwasiat seekor kambing dari kambing-kambingnya padahal tidak memilikinya maka sia-sia, sedangkan jika dari hartanya maka dibelikan untuknya.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.1",
-              "b": "demikian pula yang jantan menurut pendapat al-ashah; tidak mencakup anak kambing (sakhlah) dan anak kambing betina (‘anaq) menurut pendapat al-ashah."
-            },
-            {
-              "k": "mn",
-              "p": "00517.1",
-              "b": "Jika ia berkata: “Berikanlah kepadanya seekor kambing dari kambing-kambingku,” sedangkan ia tidak mempunyai kambing, wasiat itu sia-sia"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jamal dan naqah mencakup unta bukhti (unta non-Arab berpunuk dua) dan unta Arab tetapi tidak saling mencakup; kata ba'ir mencakup unta betina (naqah), sedangkan baqarah tidak mencakup tsaur (sapi jantan).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.1",
-              "b": "Menurut pendapat al-ashah, ba‘ir (unta) mencakup naqah, dan baqarah (sapi) tidak mencakup tsaur; tsaur untuk yang jantan."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Kata dabbah (hewan tunggangan) dalam wasiat diarahkan kepada kuda, bagal, dan keledai.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.1",
-              "b": "Menurut al-madzhab, dabbah (hewan tunggangan) dibawa kepada kuda, bagal, dan keledai."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Kata raqiq (budak) mencakup budak kecil, perempuan, cacat, kafir, dan kebalikan-kebalikannya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.2",
-              "b": "Raqiq (budak) mencakup yang kecil, perempuan, cacat, dan kafir, serta kebalikan-kebalikannya."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Ada pendapat bahwa jika seseorang berwasiat untuk memerdekakan seorang budak, wajib memilih budak yang memadai untuk kafarat.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.2",
-              "b": "Ada pendapat: jika ia berwasiat untuk memerdekakan seorang budak, wajib (budak) yang memadai untuk kafarat."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika berwasiat dengan salah seorang budaknya lalu semua mati atau dibunuh sebelum pewasiat wafat, wasiat batal, dan jika tersisa satu orang maka dialah yang ditentukan; wasiat memerdekakan budak-budak (riqab) berlaku untuk tiga orang, dan jika sepertiga tidak cukup maka dibeli dua budak paling berharga (bukan syiqsh, yakni sebagian dari seorang budak) dan jika ada kelebihan harga maka kelebihan itu untuk ahli waris, kecuali jika ia berkata \"Sepertigaku untuk pemerdekaan\" maka dibelikan syiqsh.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.2",
-              "b": "Jika ia berwasiat dengan salah seorang budaknya lalu mereka semua mati atau dibunuh sebelum kematiannya, wasiat itu batal"
-            },
-            {
-              "k": "mn",
-              "p": "00517.2",
-              "b": "Jika sepertiganya tidak cukup untuk tiga orang, menurut al-madzhab tidak dibeli syiqsh (sebagian dari seorang budak)"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Wasiat secara bahasa berarti menyambungkan; secara syariat ialah pemberian sukarela (tabarru') suatu hak yang disandarkan pada masa setelah kematian.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00302",
+       "b": "dan secara syariat ialah pemberian sukarela (tabarru‘) berupa suatu hak yang disandarkan pada masa setelah kematian."
+      }
+     ]
     },
     {
-      "id": "wasiat.hukum-syarat.mushi",
-      "judul": "Syarat orang yang berwasiat",
-      "ar": "الموصي",
-      "padanan": [
-        "siapa yang boleh berwasiat",
-        "wasiat anak kecil sah",
-        "wasiat orang kafir",
-        "wasiat orang dipaksa",
-        "wasiat anak kecil mumayyiz",
-        "wasiat budak yang dimerdekakan",
-        "wasiat orang safih mahjur alaih"
-      ],
-      "butir": [
-        {
-          "j": "syarat",
-          "t": "Orang yang berwasiat disyaratkan baligh, berakal, atas kehendak sendiri, dan merdeka, walaupun ia kafir atau orang yang dibatasi tindakannya karena safih.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Wasiat sah dari setiap orang yang baligh dan berakal"
-            },
-            {
-              "k": "fq",
-              "p": "00637.1",
-              "b": "yakni atas kehendak sendiri dan merdeka, walaupun ia kafir atau orang yang dibatasi tindakannya (mahjur ‘alaih) karena safih"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Tidak sah wasiat orang gila, orang pingsan, anak kecil, dan orang yang dipaksa.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00637.1",
-              "b": "tidak sah wasiat orang gila, orang pingsan, anak kecil, dan orang yang dipaksa"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Setiap mukallaf yang merdeka sah berwasiat meskipun ia kafir, demikian pula orang yang dibatasi tasarufnya (mahjur alaih) karena safih.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.1",
-              "b": "Sah wasiat setiap mukallaf yang merdeka, meskipun ia kafir; demikian pula orang yang mahjur ‘alaih karena safih menurut al-madzhab"
-            }
-          ]
-        },
-        {
-          "j": "batal",
-          "t": "Tidak sah wasiat dari orang gila, orang yang pingsan, anak kecil, dan budak.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.1",
-              "b": "tidak (sah wasiat) orang gila, orang yang pingsan, dan anak kecil."
-            },
-            {
-              "k": "mn",
-              "p": "00510.1",
-              "b": "dan anak kecil. Menurut satu qaul: sah dari anak kecil yang mumayyiz. Tidak (sah) pula (wasiat) budak"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Ada pendapat bahwa wasiat dari anak kecil yang sudah mumayyiz hukumnya sah.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.1",
-              "b": "Menurut satu qaul: sah dari anak kecil yang mumayyiz."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Ada pendapat bahwa jika budak yang berwasiat dimerdekakan kemudian meninggal, wasiatnya sah.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.1",
-              "b": "ada pendapat: jika ia dimerdekakan kemudian meninggal, wasiatnya sah."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.penerima",
-      "judul": "Syarat penerima wasiat",
-      "ar": "الموصى له",
-      "padanan": [
-        "wasiat untuk janin",
-        "wasiat untuk masjid",
-        "wasiat untuk orang fakir",
-        "wasiat untuk membangun gereja",
-        "wasiat untuk pakan hewan",
-        "wasiat untuk pembunuh",
-        "wasiat untuk tetangga 40 rumah",
-        "wasiat untuk ulama",
-        "wasiat untuk kerabat terdekat"
-      ],
-      "butir": [
-        {
-          "j": "syarat",
-          "t": "Penerima wasiat yang tertentu disyaratkan dapat memiliki, yakni dapat dibayangkan memiliki sesuatu: kecil maupun dewasa, berakal maupun gila.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "kepada setiap orang yang dapat memiliki"
-            },
-            {
-              "k": "fq",
-              "p": "00637.2",
-              "b": "yakni setiap orang yang dapat dibayangkan memiliki sesuatu, baik kecil maupun dewasa, berakal sempurna maupun gila"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk janin sah bila janin itu sudah ada ketika wasiat diucapkan, yaitu bila ia lahir kurang dari enam bulan sejak waktu wasiat.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00637.2",
-              "b": "janin yang sudah ada ketika wasiat diucapkan, yaitu bila ia lahir kurang dari enam bulan sejak waktu wasiat"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Bila penerimanya berupa pihak umum, syaratnya wasiat itu tidak untuk tujuan maksiat, seperti membangun gereja tempat beribadah, baik dari seorang muslim maupun kafir.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00637.3",
-              "b": "syaratnya dalam hal ini ialah wasiat itu tidak untuk tujuan maksiat, seperti membangun gereja tempat beribadah, baik dari seorang muslim maupun kafir"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat juga sah di jalan Allah Ta'ala, dan disalurkan kepada para pejuang perang.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "dan untuk jalan Allah Ta'ala"
-            },
-            {
-              "k": "fq",
-              "p": "00637.3",
-              "b": "Wasiat juga sah di jalan Allah Ta‘ala), dan disalurkan kepada para pejuang perang"
-            }
-          ]
-        },
-        {
-          "j": "catatan",
-          "t": "Dalam sebagian naskah tertulis \"di jalan kebaikan\", seperti wasiat untuk orang-orang fakir atau untuk membangun masjid.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00638",
-              "b": "tertulis: “dan di jalan kebaikan”, yakni seperti wasiat untuk orang-orang fakir atau untuk membangun masjid"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Wasiat untuk pihak umum disyaratkan bukan untuk maksiat (seperti pembangunan gereja), sedangkan wasiat untuk orang tertentu disyaratkan orang itu dapat digambarkan memiliki sesuatu.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.2",
-              "b": "Apabila ia berwasiat untuk pihak yang umum, syaratnya pihak itu bukan maksiat, seperti pembangunan gereja"
-            },
-            {
-              "k": "mn",
-              "p": "00510.2",
-              "b": "untuk orang tertentu, syaratnya orang itu dapat digambarkan memiliki (sesuatu)."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk janin sah dan berlaku apabila janin lahir hidup dalam waktu yang memastikan keberadaannya saat wasiat (kurang dari enam bulan); jika lahir enam bulan atau lebih dari ibu yang menjadi firasy ia tidak berhak; jika ibu bukan firasy lalu janin lahir lebih dari empat tahun ia tidak berhak, sedangkan jika lahir kurang dari empat tahun ia berhak.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.2",
-              "b": "sah (wasiat) untuk janin, dan berlaku jika ia lahir dalam keadaan hidup dan diketahui keberadaannya pada saat wasiat"
-            },
-            {
-              "k": "mn",
-              "p": "00510.2",
-              "b": "lahir lebih dari empat tahun, maka demikian pula (tidak berhak); atau (lahir) kurang dari itu, ia berhak menurut pendapat al-azhar."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika seseorang berwasiat untuk seorang budak dan perbudakannya berlanjut, wasiat itu untuk tuannya; jika dimerdekakan sebelum pewasiat wafat, wasiat untuk dirinya; jika dimerdekakan sesudah pewasiat wafat lalu menerima, hukumnya bergantung pada masalah kapan penerima wasiat mulai memiliki.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.2",
-              "b": "Jika ia berwasiat untuk seorang budak lalu budak itu tetap dalam perbudakan, wasiat itu untuk tuannya."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk seekor hewan dengan niat menjadikannya pemilik atau secara mutlak hukumnya batal, sedangkan jika dinyatakan untuk membelanjakan pakannya hukumnya sah.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "Jika ia berwasiat untuk seekor hewan dan bermaksud menjadikannya pemilik atau memutlakkan, wasiat itu batal."
-            },
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "Jika ia berkata, “Agar dibelanjakan untuk pakannya,” maka yang dinukil (dari asy-Syafi‘i dan para ashab) adalah sahnya."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk pembangunan masjid hukumnya sah, demikian pula jika diucapkan secara mutlak untuk masjid, lalu disalurkan untuk pembangunan dan kemaslahatannya.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "Sah (wasiat) untuk pembangunan masjid, demikian pula jika ia memutlakkan menurut pendapat al-ashah, dan dibawa kepada pembangunan dan kemaslahatannya."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat sah diberikan kepada kafir dzimmi, demikian pula kafir harbi dan orang murtad.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "untuk dzimmi, demikian pula harbi dan orang murtad menurut pendapat al-ashah"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk orang yang membunuh pewasiat hukumnya sah.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "untuk pembunuh menurut pendapat al-azhar"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika wasiat ditujukan untuk janin lalu lahir dua anak, wasiat menjadi hak keduanya; jika lahir seorang yang hidup dan seorang yang mati, seluruhnya untuk yang hidup.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.3",
-              "b": "wasiat itu untuk keduanya; jika (melahirkan) yang hidup dan yang mati, seluruhnya untuk yang hidup menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Ucapan \"Jika kandunganmu laki-laki\" atau \"perempuan\" membuat wasiat batal bila lahir anak kembar laki-laki dan perempuan, berbeda dengan ucapan \"Jika di dalam perutnya ada anak laki-laki\" yang memberi hak kepada anak laki-laki tersebut, dan bila lahir dua anak laki-laki ahli waris memilih salah satunya.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.3",
-              "b": "jika ia melahirkan dua anak laki-laki, menurut pendapat al-ashah wasiat itu sah, dan ahli waris memberikannya kepada siapa saja yang ia kehendaki dari keduanya."
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Wasiat untuk tetangga-tetangga diberikan kepada empat puluh rumah dari setiap arah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.3",
-              "b": "Jika ia berwasiat untuk tetangga-tetangganya, (wasiat itu) untuk empat puluh rumah dari setiap arah."
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Yang dimaksud ulama dalam wasiat ialah ahli ilmu syariat berupa tafsir, hadis, dan fikih; tidak termasuk ahli qiraah, sastrawan, penafsir mimpi, dokter, maupun ahli kalam menurut mayoritas ulama.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.3",
-              "b": "ulama (dalam wasiat) ialah ahli ilmu-ilmu syariat, berupa tafsir, hadis, dan fikih; tidak (termasuk) muqri’ (ahli qiraah)"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk orang-orang fakir mencakup orang miskin dan sebaliknya; jika keduanya digabungkan maka dibagi dua sama rata, dan paling sedikit diberi tiga orang dari tiap golongan dengan kebolehan melebihkan bagian sebagian atas sebagian lain.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.4",
-              "b": "Termasuk dalam wasiat untuk orang-orang fakir: orang-orang miskin, dan sebaliknya. Jika ia menggabungkan keduanya, (harta itu) dibagi dua bagian (yang sama)."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika berwasiat untuk satu orang tertentu bersama orang-orang fakir, orang tertentu itu seperti salah seorang dari mereka yang boleh diberi kadar minimal yang bernilai harta, tetapi tidak boleh dihalangi dari bagian.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.4",
-              "b": "menurut al-madzhab Zaid seperti salah seorang dari mereka dalam bolehnya ia diberi harta paling sedikit yang bernilai"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk sekelompok tertentu yang jumlahnya tidak terbatas, seperti keturunan Ali (Alawiyyah), hukumnya sah dan boleh dicukupkan pada tiga orang.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.4",
-              "b": "wasiat itu sah menurut pendapat al-azhar, dan ia boleh mencukupkan pada tiga orang."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk kerabat orang lain mencakup setiap kerabatnya meskipun jauh kecuali orang tua dan anak (asal dan cabang), dan dalam wasiat orang Arab tidak mencakup kerabat dari pihak ibu; patokannya ialah kakek terdekat yang menjadi nisbahnya, dan seluruh keturunan kakek itu dihitung satu kabilah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.4",
-              "b": "masuk (dalam wasiat) setiap kerabat meskipun jauh, kecuali asal dan cabang (orang tua dan anak) menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk kerabat terdekat pewasiat mencakup asal dan cabang, dengan mendahulukan anak laki-laki atas ayah dan saudara atas kakek tanpa membedakan jenis kelamin atau status ahli waris, serta mendahulukan anak laki-laki dari anak perempuan atas anak laki-laki dari cucu laki-laki; jika pewasiat berwasiat untuk kerabatnya sendiri secara umum, ahli warisnya tidak masuk.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00517.5",
-              "b": "Menurut pendapat al-ashah, anak laki-laki didahulukan atas ayah, dan saudara atas kakek."
-            },
-            {
-              "k": "mn",
-              "p": "00517.5",
-              "b": "Jika ia berwasiat untuk kerabatnya sendiri, ahli warisnya tidak masuk menurut pendapat al-ashah."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.untuk-ahli-waris",
-      "judul": "Wasiat untuk ahli waris",
-      "ar": "الوصية لوارث",
-      "padanan": [
-        "wasiat untuk anak sendiri",
-        "bolehkah wasiat kepada ahli waris",
-        "wasiat untuk istri boleh"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk ahli waris tidak boleh, walaupun dengan sebagian dari sepertiga, kecuali bila ahli waris yang lain (yang mutlak tasharruf) menyetujuinya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Tidak boleh berwasiat kepada ahli waris kecuali jika diizinkan oleh ahli waris yang lain"
-            },
-            {
-              "k": "fq",
-              "p": "00636.2",
-              "b": "Wasiat untuk ahli waris tidak boleh), walaupun dengan sebagian dari sepertiga, (kecuali bila ahli waris yang lain menyetujuinya), yaitu yang mutlak tasharruf"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk ahli waris sah apabila ahli waris lainnya mengizinkan; penolakan dan izin mereka semasa hidup pewasiat tidak dianggap, dan status sebagai ahli waris diperhitungkan pada hari kematian pewasiat.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "untuk ahli waris menurut pendapat al-azhar jika ahli waris lainnya mengizinkan (ijazah)."
-            },
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "Penolakan dan izin mereka semasa hidup pewasiat tidak dianggap. Yang dianggap dalam statusnya sebagai ahli waris adalah hari kematian."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk setiap ahli waris sebesar kadar bagian warisnya adalah sia-sia, sedangkan wasiat dengan barang tertentu yang senilai bagiannya adalah sah dan memerlukan izin ahli waris lain.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00510.3",
-              "b": "Wasiat untuk setiap ahli waris sebesar bagiannya adalah sia-sia; dan (wasiat) dengan barang tertentu yang senilai bagiannya adalah sah"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.kadar",
-      "judul": "Batas wasiat sepertiga harta",
-      "ar": "الوصية من الثلث",
-      "padanan": [
-        "batas maksimal wasiat",
-        "wasiat lebih dari sepertiga",
-        "wasiat seluruh harta",
-        "berapa banyak boleh berwasiat",
-        "hibah saat sakit parah dihitung sepertiga harta",
-        "harta wasiat dihitung saat sakit atau wafat",
-        "izin ahli waris terhadap wasiat lebih dari sepertiga"
-      ],
-      "butir": [
-        {
-          "j": "kadar",
-          "t": "Wasiat diambil dari sepertiga harta orang yang berwasiat.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Wasiat diambil dari sepertiga harta"
-            },
-            {
-              "k": "fq",
-              "p": "00636.1",
-              "b": "itu diambil (dari sepertiga) harta orang yang berwasiat"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Bila melebihi sepertiga, kelebihannya ditangguhkan pada persetujuan ahli waris yang mutlak tasharruf; bila mereka menyetujuinya, persetujuan itu merupakan pelaksanaan (tanfidz) wasiat atas kelebihan itu, dan bila mereka menolaknya, wasiat batal pada bagian yang lebih.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "jika lebih dari itu, maka bergantung pada izin ahli waris"
-            },
-            {
-              "k": "fq",
-              "p": "00636.1",
-              "b": "Bila mereka menyetujuinya, persetujuan mereka merupakan pelaksanaan (tanfidz) wasiat atas kelebihan itu. Bila mereka menolaknya, wasiat itu batal pada bagian yang lebih"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Sepatutnya seseorang tidak berwasiat lebih dari sepertiga hartanya; jika melebihkan dan ahli waris menolak maka batal kelebihannya, dan jika diizinkan maka izinnya merupakan pelaksanaan wasiat.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.1",
-              "b": "jika ahli waris mengizinkan, izinnya merupakan pelaksanaan (wasiat)."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut satu qaul, izin ahli waris terhadap kelebihan dari sepertiga harta merupakan pemberian baru (hibah), sedangkan wasiat dengan kelebihannya sia-sia.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.1",
-              "b": "Menurut satu qaul: (izinnya merupakan) pemberian baru, dan wasiat dengan kelebihan itu sia-sia."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Besar harta diperhitungkan pada hari kematian pewasiat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.1",
-              "b": "Harta diperhitungkan pada hari kematian; ada pendapat: pada hari wasiat."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Ada pendapat bahwa besar harta untuk batas sepertiga diperhitungkan pada hari diucapkannya wasiat.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.1",
-              "b": "ada pendapat: pada hari wasiat."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Diperhitungkan dari sepertiga harta pula pemerdekaan budak yang digantungkan pada kematian serta derma yang dilaksanakan seketika pada masa sakit yang membawa kematian, seperti wakaf, hibah, pemerdekaan, dan pembebasan utang (ibra').",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.1",
-              "b": "Diperhitungkan dari sepertiga pula pemerdekaan yang digantungkan pada kematian, dan derma yang dilaksanakan seketika pada masa sakitnya (yang membawa kematian)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.washi",
-      "judul": "Penerima wasiat pengurusan (washi)",
-      "ar": "الإيصاء",
-      "padanan": [
-        "syarat orang yang diserahi wasiat",
-        "washi itu apa",
-        "menunjuk pengurus anak setelah meninggal",
-        "ibu sebagai washi anak",
-        "washi buta atau perempuan bolehkah",
-        "washi menunjuk washi lain",
-        "kakek masih hidup bolehkah menunjuk washi anak",
-        "perselisihan washi dan anak setelah balig"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Isha' ialah penyerahan urusan untuk melunasi utang, melaksanakan wasiat, dan mengurus anak-anak.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00639.1",
-              "b": "yakni penyerahan urusan (isha’) untuk melunasi utang, melaksanakan wasiat, dan mengurus anak-anak"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Wasiat (penyerahan urusan) sah diberikan kepada orang yang padanya terkumpul lima sifat: Islam, baligh, berakal, merdeka, dan amanah; dengan menyebut amanah, penulis merasa cukup tanpa menyebut sifat adil.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0196",
-              "b": "Sah menyerahkan wasiat (mengangkat penerima wasiat/washi) kepada orang yang padanya terkumpul lima sifat: (1) Islam; (2) baligh; (3) berakal; (4) merdeka; dan (5) amanah"
-            },
-            {
-              "k": "fq",
-              "p": "00639.1",
-              "b": "Dengan sifat amanah, penulis merasa cukup tanpa menyebut sifat adil"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tidak sah menyerahkan wasiat kepada orang yang memiliki lawan sifat-sifat tersebut.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00639.1",
-              "b": "tidak sah menyerahkan wasiat kepada orang yang memiliki lawan sifat-sifat tersebut"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Menurut pendapat yang paling sahih, seorang kafir dzimmi boleh berwasiat kepada kafir dzimmi yang adil dalam agamanya untuk mengurus anak-anak orang kafir.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00639.1",
-              "b": "menurut pendapat yang paling sahih (al-ashah), seorang kafir dzimmi boleh berwasiat kepada kafir dzimmi yang adil dalam agamanya untuk mengurus anak-anak orang kafir"
-            }
-          ],
-          "q": "ashah"
-        },
-        {
-          "j": "syarat",
-          "t": "Disyaratkan pula washi tidak lemah untuk bertindak; orang yang lemah karena usia lanjut atau tua renta tidak sah diserahi wasiat.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00639.2",
-              "b": "Disyaratkan pula washi tidak lemah untuk bertindak; orang yang lemah karena usia lanjut atau tua renta, misalnya, tidak sah diserahi wasiat"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila syarat-syarat tersebut terkumpul pada ibu si anak, ia lebih utama daripada yang lain.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00639.2",
-              "b": "Bila syarat-syarat tersebut terkumpul pada ibu si anak, ia lebih utama daripada yang lain"
-            }
-          ]
-        },
-        {
-          "j": "sunah",
-          "t": "Disunahkan menunjuk washi untuk melunasi utang, melaksanakan wasiat-wasiat, dan mengurus urusan anak-anak kecil.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Disunahkan menunjuk washi untuk melunasi utang, melaksanakan wasiat-wasiat, dan mengurus urusan anak-anak kecil."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Syarat washi ialah mukallaf, merdeka, adil, cakap dalam tasaruf yang diwasiatkan, dan Islam (tetapi dzimmi boleh menunjuk washi dzimmi); buta tidak menghalangi dan tidak disyaratkan laki-laki.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Syarat washi: mukallaf, merdeka, adil, cakap dalam tasaruf yang diwasiatkan, dan Islam"
-            },
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Buta tidak membahayakan menurut pendapat al-ashah, dan tidak disyaratkan laki-laki."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Washi dan kadi terlepas dari jabatannya apabila berbuat fasik, berbeda dengan imam a'zham (pemimpin tertinggi).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Washi terlepas (dari jabatannya) karena fasik, demikian pula kadi menurut pendapat al-ashah, tidak (demikian) imam a‘zham (pemimpin tertinggi)."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Penunjukan washi (isha') untuk melunasi utang dan melaksanakan wasiat sah dari setiap orang merdeka yang mukallaf, sedangkan untuk mengurus anak kecil disyaratkan pewasiat mempunyai perwalian atas mereka.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Sah isha’ untuk melunasi utang dan melaksanakan wasiat dari setiap orang merdeka yang mukallaf."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Washi tidak boleh menunjuk washi lain, kecuali jika pewasiat mengizinkannya untuk itu.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Washi tidak boleh menunjuk washi (lain); jika ia diizinkan untuk itu, boleh menurut pendapat al-azhar."
-            }
-          ]
-        },
-        {
-          "j": "batal",
-          "t": "Tidak boleh menunjuk washi untuk anak kecil selama kakek masih hidup dengan sifat layak perwalian, dan tidak boleh berwasiat untuk menikahkan anak laki-laki kecil maupun anak perempuan.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "Tidak boleh menunjuk washi (untuk anak) sementara kakek masih hidup dengan sifat (layak) perwalian"
-            },
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "dan tidak boleh isha’ untuk menikahkan anak laki-laki kecil dan anak perempuan."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Penunjukan washi boleh disertai batas waktu dan syarat (ta'liq), serta mensyaratkan penjelasan urusan yang diwasiatkan dan qabul (yang tidak sah dilakukan semasa hidup pewasiat).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "Boleh di dalamnya penentuan waktu dan penggantungan (ta‘liq). Disyaratkan menjelaskan urusan yang diwasiatkan"
-            },
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "(Disyaratkan pula) qabul, dan tidak sah (qabul) semasa hidupnya (pewasiat) menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Jika ditunjuk dua orang washi, salah satunya tidak boleh bertindak sendiri kecuali ditegaskan pewasiat; pewasiat berhak memberhentikan washi dan washi berhak mengundurkan diri kapan saja.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "Jika ia menunjuk dua orang washi, salah satunya tidak boleh bertindak sendiri kecuali jika ia (pewasiat) menegaskan hal itu."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Apabila anak telah balig lalu berselisih dengan washi tentang nafkah atas dirinya maka washi yang dibenarkan, sedangkan jika berselisih tentang penyerahan harta setelah balig maka anak tersebut yang dibenarkan.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.2",
-              "b": "Apabila anak itu telah balig lalu berselisih dengan washi tentang nafkah atas dirinya, washi yang dibenarkan"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "q": "mutamad",
-          "t": "Ibu dari anak-anak kecil lebih utama ditunjuk sebagai washi daripada selainnya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00523.1",
-              "b": "Ibu anak-anak itu lebih utama daripada selainnya."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.shighat",
-      "judul": "Lafaz (shighat) wasiat",
-      "ar": "صيغة الوصية",
-      "padanan": [
-        "lafaz wasiat yang sah",
-        "wasiat tertulis apakah sah",
-        "beda wasiat dan iqrar pengakuan",
-        "wasiat dengan kinayah"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Shighat wasiat antara lain ucapan: \"Aku berwasiat untuknya dengan ini\", \"Serahkanlah kepadanya (sesudah kematianku)\", \"Berikanlah kepadanya sesudah kematianku\", \"Aku menjadikannya untuknya\", atau \"Ia miliknya sesudah kematianku\".",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.1",
-              "b": "Shighat (lafaz) wasiat: “Aku berwasiat untuknya dengan ini,” atau “Serahkanlah kepadanya,” atau “Berikanlah kepadanya sesudah kematianku,”"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Ucapan \"Ia miliknya\" saja merupakan pengakuan (iqrar), kecuali bila disertai kata \"dari hartaku\" sehingga menjadi wasiat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.1",
-              "b": "Jika ia hanya berkata: “Ia miliknya,” maka itu iqrar (pengakuan), kecuali jika ia berkata: “Ia miliknya dari hartaku,” maka menjadi wasiat."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wasiat sah dilakukan dengan lafaz kinayah (sindiran), dan tulisan termasuk kinayah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.1",
-              "b": "Wasiat terjadi dengan kinayah, dan tulisan termasuk kinayah."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "muamalah.iqrar"
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.qabul",
-      "judul": "Penerimaan (qabul) wasiat dan waktu kepemilikan",
-      "ar": "قبول الوصية ووقت الملك",
-      "padanan": [
-        "kapan penerima wasiat menerima wasiat",
-        "penerima wasiat meninggal sebelum pewasiat",
-        "kapan harta wasiat menjadi milik penerima",
-        "menolak wasiat semasa hidup pewasiat"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Wasiat untuk pihak tidak tertentu (seperti orang fakir) mengikat sejak kematian pewasiat tanpa qabul, sedangkan untuk orang tertentu disyaratkan qabul setelah pewasiat wafat dan tidak harus segera; qabul dan penolakan semasa hidup pewasiat tidak sah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.2",
-              "b": "Jika ia berwasiat untuk pihak yang tidak tertentu, seperti orang-orang fakir, wasiat itu lazim dengan kematian (pewasiat) tanpa qabul"
-            },
-            {
-              "k": "mn",
-              "p": "00515.2",
-              "b": "Tidak sah qabul dan penolakan semasa hidup pewasiat, dan tidak disyaratkan (qabul) segera sesudah kematiannya."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika penerima wasiat meninggal sebelum pewasiat maka wasiat batal; jika meninggal sesudahnya, ahli waris penerima yang berhak menerima.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.2",
-              "b": "Jika penerima wasiat meninggal sebelum (pewasiat), wasiat itu batal; jika sesudahnya, ahli warisnya yang menerima."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Status kepemilikan barang wasiat di antara kematian pewasiat dan qabul ditangguhkan (mauquf): jika penerima menerimanya maka jelaslah ia memiliki sejak kematian, dan jika menolak maka jelaslah harta itu milik ahli waris.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.2",
-              "b": "jika ia menerima, jelaslah bahwa ia telah memiliki sejak kematian, dan jika tidak, jelaslah (harta itu) milik ahli waris?"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Buah, hasil kerja budak, nafkah, dan zakat fitrah budak di antara kematian dan qabul mengikuti hukum waktu kepemilikan; penerima wasiat dituntut memberi nafkah bila ia menunda-nunda menerima dan menolaknya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00515.2",
-              "b": "Penerima wasiat dituntut (memberi) nafkah jika ia menunda-nunda dalam menerima dan menolaknya."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.manfaat",
-      "judul": "Wasiat dengan manfaat barang atau budak",
-      "ar": "الوصية بالمنافع",
-      "padanan": [
-        "wasiat hasil sewa rumah atau toko",
-        "wasiat hak pakai rumah selamanya",
-        "menjual budak yang diwasiatkan manfaatnya"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Wasiat sah dengan manfaat budak, manfaat rumah, dan hasil sewa kedai.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.1",
-              "b": "Sah (wasiat) dengan manfaat budak dan rumah, dan hasil (sewa) kedai."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Penerima wasiat manfaat budak memiliki manfaat dan hasil kerja budak yang biasa serta mahar budak perempuan itu, tetapi tidak memiliki anaknya (manfaat anak untuk penerima wasiat dan fisiknya untuk ahli waris).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.1",
-              "b": "Penerima wasiat memiliki manfaat budak itu dan hasil kerjanya yang biasa, demikian pula mahar (budak perempuan)nya menurut pendapat al-ashah"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Ahli waris boleh memerdekakan budak yang diwasiatkan manfaatnya dan menanggung nafkahnya baik untuk masa tertentu maupun selamanya; ia boleh menjualnya jika tidak untuk selamanya, sedangkan jika untuk selamanya hanya sah dijual kepada penerima wasiat.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.1",
-              "b": "Jika (wasiat itu) untuk selamanya, menurut pendapat al-ashah sah menjualnya kepada penerima wasiat, tidak kepada selainnya"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Jika manfaat budak diwasiatkan untuk selamanya, seluruh nilai budak diperhitungkan dari sepertiga harta; jika untuk suatu masa, selisih nilai budak beserta manfaat dan tanpa manfaat selama masa itu dihitung dari sepertiga.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.1",
-              "b": "seluruh nilai budak itu diperhitungkan dari sepertiga jika ia berwasiat dengan manfaatnya selamanya."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "wasiat.kadar"
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.haji-kafarat",
-      "judul": "Wasiat haji, kafarat, dan sedekah untuk mayit",
-      "ar": "الوصية بالحج والكفارة",
-      "padanan": [
-        "wasiat badal haji",
-        "biaya haji wajib orang meninggal diambil dari mana",
-        "membayar kafarat mayit",
-        "sedekah dan doa untuk orang meninggal"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Wasiat untuk haji sunah hukumnya sah; pelaksanaannya dari negeri pewasiat atau miqat sesuai ketentuannya, dan jika dimutlakkan maka dari miqat.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Sah (wasiat) dengan haji sunah menurut pendapat al-azhar, dan dihajikan dari negerinya atau dari miqat sebagaimana yang ia tentukan"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Biaya haji Islam (haji wajib) diambil dari pokok harta bila dimutlakkan atau tidak diwasiatkan, atau sesuai ketentuan pewasiat jika ia menentukan dari pokok harta atau dari sepertiga, dan dihajikan dari miqat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Haji Islam (haji wajib) diambil dari pokok harta. Jika ia berwasiat (agar dibiayai) dari pokok harta atau dari sepertiga, dilaksanakan sesuai (wasiat) itu."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Ada pendapat bahwa jika pewasiat memutlakkan wasiat haji wajibnya tanpa menyebut sumber biaya, biayanya diambil dari sepertiga harta.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Jika ia memutlakkan wasiatnya, (diambil) dari pokok harta; ada pendapat: dari sepertiga; dan dihajikan dari miqat."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Orang lain selain ahli waris boleh menghajikan mayit tanpa izin ahli waris.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Orang lain (bukan ahli waris) boleh menghajikan mayit tanpa izin (ahli waris) menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Ahli waris menunaikan dari harta peninggalan (atau dari hartanya sendiri bila tidak ada tirkah) kewajiban harta kafarat murattabah (kafarat yang jenisnya berurutan, seperti pembunuhan dan zhihar) serta memberi makan, pakaian, atau memerdekakan budak pada kafarat mukhayyarah (kafarat yang jenisnya boleh dipilih, seperti kafarat sumpah); derma orang lain berupa makanan atau pakaian sah untuk mayit, tetapi tidak sah dengan memerdekakan budak.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Ahli waris menunaikan untuk mayit kewajiban harta dalam kafarat murattabah, dan memberi makan serta pakaian dalam kafarat mukhayyarah."
-            },
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "tidak dengan memerdekakan menurut pendapat al-ashah. Sedekah dan doa dari ahli waris dan orang lain bermanfaat bagi mayit."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "q": "mutamad",
-          "t": "Sedekah dan doa dari ahli waris maupun orang lain bermanfaat bagi mayit.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00519.2",
-              "b": "Sedekah dan doa dari ahli waris dan orang lain bermanfaat bagi mayit."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "hajj.syarat-wajib"
-        }
-      ]
-    },
-    {
-      "id": "wasiat.hukum-syarat.ruju",
-      "judul": "Menarik kembali (membatalkan) wasiat",
-      "ar": "الرجوع عن الوصية",
-      "padanan": [
-        "bolehkah membatalkan wasiat",
-        "cara mencabut wasiat",
-        "barang yang sudah diwasiatkan dijual oleh pewasiat"
-      ],
-      "butir": [
-        {
-          "j": "cara",
-          "t": "Pewasiat boleh menarik kembali seluruh atau sebagian wasiat dengan ucapannya, seperti \"Aku membatalkan wasiat itu\", \"Aku menggugurkannya\", \"Aku menarik kembali\", \"Aku memfasakhnya\", atau \"Ini untuk ahli warisku\".",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00521",
-              "b": "Ia boleh menarik kembali wasiat dan sebagiannya dengan ucapannya: “Aku membatalkan wasiat itu,” atau “Aku menggugurkannya,”"
-            }
-          ]
-        },
-        {
-          "j": "cara",
-          "t": "Penarikan kembali wasiat juga terjadi dengan menjual, memerdekakan, menjadikannya mahar, hibah atau gadai (baik disertai penyerahan maupun tidak), berwasiat melakukan tasaruf tersebut, serta mewakilkan penjualannya atau menawarkannya untuk dijual.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00521",
-              "b": "juga dengan menjual, memerdekakan, dan menjadikannya mahar; demikian pula hibah atau gadai disertai penyerahan (qabdh), dan demikian pula tanpa penyerahan menurut pendapat al-ashah"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Mencampur gandum tertentu yang diwasiatkan adalah penarikan kembali; jika berwasiat satu sha' dari setumpuk gandum lalu mencampurnya dengan yang lebih baik maka itu penarikan kembali, sedangkan jika dengan yang semisal atau lebih jelek maka bukan penarikan kembali.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00521",
-              "b": "Jika ia berwasiat dengan satu sha‘ dari setumpuk (gandum) lalu mencampurnya dengan yang lebih baik, itu penarikan kembali"
-            }
-          ]
-        },
-        {
-          "j": "contoh",
-          "t": "Menggiling gandum yang diwasiatkan, menanamnya, mengadon tepung, memintal kapas, menenun benang, memotong kain menjadi gamis, serta mendirikan bangunan dan menanam pohon di tanah yang diwasiatkan merupakan penarikan kembali.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00521",
-              "b": "Menggiling gandum yang diwasiatkan, menanamnya, mengadon tepung, memintal kapas, menenun benang, memotong kain menjadi gamis"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "wasiat.kadar.berdesakan",
-      "judul": "Wasiat dan derma yang berdesakan di sepertiga harta",
-      "ar": "تزاحم الوصايا في الثلث",
-      "padanan": [
-        "banyak wasiat melebihi sepertiga harta bagaimana pembagiannya",
-        "derma saat sakit bertumpuk melebihi sepertiga",
-        "wasiat barang hadir sedangkan harta lain gaib"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Jika beberapa derma yang digantungkan pada kematian berkumpul dan sepertiga tidak cukup: bila semuanya pemerdekaan budak maka diundi, bila semuanya selain pemerdekaan maka sepertiga dibagi proporsional, dan bila bercampur maka dibagi proporsional menurut nilai.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.2",
-              "b": "Apabila berkumpul beberapa derma yang digantungkan pada kematian dan sepertiga tidak mencukupi, maka jika semuanya murni pemerdekaan, diundi"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Jika berkumpul pemerdekaan budak dan derma selainnya yang digantungkan pada kematian, ada satu qaul bahwa pemerdekaan budak didahulukan.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.2",
-              "b": "pemerdekaan dan selainnya, dibagi secara proporsional menurut nilai; menurut satu qaul: pemerdekaan didahulukan."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Jika derma-derma dilaksanakan seketika saat sakit, didahulukan yang pertama hingga sepertiga habis; jika terjadi sekaligus dalam satu jenis, diundi pada pemerdekaan dan dibagi proporsional pada selainnya; jika beda jenis lewat beberapa wakil bersamaan, dibagi proporsional meskipun ada pemerdekaan.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.2",
-              "b": "Jika (derma-derma itu) dilaksanakan seketika, didahulukan yang pertama, lalu yang berikutnya, hingga sepertiga habis."
-            },
-            {
-              "k": "mn",
-              "p": "00512.2",
-              "b": "Jika jenisnya berbeda dan beberapa wakil melakukan tasaruf (secara bersamaan), maka jika di antaranya tidak ada pemerdekaan, dibagi secara proporsional"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Jika beberapa wakil melakukan tasaruf berbeda jenis secara bersamaan dan di antaranya terdapat pemerdekaan budak, ada satu qaul bahwa pemerdekaan didahulukan.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.2",
-              "b": "jika ada, dibagi secara proporsional (pula); menurut satu qaul: (pemerdekaan) didahulukan."
-            }
-          ]
-        },
-        {
-          "j": "contoh",
-          "t": "Jika pemilik dua budak (Salim dan Ghanim) menggantungkan kemerdekaan Salim pada pemerdekaan Ghanim lalu memerdekakan Ghanim saat sakit yang membawa kematian, Ghanim merdeka tanpa undian (karena bila undian jatuh pada Salim, Ghanim tidak merdeka sehingga syarat merdekanya Salim pun tidak terwujud).",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.3",
-              "b": "kemudian ia memerdekakan Ghanim pada sakit yang membawa kematiannya, Ghanim merdeka dan tidak ada undian."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Jika pewasiat berwasiat dengan barang tertentu yang hadir senilai sepertiga hartanya sementara sisa hartanya gaib, barang itu tidak diserahkan seluruhnya seketika itu dan penerima juga tidak berkuasa bertasaruf pada sepertiganya.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00512.3",
-              "b": "barang itu tidak diserahkan seluruhnya kepadanya seketika itu; dan menurut pendapat al-ashah ia tidak berkuasa melakukan tasaruf pada sepertiganya juga."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "wasiat.kadar"
-        }
-      ]
-    },
-    {
-      "id": "wasiat.kadar.penyakit-makhuf",
-      "judul": "Penyakit yang mengkhawatirkan kematian (makhuf)",
-      "ar": "المرض المخوف",
-      "padanan": [
-        "apa itu penyakit makhuf",
-        "daftar penyakit yang membatasi hibah dan wasiat",
-        "kondisi bahaya yang disamakan dengan sakit parah"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Derma melebihi sepertiga tidak berlaku jika penyakit diduga makhuf (mengkhawatirkan kematian), dan berlaku jika ia sembuh; jika diduga tidak makhuf lalu ia meninggal, derma berlaku bila kematian dapat dibawa kepada kematian mendadak, dan jika tidak maka dihukumi makhuf.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00514.1",
-              "b": "Apabila kita menduga suatu penyakit itu makhuf, tidak berlaku derma yang melebihi sepertiga; jika ia sembuh, derma itu berlaku."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Jika diragukan apakah suatu penyakit tergolong makhuf, hal itu hanya dapat ditetapkan melalui keterangan dua dokter yang merdeka lagi adil.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00514.1",
-              "b": "Jika kita ragu tentang makhuf-nya, hal itu tidak tetap kecuali dengan (keterangan) dua dokter yang merdeka lagi adil."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Termasuk penyakit makhuf ialah kolik usus (qulanj), radang selaput dada (dzatul janb), mimisan terus-menerus, diare beruntun, diqq (penyakit jantung yang menyebabkan tubuh kurus kering dan umumnya penderitanya tidak bertahan lama), awal kelumpuhan (falij), makanan keluar tidak tercerna atau disertai sakit atau darah, serta demam terus-menerus atau demam lainnya selain demam rib' (demam yang datang sehari, hilang dua hari, lalu kambuh pada hari keempat).",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00514.2",
-              "b": "Termasuk penyakit makhuf: qulanj (kolik usus), dzatul janb (radang selaput dada), mimisan yang terus-menerus, diare yang beruntun, diqq, awal kelumpuhan (falij)"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Disamakan dengan penyakit makhuf: tertawan oleh musuh yang biasa membunuh tawanan, berkecamuknya perang antara dua pihak seimbang, diajukan untuk qishash atau rajam, badai dan ombak bergejolak bagi penumpang kapal, sakit melahirkan bagi wanita hamil, dan pascamelahirkan sebelum ari-ari keluar.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00514.2",
-              "b": "Menurut al-madzhab, disamakan dengan (penyakit) makhuf: tertawan oleh orang kafir yang biasa membunuh tawanan, berkecamuknya peperangan antara dua pihak yang seimbang"
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "wasiat.kadar"
-        }
-      ]
+     "j": "hukum",
+     "t": "Wasiat hukumnya sunah muakkad menurut ijmak (walau sedekah saat sehat lalu saat sakit lebih utama), berdasarkan hadis sahih riwayat al-Bukhari (no. 2738) dan Muslim (no. 1627). Makruh berwasiat lebih dari sepertiga harta bila tanpa niat menghalangi ahli waris; bila berniat demikian, haram.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00302",
+       "b": "Wasiat hukumnya sunah muakkad menurut ijmak, walaupun bersedekah ketika sehat, lalu ketika sakit, lebih utama"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat",
+   "judul": "Hukum dan syarat wasiat",
+   "ar": "شروط الوصية",
+   "padanan": [
+    "syarat sah wasiat",
+    "rukun wasiat",
+    "kapan wasiat sah"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Wasiat sah dari setiap orang yang baligh dan berakal, kepada setiap orang yang dapat memiliki, dan untuk jalan Allah Ta'ala.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Wasiat sah dari setiap orang yang baligh dan berakal, kepada setiap orang yang dapat memiliki, dan untuk jalan Allah Ta'ala"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.barang",
+   "judul": "Barang yang diwasiatkan",
+   "ar": "الموصى به",
+   "padanan": [
+    "wasiat barang yang belum ada",
+    "wasiat buah yang belum berbuah",
+    "wasiat harta yang tidak diketahui jumlahnya",
+    "wasiat barang najis seperti anjing atau pupuk",
+    "wasiat seekor kambing atau unta",
+    "wasiat memerdekakan budak riqab"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Barang yang diwasiatkan tidak disyaratkan harus diketahui dan sudah ada; wasiat boleh dengan barang yang diketahui maupun yang tidak diketahui, yang sudah ada maupun yang belum ada.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Wasiat boleh dengan sesuatu yang diketahui maupun yang tidak diketahui, yang ada maupun yang belum ada"
+      },
+      {
+       "k": "fq",
+       "p": "00635",
+       "b": "Barang yang diwasiatkan tidak disyaratkan harus diketahui dan sudah ada"
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Contoh barang yang tidak diketahui: susu yang masih di dalam ambing; contoh barang yang belum ada: buah pohon ini sebelum buahnya ada.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00635",
+       "b": "seperti susu yang masih di dalam ambing"
+      },
+      {
+       "k": "fq",
+       "p": "00635",
+       "b": "seperti wasiat dengan buah pohon ini sebelum buahnya ada"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat sah dengan janin hewan atau budak bila lahir hidup pada waktu yang diketahui keberadaannya saat wasiat, dengan manfaat, dengan salah satu dari dua budak, serta dengan barang najis yang halal dimanfaatkan seperti anjing terlatih, pupuk kandang, dan khamar muhtaramah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.4",
+       "b": "Sah (wasiat) dengan janin (hewan atau budak), dan disyaratkan janin itu lahir hidup pada waktu yang diketahui keberadaannya pada saat wasiat"
+      },
+      {
+       "k": "mn",
+       "p": "00510.4",
+       "b": "dan dengan najis yang halal dimanfaatkan, seperti anjing terlatih, pupuk kandang, dan khamar muhtaramah."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat sah dengan buah atau janin yang akan ada di kemudian hari.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.4",
+       "b": "demikian pula dengan buah atau janin yang akan ada menurut pendapat al-ashah"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika berwasiat dengan seekor dari anjing-anjingnya diberikan salah satunya dan batal bila ia tidak memiliki anjing; jika ia memiliki harta dan anjing lalu mewasiatkan anjing-anjing itu atau sebagiannya, wasiat tetap berlaku meskipun anjingnya banyak dan hartanya sedikit.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.4",
+       "b": "Jika ia mempunyai harta dan anjing-anjing lalu berwasiat dengan anjing-anjing itu atau sebagiannya, menurut pendapat al-ashah wasiat itu berlaku"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat gendang dibawa kepada gendang yang halal dimanfaatkan (seperti gendang perang atau jamaah haji) bila pewasiat juga memiliki gendang permainan; jika ia mewasiatkan gendang permainan, wasiat itu sia-sia kecuali layak dipakai untuk perang atau jamaah haji.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.4",
+       "b": "Jika ia berwasiat dengan gendang permainan, wasiat itu sia-sia, kecuali jika gendang itu layak (dipakai) untuk perang atau jamaah haji."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat seekor kambing (syah) mencakup yang kecil dan besar tubuhnya, sehat dan cacat, domba dan kambing kacang, serta yang jantan, tetapi tidak mencakup anak kambing (sakhlah dan anaq); jika ia berwasiat seekor kambing dari kambing-kambingnya padahal tidak memilikinya maka sia-sia, sedangkan jika dari hartanya maka dibelikan untuknya.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.1",
+       "b": "demikian pula yang jantan menurut pendapat al-ashah; tidak mencakup anak kambing (sakhlah) dan anak kambing betina (‘anaq) menurut pendapat al-ashah."
+      },
+      {
+       "k": "mn",
+       "p": "00517.1",
+       "b": "Jika ia berkata: “Berikanlah kepadanya seekor kambing dari kambing-kambingku,” sedangkan ia tidak mempunyai kambing, wasiat itu sia-sia"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jamal dan naqah mencakup unta bukhti (unta non-Arab berpunuk dua) dan unta Arab tetapi tidak saling mencakup; kata ba'ir mencakup unta betina (naqah), sedangkan baqarah tidak mencakup tsaur (sapi jantan).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.1",
+       "b": "Menurut pendapat al-ashah, ba‘ir (unta) mencakup naqah, dan baqarah (sapi) tidak mencakup tsaur; tsaur untuk yang jantan."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Kata dabbah (hewan tunggangan) dalam wasiat diarahkan kepada kuda, bagal, dan keledai.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.1",
+       "b": "Menurut al-madzhab, dabbah (hewan tunggangan) dibawa kepada kuda, bagal, dan keledai."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Kata raqiq (budak) mencakup budak kecil, perempuan, cacat, kafir, dan kebalikan-kebalikannya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.2",
+       "b": "Raqiq (budak) mencakup yang kecil, perempuan, cacat, dan kafir, serta kebalikan-kebalikannya."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Ada pendapat bahwa jika seseorang berwasiat untuk memerdekakan seorang budak, wajib memilih budak yang memadai untuk kafarat.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.2",
+       "b": "Ada pendapat: jika ia berwasiat untuk memerdekakan seorang budak, wajib (budak) yang memadai untuk kafarat."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika berwasiat dengan salah seorang budaknya lalu semua mati atau dibunuh sebelum pewasiat wafat, wasiat batal, dan jika tersisa satu orang maka dialah yang ditentukan; wasiat memerdekakan budak-budak (riqab) berlaku untuk tiga orang, dan jika sepertiga tidak cukup maka dibeli dua budak paling berharga (bukan syiqsh, yakni sebagian dari seorang budak) dan jika ada kelebihan harga maka kelebihan itu untuk ahli waris, kecuali jika ia berkata \"Sepertigaku untuk pemerdekaan\" maka dibelikan syiqsh.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.2",
+       "b": "Jika ia berwasiat dengan salah seorang budaknya lalu mereka semua mati atau dibunuh sebelum kematiannya, wasiat itu batal"
+      },
+      {
+       "k": "mn",
+       "p": "00517.2",
+       "b": "Jika sepertiganya tidak cukup untuk tiga orang, menurut al-madzhab tidak dibeli syiqsh (sebagian dari seorang budak)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.mushi",
+   "judul": "Syarat orang yang berwasiat",
+   "ar": "الموصي",
+   "padanan": [
+    "siapa yang boleh berwasiat",
+    "wasiat anak kecil sah",
+    "wasiat orang kafir",
+    "wasiat orang dipaksa",
+    "wasiat anak kecil mumayyiz",
+    "wasiat budak yang dimerdekakan",
+    "wasiat orang safih mahjur alaih"
+   ],
+   "butir": [
+    {
+     "j": "syarat",
+     "t": "Orang yang berwasiat disyaratkan baligh, berakal, atas kehendak sendiri, dan merdeka, walaupun ia kafir atau orang yang dibatasi tindakannya karena safih.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Wasiat sah dari setiap orang yang baligh dan berakal"
+      },
+      {
+       "k": "fq",
+       "p": "00637.1",
+       "b": "yakni atas kehendak sendiri dan merdeka, walaupun ia kafir atau orang yang dibatasi tindakannya (mahjur ‘alaih) karena safih"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Tidak sah wasiat orang gila, orang pingsan, anak kecil, dan orang yang dipaksa.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00637.1",
+       "b": "tidak sah wasiat orang gila, orang pingsan, anak kecil, dan orang yang dipaksa"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Setiap mukallaf yang merdeka sah berwasiat meskipun ia kafir, demikian pula orang yang dibatasi tasarufnya (mahjur alaih) karena safih.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.1",
+       "b": "Sah wasiat setiap mukallaf yang merdeka, meskipun ia kafir; demikian pula orang yang mahjur ‘alaih karena safih menurut al-madzhab"
+      }
+     ]
+    },
+    {
+     "j": "batal",
+     "t": "Tidak sah wasiat dari orang gila, orang yang pingsan, anak kecil, dan budak.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.1",
+       "b": "tidak (sah wasiat) orang gila, orang yang pingsan, dan anak kecil."
+      },
+      {
+       "k": "mn",
+       "p": "00510.1",
+       "b": "dan anak kecil. Menurut satu qaul: sah dari anak kecil yang mumayyiz. Tidak (sah) pula (wasiat) budak"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Ada pendapat bahwa wasiat dari anak kecil yang sudah mumayyiz hukumnya sah.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.1",
+       "b": "Menurut satu qaul: sah dari anak kecil yang mumayyiz."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Ada pendapat bahwa jika budak yang berwasiat dimerdekakan kemudian meninggal, wasiatnya sah.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.1",
+       "b": "ada pendapat: jika ia dimerdekakan kemudian meninggal, wasiatnya sah."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat sah dari orang mukalaf, merdeka, dan atas pilihan sendiri; tidak sah dari anak kecil, orang gila, budak (walau mukatab tanpa izin tuan), dan orang dipaksa. Orang mabuk sengaja hukumnya seperti mukalaf. Menurut satu qaul, wasiat anak kecil mumayyiz sah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00303",
+       "b": "Sah wasiat seorang mukalaf yang merdeka, [dan] atas pilihan sendiri ketika berwasiat"
+      }
+     ],
+     "q": "qil"
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.penerima",
+   "judul": "Syarat penerima wasiat",
+   "ar": "الموصى له",
+   "padanan": [
+    "wasiat untuk janin",
+    "wasiat untuk masjid",
+    "wasiat untuk orang fakir",
+    "wasiat untuk membangun gereja",
+    "wasiat untuk pakan hewan",
+    "wasiat untuk pembunuh",
+    "wasiat untuk tetangga 40 rumah",
+    "wasiat untuk ulama",
+    "wasiat untuk kerabat terdekat"
+   ],
+   "butir": [
+    {
+     "j": "syarat",
+     "t": "Penerima wasiat yang tertentu disyaratkan dapat memiliki, yakni dapat dibayangkan memiliki sesuatu: kecil maupun dewasa, berakal maupun gila.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "kepada setiap orang yang dapat memiliki"
+      },
+      {
+       "k": "fq",
+       "p": "00637.2",
+       "b": "yakni setiap orang yang dapat dibayangkan memiliki sesuatu, baik kecil maupun dewasa, berakal sempurna maupun gila"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk janin sah bila janin itu sudah ada ketika wasiat diucapkan, yaitu bila ia lahir kurang dari enam bulan sejak waktu wasiat.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00637.2",
+       "b": "janin yang sudah ada ketika wasiat diucapkan, yaitu bila ia lahir kurang dari enam bulan sejak waktu wasiat"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Bila penerimanya berupa pihak umum, syaratnya wasiat itu tidak untuk tujuan maksiat, seperti membangun gereja tempat beribadah, baik dari seorang muslim maupun kafir.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00637.3",
+       "b": "syaratnya dalam hal ini ialah wasiat itu tidak untuk tujuan maksiat, seperti membangun gereja tempat beribadah, baik dari seorang muslim maupun kafir"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat juga sah di jalan Allah Ta'ala, dan disalurkan kepada para pejuang perang.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "dan untuk jalan Allah Ta'ala"
+      },
+      {
+       "k": "fq",
+       "p": "00637.3",
+       "b": "Wasiat juga sah di jalan Allah Ta‘ala), dan disalurkan kepada para pejuang perang"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Dalam sebagian naskah tertulis \"di jalan kebaikan\", seperti wasiat untuk orang-orang fakir atau untuk membangun masjid.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00638",
+       "b": "tertulis: “dan di jalan kebaikan”, yakni seperti wasiat untuk orang-orang fakir atau untuk membangun masjid"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat untuk pihak umum disyaratkan bukan untuk maksiat (seperti pembangunan gereja), sedangkan wasiat untuk orang tertentu disyaratkan orang itu dapat digambarkan memiliki sesuatu.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.2",
+       "b": "Apabila ia berwasiat untuk pihak yang umum, syaratnya pihak itu bukan maksiat, seperti pembangunan gereja"
+      },
+      {
+       "k": "mn",
+       "p": "00510.2",
+       "b": "untuk orang tertentu, syaratnya orang itu dapat digambarkan memiliki (sesuatu)."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk janin sah dan berlaku apabila janin lahir hidup dalam waktu yang memastikan keberadaannya saat wasiat (kurang dari enam bulan); jika lahir enam bulan atau lebih dari ibu yang menjadi firasy ia tidak berhak; jika ibu bukan firasy lalu janin lahir lebih dari empat tahun ia tidak berhak, sedangkan jika lahir kurang dari empat tahun ia berhak.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.2",
+       "b": "sah (wasiat) untuk janin, dan berlaku jika ia lahir dalam keadaan hidup dan diketahui keberadaannya pada saat wasiat"
+      },
+      {
+       "k": "mn",
+       "p": "00510.2",
+       "b": "lahir lebih dari empat tahun, maka demikian pula (tidak berhak); atau (lahir) kurang dari itu, ia berhak menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika seseorang berwasiat untuk seorang budak dan perbudakannya berlanjut, wasiat itu untuk tuannya; jika dimerdekakan sebelum pewasiat wafat, wasiat untuk dirinya; jika dimerdekakan sesudah pewasiat wafat lalu menerima, hukumnya bergantung pada masalah kapan penerima wasiat mulai memiliki.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.2",
+       "b": "Jika ia berwasiat untuk seorang budak lalu budak itu tetap dalam perbudakan, wasiat itu untuk tuannya."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk seekor hewan dengan niat menjadikannya pemilik atau secara mutlak hukumnya batal, sedangkan jika dinyatakan untuk membelanjakan pakannya hukumnya sah.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "Jika ia berwasiat untuk seekor hewan dan bermaksud menjadikannya pemilik atau memutlakkan, wasiat itu batal."
+      },
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "Jika ia berkata, “Agar dibelanjakan untuk pakannya,” maka yang dinukil (dari asy-Syafi‘i dan para ashab) adalah sahnya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk pembangunan masjid hukumnya sah, demikian pula jika diucapkan secara mutlak untuk masjid, lalu disalurkan untuk pembangunan dan kemaslahatannya.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "Sah (wasiat) untuk pembangunan masjid, demikian pula jika ia memutlakkan menurut pendapat al-ashah, dan dibawa kepada pembangunan dan kemaslahatannya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat sah diberikan kepada kafir dzimmi, demikian pula kafir harbi dan orang murtad.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "untuk dzimmi, demikian pula harbi dan orang murtad menurut pendapat al-ashah"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk orang yang membunuh pewasiat hukumnya sah.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "untuk pembunuh menurut pendapat al-azhar"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika wasiat ditujukan untuk janin lalu lahir dua anak, wasiat menjadi hak keduanya; jika lahir seorang yang hidup dan seorang yang mati, seluruhnya untuk yang hidup.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.3",
+       "b": "wasiat itu untuk keduanya; jika (melahirkan) yang hidup dan yang mati, seluruhnya untuk yang hidup menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Ucapan \"Jika kandunganmu laki-laki\" atau \"perempuan\" membuat wasiat batal bila lahir anak kembar laki-laki dan perempuan, berbeda dengan ucapan \"Jika di dalam perutnya ada anak laki-laki\" yang memberi hak kepada anak laki-laki tersebut, dan bila lahir dua anak laki-laki ahli waris memilih salah satunya.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.3",
+       "b": "jika ia melahirkan dua anak laki-laki, menurut pendapat al-ashah wasiat itu sah, dan ahli waris memberikannya kepada siapa saja yang ia kehendaki dari keduanya."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Wasiat untuk tetangga-tetangga diberikan kepada empat puluh rumah dari setiap arah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.3",
+       "b": "Jika ia berwasiat untuk tetangga-tetangganya, (wasiat itu) untuk empat puluh rumah dari setiap arah."
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Yang dimaksud ulama dalam wasiat ialah ahli ilmu syariat berupa tafsir, hadis, dan fikih; tidak termasuk ahli qiraah, sastrawan, penafsir mimpi, dokter, maupun ahli kalam menurut mayoritas ulama.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.3",
+       "b": "ulama (dalam wasiat) ialah ahli ilmu-ilmu syariat, berupa tafsir, hadis, dan fikih; tidak (termasuk) muqri’ (ahli qiraah)"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk orang-orang fakir mencakup orang miskin dan sebaliknya; jika keduanya digabungkan maka dibagi dua sama rata, dan paling sedikit diberi tiga orang dari tiap golongan dengan kebolehan melebihkan bagian sebagian atas sebagian lain.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.4",
+       "b": "Termasuk dalam wasiat untuk orang-orang fakir: orang-orang miskin, dan sebaliknya. Jika ia menggabungkan keduanya, (harta itu) dibagi dua bagian (yang sama)."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika berwasiat untuk satu orang tertentu bersama orang-orang fakir, orang tertentu itu seperti salah seorang dari mereka yang boleh diberi kadar minimal yang bernilai harta, tetapi tidak boleh dihalangi dari bagian.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.4",
+       "b": "menurut al-madzhab Zaid seperti salah seorang dari mereka dalam bolehnya ia diberi harta paling sedikit yang bernilai"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk sekelompok tertentu yang jumlahnya tidak terbatas, seperti keturunan Ali (Alawiyyah), hukumnya sah dan boleh dicukupkan pada tiga orang.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.4",
+       "b": "wasiat itu sah menurut pendapat al-azhar, dan ia boleh mencukupkan pada tiga orang."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk kerabat orang lain mencakup setiap kerabatnya meskipun jauh kecuali orang tua dan anak (asal dan cabang), dan dalam wasiat orang Arab tidak mencakup kerabat dari pihak ibu; patokannya ialah kakek terdekat yang menjadi nisbahnya, dan seluruh keturunan kakek itu dihitung satu kabilah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.4",
+       "b": "masuk (dalam wasiat) setiap kerabat meskipun jauh, kecuali asal dan cabang (orang tua dan anak) menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk kerabat terdekat pewasiat mencakup asal dan cabang, dengan mendahulukan anak laki-laki atas ayah dan saudara atas kakek tanpa membedakan jenis kelamin atau status ahli waris, serta mendahulukan anak laki-laki dari anak perempuan atas anak laki-laki dari cucu laki-laki; jika pewasiat berwasiat untuk kerabatnya sendiri secara umum, ahli warisnya tidak masuk.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00517.5",
+       "b": "Menurut pendapat al-ashah, anak laki-laki didahulukan atas ayah, dan saudara atas kakek."
+      },
+      {
+       "k": "mn",
+       "p": "00517.5",
+       "b": "Jika ia berwasiat untuk kerabatnya sendiri, ahli warisnya tidak masuk menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat harus untuk sasaran halal seperti memakmurkan dan kemaslahatan masjid. Wasiat untuk Ka'bah atau makam Nabi shallallahu 'alaihi wa sallam disalurkan khusus untuk kemaslahatan keduanya (satu pendapat menyalurkan wasiat Ka'bah untuk fakir miskin Makkah).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00304",
+       "b": "Wasiat untuk Ka‘bah dan untuk makam Nabi shallallahu ‘alaihi wa sallam disalurkan untuk kemaslahatan yang khusus bagi keduanya"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sah wasiat untuk makam seorang syekh (pemeliharaan, bangunan boleh, penjaga/pembaca), namun batal bila disebut untuk syekh itu tanpa niat makamnya. Batal pula wasiat untuk masjid yang akan dibangun (kecuali ikutan), untuk dikubur di rumah sendiri, serta sasaran maksiat seperti gereja, menyalin Taurat, atau ilmu haram. Wasiat bangun kubah di kubur alim sah di pemakaman bukan musabbalah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00305",
+       "b": "Adapun jika ia berkata, “untuk syekh fulan,” dan tidak meniatkan makamnya dan semisalnya, maka wasiat itu batal."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat sah untuk janin yang dipastikan ada saat wasiat: lahir hidup stabil di bawah enam bulan sejak wasiat, atau dalam empat tahun atau kurang bila ibu tidak sedang menjadi firasy suami/tuan. Tidak sah untuk janin yang akan ada kecuali sebagai ikutan (taba'an) bagi yang sudah ada.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00306",
+       "b": "Wasiat sah untuk janin yang dipastikan sudah ada pada saat wasiat."
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Tidak sah wasiat untuk penerima tak tertentu seperti 'salah satu dari dua orang ini' bila memakai lafaz wasiat; namun sah bila memakai lafaz 'berikanlah ini kepada salah satu dari keduanya' karena dianggap wasiat pemberian hak kepada washi.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00307",
+       "b": "Tidak [sah] pula untuk yang tidak tertentu, maka tidak sah untuk salah satu dari dua orang ini."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Wasiat untuk tetangga berlaku bagi empat puluh rumah dari setiap arah (dibagi menurut jumlah penghuni). Wasiat untuk ulama diberikan kepada ahli hadis, ahli tafsir, dan fakih (bukan ahli nahwu, sharaf, bahasa, atau kalam), cukup tiga orang dari mereka.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00319",
+       "b": "Jika seseorang berwasiat untuk para tetangganya, maka [wasiat itu] untuk empat puluh rumah dari setiap arah"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk orang paling berilmu khusus bagi para fakih; untuk para qari' bagi yang hafal seluruh Al-Qur'an; untuk paling bodoh bagi penyembah berhala (bila muslim, pencela sahabat). Fakir mencakup miskin dan sebaliknya. Kerabat Zaid mencakup semua kerabat kecuali orang tua dan keturunan; kerabat diri sendiri tidak mencakup ahli warisnya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00320",
+       "b": "Wasiat untuk orang-orang fakir mencakup orang-orang miskin, demikian pula sebaliknya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.untuk-ahli-waris",
+   "judul": "Wasiat untuk ahli waris",
+   "ar": "الوصية لوارث",
+   "padanan": [
+    "wasiat untuk anak sendiri",
+    "bolehkah wasiat kepada ahli waris",
+    "wasiat untuk istri boleh"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk ahli waris tidak boleh, walaupun dengan sebagian dari sepertiga, kecuali bila ahli waris yang lain (yang mutlak tasharruf) menyetujuinya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Tidak boleh berwasiat kepada ahli waris kecuali jika diizinkan oleh ahli waris yang lain"
+      },
+      {
+       "k": "fq",
+       "p": "00636.2",
+       "b": "Wasiat untuk ahli waris tidak boleh), walaupun dengan sebagian dari sepertiga, (kecuali bila ahli waris yang lain menyetujuinya), yaitu yang mutlak tasharruf"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk ahli waris sah apabila ahli waris lainnya mengizinkan; penolakan dan izin mereka semasa hidup pewasiat tidak dianggap, dan status sebagai ahli waris diperhitungkan pada hari kematian pewasiat.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "untuk ahli waris menurut pendapat al-azhar jika ahli waris lainnya mengizinkan (ijazah)."
+      },
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "Penolakan dan izin mereka semasa hidup pewasiat tidak dianggap. Yang dianggap dalam statusnya sebagai ahli waris adalah hari kematian."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk setiap ahli waris sebesar kadar bagian warisnya adalah sia-sia, sedangkan wasiat dengan barang tertentu yang senilai bagiannya adalah sah dan memerlukan izin ahli waris lain.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00510.3",
+       "b": "Wasiat untuk setiap ahli waris sebesar bagiannya adalah sia-sia; dan (wasiat) dengan barang tertentu yang senilai bagiannya adalah sah"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat untuk ahli waris (termasuk pembebasan utang, hibah, dan wakaf saat sakit maut) sah hanya dengan izin ahli waris lain setelah pewasiat wafat, walau nilainya di bawah sepertiga; izin semasa hidup tidak berpengaruh. Hilah tanpa izin ialah mewasiatkan kepada pihak ketiga (dalam sepertiga) dengan syarat ia memberi kepada ahli waris tersebut. Wakaf sepertiga sesuai kadar bagian mereka berlaku tanpa izin.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00308",
+       "b": "Sah [wasiat] untuk ahli waris orang yang berwasiat dengan izin ahli warisnya yang lain setelah orang yang berwasiat meninggal"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk tiap ahli waris sebesar kadar bagiannya (seperti separuh/sepertiga) sia-sia tanpa dosa. Wasiat dengan benda tertentu senilai bagiannya sah bila mereka mengizinkan. Pada wasiat untuk orang fakir, washi dilarang memberikannya kepada ahli waris mayit walau mereka fakir (nash al-Umm).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00309",
+       "b": "washi tidak boleh memberikan sesuatu darinya kepada ahli waris mayit, walaupun mereka fakir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.kadar",
+   "judul": "Batas wasiat sepertiga harta",
+   "ar": "الوصية من الثلث",
+   "padanan": [
+    "batas maksimal wasiat",
+    "wasiat lebih dari sepertiga",
+    "wasiat seluruh harta",
+    "berapa banyak boleh berwasiat",
+    "hibah saat sakit parah dihitung sepertiga harta",
+    "harta wasiat dihitung saat sakit atau wafat",
+    "izin ahli waris terhadap wasiat lebih dari sepertiga"
+   ],
+   "butir": [
+    {
+     "j": "kadar",
+     "t": "Wasiat diambil dari sepertiga harta orang yang berwasiat.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Wasiat diambil dari sepertiga harta"
+      },
+      {
+       "k": "fq",
+       "p": "00636.1",
+       "b": "itu diambil (dari sepertiga) harta orang yang berwasiat"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Bila melebihi sepertiga, kelebihannya ditangguhkan pada persetujuan ahli waris yang mutlak tasharruf; bila mereka menyetujuinya, persetujuan itu merupakan pelaksanaan (tanfidz) wasiat atas kelebihan itu, dan bila mereka menolaknya, wasiat batal pada bagian yang lebih.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "jika lebih dari itu, maka bergantung pada izin ahli waris"
+      },
+      {
+       "k": "fq",
+       "p": "00636.1",
+       "b": "Bila mereka menyetujuinya, persetujuan mereka merupakan pelaksanaan (tanfidz) wasiat atas kelebihan itu. Bila mereka menolaknya, wasiat itu batal pada bagian yang lebih"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Sepatutnya seseorang tidak berwasiat lebih dari sepertiga hartanya; jika melebihkan dan ahli waris menolak maka batal kelebihannya, dan jika diizinkan maka izinnya merupakan pelaksanaan wasiat.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.1",
+       "b": "jika ahli waris mengizinkan, izinnya merupakan pelaksanaan (wasiat)."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut satu qaul, izin ahli waris terhadap kelebihan dari sepertiga harta merupakan pemberian baru (hibah), sedangkan wasiat dengan kelebihannya sia-sia.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.1",
+       "b": "Menurut satu qaul: (izinnya merupakan) pemberian baru, dan wasiat dengan kelebihan itu sia-sia."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Besar harta diperhitungkan pada hari kematian pewasiat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.1",
+       "b": "Harta diperhitungkan pada hari kematian; ada pendapat: pada hari wasiat."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Ada pendapat bahwa besar harta untuk batas sepertiga diperhitungkan pada hari diucapkannya wasiat.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.1",
+       "b": "ada pendapat: pada hari wasiat."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Diperhitungkan dari sepertiga harta pula pemerdekaan budak yang digantungkan pada kematian serta derma yang dilaksanakan seketika pada masa sakit yang membawa kematian, seperti wakaf, hibah, pemerdekaan, dan pembebasan utang (ibra').",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.1",
+       "b": "Diperhitungkan dari sepertiga pula pemerdekaan yang digantungkan pada kematian, dan derma yang dilaksanakan seketika pada masa sakitnya (yang membawa kematian)"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Wasiat yang dibuat saat sakit makhuf tidak sah pada kelebihan di atas sepertiga harta jika ditolak oleh ahli waris khusus yang cakap mengelola harta (muthlaq at-tasharruf). Persetujuan ahli waris merupakan pelaksanaan (tanfidz) wasiat, bukan hibah baru. Bila hanya sebagian yang setuju, berlaku sesuai bagiannya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00315",
+       "b": "Wasiat tidak sah pada bagian yang melebihi sepertiga, dalam wasiat yang dibuat ketika sakit yang mengkhawatirkan"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Turut dihitung dari sepertiga: pemerdekaan budak yang digantungkan pada kematian ('itq mu'allaq) serta tabarru' munajjaz saat sakit (wakaf, hibah, pembebasan utang). Hibah saat sehat yang diserahkan saat sakit dihitung dari sepertiga. Adapun tasarruf munajjaz saat sehat (haji wajib, merdeka mustauladah/ummu walad) dihitung dari pokok harta.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00317",
+       "b": "Adapun pemberian yang dilaksanakan seketika pada masa sehatnya, maka dihitung dari pokok harta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.washi",
+   "judul": "Penerima wasiat pengurusan (washi)",
+   "ar": "الإيصاء",
+   "padanan": [
+    "syarat orang yang diserahi wasiat",
+    "washi itu apa",
+    "menunjuk pengurus anak setelah meninggal",
+    "ibu sebagai washi anak",
+    "washi buta atau perempuan bolehkah",
+    "washi menunjuk washi lain",
+    "kakek masih hidup bolehkah menunjuk washi anak",
+    "perselisihan washi dan anak setelah balig"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Isha' ialah penyerahan urusan untuk melunasi utang, melaksanakan wasiat, dan mengurus anak-anak.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00639.1",
+       "b": "yakni penyerahan urusan (isha’) untuk melunasi utang, melaksanakan wasiat, dan mengurus anak-anak"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat (penyerahan urusan) sah diberikan kepada orang yang padanya terkumpul lima sifat: Islam, baligh, berakal, merdeka, dan amanah; dengan menyebut amanah, penulis merasa cukup tanpa menyebut sifat adil.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0196",
+       "b": "Sah menyerahkan wasiat (mengangkat penerima wasiat/washi) kepada orang yang padanya terkumpul lima sifat: (1) Islam; (2) baligh; (3) berakal; (4) merdeka; dan (5) amanah"
+      },
+      {
+       "k": "fq",
+       "p": "00639.1",
+       "b": "Dengan sifat amanah, penulis merasa cukup tanpa menyebut sifat adil"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tidak sah menyerahkan wasiat kepada orang yang memiliki lawan sifat-sifat tersebut.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00639.1",
+       "b": "tidak sah menyerahkan wasiat kepada orang yang memiliki lawan sifat-sifat tersebut"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Menurut pendapat yang paling sahih, seorang kafir dzimmi boleh berwasiat kepada kafir dzimmi yang adil dalam agamanya untuk mengurus anak-anak orang kafir.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00639.1",
+       "b": "menurut pendapat yang paling sahih (al-ashah), seorang kafir dzimmi boleh berwasiat kepada kafir dzimmi yang adil dalam agamanya untuk mengurus anak-anak orang kafir"
+      }
+     ],
+     "q": "ashah"
+    },
+    {
+     "j": "syarat",
+     "t": "Disyaratkan pula washi tidak lemah untuk bertindak; orang yang lemah karena usia lanjut atau tua renta tidak sah diserahi wasiat.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00639.2",
+       "b": "Disyaratkan pula washi tidak lemah untuk bertindak; orang yang lemah karena usia lanjut atau tua renta, misalnya, tidak sah diserahi wasiat"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila syarat-syarat tersebut terkumpul pada ibu si anak, ia lebih utama daripada yang lain.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00639.2",
+       "b": "Bila syarat-syarat tersebut terkumpul pada ibu si anak, ia lebih utama daripada yang lain"
+      }
+     ]
+    },
+    {
+     "j": "sunah",
+     "t": "Disunahkan menunjuk washi untuk melunasi utang, melaksanakan wasiat-wasiat, dan mengurus urusan anak-anak kecil.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Disunahkan menunjuk washi untuk melunasi utang, melaksanakan wasiat-wasiat, dan mengurus urusan anak-anak kecil."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Syarat washi ialah mukallaf, merdeka, adil, cakap dalam tasaruf yang diwasiatkan, dan Islam (tetapi dzimmi boleh menunjuk washi dzimmi); buta tidak menghalangi dan tidak disyaratkan laki-laki.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Syarat washi: mukallaf, merdeka, adil, cakap dalam tasaruf yang diwasiatkan, dan Islam"
+      },
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Buta tidak membahayakan menurut pendapat al-ashah, dan tidak disyaratkan laki-laki."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Washi dan kadi terlepas dari jabatannya apabila berbuat fasik, berbeda dengan imam a'zham (pemimpin tertinggi).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Washi terlepas (dari jabatannya) karena fasik, demikian pula kadi menurut pendapat al-ashah, tidak (demikian) imam a‘zham (pemimpin tertinggi)."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Penunjukan washi (isha') untuk melunasi utang dan melaksanakan wasiat sah dari setiap orang merdeka yang mukallaf, sedangkan untuk mengurus anak kecil disyaratkan pewasiat mempunyai perwalian atas mereka.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Sah isha’ untuk melunasi utang dan melaksanakan wasiat dari setiap orang merdeka yang mukallaf."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Washi tidak boleh menunjuk washi lain, kecuali jika pewasiat mengizinkannya untuk itu.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Washi tidak boleh menunjuk washi (lain); jika ia diizinkan untuk itu, boleh menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "batal",
+     "t": "Tidak boleh menunjuk washi untuk anak kecil selama kakek masih hidup dengan sifat layak perwalian, dan tidak boleh berwasiat untuk menikahkan anak laki-laki kecil maupun anak perempuan.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "Tidak boleh menunjuk washi (untuk anak) sementara kakek masih hidup dengan sifat (layak) perwalian"
+      },
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "dan tidak boleh isha’ untuk menikahkan anak laki-laki kecil dan anak perempuan."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Penunjukan washi boleh disertai batas waktu dan syarat (ta'liq), serta mensyaratkan penjelasan urusan yang diwasiatkan dan qabul (yang tidak sah dilakukan semasa hidup pewasiat).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "Boleh di dalamnya penentuan waktu dan penggantungan (ta‘liq). Disyaratkan menjelaskan urusan yang diwasiatkan"
+      },
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "(Disyaratkan pula) qabul, dan tidak sah (qabul) semasa hidupnya (pewasiat) menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Jika ditunjuk dua orang washi, salah satunya tidak boleh bertindak sendiri kecuali ditegaskan pewasiat; pewasiat berhak memberhentikan washi dan washi berhak mengundurkan diri kapan saja.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "Jika ia menunjuk dua orang washi, salah satunya tidak boleh bertindak sendiri kecuali jika ia (pewasiat) menegaskan hal itu."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Apabila anak telah balig lalu berselisih dengan washi tentang nafkah atas dirinya maka washi yang dibenarkan, sedangkan jika berselisih tentang penyerahan harta setelah balig maka anak tersebut yang dibenarkan.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.2",
+       "b": "Apabila anak itu telah balig lalu berselisih dengan washi tentang nafkah atas dirinya, washi yang dibenarkan"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "q": "mutamad",
+     "t": "Ibu dari anak-anak kecil lebih utama ditunjuk sebagai washi daripada selainnya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00523.1",
+       "b": "Ibu anak-anak itu lebih utama daripada selainnya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.shighat",
+   "judul": "Lafaz (shighat) wasiat",
+   "ar": "صيغة الوصية",
+   "padanan": [
+    "lafaz wasiat yang sah",
+    "wasiat tertulis apakah sah",
+    "beda wasiat dan iqrar pengakuan",
+    "wasiat dengan kinayah"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Shighat wasiat antara lain ucapan: \"Aku berwasiat untuknya dengan ini\", \"Serahkanlah kepadanya (sesudah kematianku)\", \"Berikanlah kepadanya sesudah kematianku\", \"Aku menjadikannya untuknya\", atau \"Ia miliknya sesudah kematianku\".",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.1",
+       "b": "Shighat (lafaz) wasiat: “Aku berwasiat untuknya dengan ini,” atau “Serahkanlah kepadanya,” atau “Berikanlah kepadanya sesudah kematianku,”"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Ucapan \"Ia miliknya\" saja merupakan pengakuan (iqrar), kecuali bila disertai kata \"dari hartaku\" sehingga menjadi wasiat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.1",
+       "b": "Jika ia hanya berkata: “Ia miliknya,” maka itu iqrar (pengakuan), kecuali jika ia berkata: “Ia miliknya dari hartaku,” maka menjadi wasiat."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wasiat sah dilakukan dengan lafaz kinayah (sindiran), dan tulisan termasuk kinayah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.1",
+       "b": "Wasiat terjadi dengan kinayah, dan tulisan termasuk kinayah."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat sah dengan lafaz 'berikanlah kepadanya', 'aku hibahkan kepadanya', 'aku jadikan untuknya', atau 'itu miliknya' dengan tambahan 'setelah kematianku', serta lafaz 'aku wasiatkan untuknya' walau tanpa kata 'setelah kematianku'.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00310",
+       "b": "dan dengan “Aku wasiatkan untuknya sekian”, walaupun ia tidak mengatakan “setelah kematianku”"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Tanpa tambahan 'setelah kematianku': 'aku hibahkan' menjadi hibah seketika; 'serahkan/berikan dari hartaku' menjadi taukil (batal oleh kematian/gila/pingsan); 'aku jadikan untuknya' tergantung niat; 'itu miliknya' menjadi iqrar (dan dengan 'dari hartaku' menjadi kinayah wasiat); 'sepertiga hartaku untuk fakir' dipandang Guru pengarang sebagai kinayah wasiat.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00311",
+       "b": "maka itu perwakilan (taukīl) yang terangkat dengan semisal kematian"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sah pesan kepada debitur 'jika aku mati berikan piutangku kepada si fulan/orang fakir', tetapi pengakuan debitur tentang itu wajib dibuktikan dengan bayyinah. Wasiat sah dengan kinayah dan tulisan disertai niat (walau dari orang yang bisa bicara) jika ia atau ahli warisnya mengakuinya secara lisan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00312",
+       "b": "Tulisan termasuk kinayah, sehingga wasiat terjadi dengan tulisan yang disertai niat"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "muamalah.iqrar"
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.qabul",
+   "judul": "Penerimaan (qabul) wasiat dan waktu kepemilikan",
+   "ar": "قبول الوصية ووقت الملك",
+   "padanan": [
+    "kapan penerima wasiat menerima wasiat",
+    "penerima wasiat meninggal sebelum pewasiat",
+    "kapan harta wasiat menjadi milik penerima",
+    "menolak wasiat semasa hidup pewasiat"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Wasiat untuk pihak tidak tertentu (seperti orang fakir) mengikat sejak kematian pewasiat tanpa qabul, sedangkan untuk orang tertentu disyaratkan qabul setelah pewasiat wafat dan tidak harus segera; qabul dan penolakan semasa hidup pewasiat tidak sah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.2",
+       "b": "Jika ia berwasiat untuk pihak yang tidak tertentu, seperti orang-orang fakir, wasiat itu lazim dengan kematian (pewasiat) tanpa qabul"
+      },
+      {
+       "k": "mn",
+       "p": "00515.2",
+       "b": "Tidak sah qabul dan penolakan semasa hidup pewasiat, dan tidak disyaratkan (qabul) segera sesudah kematiannya."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika penerima wasiat meninggal sebelum pewasiat maka wasiat batal; jika meninggal sesudahnya, ahli waris penerima yang berhak menerima.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.2",
+       "b": "Jika penerima wasiat meninggal sebelum (pewasiat), wasiat itu batal; jika sesudahnya, ahli warisnya yang menerima."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Status kepemilikan barang wasiat di antara kematian pewasiat dan qabul ditangguhkan (mauquf): jika penerima menerimanya maka jelaslah ia memiliki sejak kematian, dan jika menolak maka jelaslah harta itu milik ahli waris.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.2",
+       "b": "jika ia menerima, jelaslah bahwa ia telah memiliki sejak kematian, dan jika tidak, jelaslah (harta itu) milik ahli waris?"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Buah, hasil kerja budak, nafkah, dan zakat fitrah budak di antara kematian dan qabul mengikuti hukum waktu kepemilikan; penerima wasiat dituntut memberi nafkah bila ia menunda-nunda menerima dan menolaknya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00515.2",
+       "b": "Penerima wasiat dituntut (memberi) nafkah jika ia menunda-nunda dalam menerima dan menolaknya."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Wasiat bagi penerima tertentu sah dengan qabulnya (atau walinya bila tak cakap) setelah pewasiat wafat, walau tidak segera. Qabul maupun penolakan sebelum kematian tidak sah. Penolakan tegas ('aku menolaknya') atau kinayah ('aku tak membutuhkannya') tidak sah bila dilakukan setelah qabul.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00313",
+       "b": "Maka penerimaan, demikian pula penolakan, tidak sah sebelum orang yang berwasiat meninggal"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Bagi penerima tidak tertentu (seperti fakir), qabul tidak disyaratkan dan wasiat mengikat saat kematian; cukup diberikan kepada tiga orang tanpa wajib sama rata. Bila penerima tertentu menerima setelah wafat, kepemilikan dan hukumnya (nafkah, zakat fitrah, hasil) terhitung berlaku sejak kematian.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00314",
+       "b": "Penerimaan tidak disyaratkan pada penerima yang tidak tertentu, seperti orang-orang fakir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.manfaat",
+   "judul": "Wasiat dengan manfaat barang atau budak",
+   "ar": "الوصية بالمنافع",
+   "padanan": [
+    "wasiat hasil sewa rumah atau toko",
+    "wasiat hak pakai rumah selamanya",
+    "menjual budak yang diwasiatkan manfaatnya"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Wasiat sah dengan manfaat budak, manfaat rumah, dan hasil sewa kedai.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.1",
+       "b": "Sah (wasiat) dengan manfaat budak dan rumah, dan hasil (sewa) kedai."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Penerima wasiat manfaat budak memiliki manfaat dan hasil kerja budak yang biasa serta mahar budak perempuan itu, tetapi tidak memiliki anaknya (manfaat anak untuk penerima wasiat dan fisiknya untuk ahli waris).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.1",
+       "b": "Penerima wasiat memiliki manfaat budak itu dan hasil kerjanya yang biasa, demikian pula mahar (budak perempuan)nya menurut pendapat al-ashah"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Ahli waris boleh memerdekakan budak yang diwasiatkan manfaatnya dan menanggung nafkahnya baik untuk masa tertentu maupun selamanya; ia boleh menjualnya jika tidak untuk selamanya, sedangkan jika untuk selamanya hanya sah dijual kepada penerima wasiat.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.1",
+       "b": "Jika (wasiat itu) untuk selamanya, menurut pendapat al-ashah sah menjualnya kepada penerima wasiat, tidak kepada selainnya"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Jika manfaat budak diwasiatkan untuk selamanya, seluruh nilai budak diperhitungkan dari sepertiga harta; jika untuk suatu masa, selisih nilai budak beserta manfaat dan tanpa manfaat selama masa itu dihitung dari sepertiga.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.1",
+       "b": "seluruh nilai budak itu diperhitungkan dari sepertiga jika ia berwasiat dengan manfaatnya selamanya."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "wasiat.kadar"
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.haji-kafarat",
+   "judul": "Wasiat haji, kafarat, dan sedekah untuk mayit",
+   "ar": "الوصية بالحج والكفارة",
+   "padanan": [
+    "wasiat badal haji",
+    "biaya haji wajib orang meninggal diambil dari mana",
+    "membayar kafarat mayit",
+    "sedekah dan doa untuk orang meninggal"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Wasiat untuk haji sunah hukumnya sah; pelaksanaannya dari negeri pewasiat atau miqat sesuai ketentuannya, dan jika dimutlakkan maka dari miqat.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Sah (wasiat) dengan haji sunah menurut pendapat al-azhar, dan dihajikan dari negerinya atau dari miqat sebagaimana yang ia tentukan"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Biaya haji Islam (haji wajib) diambil dari pokok harta bila dimutlakkan atau tidak diwasiatkan, atau sesuai ketentuan pewasiat jika ia menentukan dari pokok harta atau dari sepertiga, dan dihajikan dari miqat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Haji Islam (haji wajib) diambil dari pokok harta. Jika ia berwasiat (agar dibiayai) dari pokok harta atau dari sepertiga, dilaksanakan sesuai (wasiat) itu."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Ada pendapat bahwa jika pewasiat memutlakkan wasiat haji wajibnya tanpa menyebut sumber biaya, biayanya diambil dari sepertiga harta.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Jika ia memutlakkan wasiatnya, (diambil) dari pokok harta; ada pendapat: dari sepertiga; dan dihajikan dari miqat."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Orang lain selain ahli waris boleh menghajikan mayit tanpa izin ahli waris.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Orang lain (bukan ahli waris) boleh menghajikan mayit tanpa izin (ahli waris) menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Ahli waris menunaikan dari harta peninggalan (atau dari hartanya sendiri bila tidak ada tirkah) kewajiban harta kafarat murattabah (kafarat yang jenisnya berurutan, seperti pembunuhan dan zhihar) serta memberi makan, pakaian, atau memerdekakan budak pada kafarat mukhayyarah (kafarat yang jenisnya boleh dipilih, seperti kafarat sumpah); derma orang lain berupa makanan atau pakaian sah untuk mayit, tetapi tidak sah dengan memerdekakan budak.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Ahli waris menunaikan untuk mayit kewajiban harta dalam kafarat murattabah, dan memberi makan serta pakaian dalam kafarat mukhayyarah."
+      },
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "tidak dengan memerdekakan menurut pendapat al-ashah. Sedekah dan doa dari ahli waris dan orang lain bermanfaat bagi mayit."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "q": "mutamad",
+     "t": "Sedekah dan doa dari ahli waris maupun orang lain bermanfaat bagi mayit.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00519.2",
+       "b": "Sedekah dan doa dari ahli waris dan orang lain bermanfaat bagi mayit."
+      }
+     ]
+    },
+    {
+     "j": "dalil",
+     "t": "Sedekah atas nama mayat (wakaf mushaf, masjid, sumur, pohon) dan doa untuknya (serta istigfar anak, HR. Ibnu Majah no. 3660, Ahmad no. 8540, ad-Darimi no. 3464) bermanfaat bagi mayat berdasarkan ijmak. QS. an-Najm [53]: 39 bersifat umum yang dikhususkan dalil tersebut (menurut satu pendapat telah dinasakh).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00325",
+       "b": "Bermanfaat bagi mayat, baik dari ahli waris maupun selainnya, sedekah atas namanya."
+      }
+     ]
+    },
+    {
+     "j": "sunah",
+     "t": "Makna manfaat sedekah bagi mayat ialah seolah ia sendiri bersedekah. Menurut asy-Syafi'i dan ulama mazhab, disunahkan meniatkan sedekah atas nama kedua orang tua karena Allah memberi pahala kepada keduanya tanpa mengurangi pahala pemberi sedekah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00326",
+       "b": "disunahkan baginya meniatkan sedekah atas nama kedua orang tuanya, misalnya"
+      }
+     ]
+    },
+    {
+     "j": "hikmah",
+     "t": "Doa memberi manfaat kepada mayat berupa tercapainya hal yang didoakan (sedangkan pahala berdoa milik pendoa). Khusus doa anak saleh, pahalanya sendiri juga sampai kepada orang tuanya yang wafat berdasarkan hadis Muslim (no. 1631).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00327",
+       "b": "Namun, doa anak, pahala doa itu sendiri sampai kepada orang tuanya yang telah wafat"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Tentang bacaan Al-Qur'an untuk mayat: menurut pendapat masyhur mazhab asy-Syafi'i dalam Syarh Muslim pahalanya tidak sampai; namun menurut tiga imam, banyak ulama Syafi'iyah, dan pegangan as-Subki, pahalanya sampai cukup dengan diniatkan. Ulama menggabungkan keduanya dengan membatasi ketidak-sampaian bila tidak dibaca di hadapan mayat dan tanpa niat atau doa.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00328",
+       "b": "Pendapat ini dipegang oleh tiga imam [Abu Hanifah, Malik, dan Ahmad], dipilih oleh banyak imam kita"
+      }
+     ]
+    },
+    {
+     "j": "sunah",
+     "t": "Asy-Syafi'i dan ulama mazhab menegaskan sunahnya membaca Al-Qur'an semampunya di sisi mayat lalu berdoa sesudahnya. Ibnu ash-Shalah memastikan bermanfaatnya doa 'Ya Allah, sampaikanlah pahala bacaanku (semisalnya) kepada si fulan', berlaku pula untuk shalat, puasa, dan amal lainnya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00329",
+       "b": "Asy-Syafi‘i dan para ulama mazhab telah menegaskan sunahnya membaca [Al-Qur’an] semampunya di sisi mayat dan berdoa sesudahnya"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "hajj.syarat-wajib"
+    }
+   ]
+  },
+  {
+   "id": "wasiat.hukum-syarat.ruju",
+   "judul": "Menarik kembali (membatalkan) wasiat",
+   "ar": "الرجوع عن الوصية",
+   "padanan": [
+    "bolehkah membatalkan wasiat",
+    "cara mencabut wasiat",
+    "barang yang sudah diwasiatkan dijual oleh pewasiat"
+   ],
+   "butir": [
+    {
+     "j": "cara",
+     "t": "Pewasiat boleh menarik kembali seluruh atau sebagian wasiat dengan ucapannya, seperti \"Aku membatalkan wasiat itu\", \"Aku menggugurkannya\", \"Aku menarik kembali\", \"Aku memfasakhnya\", atau \"Ini untuk ahli warisku\".",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00521",
+       "b": "Ia boleh menarik kembali wasiat dan sebagiannya dengan ucapannya: “Aku membatalkan wasiat itu,” atau “Aku menggugurkannya,”"
+      }
+     ]
+    },
+    {
+     "j": "cara",
+     "t": "Penarikan kembali wasiat juga terjadi dengan menjual, memerdekakan, menjadikannya mahar, hibah atau gadai (baik disertai penyerahan maupun tidak), berwasiat melakukan tasaruf tersebut, serta mewakilkan penjualannya atau menawarkannya untuk dijual.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00521",
+       "b": "juga dengan menjual, memerdekakan, dan menjadikannya mahar; demikian pula hibah atau gadai disertai penyerahan (qabdh), dan demikian pula tanpa penyerahan menurut pendapat al-ashah"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Mencampur gandum tertentu yang diwasiatkan adalah penarikan kembali; jika berwasiat satu sha' dari setumpuk gandum lalu mencampurnya dengan yang lebih baik maka itu penarikan kembali, sedangkan jika dengan yang semisal atau lebih jelek maka bukan penarikan kembali.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00521",
+       "b": "Jika ia berwasiat dengan satu sha‘ dari setumpuk (gandum) lalu mencampurnya dengan yang lebih baik, itu penarikan kembali"
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Menggiling gandum yang diwasiatkan, menanamnya, mengadon tepung, memintal kapas, menenun benang, memotong kain menjadi gamis, serta mendirikan bangunan dan menanam pohon di tanah yang diwasiatkan merupakan penarikan kembali.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00521",
+       "b": "Menggiling gandum yang diwasiatkan, menanamnya, mengadon tepung, memintal kapas, menenun benang, memotong kain menjadi gamis"
+      }
+     ]
+    },
+    {
+     "j": "cara",
+     "t": "Wasiat atau tabarru' mu'allaq boleh ditarik kembali dengan ucapan seperti 'aku membatalkannya', 'ini untuk ahli warisku', atau 'ini warisan dariku' (walau lupa wasiat). Tabarru' munajjaz saat sakit tidak dapat ditarik kembali walau dihitung dari sepertiga. Menurut al-aujah, sah menggantungkan penarikan wasiat pada suatu syarat.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00321",
+       "b": "Menurut pendapat al-aujah (yang paling tepat), sah menggantungkan penarikan wasiat pada suatu syarat"
+      }
+     ],
+     "q": "mutamad"
+    },
+    {
+     "j": "tafsil",
+     "t": "Fatwa Guru pengarang: bila seseorang berwasiat sepertiga kecuali kitab-kitabnya lalu berwasiat sepertiga tanpa pengecualian, yang diamalkan ialah wasiat pertama berdasarkan kaidah an-nash muqaddam 'ala al-muhtamal (teks tegas didahulukan atas yang masih mengandung kemungkinan).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00322",
+       "b": "sedangkan ungkapan yang tegas didahulukan atas ungkapan yang mengandung kemungkinan"
+      }
+     ]
+    },
+    {
+     "j": "cara",
+     "t": "Wasiat juga batal dengan perbuatan seperti menjual, menggadaikan (walau tanpa kabul), menawarkan dijual/digadai, mewakilkan penjualannya, atau menanam pohon keras (ghiras) di tanah wasiat; berbeda dengan tanaman semusim (zar'). Pengingkaran pewasiat karena suatu tujuan bukan penarikan kembali.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00323",
+       "b": "serta semisal menanam pohon (ghirās) di tanah yang ia wasiatkan, berbeda halnya dengan menanam tanaman semusim"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Bila suatu barang diwasiatkan kepada Zaid lalu kepada 'Amr (lalu orang ketiga), bukan penarikan kembali melainkan dibagi rata di antara mereka (Syaikh Zakariya). Bila berwasiat seratus lalu lima puluh kepada Zaid, ia hanya mendapat lima puluh karena wasiat kedua menarik sebagian yang pertama (an-Nawawi).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00324",
+       "b": "maka itu bukan penarikan kembali; bahkan barang itu menjadi milik keduanya, masing-masing setengah."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasiat.kadar.berdesakan",
+   "judul": "Wasiat dan derma yang berdesakan di sepertiga harta",
+   "ar": "تزاحم الوصايا في الثلث",
+   "padanan": [
+    "banyak wasiat melebihi sepertiga harta bagaimana pembagiannya",
+    "derma saat sakit bertumpuk melebihi sepertiga",
+    "wasiat barang hadir sedangkan harta lain gaib"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Jika beberapa derma yang digantungkan pada kematian berkumpul dan sepertiga tidak cukup: bila semuanya pemerdekaan budak maka diundi, bila semuanya selain pemerdekaan maka sepertiga dibagi proporsional, dan bila bercampur maka dibagi proporsional menurut nilai.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.2",
+       "b": "Apabila berkumpul beberapa derma yang digantungkan pada kematian dan sepertiga tidak mencukupi, maka jika semuanya murni pemerdekaan, diundi"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Jika berkumpul pemerdekaan budak dan derma selainnya yang digantungkan pada kematian, ada satu qaul bahwa pemerdekaan budak didahulukan.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.2",
+       "b": "pemerdekaan dan selainnya, dibagi secara proporsional menurut nilai; menurut satu qaul: pemerdekaan didahulukan."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika derma-derma dilaksanakan seketika saat sakit, didahulukan yang pertama hingga sepertiga habis; jika terjadi sekaligus dalam satu jenis, diundi pada pemerdekaan dan dibagi proporsional pada selainnya; jika beda jenis lewat beberapa wakil bersamaan, dibagi proporsional meskipun ada pemerdekaan.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.2",
+       "b": "Jika (derma-derma itu) dilaksanakan seketika, didahulukan yang pertama, lalu yang berikutnya, hingga sepertiga habis."
+      },
+      {
+       "k": "mn",
+       "p": "00512.2",
+       "b": "Jika jenisnya berbeda dan beberapa wakil melakukan tasaruf (secara bersamaan), maka jika di antaranya tidak ada pemerdekaan, dibagi secara proporsional"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Jika beberapa wakil melakukan tasaruf berbeda jenis secara bersamaan dan di antaranya terdapat pemerdekaan budak, ada satu qaul bahwa pemerdekaan didahulukan.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.2",
+       "b": "jika ada, dibagi secara proporsional (pula); menurut satu qaul: (pemerdekaan) didahulukan."
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Jika pemilik dua budak (Salim dan Ghanim) menggantungkan kemerdekaan Salim pada pemerdekaan Ghanim lalu memerdekakan Ghanim saat sakit yang membawa kematian, Ghanim merdeka tanpa undian (karena bila undian jatuh pada Salim, Ghanim tidak merdeka sehingga syarat merdekanya Salim pun tidak terwujud).",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.3",
+       "b": "kemudian ia memerdekakan Ghanim pada sakit yang membawa kematiannya, Ghanim merdeka dan tidak ada undian."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Jika pewasiat berwasiat dengan barang tertentu yang hadir senilai sepertiga hartanya sementara sisa hartanya gaib, barang itu tidak diserahkan seluruhnya seketika itu dan penerima juga tidak berkuasa bertasaruf pada sepertiganya.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00512.3",
+       "b": "barang itu tidak diserahkan seluruhnya kepadanya seketika itu; dan menurut pendapat al-ashah ia tidak berkuasa melakukan tasaruf pada sepertiganya juga."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "wasiat.kadar"
+    }
+   ]
+  },
+  {
+   "id": "wasiat.kadar.penyakit-makhuf",
+   "judul": "Penyakit yang mengkhawatirkan kematian (makhuf)",
+   "ar": "المرض المخوف",
+   "padanan": [
+    "apa itu penyakit makhuf",
+    "daftar penyakit yang membatasi hibah dan wasiat",
+    "kondisi bahaya yang disamakan dengan sakit parah"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Derma melebihi sepertiga tidak berlaku jika penyakit diduga makhuf (mengkhawatirkan kematian), dan berlaku jika ia sembuh; jika diduga tidak makhuf lalu ia meninggal, derma berlaku bila kematian dapat dibawa kepada kematian mendadak, dan jika tidak maka dihukumi makhuf.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00514.1",
+       "b": "Apabila kita menduga suatu penyakit itu makhuf, tidak berlaku derma yang melebihi sepertiga; jika ia sembuh, derma itu berlaku."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Jika diragukan apakah suatu penyakit tergolong makhuf, hal itu hanya dapat ditetapkan melalui keterangan dua dokter yang merdeka lagi adil.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00514.1",
+       "b": "Jika kita ragu tentang makhuf-nya, hal itu tidak tetap kecuali dengan (keterangan) dua dokter yang merdeka lagi adil."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Termasuk penyakit makhuf ialah kolik usus (qulanj), radang selaput dada (dzatul janb), mimisan terus-menerus, diare beruntun, diqq (penyakit jantung yang menyebabkan tubuh kurus kering dan umumnya penderitanya tidak bertahan lama), awal kelumpuhan (falij), makanan keluar tidak tercerna atau disertai sakit atau darah, serta demam terus-menerus atau demam lainnya selain demam rib' (demam yang datang sehari, hilang dua hari, lalu kambuh pada hari keempat).",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00514.2",
+       "b": "Termasuk penyakit makhuf: qulanj (kolik usus), dzatul janb (radang selaput dada), mimisan yang terus-menerus, diare yang beruntun, diqq, awal kelumpuhan (falij)"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Disamakan dengan penyakit makhuf: tertawan oleh musuh yang biasa membunuh tawanan, berkecamuknya perang antara dua pihak seimbang, diajukan untuk qishash atau rajam, badai dan ombak bergejolak bagi penumpang kapal, sakit melahirkan bagi wanita hamil, dan pascamelahirkan sebelum ari-ari keluar.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00514.2",
+       "b": "Menurut al-madzhab, disamakan dengan (penyakit) makhuf: tertawan oleh orang kafir yang biasa membunuh tawanan, berkecamuknya peperangan antara dua pihak yang seimbang"
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Contoh keadaan makhuf: diare terus-menerus, makanan keluar keras/sakit atau berdarah dari organ penting (bukan wasir) atau tak tercerna, demam terus-menerus (humma muthbiqah), sakit melahirkan, ari-ari tertinggal, perang seimbang, badai laut bagi penumpang kapal, dan masa wabah/tha'un bagi seluruh penduduk negeri.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00316",
+       "b": "maka tasarruf semua orang pada masa itu diperhitungkan dari sepertiga."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Bila ahli waris dan penerima berselisih apakah pemberi sembuh lalu mati oleh penyakit lain: jika penyakit lain itu juga makhuf, ahli waris dibenarkan; jika tidak, penerima dibenarkan. Bila berselisih apakah akad terjadi saat sehat atau sakit, penerima dibenarkan (asalnya sehat), tetapi jika ada dua bayyinah maka bukti sakit didahulukan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00318",
+       "b": "Jika keduanya mengajukan dua bukti (bayyinah), bukti adanya sakit yang didahulukan."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "wasiat.kadar"
+    }
+   ]
+  }
+ ]
 }

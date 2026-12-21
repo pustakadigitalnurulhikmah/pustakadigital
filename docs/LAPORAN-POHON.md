@@ -1,5 +1,27 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-21 — Fathul Mu'in (`fm`), Jilid 2 (926 / 926 paragraf hukum + 984 catatan kaki) — **SELURUH `fm` J1–J2 SELESAI**
+
+- **Kitab**: *Fathul Mu'in* — Syaikh Zainuddin al-Malibari (kode `fm`, `fathul-muin-jilid-2`, peran `syarah`, derajat `1,2`). Semua rujukan Jilid 2 memakai awalan **`2:`** (`2:00001`–`2:00926`) agar tidak bentrok dengan Jilid 1.
+- **Catatan kaki**: diekstrak dari `Kitab/fath-al-muin/hasil/Terjemah_Fathul_Muin_Jilid2.docx` (**984 / 984 catatan kaki**, 0 tak terpetakan — dicocokkan terhadap teks Arab maupun terjemah), dipetakan ke paragraf hukum sebagai `[CK-n]` untuk memperjelas `t`. Bukti `b` tetap disalin persis (4–40 kata bersambung) dari terjemah utama `tanya/data/fathul-muin-jilid-2/`.
+- **Eksekusi 8 batch paralel (`b1`–`b8`)** (`b1`–`b4` gelombang 1, `b5`–`b8` gelombang 2):
+  - `b1_muamalah_a` (`2:00001`–`2:00117`, 117 par, 156 CK): 112 `tambah`, 3 `simpul_baru`
+  - `b2_muamalah_b` (`2:00118`–`2:00237`, 120 par, 140 CK): 123 `tambah`, 2 `simpul_baru`, 1 `ganti_usul`
+  - `b3_wakaf_iqrar_wasiat_faraidh` (`2:00238`–`2:00357`, 120 par, 129 CK): 125 `tambah`, 2 `simpul_baru`, 1 `ganti_usul`
+  - `b4_nikah_a` (`2:00358`–`2:00494`, 137 par, 122 CK): 131 `tambah`, 5 `simpul_baru`
+  - `b5_nikah_b` (`2:00495`–`2:00647`, 153 par, 154 CK): 153 `tambah`, 0 `simpul_baru`, 3 `ganti_usul`
+  - `b6_jinayah_hudud_jihad` (`2:00648`–`2:00768`, 121 par, 131 CK): 112 `tambah`, 6 `simpul_baru`
+  - `b7_qadha_dakwaan` (`2:00769`–`2:00853`, 85 par, 80 CK): 47 `tambah`, 11 `simpul_baru`
+  - `b8_syahadah_itq` (`2:00854`–`2:00926`, 73 par, 72 CK): 62 `tambah`, 6 `simpul_baru`
+- **Pertumbuhan**: **+35 simpul baru**, **+865 `tambahan_butir`**, **1.038 rujukan `fm` J2**, total pohon **`1299 simpul, 8748 butir, 10759 rujukan`**, **0 galat, 0 peringatan**, `1299 id dikunci`, `hal.json` diperbarui (`{'mt': 189, 'fq': 1354, 'mn': 1147, 'fm': 1849}`).
+- **Cakupan**: **926 / 926 paragraf hukum (100%)**, 0 dilewati, 0 `ragu`.
+- **Perbaikan audit**: 2 ID simpul baru disesuaikan dengan cabang pokok `kerangka.json` (`nikah.adab-jima` → `nikah.qasm.adab-jima`, `itq.penutup` → `itq.hukum.penutup`).
+- **Usulan `ganti.json` (5 usulan ditahan terpisah untuk ditinjau vs `mn` derajat 1,5)**: `muamalah.hibah.barang` (`2:00230`), `muamalah.wakaf.penerima` (`2:00252`), `nikah.talak.kinayah` (`2:00533`), `nikah.talak.tafwidh` (`2:00546`), `nikah.nafkah.fasakh` (`2:00627`).
+- **Sampel tashih 20 butir acak vs teks Arab (`seed=20261221`)**: **20 / 20 tepat** dan akurat.
+- **Status berikutnya**: seluruh **`mt`, `fq`, `mn` J1–J4, dan `fm` J1–J2** selesai 100%; siap ditinjau usulan `ganti_usul` (6 dari J1 + 5 dari J2) dan **push ke GitHub** setelah izin pengguna.
+
+---
+
 ## 2026-12-21 — Fathul Mu'in (`fm`), Jilid 1 (889 / 889 paragraf hukum + 1.260 catatan kaki)
 
 - **Kitab**: *Fathul Mu'in* — Syaikh Zainuddin al-Malibari (kode `fm`, `fathul-muin-jilid-1..2`, peran `syarah`, derajat `1,2`). Didaftarkan di `alat/peta/periksa.py`. ID Jilid 1 memakai awalan **`1:`** (`1:00036`–`1:00924`) karena 923 ID bentrok dengan Jilid 2.

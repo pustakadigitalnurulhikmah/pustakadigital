@@ -1,806 +1,928 @@
 {
-  "inti": "aiman",
-  "simpul": [
+ "inti": "aiman",
+ "simpul": [
+  {
+   "id": "aiman.lafaz",
+   "judul": "Pengertian sumpah dan lafaz yang sah",
+   "ar": "اليمين",
+   "padanan": [
+    "apa itu sumpah dalam Islam",
+    "sumpah demi Allah",
+    "bersumpah dengan selain Allah sah?",
+    "lafaz sumpah yang sah",
+    "syarat orang yang bersumpah"
+   ],
+   "butir": [
     {
-      "id": "aiman.lafaz",
-      "judul": "Pengertian sumpah dan lafaz yang sah",
-      "ar": "اليمين",
-      "padanan": [
-        "apa itu sumpah dalam Islam",
-        "sumpah demi Allah",
-        "bersumpah dengan selain Allah sah?",
-        "lafaz sumpah yang sah",
-        "syarat orang yang bersumpah"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Al-aiman jamak dari yamin, asalnya berarti tangan kanan lalu dipakai untuk sumpah; secara syarak sumpah ialah menegaskan sesuatu yang mungkin terjadi sebaliknya dengan menyebut nama Allah atau salah satu sifat Dzat-Nya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00893",
-              "b": "Asalnya secara bahasa berarti tangan kanan, kemudian dipakai untuk makna sumpah. Secara syarak, sumpah ialah menegaskan atau menguatkan sesuatu yang mungkin terjadi sebaliknya dengan menyebut nama Allah Ta‘ala atau salah satu sifat Dzat-Nya"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Sumpah tidak sah kecuali dengan Allah (Dzat-Nya, seperti Wallahi), dengan salah satu nama-Nya yang khusus bagi-Nya (seperti Pencipta seluruh makhluk), atau dengan salah satu sifat Dzat-Nya (seperti ilmu dan kuasa-Nya).",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Sumpah tidak sah kecuali dengan (menyebut nama) Allah Ta'ala, atau dengan salah satu nama-Nya, atau salah satu sifat Dzat-Nya"
-            },
-            {
-              "k": "fq",
-              "p": "00894",
-              "b": "yang khusus bagi-Nya dan tidak dipakai untuk selain-Nya, seperti “Pencipta seluruh makhluk”, (atau dengan salah satu sifat Dzat-Nya) yang ada pada-Nya, seperti ilmu-Nya dan kuasa-Nya"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Orang yang bersumpah ialah setiap mukalaf yang tidak dipaksa, dapat berbicara, dan bermaksud bersumpah.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00894",
-              "b": "Kriteria orang yang bersumpah ialah setiap mukalaf yang tidak dipaksa, dapat berbicara, dan bermaksud bersumpah"
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Sumpah hanya terjadi dengan Zat Allah Taala atau sifat-Nya seperti Wallahi dan Rabbil Alamin; pada nama khusus Allah tidak diterima pengakuan tak berniat sumpah. Nama mutlak tertuju pada Allah (seperti ar-Rahim) menjadi sumpah kecuali berniat selain-Nya; nama bersama (seperti asy-syai) butuh niat. Sumpah dengan sifat seperti ilmu dan kekuasaan sah kecuali berniat hal yang diketahui atau dikuasai.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00864.1",
-              "b": "Sumpah tidak terjadi kecuali dengan Zat Allah Ta‘ala atau sifat-Nya, seperti ucapannya: \"Wallahi (demi Allah)\", \"Wa rabbil ‘alamin (demi Tuhan semesta alam)\","
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Huruf sumpah ada tiga: ba, wawu, dan ta (khusus lafaz Allah); lafaz Allah saja tanpa huruf sumpah butuh niat. Ucapan Wa haqqillah adalah sumpah kecuali bermaksud ibadah. Ucapan aqsamtu/halaftu billahi menjadi sumpah bila diniatkan atau mutlak (mengaku hanya memberitakan kabar dibenarkan batin dan lahir menurut al-madzhab). Ucapan jika kulakukan aku Yahudi atau berlepas diri dari Islam bukan sumpah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00864.2",
-              "b": "Huruf-huruf sumpah ialah ba’, wawu, dan ta’, seperti billahi, wallahi, dan tallahi; dan ta’ khusus untuk (lafaz) Allah."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Sumpah sah atas perkara lampau maupun mendatang dan hukumnya makruh kecuali dalam ketaatan. Sumpah melakukan haram/meninggalkan wajib membuat berdosa dan wajib dilanggar serta bayar kafarat; meninggalkan sunah/melakukan makruh sunah dilanggar dan wajib bayar kafarat; mubah utama tidak dilanggar (qil: dilanggar).",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00866",
-              "b": "Sumpah sah atas (perkara) yang telah lalu dan yang akan datang, dan sumpah itu makruh kecuali dalam ketaatan."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Menurut Qultu an-Nawawi (ashah), boleh mendahulukan kafarat selain puasa sebelum pelanggaran sumpah baik pelanggaran yang boleh maupun yang haram; boleh pula mendahulukan kafarat zhihar sebelum aud (menahan istri usai zhihar), kafarat pembunuhan sebelum kematian korban, dan nazar harta sebelum syaratnya terjadi.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00866",
-              "b": "Ia boleh mendahulukan kafarat selain puasa atas pelanggaran yang boleh; ada pendapat: dan (atas pelanggaran) yang haram (juga). Aku katakan: Pendapat inilah yang lebih sahih. Wallahu a‘lam."
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Al-aiman jamak dari yamin, asalnya berarti tangan kanan lalu dipakai untuk sumpah; secara syarak sumpah ialah menegaskan sesuatu yang mungkin terjadi sebaliknya dengan menyebut nama Allah atau salah satu sifat Dzat-Nya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00893",
+       "b": "Asalnya secara bahasa berarti tangan kanan, kemudian dipakai untuk makna sumpah. Secara syarak, sumpah ialah menegaskan atau menguatkan sesuatu yang mungkin terjadi sebaliknya dengan menyebut nama Allah Ta‘ala atau salah satu sifat Dzat-Nya"
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.lajaj",
-      "judul": "Bersumpah dengan menyedekahkan harta (yamin al-lajaj)",
-      "ar": "الحلف بصدقة المال",
-      "padanan": [
-        "sumpah akan menyedekahkan seluruh harta",
-        "bilang wajib atasku sedekah hartaku kalau...",
-        "sumpah lajaj",
-        "sumpah karena marah menyedekahkan harta"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang bersumpah dengan menyedekahkan hartanya (misalnya \"Karena Allah, wajib atasku menyedekahkan hartaku\") boleh memilih antara memenuhi sedekah itu atau membayar kafarat sumpah.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Barang siapa bersumpah dengan menyedekahkan hartanya, ia boleh memilih antara bersedekah atau membayar kafarat sumpah"
-            },
-            {
-              "k": "fq",
-              "p": "00895.1",
-              "b": "atau membayar kafarat sumpah), menurut pendapat yang paling kuat (al-azhhar)"
-            }
-          ]
-        },
-        {
-          "j": "catatan",
-          "t": "Sumpah ini terkadang disebut yamin al-lajaj wa al-ghadhab dan terkadang nadzr al-lajaj wa al-ghadhab.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00895.1",
-              "b": "sumpah ini terkadang disebut yamin al-lajaj wa al-ghadhab, terkadang disebut nadzr al-lajaj wa al-ghadhab"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut satu qaul ia wajib membayar kafarat sumpah, dan menurut qaul lain ia wajib memenuhi apa yang ia wajibkan atas dirinya.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00895.1",
-              "b": "Menurut satu qaul, ia wajib membayar kafarat sumpah; menurut qaul lain, ia wajib memenuhi apa yang ia wajibkan atas dirinya"
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "sama",
-          "ke": "nadzar.macam.lajaj"
-        },
-        {
-          "j": "lihat",
-          "ke": "aiman.kafarat"
-        }
-      ]
+     "j": "syarat",
+     "t": "Sumpah tidak sah kecuali dengan Allah (Dzat-Nya, seperti Wallahi), dengan salah satu nama-Nya yang khusus bagi-Nya (seperti Pencipta seluruh makhluk), atau dengan salah satu sifat Dzat-Nya (seperti ilmu dan kuasa-Nya).",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Sumpah tidak sah kecuali dengan (menyebut nama) Allah Ta'ala, atau dengan salah satu nama-Nya, atau salah satu sifat Dzat-Nya"
+      },
+      {
+       "k": "fq",
+       "p": "00894",
+       "b": "yang khusus bagi-Nya dan tidak dipakai untuk selain-Nya, seperti “Pencipta seluruh makhluk”, (atau dengan salah satu sifat Dzat-Nya) yang ada pada-Nya, seperti ilmu-Nya dan kuasa-Nya"
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.laghwu",
-      "judul": "Sumpah laghwu (tidak disengaja)",
-      "ar": "لغو اليمين",
-      "padanan": [
-        "sumpah keceplosan",
-        "kebiasaan bilang demi Allah tanpa maksud",
-        "sumpah tidak sengaja kena kafarat?",
-        "wallahi spontan saat marah"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Tidak ada kewajiban apa pun dalam sumpah laghwu.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Tidak ada apa pun (kewajiban) pada sumpah laghw (sumpah yang terucap tanpa maksud)"
-            },
-            {
-              "k": "fq",
-              "p": "00895.2",
-              "b": "Tidak ada apa pun dalam sumpah laghwu"
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Sumpah laghwu ialah lafaz sumpah yang terucap tanpa disengaja, seperti ucapan ketika marah, terbawa suasana, atau tergesa-gesa: \"Tidak, demi Allah\" dan \"Ya, demi Allah\".",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00895.2",
-              "b": "Sumpah laghwu ditafsirkan sebagai lafaz sumpah yang terucap tanpa disengaja, seperti ucapan seseorang ketika marah, terbawa suasana, atau tergesa-gesa"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Barang siapa lidahnya terlanjur mengucapkan lafaz sumpah tanpa maksud, maka sumpahnya tidak terjadi.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00866",
-              "b": "Barang siapa lidahnya terlanjur mengucapkan lafaz sumpah tanpa maksud, maka sumpahnya tidak terjadi."
-            }
-          ]
-        }
-      ]
+     "j": "syarat",
+     "t": "Orang yang bersumpah ialah setiap mukalaf yang tidak dipaksa, dapat berbicara, dan bermaksud bersumpah.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00894",
+       "b": "Kriteria orang yang bersumpah ialah setiap mukalaf yang tidak dipaksa, dapat berbicara, dan bermaksud bersumpah"
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.menyuruh-orang-lain",
-      "judul": "Bersumpah tidak melakukan sesuatu lalu menyuruh orang lain",
-      "ar": "من حلف أن لا يفعل شيئا فأمر غيره بفعله",
-      "padanan": [
-        "sumpah tidak menjual lalu menyuruh orang menjual",
-        "sumpah tidak menikah lalu mewakilkan akad",
-        "melanggar sumpah lewat wakil"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang bersumpah tidak akan melakukan sesuatu (misalnya menjual budaknya), lalu menyuruh orang lain melakukannya, ia tidak melanggar sumpah karena perbuatan orang lain.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Barang siapa bersumpah tidak akan melakukan sesuatu, lalu ia menyuruh orang lain melakukannya, ia tidak melanggar sumpah"
-            },
-            {
-              "k": "fq",
-              "p": "00896",
-              "b": "orang yang bersumpah itu (tidak melanggar sumpah) karena perbuatan orang lain"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Kecuali bila ia bermaksud bahwa bukan dirinya dan bukan pula orang lain yang melakukannya; maka ia melanggar sumpah karena perbuatan orang yang disuruh.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00896",
-              "b": "Kecuali bila ia bermaksud bahwa bukan dirinya dan bukan pula orang lain yang melakukannya; maka ia melanggar sumpah karena perbuatan orang yang ia suruh"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Bila ia bersumpah tidak akan menikah lalu mewakilkan pernikahannya, ia melanggar sumpah karena perbuatan wakilnya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00896",
-              "b": "bila ia bersumpah tidak akan menikah, lalu mewakilkan pernikahannya kepada orang lain, ia melanggar sumpah karena perbuatan wakilnya dalam menikahkannya"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak menjual/membeli/menikahkan/menalak/memerdekakan/memukul tidak dilanggar bila diwakilkan (kecuali niat melarang diri dan orang lain); namun sumpah tak menikah dilanggar bila wakil menikahkan untuknya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00885.1",
-              "b": "Atau (ia bersumpah) tidak akan menikah, maka ia melanggar sumpah dengan akad yang dilakukan wakilnya untuknya, bukan dengan qabul yang ia lakukan untuk orang lain."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak menghibahkan tidak dilanggar bila baru ijab atau qabul tanpa serah terima (al-ashah); dilanggar oleh umra (hibah seumur hidup), ruqba (hibah kembali bila penerima wafat duluan), dan sedekah, bukan pinjaman/wasiat/wakaf. Sumpah tak bersedekah tidak dilanggar dengan hibah menurut al-ashah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00885.2",
-              "b": "Atau (ia bersumpah) tidak akan bersedekah, maka ia tidak melanggar sumpah dengan hibah menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak makan makanan yang dibeli Zaid tidak dilanggar bila dibeli bersama orang lain atau berkata dari makanan yang dibeli Zaid menurut al-ashah; dilanggar bila dibeli secara salam (pesanan dibayar di muka). Sumpah tak masuk rumah yang dibeli Zaid tidak dilanggar oleh rumah hasil syufah (hak beli paksa sekutu).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00885.3",
-              "b": "Seandainya (makanan) yang dibeli Zaid bercampur dengan (makanan) yang dibeli orang lain, maka ia tidak melanggar sumpah hingga ia yakin telah memakan dari harta Zaid."
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "Sumpah hanya terjadi dengan Zat Allah Taala atau sifat-Nya seperti Wallahi dan Rabbil Alamin; pada nama khusus Allah tidak diterima pengakuan tak berniat sumpah. Nama mutlak tertuju pada Allah (seperti ar-Rahim) menjadi sumpah kecuali berniat selain-Nya; nama bersama (seperti asy-syai) butuh niat. Sumpah dengan sifat seperti ilmu dan kekuasaan sah kecuali berniat hal yang diketahui atau dikuasai.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00864.1",
+       "b": "Sumpah tidak terjadi kecuali dengan Zat Allah Ta‘ala atau sifat-Nya, seperti ucapannya: \"Wallahi (demi Allah)\", \"Wa rabbil ‘alamin (demi Tuhan semesta alam)\","
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.dua-perkara",
-      "judul": "Bersumpah atas dua perkara lalu melakukan salah satunya",
-      "ar": "من حلف على فعل أمرين ففعل أحدهما",
-      "padanan": [
-        "sumpah tidak memakai dua baju lalu memakai satu",
-        "sumpah atas dua hal melanggar satu",
-        "aku tidak akan memakai ini dan tidak pula ini"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang bersumpah atas dua hal (misalnya \"Demi Allah, aku tidak akan memakai dua pakaian ini\") lalu melakukan salah satunya, ia tidak melanggar sumpah; bila memakai keduanya, bersamaan atau berurutan, ia melanggar.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Barang siapa bersumpah akan melakukan dua hal, lalu ia melakukan salah satunya, ia tidak melanggar sumpah"
-            },
-            {
-              "k": "fq",
-              "p": "00897",
-              "b": "salah satunya, ia tidak melanggar sumpah). Bila ia memakai keduanya, bersamaan maupun berurutan, ia melanggar sumpah"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Bila ia berkata \"Aku tidak akan memakai yang ini dan tidak pula yang ini\", ia melanggar sumpah dengan memakai salah satunya, sumpahnya tidak terlepas, dan bila kemudian memakai yang lain ia melanggar lagi.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00897",
-              "b": "Bila ia berkata, “Aku tidak akan memakai yang ini dan tidak pula yang ini,” ia melanggar sumpah dengan memakai salah satunya, dan sumpahnya tidak terlepas"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak memakai dua baju ini tidak dilanggar dengan memakai salah satunya saja; bila tak memakai ini dan tidak pula ini maka melanggar dengan salah satunya. Sumpah sungguh akan memakan kurma ini lalu bercampur dengan kurma lain baru terpenuhi bila dimakan semua.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00881.1",
-              "b": "Atau (ia bersumpah) tidak akan memakai dua (pakaian) ini, maka ia tidak melanggar sumpah dengan (memakai) salah satunya; jika ia memakai keduanya bersamaan atau berurutan, maka ia melanggar sumpah."
-            }
-          ]
-        }
-      ]
+     "j": "tafsil",
+     "t": "Huruf sumpah ada tiga: ba, wawu, dan ta (khusus lafaz Allah); lafaz Allah saja tanpa huruf sumpah butuh niat. Ucapan Wa haqqillah adalah sumpah kecuali bermaksud ibadah. Ucapan aqsamtu/halaftu billahi menjadi sumpah bila diniatkan atau mutlak (mengaku hanya memberitakan kabar dibenarkan batin dan lahir menurut al-madzhab). Ucapan jika kulakukan aku Yahudi atau berlepas diri dari Islam bukan sumpah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00864.2",
+       "b": "Huruf-huruf sumpah ialah ba’, wawu, dan ta’, seperti billahi, wallahi, dan tallahi; dan ta’ khusus untuk (lafaz) Allah."
+      }
+     ]
     },
     {
-      "id": "aiman.kafarat",
-      "judul": "Kafarat sumpah",
-      "ar": "كفارة اليمين",
-      "padanan": [
-        "kafarat melanggar sumpah",
-        "denda melanggar sumpah",
-        "tebusan sumpah apa saja",
-        "melanggar sumpah harus bagaimana"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Orang yang melanggar sumpah boleh memilih kafarat di antara tiga hal: memerdekakan budak mukmin, memberi makan sepuluh orang miskin masing-masing satu mud, atau memberi mereka pakaian masing-masing satu helai; bila tidak mampu semuanya, ia berpuasa tiga hari.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Dalam kafarat sumpah, ia diberi pilihan antara tiga hal: (1) memerdekakan budak yang mukmin; (2) memberi makan sepuluh orang miskin, setiap orang miskin satu mud; atau (3) memberi pakaian kepada mereka"
-            },
-            {
-              "k": "fq",
-              "p": "00899",
-              "b": "yakni orang yang bersumpah bila melanggar sumpahnya, (boleh memilih di antara tiga hal)"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Budak mukmin yang dimerdekakan harus selamat dari cacat yang mengganggu kerja atau usahanya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00899",
-              "b": "memerdekakan seorang budak mukmin) yang selamat dari cacat yang mengganggu kerja atau usahanya"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Dalam kafarat sumpah boleh memilih antara memerdekakan budak seperti zhihar, memberi makan sepuluh orang miskin, atau memberi pakaian kepada mereka; jika tidak mampu ketiganya maka wajib puasa tiga hari.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.1",
-              "b": "Ia boleh memilih dalam kafarat sumpah antara memerdekakan budak, seperti (dalam kafarat) zhihar; memberi makan sepuluh orang miskin, setiap orang miskin satu mud biji-bijian dari makanan pokok yang dominan di negerinya;"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Jika hartanya sedang tidak ada di tempat, ia menunggu dan tidak boleh beralih ke puasa. Budak membayar kafarat dengan puasa kecuali diberi makan/pakaian oleh tuannya sebagai hak milik dan ia dinilai dapat memiliki; bila sebagian merdeka dan punya harta ia memberi makan atau pakaian, bukan memerdekakan budak.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.2",
-              "b": "Jika hartanya tidak ada (di tempatnya), ia menunggunya dan tidak berpuasa."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "q": "ashah",
-          "t": "Bila puasa memudaratkan budak: jika sumpah dan pelanggarannya dengan izin tuan maka ia berpuasa tanpa izin; jika keduanya tanpa izin maka harus dengan izin; jika izin pada salah satunya maka menurut al-ashah yang dianggap ialah izin pada sumpah.",
-          "ar": "فان ضره وكان حلف وحنث باذن سيده صام بلا اذن",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.2",
-              "b": "Jika tuannya mengizinkan pada salah satunya, maka menurut pendapat al-ashah yang dianggap ialah (izin pada) sumpah."
-            }
-          ]
-        }
-      ]
+     "j": "hukum",
+     "t": "Sumpah sah atas perkara lampau maupun mendatang dan hukumnya makruh kecuali dalam ketaatan. Sumpah melakukan haram/meninggalkan wajib membuat berdosa dan wajib dilanggar serta bayar kafarat; meninggalkan sunah/melakukan makruh sunah dilanggar dan wajib bayar kafarat; mubah utama tidak dilanggar (qil: dilanggar).",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00866",
+       "b": "Sumpah sah atas (perkara) yang telah lalu dan yang akan datang, dan sumpah itu makruh kecuali dalam ketaatan."
+      }
+     ]
     },
     {
-      "id": "aiman.kafarat.memberi-makan",
-      "judul": "Kafarat sumpah dengan memberi makan",
-      "ar": "إطعام عشرة مساكين",
-      "padanan": [
-        "berapa mud kafarat sumpah",
-        "kafarat sumpah pakai beras",
-        "kafarat sumpah dengan kurma sah?",
-        "ukuran satu mud"
-      ],
-      "butir": [
-        {
-          "j": "kadar",
-          "t": "Memberi makan sepuluh orang miskin, masing-masing satu mud, yaitu satu sepertiga rithl biji-bijian dari makanan pokok yang umum di negeri pembayar kafarat.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "memberi makan sepuluh orang miskin, setiap orang miskin satu mud"
-            },
-            {
-              "k": "fq",
-              "p": "00900.1",
-              "b": "yakni satu sepertiga rithl biji-bijian dari makanan pokok yang umum di negeri orang yang membayar kafarat"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Selain biji-bijian, seperti kurma dan keju kering (aqith), tidak mencukupi untuk kafarat ini.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00900.1",
-              "b": "Selain biji-bijian, seperti kurma dan keju kering (aqith), tidak mencukupi dalam hal ini"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Memberi makan sepuluh orang miskin dengan kadar masing-masing satu mud (sekitar 0,7 liter atau 0,6 kg) biji-bijian dari makanan pokok yang dominan di negerinya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.1",
-              "b": "memberi makan sepuluh orang miskin, setiap orang miskin satu mud biji-bijian dari makanan pokok yang dominan di negerinya;"
-            }
-          ]
-        }
-      ]
+     "j": "hukum",
+     "t": "Menurut Qultu an-Nawawi (ashah), boleh mendahulukan kafarat selain puasa sebelum pelanggaran sumpah baik pelanggaran yang boleh maupun yang haram; boleh pula mendahulukan kafarat zhihar sebelum aud (menahan istri usai zhihar), kafarat pembunuhan sebelum kematian korban, dan nazar harta sebelum syaratnya terjadi.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00866",
+       "b": "Ia boleh mendahulukan kafarat selain puasa atas pelanggaran yang boleh; ada pendapat: dan (atas pelanggaran) yang haram (juga). Aku katakan: Pendapat inilah yang lebih sahih. Wallahu a‘lam."
+      }
+     ]
     },
     {
-      "id": "aiman.kafarat.pakaian",
-      "judul": "Kafarat sumpah dengan memberi pakaian",
-      "ar": "كسوة عشرة مساكين",
-      "padanan": [
-        "kafarat sumpah memberi baju",
-        "pakaian bekas untuk kafarat sah?",
-        "sarung tangan atau sepatu untuk kafarat"
-      ],
-      "butir": [
-        {
-          "j": "kadar",
-          "t": "Memberi setiap orang miskin satu pakaian, yaitu sesuatu yang disebut pakaian yang biasa dipakai, seperti gamis, serban, kerudung, atau kisa'.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "memberi pakaian kepada mereka, masing-masing satu helai pakaian"
-            },
-            {
-              "k": "fq",
-              "p": "00900.2",
-              "b": "yakni sesuatu yang disebut pakaian yang biasa dipakai, seperti gamis, serban, kerudung, atau kain penutup badan (kisa’)"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Tidak cukup khuf dan sepasang sarung tangan.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00900.3",
-              "b": "Tidak cukup khuf dan sepasang sarung tangan"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Pakaian tidak disyaratkan pas bagi penerima (boleh pakaian anak atau perempuan diberikan kepada laki-laki) dan tidak harus baru; pakaian bekas yang belum hilang kekuatannya mencukupi.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00900.3",
-              "b": "mencukupi bila ia memberikan pakaian anak kecil atau pakaian perempuan kepada laki-laki"
-            },
-            {
-              "k": "fq",
-              "p": "00900.3",
-              "b": "boleh memberikan pakaian bekas yang belum hilang kekuatannya"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Memberi pakaian sepuluh orang miskin dengan sesuatu yang lazim disebut pakaian seperti gamis, serban, atau sarung (bukan khuf atau sepatu kulit, sarung tangan, dan ikat pinggang); tidak disyaratkan cocok bagi penerima, boleh pakaian bekas yang masih kuat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.1",
-              "b": "dan memberi pakaian kepada mereka dengan sesuatu yang dinamakan pakaian, seperti gamis, serban, atau kain sarung, bukan khuf, sarung tangan, dan ikat pinggang."
-            }
-          ]
-        }
-      ]
+     "j": "syarat",
+     "t": "Sumpah tidak sah kecuali dengan nama khusus Allah atau sifat-Nya (termasuk kalam Allah, Kitab Allah, Taurat, Injil, serta mushaf selama tidak diniatkan kertas dan sampulnya karena yang dimaksud secara 'urf adalah kalam Allah). Lafaz wa Rabbi menjadi kinayah bila di daerah itu biasa menyebut tuan budak dengan rabb.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00896",
+       "b": "Sumpah (yamīn) tidak sah kecuali dengan nama yang khusus bagi Allah ta‘ala atau salah satu dari sifat-sifat-Nya"
+      }
+     ]
     },
     {
-      "id": "aiman.kafarat.puasa",
-      "judul": "Kafarat sumpah dengan puasa tiga hari",
-      "ar": "صيام ثلاثة أيام",
-      "padanan": [
-        "puasa kafarat sumpah harus berturut-turut?",
-        "tidak mampu bayar kafarat sumpah",
-        "puasa tiga hari kafarat"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Bila tidak mampu melakukan satu pun dari ketiga hal itu, ia wajib berpuasa tiga hari.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0293",
-              "b": "Jika ia tidak mendapatkannya, ia berpuasa tiga hari"
-            },
-            {
-              "k": "fq",
-              "p": "00900.4",
-              "b": "yakni orang yang membayar kafarat tidak mampu melakukan satu pun dari ketiga hal tersebut, (ia berpuasa), yakni wajib berpuasa, (tiga hari)"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Puasa tiga hari itu tidak wajib berturut-turut.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00900.4",
-              "b": "dan tidak wajib berturut-turut menurut pendapat yang paling kuat (al-azhhar)"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Jika tidak mampu memerdekakan budak, memberi makan, atau memberi pakaian, maka wajib puasa tiga hari dan tidak wajib berturut-turut menurut al-azhar.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00869.1",
-              "b": "Jika ia tidak mampu melakukan tiga hal itu, maka wajib atasnya berpuasa tiga hari, dan tidak wajib berturut-turut menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ]
+     "j": "makruh",
+     "t": "Sumpah tidak sah dengan makhluk seperti Nabi dan Ka'bah. Hadis al-Hakim tentang kekufuran bersumpah selain Allah dibawa pada maksud mengagungkannya setara Allah. Tanpa maksud itu, menurut pendapat mu'tamad dalam Syarh Muslim ia makruh (meski dalil lahir dan nash asy-Syafi'i menunjukkan dosa).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00897",
+       "b": "Adapun yang terdapat dalam Syarḥ Muslim dari kebanyakan aṣḥāb (ulama mazhab) ialah makruh, dan inilah yang mu‘tamad (yang dipegang)"
+      }
+     ],
+     "q": "mutamad"
     },
     {
-      "id": "aiman.lafaz.tinggal-dan-masuk",
-      "judul": "Sumpah tidak tinggal atau tidak masuk rumah",
-      "ar": "الحلف لا يسكن ولا يدخل",
-      "padanan": [
-        "sumpah tidak masuk rumah",
-        "sumpah tidak tinggal serumah"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Orang yang bersumpah tidak akan menempati suatu rumah wajib segera keluar (melanggar bila berdiam tanpa uzur meski barang sudah dikirim); tidak melanggar bila sibuk mengurus keluarnya. Jika bersumpah tak tinggal bersama seseorang, tak melanggar bila salah satu keluar atau dibangun dinding berakses sendiri menurut al-ashah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00871.1",
-              "b": "demikian pula seandainya dibangun dinding di antara keduanya dan masing-masing sisi memiliki pintu masuk (sendiri), menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Bersumpah tak masuk saat sudah di dalam atau tak keluar saat di luar tidak melanggar. Menurut Qultu an-Nawawi, menganggap melanggar karena meneruskan nikah atau bersuci adalah kekeliruan; meneruskan wewangian, wathi, puasa, dan shalat bukan melanggar menurut al-ashah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00871.2",
-              "b": "Aku katakan: Penetapan pelanggaran sumpah dengan meneruskan (keadaan) menikah dan bersuci adalah kekeliruan karena lalai. Meneruskan pemakaian wewangian bukanlah memakai wewangian menurut pendapat al-ashah;"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak masuk rumah (dar) dilanggar dengan masuk dihliz (lorong masuk) di dalam pintu atau di antara dua pintu, bukan ceruk luar atau atap berpagar menurut al-ashah; tidak melanggar bila hanya memasukkan satu tangan/kaki, tetapi melanggar bila kedua kaki bertumpu di dalam. Jika roboh namun fondasi dinding tersisa tetap melanggar; jika jadi tanah lapang/masjid/pemandian/kebun tidak melanggar.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00872.1",
-              "b": "bukan pula dengan naik ke atap yang tidak berpagar; demikian pula (atap) yang berpagar menurut pendapat al-ashah."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak masuk rumah Zaid berlaku pada rumah miliknya (bukan pinjaman/sewa/ghashab kecuali berniat tempat tinggalnya); bila rumah dijual atau istri ditalak sebelum masuk/bicara maka tidak melanggar kecuali ditunjuk langsung (rumahnya ini, istrinya ini) dan tidak berniat selama masih miliknya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00872.2",
-              "b": "Seandainya ia bersumpah tidak akan memasuki rumah Zaid, maka ia melanggar sumpah dengan memasuki rumah yang ditempati Zaid dengan (status) milik,"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Sumpah tak masuk lewat pintu ini lalu pintu dipindah: melanggar lewat lubang lama menurut al-ashah. Menurut Qultu an-Nawawi, bersumpah tak memberi salam lalu memberi salam pada kaum yang ia ada di dalamnya tanpa mengecualikannya melanggar menurut al-azhar.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00872.3",
-              "b": "Aku katakan: Seandainya ia bersumpah tidak akan mengucapkan salam kepadanya, lalu ia mengucapkan salam kepada suatu kaum yang ia berada di antara mereka,"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tidak memasuki bait (rumah) dilanggar dengan memasuki setiap rumah dari tanah liat, batu, bata, kayu, atau kemah; tidak dilanggar dengan memasuki masjid, pemandian, gereja, dan gua di gunung.",
-          "ar": "او لا يدخل بيتا حنث بكل بيت من طين او حجر",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00872.3",
-              "b": "maka ia melanggar sumpah dengan (memasuki) setiap rumah dari tanah liat, batu, bata, kayu, atau kemah; dan tidak melanggar sumpah dengan (memasuki) masjid, pemandian, gereja, dan gua di gunung."
-            }
-          ]
-        }
-      ]
+     "j": "hukum",
+     "t": "Seseorang yang telah bersumpah dengan lafaz sah tidak diterima klaimnya tidak berniat sumpah. Bila menyambung lafaz sumpah dengan ucapan insyaAllah yang disengaja sebelum selesai sumpah, sumpah tidak sah (tanpa kafarat). Bila hanya diniatkan tanpa diucapkan, secara lahir tetap wajib kafarat namun secara batin yudayyan (dikembalikan kepada agamanya).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00898",
+       "b": "Seandainya setelah sumpahnya ia berkata, in syā’allāh (jika Allah menghendaki), dan ia sengaja [mengucapkan] lafaz itu dan [berniat] mengecualikan sebelum selesainya sumpah"
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.makanan",
-      "judul": "Sumpah tentang makanan dan minuman",
-      "ar": "الحلف على المأكول والمشروب",
-      "padanan": [
-        "sumpah tidak makan daging",
-        "sumpah tidak makan buah"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Lafaz kepala hanya mencakup kepala yang dijual tersendiri; telur mencakup yang keluar saat induk hidup; daging mencakup ternak, kuda, liar, burung, kepala, lidah, lemak punggung/samping (al-ashah), bukan ikan, lemak perut, babat, hati, limpa, atau jantung.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00875",
-              "b": "Menurut pendapat al-ashah, (lafaz daging) mencakup daging kepala, lidah, serta lemak punggung dan lambung (samping);"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Menunjuk gandum (ini) mencakup bentuk asli, tepung, dan roti; menyebut gandum ini mencakup dimasak/mentah/disangrai dan tidak mencakup tepung/roti. Ruthab (kurma basah) tidak mencakup tamar (kurma kering)/busr (kurma mengkal); anggur tidak mencakup kismis. Bila ruthab berubah jadi tamar lalu dimakan tidak melanggar menurut al-ashah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00876",
-              "b": "Seandainya ia berkata: \"Aku tidak akan memakan ruthab ini,\" lalu ruthab itu menjadi tamar kemudian ia memakannya;"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah tak makan sawiq (tepung sangrai), susu, atau samin tidak dilanggar dengan meminumnya dalam keadaan cair, begitu pula sebaliknya; makan samin dengan roti atau dalam ashidah (bubur tepung kental dengan samin) yang wujud saminnya tampak melanggar.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00877.1",
-              "b": "Seandainya ia bersumpah tidak akan memakan sawiq, lalu ia menelannya (dalam keadaan kering) atau mengambilnya dengan jari, maka ia melanggar sumpah; jika ia menjadikannya dalam air lalu meminumnya, maka tidak."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut Qultu an-Nawawi, buah-buahan mencakup lemon, nabiq (buah bidara), melon, pistachio, dan hazelnut (al-ashah), bukan mentimun, terung, atau wortel; tidak termasuk dalam tsimar (buah segar) yang kering. Istilah battikh/tamar/jauz mutlak tak mencakup jenis hindi (semangka, asam jawa, dan kelapa).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00877.2",
-              "b": "Aku katakan: (Termasuk pula) lemon dan nabiq (buah bidara); demikian pula melon (battikh), isi pistachio, isi hazelnut (bunduq), dan selainnya menurut pendapat al-ashah;"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "q": "ashah",
-          "t": "Menurut al-ashah, lemak punggung tidak tercakup dalam lafaz lemak; alyah (lemak ekor) dan punuk bukan lemak dan bukan daging; lafaz dasam mencakup keduanya, lemak punggung/perut, dan segala minyak. Daging sapi mencakup kerbau.",
-          "ar": "والدسم يتناولهما وشحم ظهر وبطن وكل دهن ولحم البقر يتناول جاموسا",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00875",
-              "b": "sedangkan (lafaz) dasam (lemak) mencakup keduanya, lemak punggung dan perut, serta segala minyak. (Lafaz) daging sapi mencakup kerbau."
-            }
-          ]
-        }
-      ]
+     "j": "tafsil",
+     "t": "Ucapan aqsamtu 'alaika billah atau as'aluka billah menjadi sumpah jika diniatkan sumpah dirinya sendiri; bila diniatkan permohonan (syafa'ah), sumpah lawan bicara, atau mutlak, maka tidak sah. Makruh meminta dengan nama/Wajah Allah dan makruh pula menolaknya dalam selain perkara makruh.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00899",
+       "b": "dan ia memaksudkan sumpah dirinya sendiri, maka itu sumpah. Kapan pun ia tidak memaksudkan sumpah dirinya sendiri"
+      }
+     ]
     },
     {
-      "id": "aiman.lafaz.ucapan-dan-tindakan",
-      "judul": "Sumpah terkait waktu, ucapan, harta, dan tindakan",
-      "ar": "الحلف على الكلام والضرب والمال",
-      "padanan": [
-        "sumpah tidak bicara",
-        "sumpah tidak punya harta",
-        "sumpah memukul"
-      ],
-      "butir": [
-        {
-          "j": "tafsil",
-          "t": "Sumpah membayar di rasul hilal (awal bulan) wajib saat matahari terbenam akhir bulan (mendahului atau menunda setelah sempat maka melanggar). Sumpah tak berbicara tak dilanggar oleh tasbih atau baca Al-Quran; sumpah tak bicara dengan fulan dilanggar oleh salam, namun tidak oleh surat/utusan/isyarat menurut qaul jadid.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00881.2",
-              "b": "Jika ia menulis surat kepadanya, mengirim utusan kepadanya, atau memberi isyarat kepadanya dengan tangan atau selainnya, maka tidak (melanggar) menurut qaul jadid."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Sumpah tak punya harta dilanggar dengan harta sedikit pun termasuk piutang bertempo (al-ashah), bukan mukatab (al-ashah). Sumpah memukul 100 cambuk lalu diikat sekali pukul memenuhi syarat bila mengenai semua; menurut Qultu an-Nawawi bila ragu tetap dianggap menunaikan sesuai nash.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00881.3",
-              "b": "Aku katakan: Seandainya ia ragu apakah semuanya mengenai (tubuhnya), maka ia (dianggap) menunaikan sumpah menurut an-nash. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Sumpah tak berpisah hingga lunas lalu orang itu lari: menurut Qultu an-Nawawi (ash-shahih) tidak melanggar sekalipun mampu mengejarnya.",
-          "q": "shahih",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00882",
-              "b": "Aku katakan: Menurut pendapat ash-shahih, ia tidak melanggar sumpah (juga) apabila ia mungkin mengikutinya. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sumpah melapor kemungkaran ke kadi dibawa kepada kadi negeri; jika dipecat maka melapor ke kadi kedua. Jika menyebut kadi fulan lalu dipecat dan tak berniat selama menjabat, sah melapor kepadanya setelah dipecat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00883",
-              "b": "(Lafaz kadi itu) dibawa kepada kadi negeri (itu); jika kadi itu dipecat, maka penunaian sumpah dengan melaporkan kepada kadi yang kedua."
-            }
-          ]
-        }
-      ]
+     "j": "haram",
+     "t": "Ucapan \"jika aku melakukan ini maka aku Yahudi atau Nasrani\" bukan sumpah dan tanpa kafarat, tetapi haram dan wajib tobat. Ia tidak kafir bila bermaksud menjauhkan diri dari perbuatan atau mutlak (tanpa maksud apa pun), tetapi kafir seketika bila sungguh-sungguh menggantungkan kekafiran atau rela dengannya. Bila tidak kafir, sunah istighfar dan syahadat (wajib menurut penulis al-Istiqsha').",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00900",
+       "b": "Seandainya ia berkata, “Jika aku melakukan ini, maka aku Yahudi atau Nasrani,” itu bukan sumpah, karena tidak adanya nama Allah atau sifat-Nya"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika bersumpah meninggalkan wajib atau melakukan haram, ia berdosa dan wajib melanggarnya serta membayar kafarat. Jika meninggalkan sunah atau melakukan makruh, sunah melanggarnya dan wajib kafarat. Jika pada hal mubah, lebih utama tidak melanggarnya demi menjaga keagungan nama Allah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00901",
+       "b": "Seandainya ia bersumpah untuk meninggalkan kewajiban atau melakukan yang haram, ia bermaksiat, dan ia wajib melanggar [sumpah itu] dan membayar kafarat"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "aiman.lafaz.lajaj",
+   "judul": "Bersumpah dengan menyedekahkan harta (yamin al-lajaj)",
+   "ar": "الحلف بصدقة المال",
+   "padanan": [
+    "sumpah akan menyedekahkan seluruh harta",
+    "bilang wajib atasku sedekah hartaku kalau...",
+    "sumpah lajaj",
+    "sumpah karena marah menyedekahkan harta"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang bersumpah dengan menyedekahkan hartanya (misalnya \"Karena Allah, wajib atasku menyedekahkan hartaku\") boleh memilih antara memenuhi sedekah itu atau membayar kafarat sumpah.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Barang siapa bersumpah dengan menyedekahkan hartanya, ia boleh memilih antara bersedekah atau membayar kafarat sumpah"
+      },
+      {
+       "k": "fq",
+       "p": "00895.1",
+       "b": "atau membayar kafarat sumpah), menurut pendapat yang paling kuat (al-azhhar)"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Sumpah ini terkadang disebut yamin al-lajaj wa al-ghadhab dan terkadang nadzr al-lajaj wa al-ghadhab.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00895.1",
+       "b": "sumpah ini terkadang disebut yamin al-lajaj wa al-ghadhab, terkadang disebut nadzr al-lajaj wa al-ghadhab"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut satu qaul ia wajib membayar kafarat sumpah, dan menurut qaul lain ia wajib memenuhi apa yang ia wajibkan atas dirinya.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00895.1",
+       "b": "Menurut satu qaul, ia wajib membayar kafarat sumpah; menurut qaul lain, ia wajib memenuhi apa yang ia wajibkan atas dirinya"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "sama",
+     "ke": "nadzar.macam.lajaj"
+    },
+    {
+     "j": "lihat",
+     "ke": "aiman.kafarat"
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.laghwu",
+   "judul": "Sumpah laghwu (tidak disengaja)",
+   "ar": "لغو اليمين",
+   "padanan": [
+    "sumpah keceplosan",
+    "kebiasaan bilang demi Allah tanpa maksud",
+    "sumpah tidak sengaja kena kafarat?",
+    "wallahi spontan saat marah"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Tidak ada kewajiban apa pun dalam sumpah laghwu.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Tidak ada apa pun (kewajiban) pada sumpah laghw (sumpah yang terucap tanpa maksud)"
+      },
+      {
+       "k": "fq",
+       "p": "00895.2",
+       "b": "Tidak ada apa pun dalam sumpah laghwu"
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Sumpah laghwu ialah lafaz sumpah yang terucap tanpa disengaja, seperti ucapan ketika marah, terbawa suasana, atau tergesa-gesa: \"Tidak, demi Allah\" dan \"Ya, demi Allah\".",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00895.2",
+       "b": "Sumpah laghwu ditafsirkan sebagai lafaz sumpah yang terucap tanpa disengaja, seperti ucapan seseorang ketika marah, terbawa suasana, atau tergesa-gesa"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Barang siapa lidahnya terlanjur mengucapkan lafaz sumpah tanpa maksud, maka sumpahnya tidak terjadi.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00866",
+       "b": "Barang siapa lidahnya terlanjur mengucapkan lafaz sumpah tanpa maksud, maka sumpahnya tidak terjadi."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Lafaz sumpah yang terlanjur keluar tanpa sengaja (seperti la wallahi / bala wallahi saat marah atau penyambung bicara) adalah laghwul yamin (QS. al-Baqarah: 225) sehingga tidak sah. Bersumpah hukumnya makruh kecuali untuk baiat jihad, mendorong kebaikan, dan dakwaan yang benar.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00901",
+       "b": "Siapa yang lisannya terlanjur mengucapkan lafaz sumpah tanpa sengaja, seperti lā wallāhi (tidak, demi Allah) dan balā wallāhi (ya, demi Allah)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.menyuruh-orang-lain",
+   "judul": "Bersumpah tidak melakukan sesuatu lalu menyuruh orang lain",
+   "ar": "من حلف أن لا يفعل شيئا فأمر غيره بفعله",
+   "padanan": [
+    "sumpah tidak menjual lalu menyuruh orang menjual",
+    "sumpah tidak menikah lalu mewakilkan akad",
+    "melanggar sumpah lewat wakil"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang bersumpah tidak akan melakukan sesuatu (misalnya menjual budaknya), lalu menyuruh orang lain melakukannya, ia tidak melanggar sumpah karena perbuatan orang lain.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Barang siapa bersumpah tidak akan melakukan sesuatu, lalu ia menyuruh orang lain melakukannya, ia tidak melanggar sumpah"
+      },
+      {
+       "k": "fq",
+       "p": "00896",
+       "b": "orang yang bersumpah itu (tidak melanggar sumpah) karena perbuatan orang lain"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Kecuali bila ia bermaksud bahwa bukan dirinya dan bukan pula orang lain yang melakukannya; maka ia melanggar sumpah karena perbuatan orang yang disuruh.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00896",
+       "b": "Kecuali bila ia bermaksud bahwa bukan dirinya dan bukan pula orang lain yang melakukannya; maka ia melanggar sumpah karena perbuatan orang yang ia suruh"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Bila ia bersumpah tidak akan menikah lalu mewakilkan pernikahannya, ia melanggar sumpah karena perbuatan wakilnya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00896",
+       "b": "bila ia bersumpah tidak akan menikah, lalu mewakilkan pernikahannya kepada orang lain, ia melanggar sumpah karena perbuatan wakilnya dalam menikahkannya"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak menjual/membeli/menikahkan/menalak/memerdekakan/memukul tidak dilanggar bila diwakilkan (kecuali niat melarang diri dan orang lain); namun sumpah tak menikah dilanggar bila wakil menikahkan untuknya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00885.1",
+       "b": "Atau (ia bersumpah) tidak akan menikah, maka ia melanggar sumpah dengan akad yang dilakukan wakilnya untuknya, bukan dengan qabul yang ia lakukan untuk orang lain."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak menghibahkan tidak dilanggar bila baru ijab atau qabul tanpa serah terima (al-ashah); dilanggar oleh umra (hibah seumur hidup), ruqba (hibah kembali bila penerima wafat duluan), dan sedekah, bukan pinjaman/wasiat/wakaf. Sumpah tak bersedekah tidak dilanggar dengan hibah menurut al-ashah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00885.2",
+       "b": "Atau (ia bersumpah) tidak akan bersedekah, maka ia tidak melanggar sumpah dengan hibah menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak makan makanan yang dibeli Zaid tidak dilanggar bila dibeli bersama orang lain atau berkata dari makanan yang dibeli Zaid menurut al-ashah; dilanggar bila dibeli secara salam (pesanan dibayar di muka). Sumpah tak masuk rumah yang dibeli Zaid tidak dilanggar oleh rumah hasil syufah (hak beli paksa sekutu).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00885.3",
+       "b": "Seandainya (makanan) yang dibeli Zaid bercampur dengan (makanan) yang dibeli orang lain, maka ia tidak melanggar sumpah hingga ia yakin telah memakan dari harta Zaid."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.dua-perkara",
+   "judul": "Bersumpah atas dua perkara lalu melakukan salah satunya",
+   "ar": "من حلف على فعل أمرين ففعل أحدهما",
+   "padanan": [
+    "sumpah tidak memakai dua baju lalu memakai satu",
+    "sumpah atas dua hal melanggar satu",
+    "aku tidak akan memakai ini dan tidak pula ini"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang bersumpah atas dua hal (misalnya \"Demi Allah, aku tidak akan memakai dua pakaian ini\") lalu melakukan salah satunya, ia tidak melanggar sumpah; bila memakai keduanya, bersamaan atau berurutan, ia melanggar.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Barang siapa bersumpah akan melakukan dua hal, lalu ia melakukan salah satunya, ia tidak melanggar sumpah"
+      },
+      {
+       "k": "fq",
+       "p": "00897",
+       "b": "salah satunya, ia tidak melanggar sumpah). Bila ia memakai keduanya, bersamaan maupun berurutan, ia melanggar sumpah"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Bila ia berkata \"Aku tidak akan memakai yang ini dan tidak pula yang ini\", ia melanggar sumpah dengan memakai salah satunya, sumpahnya tidak terlepas, dan bila kemudian memakai yang lain ia melanggar lagi.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00897",
+       "b": "Bila ia berkata, “Aku tidak akan memakai yang ini dan tidak pula yang ini,” ia melanggar sumpah dengan memakai salah satunya, dan sumpahnya tidak terlepas"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak memakai dua baju ini tidak dilanggar dengan memakai salah satunya saja; bila tak memakai ini dan tidak pula ini maka melanggar dengan salah satunya. Sumpah sungguh akan memakan kurma ini lalu bercampur dengan kurma lain baru terpenuhi bila dimakan semua.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00881.1",
+       "b": "Atau (ia bersumpah) tidak akan memakai dua (pakaian) ini, maka ia tidak melanggar sumpah dengan (memakai) salah satunya; jika ia memakai keduanya bersamaan atau berurutan, maka ia melanggar sumpah."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.kafarat",
+   "judul": "Kafarat sumpah",
+   "ar": "كفارة اليمين",
+   "padanan": [
+    "kafarat melanggar sumpah",
+    "denda melanggar sumpah",
+    "tebusan sumpah apa saja",
+    "melanggar sumpah harus bagaimana"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Orang yang melanggar sumpah boleh memilih kafarat di antara tiga hal: memerdekakan budak mukmin, memberi makan sepuluh orang miskin masing-masing satu mud, atau memberi mereka pakaian masing-masing satu helai; bila tidak mampu semuanya, ia berpuasa tiga hari.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Dalam kafarat sumpah, ia diberi pilihan antara tiga hal: (1) memerdekakan budak yang mukmin; (2) memberi makan sepuluh orang miskin, setiap orang miskin satu mud; atau (3) memberi pakaian kepada mereka"
+      },
+      {
+       "k": "fq",
+       "p": "00899",
+       "b": "yakni orang yang bersumpah bila melanggar sumpahnya, (boleh memilih di antara tiga hal)"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Budak mukmin yang dimerdekakan harus selamat dari cacat yang mengganggu kerja atau usahanya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00899",
+       "b": "memerdekakan seorang budak mukmin) yang selamat dari cacat yang mengganggu kerja atau usahanya"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Dalam kafarat sumpah boleh memilih antara memerdekakan budak seperti zhihar, memberi makan sepuluh orang miskin, atau memberi pakaian kepada mereka; jika tidak mampu ketiganya maka wajib puasa tiga hari.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.1",
+       "b": "Ia boleh memilih dalam kafarat sumpah antara memerdekakan budak, seperti (dalam kafarat) zhihar; memberi makan sepuluh orang miskin, setiap orang miskin satu mud biji-bijian dari makanan pokok yang dominan di negerinya;"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Jika hartanya sedang tidak ada di tempat, ia menunggu dan tidak boleh beralih ke puasa. Budak membayar kafarat dengan puasa kecuali diberi makan/pakaian oleh tuannya sebagai hak milik dan ia dinilai dapat memiliki; bila sebagian merdeka dan punya harta ia memberi makan atau pakaian, bukan memerdekakan budak.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.2",
+       "b": "Jika hartanya tidak ada (di tempatnya), ia menunggunya dan tidak berpuasa."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "q": "ashah",
+     "t": "Bila puasa memudaratkan budak: jika sumpah dan pelanggarannya dengan izin tuan maka ia berpuasa tanpa izin; jika keduanya tanpa izin maka harus dengan izin; jika izin pada salah satunya maka menurut al-ashah yang dianggap ialah izin pada sumpah.",
+     "ar": "فان ضره وكان حلف وحنث باذن سيده صام بلا اذن",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.2",
+       "b": "Jika tuannya mengizinkan pada salah satunya, maka menurut pendapat al-ashah yang dianggap ialah (izin pada) sumpah."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Kafarat sumpah memilih antara: memerdekakan budak mukmin utuh tanpa cacat yang mengganggu kerja; memberi makan 10 orang miskin masing-masing 1 mud (≈ 0,7 kg, total ≈ 7 kg) makanan pokok negeri; atau memberi mereka pakaian (gamis, sarung, kerudung, sapu tangan; bukan khuf). Jika tidak mampu ketiganya, wajib berpuasa 3 hari tanpa wajib berturut-turut.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00905",
+       "b": "Dalam kafarat sumpah, ia boleh memilih antara memerdekakan seorang budak yang utuh lagi mukmin, tanpa cacat yang mengganggu pekerjaan atau usaha"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.kafarat.memberi-makan",
+   "judul": "Kafarat sumpah dengan memberi makan",
+   "ar": "إطعام عشرة مساكين",
+   "padanan": [
+    "berapa mud kafarat sumpah",
+    "kafarat sumpah pakai beras",
+    "kafarat sumpah dengan kurma sah?",
+    "ukuran satu mud"
+   ],
+   "butir": [
+    {
+     "j": "kadar",
+     "t": "Memberi makan sepuluh orang miskin, masing-masing satu mud, yaitu satu sepertiga rithl biji-bijian dari makanan pokok yang umum di negeri pembayar kafarat.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "memberi makan sepuluh orang miskin, setiap orang miskin satu mud"
+      },
+      {
+       "k": "fq",
+       "p": "00900.1",
+       "b": "yakni satu sepertiga rithl biji-bijian dari makanan pokok yang umum di negeri orang yang membayar kafarat"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Selain biji-bijian, seperti kurma dan keju kering (aqith), tidak mencukupi untuk kafarat ini.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00900.1",
+       "b": "Selain biji-bijian, seperti kurma dan keju kering (aqith), tidak mencukupi dalam hal ini"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Memberi makan sepuluh orang miskin dengan kadar masing-masing satu mud (sekitar 0,7 liter atau 0,6 kg) biji-bijian dari makanan pokok yang dominan di negerinya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.1",
+       "b": "memberi makan sepuluh orang miskin, setiap orang miskin satu mud biji-bijian dari makanan pokok yang dominan di negerinya;"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Memberi makan dalam kafarat sumpah diberikan kepada sepuluh orang miskin, setiap orang satu mud biji-bijian dari makanan pokok yang umum di negeri itu (≈ 0,7 kg per orang atau ≈ 7 kg total).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00905",
+       "b": "memberi makan sepuluh orang miskin, setiap orang miskin satu mud biji-bijian dari makanan pokok yang umum di negeri itu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.kafarat.pakaian",
+   "judul": "Kafarat sumpah dengan memberi pakaian",
+   "ar": "كسوة عشرة مساكين",
+   "padanan": [
+    "kafarat sumpah memberi baju",
+    "pakaian bekas untuk kafarat sah?",
+    "sarung tangan atau sepatu untuk kafarat"
+   ],
+   "butir": [
+    {
+     "j": "kadar",
+     "t": "Memberi setiap orang miskin satu pakaian, yaitu sesuatu yang disebut pakaian yang biasa dipakai, seperti gamis, serban, kerudung, atau kisa'.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "memberi pakaian kepada mereka, masing-masing satu helai pakaian"
+      },
+      {
+       "k": "fq",
+       "p": "00900.2",
+       "b": "yakni sesuatu yang disebut pakaian yang biasa dipakai, seperti gamis, serban, kerudung, atau kain penutup badan (kisa’)"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Tidak cukup khuf dan sepasang sarung tangan.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00900.3",
+       "b": "Tidak cukup khuf dan sepasang sarung tangan"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Pakaian tidak disyaratkan pas bagi penerima (boleh pakaian anak atau perempuan diberikan kepada laki-laki) dan tidak harus baru; pakaian bekas yang belum hilang kekuatannya mencukupi.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00900.3",
+       "b": "mencukupi bila ia memberikan pakaian anak kecil atau pakaian perempuan kepada laki-laki"
+      },
+      {
+       "k": "fq",
+       "p": "00900.3",
+       "b": "boleh memberikan pakaian bekas yang belum hilang kekuatannya"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Memberi pakaian sepuluh orang miskin dengan sesuatu yang lazim disebut pakaian seperti gamis, serban, atau sarung (bukan khuf atau sepatu kulit, sarung tangan, dan ikat pinggang); tidak disyaratkan cocok bagi penerima, boleh pakaian bekas yang masih kuat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.1",
+       "b": "dan memberi pakaian kepada mereka dengan sesuatu yang dinamakan pakaian, seperti gamis, serban, atau kain sarung, bukan khuf, sarung tangan, dan ikat pinggang."
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Pakaian untuk kafarat sumpah adalah sesuatu yang disebut pakaian seperti gamis, kain sarung (izar), kerudung (miqna'ah), atau sapu tangan; tidak cukup sepatu kulit (khuf).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00905",
+       "b": "memberi mereka pakaian dengan sesuatu yang disebut pakaian, seperti gamis, kain sarung (izār), kerudung (miqna‘ah), atau sapu tangan yang dibawa di tangan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.kafarat.puasa",
+   "judul": "Kafarat sumpah dengan puasa tiga hari",
+   "ar": "صيام ثلاثة أيام",
+   "padanan": [
+    "puasa kafarat sumpah harus berturut-turut?",
+    "tidak mampu bayar kafarat sumpah",
+    "puasa tiga hari kafarat"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Bila tidak mampu melakukan satu pun dari ketiga hal itu, ia wajib berpuasa tiga hari.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0293",
+       "b": "Jika ia tidak mendapatkannya, ia berpuasa tiga hari"
+      },
+      {
+       "k": "fq",
+       "p": "00900.4",
+       "b": "yakni orang yang membayar kafarat tidak mampu melakukan satu pun dari ketiga hal tersebut, (ia berpuasa), yakni wajib berpuasa, (tiga hari)"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Puasa tiga hari itu tidak wajib berturut-turut.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00900.4",
+       "b": "dan tidak wajib berturut-turut menurut pendapat yang paling kuat (al-azhhar)"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Jika tidak mampu memerdekakan budak, memberi makan, atau memberi pakaian, maka wajib puasa tiga hari dan tidak wajib berturut-turut menurut al-azhar.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00869.1",
+       "b": "Jika ia tidak mampu melakukan tiga hal itu, maka wajib atasnya berpuasa tiga hari, dan tidak wajib berturut-turut menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Jika tidak mampu memerdekakan budak, memberi makan, atau memberi pakaian, wajib berpuasa tiga hari dan tidak wajib berturut-turut.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00905",
+       "b": "Jika ia tidak mampu melakukan ketiganya, ia wajib berpuasa tiga hari, dan tidak wajib berturut-turut"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.tinggal-dan-masuk",
+   "judul": "Sumpah tidak tinggal atau tidak masuk rumah",
+   "ar": "الحلف لا يسكن ولا يدخل",
+   "padanan": [
+    "sumpah tidak masuk rumah",
+    "sumpah tidak tinggal serumah"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Orang yang bersumpah tidak akan menempati suatu rumah wajib segera keluar (melanggar bila berdiam tanpa uzur meski barang sudah dikirim); tidak melanggar bila sibuk mengurus keluarnya. Jika bersumpah tak tinggal bersama seseorang, tak melanggar bila salah satu keluar atau dibangun dinding berakses sendiri menurut al-ashah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00871.1",
+       "b": "demikian pula seandainya dibangun dinding di antara keduanya dan masing-masing sisi memiliki pintu masuk (sendiri), menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Bersumpah tak masuk saat sudah di dalam atau tak keluar saat di luar tidak melanggar. Menurut Qultu an-Nawawi, menganggap melanggar karena meneruskan nikah atau bersuci adalah kekeliruan; meneruskan wewangian, wathi, puasa, dan shalat bukan melanggar menurut al-ashah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00871.2",
+       "b": "Aku katakan: Penetapan pelanggaran sumpah dengan meneruskan (keadaan) menikah dan bersuci adalah kekeliruan karena lalai. Meneruskan pemakaian wewangian bukanlah memakai wewangian menurut pendapat al-ashah;"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak masuk rumah (dar) dilanggar dengan masuk dihliz (lorong masuk) di dalam pintu atau di antara dua pintu, bukan ceruk luar atau atap berpagar menurut al-ashah; tidak melanggar bila hanya memasukkan satu tangan/kaki, tetapi melanggar bila kedua kaki bertumpu di dalam. Jika roboh namun fondasi dinding tersisa tetap melanggar; jika jadi tanah lapang/masjid/pemandian/kebun tidak melanggar.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00872.1",
+       "b": "bukan pula dengan naik ke atap yang tidak berpagar; demikian pula (atap) yang berpagar menurut pendapat al-ashah."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak masuk rumah Zaid berlaku pada rumah miliknya (bukan pinjaman/sewa/ghashab kecuali berniat tempat tinggalnya); bila rumah dijual atau istri ditalak sebelum masuk/bicara maka tidak melanggar kecuali ditunjuk langsung (rumahnya ini, istrinya ini) dan tidak berniat selama masih miliknya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00872.2",
+       "b": "Seandainya ia bersumpah tidak akan memasuki rumah Zaid, maka ia melanggar sumpah dengan memasuki rumah yang ditempati Zaid dengan (status) milik,"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Sumpah tak masuk lewat pintu ini lalu pintu dipindah: melanggar lewat lubang lama menurut al-ashah. Menurut Qultu an-Nawawi, bersumpah tak memberi salam lalu memberi salam pada kaum yang ia ada di dalamnya tanpa mengecualikannya melanggar menurut al-azhar.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00872.3",
+       "b": "Aku katakan: Seandainya ia bersumpah tidak akan mengucapkan salam kepadanya, lalu ia mengucapkan salam kepada suatu kaum yang ia berada di antara mereka,"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tidak memasuki bait (rumah) dilanggar dengan memasuki setiap rumah dari tanah liat, batu, bata, kayu, atau kemah; tidak dilanggar dengan memasuki masjid, pemandian, gereja, dan gua di gunung.",
+     "ar": "او لا يدخل بيتا حنث بكل بيت من طين او حجر",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00872.3",
+       "b": "maka ia melanggar sumpah dengan (memasuki) setiap rumah dari tanah liat, batu, bata, kayu, atau kemah; dan tidak melanggar sumpah dengan (memasuki) masjid, pemandian, gereja, dan gua di gunung."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.makanan",
+   "judul": "Sumpah tentang makanan dan minuman",
+   "ar": "الحلف على المأكول والمشروب",
+   "padanan": [
+    "sumpah tidak makan daging",
+    "sumpah tidak makan buah"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Lafaz kepala hanya mencakup kepala yang dijual tersendiri; telur mencakup yang keluar saat induk hidup; daging mencakup ternak, kuda, liar, burung, kepala, lidah, lemak punggung/samping (al-ashah), bukan ikan, lemak perut, babat, hati, limpa, atau jantung.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00875",
+       "b": "Menurut pendapat al-ashah, (lafaz daging) mencakup daging kepala, lidah, serta lemak punggung dan lambung (samping);"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Menunjuk gandum (ini) mencakup bentuk asli, tepung, dan roti; menyebut gandum ini mencakup dimasak/mentah/disangrai dan tidak mencakup tepung/roti. Ruthab (kurma basah) tidak mencakup tamar (kurma kering)/busr (kurma mengkal); anggur tidak mencakup kismis. Bila ruthab berubah jadi tamar lalu dimakan tidak melanggar menurut al-ashah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00876",
+       "b": "Seandainya ia berkata: \"Aku tidak akan memakan ruthab ini,\" lalu ruthab itu menjadi tamar kemudian ia memakannya;"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah tak makan sawiq (tepung sangrai), susu, atau samin tidak dilanggar dengan meminumnya dalam keadaan cair, begitu pula sebaliknya; makan samin dengan roti atau dalam ashidah (bubur tepung kental dengan samin) yang wujud saminnya tampak melanggar.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00877.1",
+       "b": "Seandainya ia bersumpah tidak akan memakan sawiq, lalu ia menelannya (dalam keadaan kering) atau mengambilnya dengan jari, maka ia melanggar sumpah; jika ia menjadikannya dalam air lalu meminumnya, maka tidak."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut Qultu an-Nawawi, buah-buahan mencakup lemon, nabiq (buah bidara), melon, pistachio, dan hazelnut (al-ashah), bukan mentimun, terung, atau wortel; tidak termasuk dalam tsimar (buah segar) yang kering. Istilah battikh/tamar/jauz mutlak tak mencakup jenis hindi (semangka, asam jawa, dan kelapa).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00877.2",
+       "b": "Aku katakan: (Termasuk pula) lemon dan nabiq (buah bidara); demikian pula melon (battikh), isi pistachio, isi hazelnut (bunduq), dan selainnya menurut pendapat al-ashah;"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "q": "ashah",
+     "t": "Menurut al-ashah, lemak punggung tidak tercakup dalam lafaz lemak; alyah (lemak ekor) dan punuk bukan lemak dan bukan daging; lafaz dasam mencakup keduanya, lemak punggung/perut, dan segala minyak. Daging sapi mencakup kerbau.",
+     "ar": "والدسم يتناولهما وشحم ظهر وبطن وكل دهن ولحم البقر يتناول جاموسا",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00875",
+       "b": "sedangkan (lafaz) dasam (lemak) mencakup keduanya, lemak punggung dan perut, serta segala minyak. (Lafaz) daging sapi mencakup kerbau."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aiman.lafaz.ucapan-dan-tindakan",
+   "judul": "Sumpah terkait waktu, ucapan, harta, dan tindakan",
+   "ar": "الحلف على الكلام والضرب والمال",
+   "padanan": [
+    "sumpah tidak bicara",
+    "sumpah tidak punya harta",
+    "sumpah memukul"
+   ],
+   "butir": [
+    {
+     "j": "tafsil",
+     "t": "Sumpah membayar di rasul hilal (awal bulan) wajib saat matahari terbenam akhir bulan (mendahului atau menunda setelah sempat maka melanggar). Sumpah tak berbicara tak dilanggar oleh tasbih atau baca Al-Quran; sumpah tak bicara dengan fulan dilanggar oleh salam, namun tidak oleh surat/utusan/isyarat menurut qaul jadid.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00881.2",
+       "b": "Jika ia menulis surat kepadanya, mengirim utusan kepadanya, atau memberi isyarat kepadanya dengan tangan atau selainnya, maka tidak (melanggar) menurut qaul jadid."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Sumpah tak punya harta dilanggar dengan harta sedikit pun termasuk piutang bertempo (al-ashah), bukan mukatab (al-ashah). Sumpah memukul 100 cambuk lalu diikat sekali pukul memenuhi syarat bila mengenai semua; menurut Qultu an-Nawawi bila ragu tetap dianggap menunaikan sesuai nash.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00881.3",
+       "b": "Aku katakan: Seandainya ia ragu apakah semuanya mengenai (tubuhnya), maka ia (dianggap) menunaikan sumpah menurut an-nash. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Sumpah tak berpisah hingga lunas lalu orang itu lari: menurut Qultu an-Nawawi (ash-shahih) tidak melanggar sekalipun mampu mengejarnya.",
+     "q": "shahih",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00882",
+       "b": "Aku katakan: Menurut pendapat ash-shahih, ia tidak melanggar sumpah (juga) apabila ia mungkin mengikutinya. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sumpah melapor kemungkaran ke kadi dibawa kepada kadi negeri; jika dipecat maka melapor ke kadi kedua. Jika menyebut kadi fulan lalu dipecat dan tak berniat selama menjabat, sah melapor kepadanya setelah dipecat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00883",
+       "b": "(Lafaz kadi itu) dibawa kepada kadi negeri (itu); jika kadi itu dipecat, maka penunaian sumpah dengan melaporkan kepada kadi yang kedua."
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

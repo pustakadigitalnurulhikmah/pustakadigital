@@ -1,1518 +1,1816 @@
 {
-  "inti": "itq",
-  "simpul": [
+ "inti": "itq",
+ "simpul": [
+  {
+   "id": "itq.hukum",
+   "judul": "Pengertian memerdekakan budak ('itq)",
+   "ar": "العتق",
+   "padanan": [
+    "apa itu itq",
+    "arti memerdekakan budak",
+    "membebaskan burung termasuk itq?"
+   ],
+   "butir": [
     {
-      "id": "itq.hukum",
-      "judul": "Pengertian memerdekakan budak ('itq)",
-      "ar": "العتق",
-      "padanan": [
-        "apa itu itq",
-        "arti memerdekakan budak",
-        "membebaskan burung termasuk itq?"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "'Itq secara bahasa dari ungkapan 'ataqa al-farkh (anak burung bebas bila sudah terbang mandiri); secara syarak ialah menghilangkan kepemilikan atas manusia, tidak kepada pemilik lain, untuk mendekatkan diri kepada Allah Ta'ala.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00949",
-              "b": "Secara syarak, ‘itq ialah menghilangkan kepemilikan atas manusia, tidak kepada pemilik lain, untuk mendekatkan diri kepada Allah Ta‘ala"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Memerdekakan burung dan hewan ternak tidak sah.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00949",
-              "b": "Dengan kata “manusia” dikecualikan burung dan hewan ternak; memerdekakan keduanya tidak sah"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "'Itq secara bahasa dari ungkapan 'ataqa al-farkh (anak burung bebas bila sudah terbang mandiri); secara syarak ialah menghilangkan kepemilikan atas manusia, tidak kepada pemilik lain, untuk mendekatkan diri kepada Allah Ta'ala.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00949",
+       "b": "Secara syarak, ‘itq ialah menghilangkan kepemilikan atas manusia, tidak kepada pemilik lain, untuk mendekatkan diri kepada Allah Ta‘ala"
+      }
+     ]
     },
     {
-      "id": "itq.hukum.pelaku",
-      "judul": "Orang yang sah memerdekakan budak",
-      "ar": "من يصح منه العتق",
-      "padanan": [
-        "anak kecil memerdekakan budak sah?",
-        "syarat orang yang memerdekakan",
-        "orang safih memerdekakan budak"
-      ],
-      "butir": [
-        {
-          "j": "syarat",
-          "t": "Memerdekakan budak sah dari setiap pemilik yang boleh bertasaruf atas miliknya; tidak sah dari yang tidak boleh bertasaruf atas hartanya, seperti anak kecil, orang gila, dan orang safih.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0311",
-              "b": "Memerdekakan budak sah dilakukan oleh setiap pemilik yang boleh bertasaruf atas miliknya"
-            },
-            {
-              "k": "fq",
-              "p": "00950",
-              "b": "Jadi, tidak sah pemerdekaan oleh orang yang tidak boleh bertindak atas hartanya, seperti anak kecil, orang gila, dan orang safih"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Memerdekakan budak hanya sah dari orang yang mutlak tasharruf-nya; sah digantungkan pada syarat dan disandarkan pada sebagian budak sehingga seluruhnya merdeka.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00969.1",
-              "b": "Memerdekakan budak hanya sah dari orang yang mutlak tasharruf-nya (cakap membelanjakan hartanya). Sah menggantungkannya (pada sesuatu) dan menyandarkannya kepada sebagian (budak), lalu merdekalah seluruhnya."
-            }
-          ]
-        }
-      ]
+     "j": "kecuali",
+     "t": "Memerdekakan burung dan hewan ternak tidak sah.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00949",
+       "b": "Dengan kata “manusia” dikecualikan burung dan hewan ternak; memerdekakan keduanya tidak sah"
+      }
+     ]
     },
     {
-      "id": "itq.hukum.lafaz",
-      "judul": "Lafaz memerdekakan budak (sharih dan kinayah)",
-      "ar": "صريح العتق وكنايته",
-      "padanan": [
-        "lafaz memerdekakan budak",
-        "memerdekakan budak sambil bercanda jatuh?",
-        "lafaz kinayah memerdekakan",
-        "perlu niat untuk memerdekakan budak?"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Kemerdekaan jatuh dengan lafaz sharih (tegas) tanpa memerlukan niat, dan dengan lafaz kinayah disertai niat.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0311",
-              "b": "Kemerdekaan jatuh dengan lafaz yang tegas, dan dengan lafaz kinayah disertai niat"
-            },
-            {
-              "k": "fq",
-              "p": "00951",
-              "b": "Lafaz sharih tidak memerlukan niat"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Lafaz sharih ialah i'taq, tahrir, dan turunannya, seperti \"Engkau orang yang dimerdekakan\" atau \"Engkau orang yang dibebaskan\"; tidak ada beda antara bercanda dan tidak.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00951",
-              "b": "lafaz sharih (tegas) memerdekakan ialah i‘taq (memerdekakan), tahrir (membebaskan), dan bentuk-bentuk turunan keduanya"
-            },
-            {
-              "k": "fq",
-              "p": "00951",
-              "b": "Dalam hal ini tidak ada bedanya antara orang yang bercanda dan yang tidak"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Fakk ar-raqabah (melepaskan leher) termasuk lafaz sharih.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00951",
-              "b": "Termasuk lafaz sharih menurut pendapat yang paling sahih (al-ashah) ialah fakk ar-raqabah (melepaskan leher)"
-            }
-          ]
-        },
-        {
-          "j": "contoh",
-          "t": "Contoh lafaz kinayah: \"Aku tidak lagi memiliki kepemilikan atasmu\" atau \"Aku tidak lagi memiliki kekuasaan atasmu.\"",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00951",
-              "b": "Aku tidak lagi memiliki kepemilikan atasmu,” “Aku tidak lagi memiliki kekuasaan atasmu,”"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Lafaz sharih itq: tahrir, itaq, dan fakku raqabah (al-ashah) tanpa perlu niat; kinayah seperti tak ada kepemilikan/kekuasaan/jalan memerlukan niat.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00969.1",
-              "b": "Lafaz sharih-nya ialah tahrir dan i‘taq (memerdekakan), demikian pula fakku raqabah (membebaskan leher) menurut pendapat al-ashah; (lafaz sharih) tidak memerlukan niat, sedangkan kinayah memerlukannya."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tafwidh itq kepada budak sah di majelis; menjual diri budak kepada dirinya sendiri sah menurut al-madzhab sehingga ia langsung merdeka dan wajib membayar harga.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00969.2",
-              "b": "Seandainya ia berkata, “Aku menjual dirimu kepadamu dengan seribu,” lalu budak itu berkata, “Aku membeli,” maka menurut al-madzhab jual beli itu sah,"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.hukum.sebagian",
-      "judul": "Memerdekakan sebagian budak",
-      "ar": "عتق بعض العبد",
-      "padanan": [
-        "memerdekakan setengah budak",
-        "memerdekakan sebagian tubuh budak"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Bila orang yang boleh bertasaruf memerdekakan sebagian budaknya, merdekalah seluruh budak itu, baik ia mampu maupun tidak, dan baik sebagian itu ditentukan maupun tidak.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0311",
-              "b": "Apabila ia memerdekakan sebagian budak, maka merdekalah seluruhnya"
-            },
-            {
-              "k": "fq",
-              "p": "00952.1",
-              "b": "baik tuannya orang yang mampu maupun tidak, baik sebagian itu ditentukan maupun tidak"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Memerdekakan budak saat sakit menjelang wafat dihitung dari sepertiga harta; bila tiga budak sama nilai tanpa harta lain maka merdeka satu orang dengan undian.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00974.1",
-              "b": "Seandainya ia memerdekakan tiga budak, sedang ia tidak memiliki selain mereka dan nilai mereka sama, merdekalah salah seorang dari mereka dengan undian;"
-            }
-          ]
-        },
-        {
-          "j": "cara",
-          "t": "Tiga budak beda nilai (100, 200, 300) diundi dengan dua bagian budak dan satu bagian merdeka; bila lebih dari tiga dibagi sesuai nilai dan bilangan.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00974.2",
-              "b": "Jika mereka tiga orang: nilai seorang seratus, yang lain dua ratus, dan yang lain tiga ratus, diundi dengan dua bagian “budak” dan satu bagian “merdeka”."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Bila empat budak sama nilai tak mungkin dibagi rata nilainya: menurut Qultu an-Nawawi (al-azhar) dibagi tiga bagian (1, 1, 2) lalu diundi.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00974.3",
-              "b": "Aku katakan: Pendapat al-azhar dari keduanya ialah yang pertama. Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila sesudah undian muncul harta lain yang cukup, semua merdeka dan berhak atas hasil kerja sejak hari pemerdekaan tanpa dihitung dari sepertiga.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00975.1",
-              "b": "Apabila kita memerdekakan sebagian mereka dengan undian, lalu muncul harta (lain) dan mereka semua tertampung dari sepertiga, mereka merdeka,"
-            }
-          ]
-        },
-        {
-          "j": "kadar",
-          "t": "Budak yang tetap menjadi budak dinilai pada hari kematian tuannya beserta hasil kerjanya sebelum kematian dari dua pertiga bagian ahli waris.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00975.2",
-              "b": "Barang siapa tetap menjadi budak, dinilai pada hari kematian (tuannya), lalu dihitung dari dua pertiga (bagian ahli waris),"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.hukum.sirayah",
-      "judul": "Memerdekakan bagian pada budak milik bersama (sirayah)",
-      "ar": "سراية العتق",
-      "padanan": [
-        "memerdekakan bagian budak milik bersama",
-        "sirayah dalam memerdekakan budak",
-        "wajib bayar bagian sekutu",
-        "siapa yang disebut musir"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Bila ia memerdekakan bagiannya pada budak milik bersama sedangkan ia mampu (musir), kemerdekaan menjalar ke sisa budak itu, atau ke bagian sekutu sebesar yang mampu ia tebus, dan ia wajib membayar nilai bagian sekutunya pada hari memerdekakan.",
-          "q": "shahih",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0311",
-              "b": "Jika ia memerdekakan bagiannya dalam seorang budak (milik bersama), sedangkan ia orang yang berkelapangan, maka kemerdekaan itu menjalar ke bagian sisanya, dan ia wajib membayar harga bagian sekutunya"
-            },
-            {
-              "k": "fq",
-              "p": "00952.2",
-              "b": "atau menjalar kepada bagian rekannya sebesar yang mampu ia tebus, menurut pendapat yang sahih"
-            },
-            {
-              "k": "fq",
-              "p": "00952.3",
-              "b": "wajib membayar nilai bagian rekannya) pada hari ia memerdekakannya"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Penjalaran (sirayah) terjadi seketika.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00952.2",
-              "b": "Penjalaran (sirayah) itu terjadi seketika menurut pendapat yang paling kuat"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut satu qaul, penjalaran baru terjadi dengan dibayarnya nilai budak itu.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00952.2",
-              "b": "menurut satu qaul, terjadi dengan dibayarnya nilai budak itu"
-            }
-          ]
-        },
-        {
-          "j": "takrif",
-          "t": "Musir di sini bukan orang kaya, tetapi orang yang saat memerdekakan memiliki harta cukup untuk membayar nilai bagian sekutunya, lebih dari makanan pokoknya dan tanggungannya pada hari dan malam itu, satu stel pakaian layak, dan tempat tinggal hari itu.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00952.3",
-              "b": "Yang dimaksud dengan orang yang mampu (musir) di sini bukanlah orang kaya, tetapi orang yang pada saat memerdekakan memiliki harta yang cukup untuk membayar nilai bagian rekannya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Memerdekakan bagian pada budak bersama merambat (sirayah) ke seluruhnya bila pemerdeka musir (mampu); utang yang menghabiskan harta tidak menghalangi sirayah menurut al-azhar.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00969.3",
-              "b": "Tadbir tidak merambat. Utang yang menghabiskan (harta) tidak menghalangi perambatan menurut pendapat al-azhar."
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Sirayah terjadi pada pemerdekaan sukarela (tidak pada waris sebagian anak). Dua dari tiga pemilik yang memerdekakan bersamaan menanggung nilai sisa separuh-separuh menurut al-madzhab.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00969.4",
-              "b": "lalu dua orang yang terakhir memerdekakan bagian keduanya secara bersamaan, maka nilai (bagian yang dirambati) ditanggung keduanya separuh-separuh menurut al-madzhab."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Syarat sirayah ialah memerdekakan dengan pilihan sendiri; orang sakit menjelang wafat dihukumi mu'sir (tidak mampu) kecuali pada sepertiga hartanya, dan orang meninggal dihukumi mu'sir sehingga wasiat bagian tak merambat.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00970",
-              "b": "Syarat perambatan ialah ia memerdekakannya dengan pilihannya sendiri; maka seandainya ia mewarisi sebagian anaknya, (kemerdekaan) tidak merambat."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.hukum.memiliki-kerabat",
-      "judul": "Memiliki orang tua atau anak sebagai budak",
-      "ar": "من ملك أحد والديه أو مولوديه",
-      "padanan": [
-        "membeli ayah yang menjadi budak",
-        "mewarisi budak yang ternyata anaknya",
-        "orang tua jadi budak anaknya merdeka otomatis?"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang memiliki salah seorang dari orang tuanya atau anak keturunannya, orang itu merdeka atasnya setelah ia memilikinya, baik pemiliknya orang yang sah berderma maupun tidak, seperti anak kecil dan orang gila.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0311",
-              "b": "Barang siapa memiliki salah seorang dari orang tuanya atau anak keturunannya, maka orang itu merdeka atasnya"
-            },
-            {
-              "k": "fq",
-              "p": "00953",
-              "b": "setelah ia memilikinya, baik pemiliknya termasuk orang yang sah berderma maupun tidak, seperti anak kecil dan orang gila"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Orang yang ahli berderma bila memiliki ashl (orang tua ke atas) atau far (anak ke bawah) maka kerabat itu langsung merdeka; bila dibeli dalam sakit menjelang wafat dan ada utang, menurut al-ashah pembelian sah namun tak merdeka melainkan dijual bayar utang.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00972",
-              "b": "dan menurut pendapat al-ashah sah, namun kerabat itu tidak merdeka, tetapi dijual untuk (membayar) utang."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.wala",
-      "judul": "Wala' (hubungan dengan budak yang dimerdekakan)",
-      "ar": "الولاء",
-      "padanan": [
-        "apa itu wala'",
-        "mewarisi budak yang dimerdekakan",
-        "wala' boleh dijual?",
-        "wala' untuk perempuan"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Wala' secara bahasa dari al-muwalah; secara syarak ialah hubungan 'ashabah yang sebabnya hilangnya kepemilikan atas budak yang dimerdekakan.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00955",
-              "b": "Secara syarak, wala’ ialah hubungan ‘ashabah yang sebabnya hilangnya kepemilikan atas budak yang dimerdekakan"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wala' termasuk hak yang timbul dari memerdekakan, dan hukum mewarisi dengannya sama dengan hukum ta'shib ketika tidak ada 'ashabah nasab.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0313",
-              "b": "Wala' adalah salah satu hak yang timbul dari memerdekakan budak, dan hukumnya seperti hukum 'ashabah ketika tidak ada 'ashabah (nasab)"
-            },
-            {
-              "k": "fq",
-              "p": "00956",
-              "b": "yakni hukum mewarisi dengan wala’, (sama dengan hukum ta‘shib ketika ta‘shib tidak ada)"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wala' berpindah dari orang yang memerdekakan kepada 'ashabah-nya yang laki-laki (yang menjadi 'ashabah dengan dirinya sendiri), tidak kepada anak perempuan dan saudara perempuannya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0313",
-              "b": "Wala' berpindah dari orang yang memerdekakan kepada 'ashabahnya yang laki-laki"
-            },
-            {
-              "k": "fq",
-              "p": "00956",
-              "b": "yakni yang menjadi ‘ashabah dengan diri mereka sendiri, tidak kepada seperti anak perempuan dan saudara perempuan orang yang memerdekakan"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Perempuan tidak mewarisi dengan wala' kecuali dari orang yang ia merdekakan sendiri, atau dari anak-anak dan orang-orang yang dimerdekakan oleh orang itu.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00957.1",
-              "b": "Perempuan tidak mewarisi dengan wala’ kecuali dari orang yang ia merdekakan sendiri, atau dari anak-anak dan orang-orang yang dimerdekakan oleh orang itu"
-            }
-          ]
-        },
-        {
-          "j": "haram",
-          "t": "Wala' tidak sah dijual dan tidak sah dihibahkan, sehingga tidak berpindah dari orang yang berhak atasnya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0313",
-              "b": "Wala' tidak boleh dijual dan tidak boleh dihibahkan"
-            },
-            {
-              "k": "fq",
-              "p": "00957.2",
-              "b": "Karena itu, wala’ tidak berpindah dari orang yang berhak atasnya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Wala menjadi hak pemerdeka lalu ashabah terdekatnya, baik karena itaq, kitabah, tadbir, istilad, kekerabatan, maupun sirayah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00977.1",
-              "b": "Barang siapa yang seorang budak menjadi merdeka atas (tanggungan)nya, dengan pemerdekaan, kitabah, tadbir, istilad, kekerabatan, dan perambatan, maka wala’-nya baginya, kemudian bagi ashabahnya."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Anak budak laki-laki dari perempuan yang telah dimerdekakan ikut wala maula ibunya (tertarik ke maula ayah bila ayah merdeka). Menurut Qultu an-Nawawi (al-ashah al-manshush), bila anak itu memiliki ayahnya ia tidak menarik wala dirinya sendiri.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00977.2",
-              "b": "Aku katakan: Menurut pendapat al-ashah yang dinashkan (asy-Syafi‘i), ia tidak menarik (wala’ dirinya). Wallahu a‘lam."
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Seorang perempuan tidak mewarisi dengan wala kecuali dari budak yang ia merdekakan sendiri, anak-anak budak itu, dan budak-budak yang dimerdekakan oleh budak itu.",
-          "ar": "ولا ترث امراة بولاء الا من عتيقها واولاده وعتقائه",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00977.1",
-              "b": "Seorang perempuan tidak mewarisi dengan wala’ kecuali dari budak yang ia merdekakan, anak-anak budak itu, dan budak-budak yang dimerdekakan oleh budak itu."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "sama",
-          "ke": "faraidh.ashabah"
-        }
-      ]
-    },
-    {
-      "id": "itq.wala.urutan",
-      "judul": "Urutan 'ashabah dalam wala'",
-      "ar": "ترتيب العصبات في الولاء",
-      "padanan": [
-        "siapa yang lebih dulu mewarisi wala'",
-        "saudara atau kakek dalam wala'",
-        "beda urutan wala' dan warisan"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Urutan 'ashabah dalam wala' sama dengan urutan mereka dalam warisan.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0313",
-              "b": "Urutan 'ashabah dalam wala' seperti urutan mereka dalam warisan"
-            },
-            {
-              "k": "fq",
-              "p": "00957.1",
-              "b": "Urutan para ‘ashabah dalam wala’ sama dengan urutan mereka dalam warisan"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Dalam wala', saudara laki-laki orang yang memerdekakan dan anak laki-laki saudaranya didahulukan atas kakeknya, berbeda dengan warisan nasab yang menjadikan saudara dan kakek berbagi.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00957.1",
-              "b": "saudara laki-laki orang yang memerdekakan dan anak laki-laki saudaranya didahulukan atas kakek orang yang memerdekakan"
-            },
-            {
-              "k": "fq",
-              "p": "00957.1",
-              "b": "dalam warisan itu saudara laki-laki dan kakek berbagi"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.tadbir",
-      "judul": "Tadbir: kemerdekaan budak setelah tuannya wafat",
-      "ar": "التدبير",
-      "padanan": [
-        "apa itu budak mudabbar",
-        "budak merdeka setelah tuannya mati",
-        "arti tadbir"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Tadbir secara bahasa berarti memikirkan akibat suatu urusan; secara syarak ialah pemerdekaan yang terjadi setelah berakhirnya hidup tuannya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.1",
-              "b": "Secara bahasa, tadbir berarti memikirkan akibat suatu urusan. Secara syarak, tadbir ialah pemerdekaan yang terjadi setelah berakhirnya hidup (tuannya)"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Tadbir adalah menggantungkan pemerdekaan pada suatu sifat.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.5",
-              "b": "Tadbir adalah menggantungkan pemerdekaan pada suatu sifat menurut pendapat yang paling kuat"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut satu qaul, tadbir adalah wasiat untuk memerdekakan budak itu.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.5",
-              "b": "menurut satu qaul, tadbir adalah wasiat untuk memerdekakan budak itu"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.tadbir.lafaz",
-      "judul": "Lafaz tadbir dan batas sepertiga",
-      "ar": "صيغة التدبير",
-      "padanan": [
-        "bilang kalau aku mati kamu merdeka",
-        "budak mudabbar merdeka dari sepertiga harta",
-        "tadbir dengan lafaz kinayah"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang berkata kepada budaknya \"Apabila aku mati, engkau merdeka\", budak itu menjadi mudabbar yang merdeka setelah wafat tuannya dari sepertiga hartanya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0315",
-              "b": "Barang siapa berkata kepada budaknya: “Apabila aku mati, engkau merdeka,” maka budak itu menjadi mudabbar; ia merdeka sesudah wafat tuannya dari sepertiga hartanya"
-            },
-            {
-              "k": "fq",
-              "p": "00959.2",
-              "b": "yakni dari sepertiga hartanya, bila seluruh nilai budak itu tertampung dalam sepertiga"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Bila nilai budak tidak tertampung seluruhnya dalam sepertiga, ia merdeka sebesar bagian yang tertampung, bila ahli waris tidak mengizinkan kelebihannya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.2",
-              "b": "Bila tidak, budak itu merdeka sebesar bagian yang tertampung dalam sepertiga, bila para ahli waris tidak mengizinkan (kelebihannya)"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Termasuk lafaz sharih tadbir: \"Aku memerdekakanmu setelah aku mati\"; tadbir juga sah dengan kinayah disertai niat, seperti \"Aku melepaskan jalanmu setelah aku mati.\"",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.3",
-              "b": "Termasuk pula, “Aku memerdekakanmu setelah aku mati.” Tadbir juga sah dengan lafaz kinayah disertai niat, seperti, “Aku melepaskan jalanmu setelah aku mati.”"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Lafaz sharih tadbir: engkau merdeka setelah kematianku, aku mentadbirmu, atau engkau mudabbar (al-madzhab); kinayah butuh niat. Boleh terikat waktu atau digantungkan sifat.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00980.1",
-              "b": "demikian pula “Aku mentadbirmu” atau “Engkau mudabbar”, menurut al-madzhab. Tadbir sah dengan kinayah pemerdekaan disertai niat,"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila digantungkan sebulan sesudah wafat, ahli waris boleh mempekerjakannya selama sebulan namun tak boleh menjualnya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00980.2",
-              "b": "maka ahli waris boleh mempekerjakannya selama sebulan itu, tetapi tidak boleh menjualnya."
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Tidak sah tadbir orang gila dan anak kecil termasuk yang mumayyiz (al-azhar); sah dari safih dan kafir asli; murtad sesudah tadbir tidak membatalkannya menurut al-madzhab.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00980.3",
-              "b": "Tidak sah tadbir orang gila dan anak kecil yang belum mumayyiz, demikian pula yang mumayyiz menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ],
-      "tali": [
-        {
-          "j": "lihat",
-          "ke": "wasiat.kadar"
-        }
-      ]
-    },
-    {
-      "id": "itq.tadbir.menjual",
-      "judul": "Menjual budak mudabbar",
-      "ar": "بيع المدبر",
-      "padanan": [
-        "budak mudabbar boleh dijual?",
-        "tadbir batal kalau dijual",
-        "membeli kembali budak mudabbar"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Tuan boleh menjual budak mudabbar semasa hidupnya, dan tadbirnya batal; ia juga boleh melakukan tindakan yang menghilangkan kepemilikan, seperti menghibahkannya setelah diterima atau menjadikannya mahar.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0315",
-              "b": "Tuan boleh menjualnya semasa hidupnya, dan batallah tadbirnya"
-            },
-            {
-              "k": "fq",
-              "p": "00959.4",
-              "b": "Ia juga boleh melakukan segala tindakan yang menghilangkan kepemilikan atasnya, seperti menghibahkannya setelah diterima (oleh penerima hibah) atau menjadikannya mahar"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila tuan menjualnya lalu memilikinya kembali, tadbirnya tidak kembali menurut pendapat mazhab.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00959.5",
-              "b": "bila tuan menjualnya lalu memilikinya kembali, tadbir-nya tidak kembali menurut pendapat mazhab"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tuan boleh menjual mudabbar dan tadbir tak kembali bila dibeli lagi (al-madzhab). Tidak sah tadbir ummu walad; sah tadbir mukatab dan kitabah mudabbar.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00981",
-              "b": "Ia (tuan) boleh menjual mudabbar. Tadbir adalah menggantungkan kemerdekaan pada suatu sifat; menurut satu qaul: wasiat."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.tadbir.status",
-      "judul": "Status budak mudabbar semasa tuannya hidup",
-      "ar": "حكم المدبر في حياة السيد",
-      "padanan": [
-        "hasil kerja budak mudabbar milik siapa",
-        "budak mudabbar dibunuh siapa dapat ganti"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Hukum budak mudabbar semasa tuannya hidup sama dengan budak murni (qinn): hasil usahanya milik tuan, bila dibunuh tuan berhak atas nilainya, bila anggotanya dipotong tuan berhak atas arsy-nya, dan tadbirnya tetap.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0315",
-              "b": "Hukum budak mudabbar semasa tuannya masih hidup sama seperti hukum budak murni"
-            },
-            {
-              "k": "fq",
-              "p": "00960",
-              "b": "hasil usaha budak mudabbar menjadi milik tuannya. Bila ia dibunuh, tuannya berhak atas nilainya; bila anggota badannya dipotong, tuannya berhak atas arsy-nya, dan tadbir-nya tetap seperti semula"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Anak budak mudabbarah dari nikah atau zina tidak berstatus mudabbar (al-azhar); namun bila mentadbir budak yang sedang hamil maka kandungannya ikut mudabbar menurut al-madzhab.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00983.1",
-              "b": "(Jika) budak perempuan mudabbar melahirkan (anak) dari nikah atau zina, maka hukum tadbir tidak berlaku bagi anak itu menurut pendapat al-azhar."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Mudabbar merdeka dari sepertiga harta setelah utang; jinayahnya seperti budak murni. Bila berselisih dengan ahli waris soal waktu perolehan harta, mudabbar dibenarkan dengan sumpah.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00983.2",
-              "b": "Ia merdeka dengan kematian (tuan), dihitung dari sepertiga (harta), seluruhnya atau sebagiannya, sesudah (dilunasi) utang."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.kitabah",
-      "judul": "Kitabah: pengertian dan hukumnya",
-      "ar": "الكتابة",
-      "padanan": [
-        "apa itu budak mukatab",
-        "memerdekakan budak dengan cicilan",
-        "hukum kitabah",
-        "kapan kitabah disunahkan"
-      ],
-      "butir": [
-        {
-          "j": "takrif",
-          "t": "Kitabah secara bahasa dari al-katb (menggabungkan), karena ada penggabungan angsuran; secara syarak ialah pemerdekaan yang digantungkan pada pembayaran harta secara berangsur pada dua waktu yang diketahui atau lebih.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00962.1",
-              "b": "Secara syarak, kitabah ialah pemerdekaan yang digantungkan pada pembayaran harta secara berangsur pada dua waktu yang diketahui atau lebih"
-            }
-          ]
-        },
-        {
-          "j": "sunah",
-          "t": "Kitabah disunahkan bila budak (laki-laki atau perempuan) memintanya, ia amanah, dan mampu berusaha sehingga dapat melunasi angsuran.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Kitabah (pemerdekaan budak dengan cicilan) disunahkan apabila budak memintanya dan ia dapat dipercaya serta mampu berusaha"
-            },
-            {
-              "k": "fq",
-              "p": "00962.2",
-              "b": "yakni kuat bekerja sehingga dapat melunasi angsuran yang ia tanggung"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah sunah bila diminta budak amanah dan kuat bekerja, tidak makruh dalam keadaan apa pun; lafaz kitabah tanpa penggantungan dan niat tidak cukup menurut al-madzhab.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00985.1",
-              "b": "Tidak cukup lafaz kitabah tanpa penggantungan dan tanpa niat, menurut al-madzhab. Mukatab mengucapkan, “Aku terima.”"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.kitabah.syarat",
-      "judul": "Syarat sah kitabah",
-      "ar": "شروط الكتابة",
-      "padanan": [
-        "minimal berapa kali angsuran kitabah",
-        "kitabah harus dengan harta yang jelas",
-        "contoh akad kitabah"
-      ],
-      "butir": [
-        {
-          "j": "syarat",
-          "t": "Kitabah tidak sah kecuali dengan harta yang diketahui, dibayar bertempo sampai waktu yang diketahui, paling sedikit dua angsuran; contohnya \"Engkau membayar dua dinar kepadaku, setiap angsuran satu dinar; bila telah melunasinya, engkau merdeka.\"",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Kitabah tidak sah kecuali dengan harta yang jelas, yang dibayar secara bertempo sampai waktu yang jelas, paling sedikit dua kali angsuran"
-            },
-            {
-              "k": "fq",
-              "p": "00962.3",
-              "b": "Engkau membayar dua dinar kepadaku, setiap angsuran satu dinar. Bila engkau telah melunasinya, engkau merdeka"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Syarat tuan dan budak: mukallaf dan bebas bertasharruf; kitabah orang sakit dari sepertiga harta; tidak sah kitabah budak tergadai atau tersewa.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00985.2",
-              "b": "Syarat keduanya (tuan dan budak) ialah mukallaf dan bebas bertasharruf. Kitabah orang sakit (menjelang wafat) dihitung dari sepertiga (hartanya);"
-            }
-          ]
-        },
-        {
-          "j": "syarat",
-          "t": "Imbalan kitabah wajib berupa utang bertempo (meskipun jasa, mis. khidmah sebulan ditambah satu dinar sekitar 4,25 g emas) dan diangsur minimal dua angsuran (nujum); kitabah banyak budak sah dan imbalan dibagi sesuai nilai masing-masing.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00985.3",
-              "b": "Syarat imbalan ialah berupa utang yang bertempo, meskipun berupa manfaat, dan diangsur dengan dua angsuran atau lebih."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Sah mengkitabah sebagian budak yang sisanya merdeka (al-azhar); fasid mengkitabah sebagian budak yang sisanya milik lain atau miliknya sendiri menurut al-madzhab.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00986",
-              "b": "Sah mengkitabah sebagian budak yang sisanya merdeka; maka seandainya ia mengkitabah seluruhnya, sah pada bagian yang masih budak menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.kitabah.sifat-akad",
-      "judul": "Kitabah mengikat bagi tuan, tidak bagi budak",
-      "ar": "لزوم الكتابة",
-      "padanan": [
-        "tuan membatalkan kitabah",
-        "budak mukatab membatalkan kitabah",
-        "mukatab tidak mampu bayar cicilan",
-        "kitabah fasid"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Kitabah yang sah mengikat dari pihak tuan, sehingga ia tidak boleh membatalkannya, kecuali bila budak tidak mampu membayar angsuran ketika jatuh tempo atau menolak membayar padahal mampu; ketika itu tuan boleh membatalkannya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Kitabah mengikat dari pihak tuan"
-            },
-            {
-              "k": "fq",
-              "p": "00963.1",
-              "b": "kecuali bila budak mukatab tidak mampu membayar angsuran atau sebagiannya ketika jatuh tempo"
-            },
-            {
-              "k": "fq",
-              "p": "00963.1",
-              "b": "Termasuk makna tidak mampu ialah budak mukatab menolak membayar angsuran padahal ia mampu"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah tidak mengikat dari pihak budak mukatab: ia boleh menyatakan diri tidak mampu dan membatalkannya kapan saja walaupun memiliki harta yang cukup untuk melunasinya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "tetapi tidak mengikat dari pihak budak mukatab, sehingga ia boleh membatalkannya kapan saja ia kehendaki"
-            },
-            {
-              "k": "fq",
-              "p": "00963.2",
-              "b": "walaupun ia memiliki harta yang cukup untuk melunasi angsuran kitabah"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah yang fasid tidak mengikat, baik dari pihak budak maupun tuannya.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00963.2",
-              "b": "Adapun kitabah yang fasid (rusak), ia tidak mengikat baik dari pihak budak mukatab maupun tuannya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah lazim bagi tuan (tak boleh fasakh kecuali mukatab tak mampu), jaiz bagi mukatab (boleh fasakh sendiri menurut al-ashah); sunah memberi tenggang waktu saat jatuh tempo (harta gaib di bawah dua marhalah atau sekitar 89 km ditunggu hingga tiba).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00991.1",
-              "b": "Kitabah itu lazim (mengikat) dari pihak tuan; ia tidak boleh memfasakhnya kecuali mukatab tidak mampu membayar."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah tak fasakh karena gila mukatab atau tuan. Bila mukatab membunuh tuan secara keliru atau dimaafkan dengan diat lalu tak punya harta, ahli waris boleh men-ta'jiz-nya (membatalkan kitabahnya) menurut al-ashah.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00991.2",
-              "b": "Kitabah tidak fasakh dengan gilanya mukatab, dan kadi membayarkan (angsuran) jika ia mendapati harta miliknya;"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Kitabah fasid membuat mukatab tetap mandiri bekerja dan merdeka saat lunas, tapi tuan boleh fasakh dan tak memiliki bayaran. Menurut Qultu an-Nawawi (qaul taqash paling sahih), dua utang sejenis saling gugur (taqash) otomatis tanpa perlu kerelaan.",
-          "q": "shahih",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00993",
-              "b": "Aku katakan: Qaul taqash yang paling sahih ialah gugurnya salah satu dari dua utang dengan yang lain tanpa kerelaan;"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Kitabah fasid batal karena gila, pingsan, atau hajr (dilarang mengelola harta) atas tuan, bukan budak (al-ashah). Perselisihan kadar angsuran diselesaikan tahaluf (saling bersumpah) tanpa otomatis fasakh bila belum diterima (al-ashah).",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00994.1",
-              "b": "Menurut pendapat al-ashah, kitabah yang fasid batal dengan gilanya tuan, pingsannya, dan hajr atasnya, tidak dengan gilanya budak."
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Dua anak mengakui ayahnya mengkitabah budak lalu satu memerdekakan bagiannya: menurut Qultu an-Nawawi (al-azhar) bagian itu langsung merdeka (bukan ditangguhkan).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00994.2",
-              "b": "Aku katakan: Bahkan menurut pendapat al-azhar, (bagian itu langsung) merdeka. Wallahu a‘lam."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.kitabah.tasaruf",
-      "judul": "Tasaruf budak mukatab atas hartanya",
-      "ar": "تصرف المكاتب",
-      "padanan": [
-        "budak mukatab boleh berdagang?",
-        "mukatab menghibahkan harta",
-        "hak budak mukatab atas hasil usahanya"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Budak mukatab boleh bertasaruf atas harta di tangannya dengan jual beli, sewa-menyewa, dan semisalnya, tetapi tidak dengan hibah dan semisalnya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Budak mukatab boleh bertasaruf atas harta yang ada di tangannya"
-            },
-            {
-              "k": "fq",
-              "p": "00963.3",
-              "b": "dengan jual beli, sewa-menyewa, dan semisalnya, tetapi tidak dengan hibah dan semisalnya"
-            }
-          ]
-        },
-        {
-          "j": "catatan",
-          "t": "Dengan akad kitabah ia memiliki manfaat dirinya dan hasil usahanya, hanya saja ia dibatasi tindakannya demi kepentingan tuannya agar tidak menghabiskan harta tanpa hak.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00963.3",
-              "b": "dengan akad kitabah, budak mukatab memiliki manfaat dirinya dan hasil usahanya. Hanya saja, ia dibatasi tindakannya (mahjur ‘alaih) demi kepentingan tuannya"
-            }
-          ]
-        },
-        {
-          "j": "haram",
-          "t": "Haram tuan menyetubuhi mukatabahnya (tanpa had, wajib mahar, anak merdeka, ia jadi mustauladah mukatabah); anak mukatabah dari nikah/zina ikut mukatab (al-azhar); mukatab tak merdeka sebelum lunas semua.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00988.2",
-              "b": "Tidak ada sedikit pun dari diri mukatab yang merdeka sampai ia melunasi seluruhnya."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Mukatab bersumpah halal bila tuan menuduh harta bayarannya haram; tidak boleh menikah tanpa izin tuan dan tidak boleh tasarri (menggauli budak perempuan miliknya) meski diizinkan (al-madzhab).",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00988.3",
-              "b": "Mukatab tidak boleh menikah kecuali dengan izin tuannya, dan tidak boleh tasarri (mengambil budak perempuan untuk digauli) meskipun dengan izinnya, menurut al-madzhab."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Mukatab boleh membeli budak perempuan untuk dagang; bila digauli dan lahir di masa kitabah atau kurang dari 6 bulan pasca merdeka, anak mengikuti ayah dan ibu tak jadi mustauladah (al-azhar).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00989.1",
-              "b": "dan budak perempuan itu tidak menjadi mustauladah menurut pendapat al-azhar."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila mukatab mempercepat angsuran, tuan tak dipaksa menerima bila ada tujuan wajar (keamanan/biaya simpan); tidak sah percepat sebagian untuk membebaskan sisanya.",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00989.2",
-              "b": "Seandainya mukatab mempercepat (pembayaran) angsuran, tuan tidak dipaksa menerimanya jika ia mempunyai tujuan dalam penolakan itu,"
-            }
-          ]
-        },
-        {
-          "j": "haram",
-          "t": "Tidak sah menjual angsuran kitabah (bila dibayar ke pembeli tak merdeka menurut al-azhar) dan tidak sah menjual diri mukatab menurut qaul jadid.",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00989.3",
-              "b": "Tidak sah menjual angsuran dan tidak pula mengambil pengganti darinya."
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Mukatab mandiri pada tasaruf tanpa derma/risiko; bila mengandung derma/risiko sah dengan izin tuan menurut al-azhar. Tidak sah memerdekakan/mengkitabah budaknya meski diizinkan (al-madzhab).",
-          "q": "azhar",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00991.3",
-              "b": "Mukatab boleh melakukan sendiri setiap tasharruf yang tidak mengandung derma dan risiko; jika tidak, ia tidak boleh; dan tasharruf yang demikian sah dengan izin tuannya menurut pendapat al-azhar."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.kitabah.potongan",
-      "judul": "Potongan harta kitabah dan saat mukatab merdeka",
-      "ar": "الإيتاء والوضع من مال الكتابة",
-      "padanan": [
-        "tuan wajib mengurangi cicilan mukatab",
-        "kapan budak mukatab merdeka",
-        "potongan atau pemberian kepada mukatab"
-      ],
-      "butir": [
-        {
-          "j": "wajib",
-          "t": "Setelah kitabah sah, tuan wajib memotong sebagian harta kitabah yang dapat membantu budak membayar angsuran; sebagai gantinya ia boleh memberinya sebagian, tetapi pemotongan lebih utama karena bantuannya pasti terwujud.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Tuan wajib menggugurkan sebagian harta kitabah darinya yang dapat membantunya membayar angsuran-angsuran kitabah"
-            },
-            {
-              "k": "fq",
-              "p": "00964.1",
-              "b": "Sebagai ganti pemotongan, tuan boleh memberinya sebagian tertentu dari harta kitabah. Namun, pemotongan lebih utama daripada pemberian"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Budak mukatab tidak merdeka kecuali setelah melunasi seluruh harta kitabah, setelah dikurangi kadar yang dipotong tuannya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0317",
-              "b": "Ia tidak merdeka kecuali setelah membayar seluruh hartanya"
-            },
-            {
-              "k": "fq",
-              "p": "00964.2",
-              "b": "setelah dikurangi kadar yang dipotong oleh tuannya"
-            }
-          ]
-        },
-        {
-          "j": "wajib",
-          "t": "Tuan wajib mengurangi atau memberi kembali sebagian harta kitabah sebelum mukatab merdeka; cukup kadar yang pantas disebut bagian (al-ashah), sunah seperempat atau sepertujuh.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00988.1",
-              "b": "Menurut pendapat al-ashah, cukup kadar yang dapat disebut (sebagian), dan tidak berbeda menurut (banyak sedikitnya) harta, dan waktu wajibnya ialah sebelum kemerdekaan."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.ummu-walad",
-      "judul": "Ummu walad: budak perempuan yang melahirkan anak tuannya",
-      "ar": "أم الولد",
-      "padanan": [
-        "apa itu ummu walad",
-        "budak melahirkan anak tuannya",
-        "mustauladah",
-        "keguguran budak jadi ummu walad?"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Bila tuan (muslim maupun kafir) menggauli budak perempuannya, lalu budak itu melahirkan sesuatu yang telah tampak padanya sebagian bentuk manusia, ia menjadi ummu walad (mustauladah) bagi tuannya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "Apabila seorang tuan menggauli budak perempuannya, lalu budak itu melahirkan sesuatu yang telah tampak padanya sebagian bentuk manusia"
-            },
-            {
-              "k": "fq",
-              "p": "00966.2",
-              "b": "maka dengan kelahiran itu tetaplah ia menjadi mustauladah (ummu walad) bagi tuannya"
-            }
-          ]
-        },
-        {
-          "j": "tafsil",
-          "t": "Hukum ini berlaku walaupun budak itu sedang haid, mahram baginya, atau bersuami, atau budak itu sendiri yang memasukkan zakar atau mani tuannya yang muhtaram; yang dilahirkan boleh anak hidup atau mati, atau segumpal daging yang tampak bentuk manusianya walau hanya bagi perempuan ahli.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00966.2",
-              "b": "walaupun budak itu sedang haid, mahram baginya, atau sudah bersuami, atau ia tidak menggaulinya tetapi budak itu memasukkan zakar tuannya atau maninya yang muhtaram ke dalam dirinya"
-            },
-            {
-              "k": "fq",
-              "p": "00966.2",
-              "b": "baik tampak bagi setiap orang maupun hanya bagi perempuan-perempuan yang ahli"
-            }
-          ]
-        },
-        {
-          "j": "catatan",
-          "t": "Pasal ini membahas hukum-hukum ummahat al-aulad.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00966.1",
-              "b": "ini membahas hukum-hukum ummahat al-aulad"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Budak perempuan yang hamil dari tuannya lalu melahirkan hidup, mati, atau janin bergurrah menjadi ummu walad dan merdeka saat tuan wafat (dihitung dari pokok harta).",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00997",
-              "b": "Apabila seseorang menghamili budak perempuannya, lalu budak itu melahirkan anak yang hidup atau mati, atau (melahirkan) sesuatu yang padanya wajib ghurrah, maka ia merdeka dengan kematian tuan."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.ummu-walad.hukum",
-      "judul": "Larangan dan kebolehan tuan terhadap ummu walad",
-      "ar": "أحكام أم الولد",
-      "padanan": [
-        "ummu walad boleh dijual?",
-        "menggadaikan ummu walad",
-        "tuan boleh menggauli ummu walad",
-        "menikahkan ummu walad"
-      ],
-      "butir": [
-        {
-          "j": "haram",
-          "t": "Haram bagi tuan menjual ummu walad (dan penjualannya batal), menggadaikan, menghibahkan, dan mewasiatkannya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "maka haram bagi tuan menjualnya, menggadaikannya, dan menghibahkannya"
-            },
-            {
-              "k": "fq",
-              "p": "00966.3",
-              "b": "dan penjualan itu juga batal"
-            },
-            {
-              "k": "fq",
-              "p": "00966.3",
-              "b": "Haram pula baginya (menggadaikannya, menghibahkannya), dan mewasiatkannya"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Menjual ummu walad kepada dirinya sendiri tidak haram dan tidak batal.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00966.3",
-              "b": "kecuali menjual kepada dirinya sendiri; hal itu tidak haram dan tidak batal"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tuan boleh memanfaatkannya dengan mempekerjakan, menggauli, menyewakan, dan meminjamkannya; ia berhak atas arsy tindak pidana terhadapnya dan anak-anaknya serta nilainya bila dibunuh.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "tetapi ia boleh memanfaatkannya dengan mempekerjakan dan menggaulinya"
-            },
-            {
-              "k": "fq",
-              "p": "00966.4",
-              "b": "juga dengan menyewakannya dan meminjamkannya"
-            },
-            {
-              "k": "fq",
-              "p": "00966.4",
-              "b": "Ia juga berhak atas arsy dari tindak pidana terhadap budak itu dan terhadap anak-anaknya yang mengikutinya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tuan boleh menikahkannya tanpa izinnya, kecuali bila tuannya kafir dan budak itu muslimah.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00966.4",
-              "b": "Ia juga boleh menikahkannya tanpa izinnya, kecuali bila tuannya kafir dan budak itu muslimah; ia tidak boleh menikahkannya"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Tuan boleh menggauli, mempekerjakan, menyewakan, mengambil arasy jinayah, dan menikahkan ummu walad tanpa izinnya (al-ashah); haram menjual, menggadaikan, dan menghibahkannya.",
-          "q": "ashah",
-          "r": [
-            {
-              "k": "mn",
-              "p": "00997",
-              "b": "Haram menjualnya, menggadaikannya, dan menghibahkannya. Seandainya ia melahirkan (anak) dari suami atau zina, anak itu milik tuan dan merdeka dengan kematian tuan seperti ibunya."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.ummu-walad.merdeka",
-      "judul": "Kemerdekaan ummu walad dan anaknya setelah tuan wafat",
-      "ar": "عتق أم الولد بموت السيد",
-      "padanan": [
-        "ummu walad merdeka setelah tuannya meninggal",
-        "ummu walad merdeka sebelum utang dibayar",
-        "anak ummu walad dari suaminya ikut merdeka?"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Bila tuan meninggal, walaupun dibunuh oleh budak itu sendiri, ummu walad merdeka dari pokok harta peninggalan, sebelum dibayarkan utang dan wasiat; demikian pula anak-anaknya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "Apabila tuan meninggal dunia, budak itu merdeka dari pokok harta peninggalannya, sebelum dibayarkan utang-utang dan wasiat-wasiat"
-            },
-            {
-              "k": "fq",
-              "p": "00967",
-              "b": "walaupun karena dibunuh oleh budak itu"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Anak ummu walad dari laki-laki lain (suami atau zina) yang ia lahirkan setelah menjadi mustauladah berkedudukan sama dengannya, sehingga merdeka dengan wafatnya tuan.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "Anak budak itu dari laki-laki lain berkedudukan sama dengannya"
-            },
-            {
-              "k": "fq",
-              "p": "00967",
-              "b": "yaitu anak yang ia lahirkan setelah menjadi mustauladah, dari suaminya atau dari zina"
-            },
-            {
-              "k": "fq",
-              "p": "00968",
-              "b": "sehingga anak itu merdeka dengan wafatnya tuan"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "itq.ummu-walad.budak-orang-lain",
-      "judul": "Menggauli budak perempuan milik orang lain",
-      "ar": "وطء أمة الغير",
-      "padanan": [
-        "menikahi budak orang lain anaknya milik siapa",
-        "tertipu mengira budak itu merdeka",
-        "menggauli budak orang lain karena syubhat",
-        "membeli budak yang pernah jadi istri"
-      ],
-      "butir": [
-        {
-          "j": "hukum",
-          "t": "Siapa yang menggauli budak perempuan orang lain dengan nikah atau zina lalu ia melahirkan, anaknya menjadi milik tuan budak itu.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "Barang siapa menggauli budak perempuan milik orang lain dengan nikah, maka anak darinya menjadi milik tuan budak itu"
-            },
-            {
-              "k": "fq",
-              "p": "00969.1",
-              "b": "budak perempuan orang lain dengan pernikahan) atau zina"
-            }
-          ]
-        },
-        {
-          "j": "kecuali",
-          "t": "Bila ia tertipu oleh pengakuan bahwa budak itu merdeka lalu memperoleh anak, anak itu merdeka dan ia wajib membayar nilai anak kepada tuan budak.",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00969.1",
-              "b": "bila seseorang tertipu oleh pengakuan bahwa seorang budak perempuan itu merdeka, lalu ia memperoleh anak darinya, anak itu merdeka, dan orang yang tertipu itu wajib membayar nilai anak itu kepada tuan budak tersebut"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila ia menggaulinya karena syubhat (mengira budaknya sendiri atau istrinya yang merdeka), anaknya merdeka dan ia wajib membayar nilai anak itu kepada tuannya; budak itu tidak menjadi ummu walad saat itu tanpa khilaf.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "Jika ia menggaulinya karena syubhat, anaknya darinya merdeka, dan ia wajib membayar harga anak itu kepada tuannya"
-            },
-            {
-              "k": "fq",
-              "p": "00969.2",
-              "b": "seperti ia mengira budak itu budaknya sendiri atau istrinya yang merdeka"
-            },
-            {
-              "k": "fq",
-              "p": "00969.2",
-              "b": "Budak itu tidak menjadi ummu walad saat itu, tanpa ada perbedaan pendapat"
-            }
-          ]
-        },
-        {
-          "j": "hukum",
-          "t": "Bila kemudian ia memiliki budak yang telah ia ceraikan itu, ia tidak menjadi ummu walad baginya karena persetubuhan dalam pernikahan sebelumnya.",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "budak itu tidak menjadi ummul walad baginya karena persetubuhan dalam nikah"
-            },
-            {
-              "k": "fq",
-              "p": "00969.3",
-              "b": "budak itu tidak menjadi ummu walad baginya karena persetubuhan dalam pernikahan) sebelumnya"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Abu Syuja' menyebut budak itu menjadi ummu walad karena persetubuhan syubhat menurut salah satu dari dua qaul.",
-          "q": "qil",
-          "r": [
-            {
-              "k": "mt",
-              "p": "0319",
-              "b": "ia menjadi ummul walad baginya karena persetubuhan syubhat menurut salah satu dari dua pendapat"
-            },
-            {
-              "k": "fq",
-              "p": "00969.3",
-              "b": "Budak itu menjadi ummu walad baginya karena persetubuhan syubhat menurut salah satu dari dua qaul"
-            }
-          ]
-        },
-        {
-          "j": "khilaf",
-          "t": "Menurut qaul kedua, yang diunggulkan dalam mazhab, ia tidak menjadi ummu walad karena persetubuhan syubhat itu.",
-          "q": "mutamad",
-          "r": [
-            {
-              "k": "fq",
-              "p": "00969.3",
-              "b": "Menurut qaul kedua, ia tidak menjadi ummu walad baginya, dan inilah pendapat yang diunggulkan dalam mazhab"
-            }
-          ]
-        }
-      ]
+     "j": "takrif",
+     "t": "I'taq (memerdekakan budak) adalah menghilangkan status perbudakan dari manusia. Dalilnya QS. al-Balad: 13 dan hadis Bukhari (no. 2517) & Muslim (no. 1509) tentang keutamaan Allah memerdekakan setiap anggota tubuh orang yang memerdekakan budak muslim dari neraka. Memerdekakan budak laki-laki lebih utama. Para ulama Syafi'iyah menutup kitab fikih dengan bab ini sebagai tafa'ul (harapan terbebas dari neraka).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00906",
+       "b": "[I‘tāq (pemerdekaan)] ialah menghilangkan status perbudakan dari manusia. Dasarnya ialah firman Allah ta‘ala: “[yaitu] melepaskan budak (dari perbudakan)”"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "itq.hukum.pelaku",
+   "judul": "Orang yang sah memerdekakan budak",
+   "ar": "من يصح منه العتق",
+   "padanan": [
+    "anak kecil memerdekakan budak sah?",
+    "syarat orang yang memerdekakan",
+    "orang safih memerdekakan budak"
+   ],
+   "butir": [
+    {
+     "j": "syarat",
+     "t": "Memerdekakan budak sah dari setiap pemilik yang boleh bertasaruf atas miliknya; tidak sah dari yang tidak boleh bertasaruf atas hartanya, seperti anak kecil, orang gila, dan orang safih.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0311",
+       "b": "Memerdekakan budak sah dilakukan oleh setiap pemilik yang boleh bertasaruf atas miliknya"
+      },
+      {
+       "k": "fq",
+       "p": "00950",
+       "b": "Jadi, tidak sah pemerdekaan oleh orang yang tidak boleh bertindak atas hartanya, seperti anak kecil, orang gila, dan orang safih"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Memerdekakan budak hanya sah dari orang yang mutlak tasharruf-nya; sah digantungkan pada syarat dan disandarkan pada sebagian budak sehingga seluruhnya merdeka.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00969.1",
+       "b": "Memerdekakan budak hanya sah dari orang yang mutlak tasharruf-nya (cakap membelanjakan hartanya). Sah menggantungkannya (pada sesuatu) dan menyandarkannya kepada sebagian (budak), lalu merdekalah seluruhnya."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Pemerdekaan sah dari orang yang bebas bertindak (muthlaq at-tasharruf) dan berwenang atas budak, walaupun kafir. Tidak sah dari anak kecil, orang gila, mahjur (safah/pailit), atau selain pemilik tanpa perwakilan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00907",
+       "b": "Sah pemerdekaan [budak] oleh orang yang bebas bertindak (muṭlaq at-taṣarruf) yang memiliki kewenangan [atasnya], walaupun ia kafir"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.hukum.lafaz",
+   "judul": "Lafaz memerdekakan budak (sharih dan kinayah)",
+   "ar": "صريح العتق وكنايته",
+   "padanan": [
+    "lafaz memerdekakan budak",
+    "memerdekakan budak sambil bercanda jatuh?",
+    "lafaz kinayah memerdekakan",
+    "perlu niat untuk memerdekakan budak?"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Kemerdekaan jatuh dengan lafaz sharih (tegas) tanpa memerlukan niat, dan dengan lafaz kinayah disertai niat.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0311",
+       "b": "Kemerdekaan jatuh dengan lafaz yang tegas, dan dengan lafaz kinayah disertai niat"
+      },
+      {
+       "k": "fq",
+       "p": "00951",
+       "b": "Lafaz sharih tidak memerlukan niat"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Lafaz sharih ialah i'taq, tahrir, dan turunannya, seperti \"Engkau orang yang dimerdekakan\" atau \"Engkau orang yang dibebaskan\"; tidak ada beda antara bercanda dan tidak.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00951",
+       "b": "lafaz sharih (tegas) memerdekakan ialah i‘taq (memerdekakan), tahrir (membebaskan), dan bentuk-bentuk turunan keduanya"
+      },
+      {
+       "k": "fq",
+       "p": "00951",
+       "b": "Dalam hal ini tidak ada bedanya antara orang yang bercanda dan yang tidak"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Fakk ar-raqabah (melepaskan leher) termasuk lafaz sharih.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00951",
+       "b": "Termasuk lafaz sharih menurut pendapat yang paling sahih (al-ashah) ialah fakk ar-raqabah (melepaskan leher)"
+      }
+     ]
+    },
+    {
+     "j": "contoh",
+     "t": "Contoh lafaz kinayah: \"Aku tidak lagi memiliki kepemilikan atasmu\" atau \"Aku tidak lagi memiliki kekuasaan atasmu.\"",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00951",
+       "b": "Aku tidak lagi memiliki kepemilikan atasmu,” “Aku tidak lagi memiliki kekuasaan atasmu,”"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Lafaz sharih itq: tahrir, itaq, dan fakku raqabah (al-ashah) tanpa perlu niat; kinayah seperti tak ada kepemilikan/kekuasaan/jalan memerlukan niat.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00969.1",
+       "b": "Lafaz sharih-nya ialah tahrir dan i‘taq (memerdekakan), demikian pula fakku raqabah (membebaskan leher) menurut pendapat al-ashah; (lafaz sharih) tidak memerlukan niat, sedangkan kinayah memerlukannya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tafwidh itq kepada budak sah di majelis; menjual diri budak kepada dirinya sendiri sah menurut al-madzhab sehingga ia langsung merdeka dan wajib membayar harga.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00969.2",
+       "b": "Seandainya ia berkata, “Aku menjual dirimu kepadamu dengan seribu,” lalu budak itu berkata, “Aku membeli,” maka menurut al-madzhab jual beli itu sah,"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Lafaz sharih (tegas, sah tanpa niat): a'taqtuka, harrartuka, fakaktuka, anta hurrun, anta 'atiqun. Lafaz kinayah (sindiran, butuh niat): la milka li 'alaika, la sabila li 'alaika, azaltu milki 'anka, anta maulaya, dan ya sayyidi menurut pendapat yang diunggulkan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00907",
+       "b": "dengan semisal a‘taqtuka (aku memerdekakanmu) atau ḥarrartuka (aku membebaskanmu), seperti fakaktuka (aku melepaskanmu), anta ḥurrun (engkau merdeka)"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Ucapan anta ibni / hadza ibni / abi / ummi kepada budak adalah pemerdekaan bila usianya memungkinkan menjadi anak/orang tua (meski nasab lain diketahui), sebagai tuntutan atas ikrarnya. Panggilan ya ibni adalah kinayah (butuh niat karena lazim untuk sikap lembut). Ucapan la 'itqa li'abdi fulan tidak tergolong lafaz ikrar maupun insya' pemerdekaan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00908",
+       "b": "Ucapannya [kepada budaknya], anta ibnī (engkau anakku), atau hādzā ibnī (ini anakku), atau huwa ibnī (dia anakku), atau abī (ayahku), atau ummī (ibuku)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.hukum.sebagian",
+   "judul": "Memerdekakan sebagian budak",
+   "ar": "عتق بعض العبد",
+   "padanan": [
+    "memerdekakan setengah budak",
+    "memerdekakan sebagian tubuh budak"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Bila orang yang boleh bertasaruf memerdekakan sebagian budaknya, merdekalah seluruh budak itu, baik ia mampu maupun tidak, dan baik sebagian itu ditentukan maupun tidak.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0311",
+       "b": "Apabila ia memerdekakan sebagian budak, maka merdekalah seluruhnya"
+      },
+      {
+       "k": "fq",
+       "p": "00952.1",
+       "b": "baik tuannya orang yang mampu maupun tidak, baik sebagian itu ditentukan maupun tidak"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Memerdekakan budak saat sakit menjelang wafat dihitung dari sepertiga harta; bila tiga budak sama nilai tanpa harta lain maka merdeka satu orang dengan undian.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00974.1",
+       "b": "Seandainya ia memerdekakan tiga budak, sedang ia tidak memiliki selain mereka dan nilai mereka sama, merdekalah salah seorang dari mereka dengan undian;"
+      }
+     ]
+    },
+    {
+     "j": "cara",
+     "t": "Tiga budak beda nilai (100, 200, 300) diundi dengan dua bagian budak dan satu bagian merdeka; bila lebih dari tiga dibagi sesuai nilai dan bilangan.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00974.2",
+       "b": "Jika mereka tiga orang: nilai seorang seratus, yang lain dua ratus, dan yang lain tiga ratus, diundi dengan dua bagian “budak” dan satu bagian “merdeka”."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Bila empat budak sama nilai tak mungkin dibagi rata nilainya: menurut Qultu an-Nawawi (al-azhar) dibagi tiga bagian (1, 1, 2) lalu diundi.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00974.3",
+       "b": "Aku katakan: Pendapat al-azhar dari keduanya ialah yang pertama. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila sesudah undian muncul harta lain yang cukup, semua merdeka dan berhak atas hasil kerja sejak hari pemerdekaan tanpa dihitung dari sepertiga.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00975.1",
+       "b": "Apabila kita memerdekakan sebagian mereka dengan undian, lalu muncul harta (lain) dan mereka semua tertampung dari sepertiga, mereka merdeka,"
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Budak yang tetap menjadi budak dinilai pada hari kematian tuannya beserta hasil kerjanya sebelum kematian dari dua pertiga bagian ahli waris.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00975.2",
+       "b": "Barang siapa tetap menjadi budak, dinilai pada hari kematian (tuannya), lalu dihitung dari dua pertiga (bagian ahli waris),"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Memerdekakan budak perempuan hamil milik sendiri turut memerdekakan kandungannya meski dikecualikan. Memerdekakan kandungan saja (setelah ruh ditiupkan) memerdekakan kandungan tanpa ibunya. Jika ibu dan kandungan milik orang berbeda (misal wasiat), kemerdekaan salah satu tidak merembet ke yang lain.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00909",
+       "b": "Seandainya ia memerdekakan budak perempuan yang hamil, yang ia miliki beserta kandungannya, kandungan itu mengikutinya, yakni [ikut] dalam kemerdekaan, walaupun ia mengecualikannya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.hukum.sirayah",
+   "judul": "Memerdekakan bagian pada budak milik bersama (sirayah)",
+   "ar": "سراية العتق",
+   "padanan": [
+    "memerdekakan bagian budak milik bersama",
+    "sirayah dalam memerdekakan budak",
+    "wajib bayar bagian sekutu",
+    "siapa yang disebut musir"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Bila ia memerdekakan bagiannya pada budak milik bersama sedangkan ia mampu (musir), kemerdekaan menjalar ke sisa budak itu, atau ke bagian sekutu sebesar yang mampu ia tebus, dan ia wajib membayar nilai bagian sekutunya pada hari memerdekakan.",
+     "q": "shahih",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0311",
+       "b": "Jika ia memerdekakan bagiannya dalam seorang budak (milik bersama), sedangkan ia orang yang berkelapangan, maka kemerdekaan itu menjalar ke bagian sisanya, dan ia wajib membayar harga bagian sekutunya"
+      },
+      {
+       "k": "fq",
+       "p": "00952.2",
+       "b": "atau menjalar kepada bagian rekannya sebesar yang mampu ia tebus, menurut pendapat yang sahih"
+      },
+      {
+       "k": "fq",
+       "p": "00952.3",
+       "b": "wajib membayar nilai bagian rekannya) pada hari ia memerdekakannya"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Penjalaran (sirayah) terjadi seketika.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00952.2",
+       "b": "Penjalaran (sirayah) itu terjadi seketika menurut pendapat yang paling kuat"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut satu qaul, penjalaran baru terjadi dengan dibayarnya nilai budak itu.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00952.2",
+       "b": "menurut satu qaul, terjadi dengan dibayarnya nilai budak itu"
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Musir di sini bukan orang kaya, tetapi orang yang saat memerdekakan memiliki harta cukup untuk membayar nilai bagian sekutunya, lebih dari makanan pokoknya dan tanggungannya pada hari dan malam itu, satu stel pakaian layak, dan tempat tinggal hari itu.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00952.3",
+       "b": "Yang dimaksud dengan orang yang mampu (musir) di sini bukanlah orang kaya, tetapi orang yang pada saat memerdekakan memiliki harta yang cukup untuk membayar nilai bagian rekannya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Memerdekakan bagian pada budak bersama merambat (sirayah) ke seluruhnya bila pemerdeka musir (mampu); utang yang menghabiskan harta tidak menghalangi sirayah menurut al-azhar.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00969.3",
+       "b": "Tadbir tidak merambat. Utang yang menghabiskan (harta) tidak menghalangi perambatan menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Sirayah terjadi pada pemerdekaan sukarela (tidak pada waris sebagian anak). Dua dari tiga pemilik yang memerdekakan bersamaan menanggung nilai sisa separuh-separuh menurut al-madzhab.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00969.4",
+       "b": "lalu dua orang yang terakhir memerdekakan bagian keduanya secara bersamaan, maka nilai (bagian yang dirambati) ditanggung keduanya separuh-separuh menurut al-madzhab."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Syarat sirayah ialah memerdekakan dengan pilihan sendiri; orang sakit menjelang wafat dihukumi mu'sir (tidak mampu) kecuali pada sepertiga hartanya, dan orang meninggal dihukumi mu'sir sehingga wasiat bagian tak merambat.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00970",
+       "b": "Syarat perambatan ialah ia memerdekakannya dengan pilihannya sendiri; maka seandainya ia mewarisi sebagian anaknya, (kemerdekaan) tidak merambat."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Jika memerdekakan budak milik bersama atau bagiannya saja, bagiannya merdeka mutlak dan merambat (sirayah) bagi orang mampu (musir, tidak bagi mu'sir) ke bagian sekutu sesuai kemampuannya (tidak terhalang utang tanpa hajr). Istilad oleh sekutu yang mampu juga merambat ke bagian sekutunya (wajib ganti nilai bagian sekutu dan mahar mitsil, bukan nilai anak). Tadbir tidak merambat.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00910",
+       "b": "bagiannya merdeka secara mutlak, dan merambatlah pemerdekaan itu (sirāyah),() dari orang yang mampu (mūsir), bukan dari orang yang tidak mampu (mu‘sir)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.hukum.memiliki-kerabat",
+   "judul": "Memiliki orang tua atau anak sebagai budak",
+   "ar": "من ملك أحد والديه أو مولوديه",
+   "padanan": [
+    "membeli ayah yang menjadi budak",
+    "mewarisi budak yang ternyata anaknya",
+    "orang tua jadi budak anaknya merdeka otomatis?"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang memiliki salah seorang dari orang tuanya atau anak keturunannya, orang itu merdeka atasnya setelah ia memilikinya, baik pemiliknya orang yang sah berderma maupun tidak, seperti anak kecil dan orang gila.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0311",
+       "b": "Barang siapa memiliki salah seorang dari orang tuanya atau anak keturunannya, maka orang itu merdeka atasnya"
+      },
+      {
+       "k": "fq",
+       "p": "00953",
+       "b": "setelah ia memilikinya, baik pemiliknya termasuk orang yang sah berderma maupun tidak, seperti anak kecil dan orang gila"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Orang yang ahli berderma bila memiliki ashl (orang tua ke atas) atau far (anak ke bawah) maka kerabat itu langsung merdeka; bila dibeli dalam sakit menjelang wafat dan ada utang, menurut al-ashah pembelian sah namun tak merdeka melainkan dijual bayar utang.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00972",
+       "b": "dan menurut pendapat al-ashah sah, namun kerabat itu tidak merdeka, tetapi dijual untuk (membayar) utang."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Jika seseorang memiliki bagian dirinya—orang tua ke atas atau anak ke bawah walaupun jauh—maka kerabat itu otomatis merdeka atasnya berdasarkan HR. Muslim (no. 1510). Tidak berlaku bagi selain pokok/cabang seperti saudara.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00911",
+       "b": "Seandainya seseorang memiliki bagian dirinya, yakni dari pokok (orang tua ke atas) atau cabang (anak ke bawah), walaupun jauh, ia merdeka atasnya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.wala",
+   "judul": "Wala' (hubungan dengan budak yang dimerdekakan)",
+   "ar": "الولاء",
+   "padanan": [
+    "apa itu wala'",
+    "mewarisi budak yang dimerdekakan",
+    "wala' boleh dijual?",
+    "wala' untuk perempuan"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Wala' secara bahasa dari al-muwalah; secara syarak ialah hubungan 'ashabah yang sebabnya hilangnya kepemilikan atas budak yang dimerdekakan.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00955",
+       "b": "Secara syarak, wala’ ialah hubungan ‘ashabah yang sebabnya hilangnya kepemilikan atas budak yang dimerdekakan"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wala' termasuk hak yang timbul dari memerdekakan, dan hukum mewarisi dengannya sama dengan hukum ta'shib ketika tidak ada 'ashabah nasab.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0313",
+       "b": "Wala' adalah salah satu hak yang timbul dari memerdekakan budak, dan hukumnya seperti hukum 'ashabah ketika tidak ada 'ashabah (nasab)"
+      },
+      {
+       "k": "fq",
+       "p": "00956",
+       "b": "yakni hukum mewarisi dengan wala’, (sama dengan hukum ta‘shib ketika ta‘shib tidak ada)"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wala' berpindah dari orang yang memerdekakan kepada 'ashabah-nya yang laki-laki (yang menjadi 'ashabah dengan dirinya sendiri), tidak kepada anak perempuan dan saudara perempuannya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0313",
+       "b": "Wala' berpindah dari orang yang memerdekakan kepada 'ashabahnya yang laki-laki"
+      },
+      {
+       "k": "fq",
+       "p": "00956",
+       "b": "yakni yang menjadi ‘ashabah dengan diri mereka sendiri, tidak kepada seperti anak perempuan dan saudara perempuan orang yang memerdekakan"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Perempuan tidak mewarisi dengan wala' kecuali dari orang yang ia merdekakan sendiri, atau dari anak-anak dan orang-orang yang dimerdekakan oleh orang itu.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00957.1",
+       "b": "Perempuan tidak mewarisi dengan wala’ kecuali dari orang yang ia merdekakan sendiri, atau dari anak-anak dan orang-orang yang dimerdekakan oleh orang itu"
+      }
+     ]
+    },
+    {
+     "j": "haram",
+     "t": "Wala' tidak sah dijual dan tidak sah dihibahkan, sehingga tidak berpindah dari orang yang berhak atasnya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0313",
+       "b": "Wala' tidak boleh dijual dan tidak boleh dihibahkan"
+      },
+      {
+       "k": "fq",
+       "p": "00957.2",
+       "b": "Karena itu, wala’ tidak berpindah dari orang yang berhak atasnya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Wala menjadi hak pemerdeka lalu ashabah terdekatnya, baik karena itaq, kitabah, tadbir, istilad, kekerabatan, maupun sirayah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00977.1",
+       "b": "Barang siapa yang seorang budak menjadi merdeka atas (tanggungan)nya, dengan pemerdekaan, kitabah, tadbir, istilad, kekerabatan, dan perambatan, maka wala’-nya baginya, kemudian bagi ashabahnya."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Anak budak laki-laki dari perempuan yang telah dimerdekakan ikut wala maula ibunya (tertarik ke maula ayah bila ayah merdeka). Menurut Qultu an-Nawawi (al-ashah al-manshush), bila anak itu memiliki ayahnya ia tidak menarik wala dirinya sendiri.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00977.2",
+       "b": "Aku katakan: Menurut pendapat al-ashah yang dinashkan (asy-Syafi‘i), ia tidak menarik (wala’ dirinya). Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Seorang perempuan tidak mewarisi dengan wala kecuali dari budak yang ia merdekakan sendiri, anak-anak budak itu, dan budak-budak yang dimerdekakan oleh budak itu.",
+     "ar": "ولا ترث امراة بولاء الا من عتيقها واولاده وعتقائه",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00977.1",
+       "b": "Seorang perempuan tidak mewarisi dengan wala’ kecuali dari budak yang ia merdekakan, anak-anak budak itu, dan budak-budak yang dimerdekakan oleh budak itu."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Pemerdekaan sah disertai imbalan ('iwadh) seperti \"aku memerdekakanmu dengan seribu\" atau \"aku jual dirimu kepadamu dengan seribu\" bila langsung diterima budak; budak merdeka, wajib membayar imbalan, dan wala' (hak waris 'ashabah & perwalian nikah) tetap milik tuan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00909",
+       "b": "ia merdeka dan wajib membayar seribu itu dalam kedua bentuk tersebut, dan walā’() menjadi milik tuan dalam keduanya."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "sama",
+     "ke": "faraidh.ashabah"
+    }
+   ]
+  },
+  {
+   "id": "itq.wala.urutan",
+   "judul": "Urutan 'ashabah dalam wala'",
+   "ar": "ترتيب العصبات في الولاء",
+   "padanan": [
+    "siapa yang lebih dulu mewarisi wala'",
+    "saudara atau kakek dalam wala'",
+    "beda urutan wala' dan warisan"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Urutan 'ashabah dalam wala' sama dengan urutan mereka dalam warisan.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0313",
+       "b": "Urutan 'ashabah dalam wala' seperti urutan mereka dalam warisan"
+      },
+      {
+       "k": "fq",
+       "p": "00957.1",
+       "b": "Urutan para ‘ashabah dalam wala’ sama dengan urutan mereka dalam warisan"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Dalam wala', saudara laki-laki orang yang memerdekakan dan anak laki-laki saudaranya didahulukan atas kakeknya, berbeda dengan warisan nasab yang menjadikan saudara dan kakek berbagi.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00957.1",
+       "b": "saudara laki-laki orang yang memerdekakan dan anak laki-laki saudaranya didahulukan atas kakek orang yang memerdekakan"
+      },
+      {
+       "k": "fq",
+       "p": "00957.1",
+       "b": "dalam warisan itu saudara laki-laki dan kakek berbagi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.tadbir",
+   "judul": "Tadbir: kemerdekaan budak setelah tuannya wafat",
+   "ar": "التدبير",
+   "padanan": [
+    "apa itu budak mudabbar",
+    "budak merdeka setelah tuannya mati",
+    "arti tadbir"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Tadbir secara bahasa berarti memikirkan akibat suatu urusan; secara syarak ialah pemerdekaan yang terjadi setelah berakhirnya hidup tuannya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.1",
+       "b": "Secara bahasa, tadbir berarti memikirkan akibat suatu urusan. Secara syarak, tadbir ialah pemerdekaan yang terjadi setelah berakhirnya hidup (tuannya)"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Tadbir adalah menggantungkan pemerdekaan pada suatu sifat.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.5",
+       "b": "Tadbir adalah menggantungkan pemerdekaan pada suatu sifat menurut pendapat yang paling kuat"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut satu qaul, tadbir adalah wasiat untuk memerdekakan budak itu.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.5",
+       "b": "menurut satu qaul, tadbir adalah wasiat untuk memerdekakan budak itu"
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Mudabbar adalah budak yang kemerdekaannya digantungkan pada kematian tuannya (dinamakan tadbir karena terjadi dubur al-hayah / setelah akhir hidup tuan). Lafaznya misalnya \"engkau merdeka setelah kematianku\", atau kinayah disertai niat seperti \"engkau haram/musayyab bila aku mati\".",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00912",
+       "b": "Siapa yang berkata kepada budaknya, “Engkau merdeka setelah kematianku,” atau “Jika aku mati, maka engkau merdeka,”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.tadbir.lafaz",
+   "judul": "Lafaz tadbir dan batas sepertiga",
+   "ar": "صيغة التدبير",
+   "padanan": [
+    "bilang kalau aku mati kamu merdeka",
+    "budak mudabbar merdeka dari sepertiga harta",
+    "tadbir dengan lafaz kinayah"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang berkata kepada budaknya \"Apabila aku mati, engkau merdeka\", budak itu menjadi mudabbar yang merdeka setelah wafat tuannya dari sepertiga hartanya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0315",
+       "b": "Barang siapa berkata kepada budaknya: “Apabila aku mati, engkau merdeka,” maka budak itu menjadi mudabbar; ia merdeka sesudah wafat tuannya dari sepertiga hartanya"
+      },
+      {
+       "k": "fq",
+       "p": "00959.2",
+       "b": "yakni dari sepertiga hartanya, bila seluruh nilai budak itu tertampung dalam sepertiga"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Bila nilai budak tidak tertampung seluruhnya dalam sepertiga, ia merdeka sebesar bagian yang tertampung, bila ahli waris tidak mengizinkan kelebihannya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.2",
+       "b": "Bila tidak, budak itu merdeka sebesar bagian yang tertampung dalam sepertiga, bila para ahli waris tidak mengizinkan (kelebihannya)"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Termasuk lafaz sharih tadbir: \"Aku memerdekakanmu setelah aku mati\"; tadbir juga sah dengan kinayah disertai niat, seperti \"Aku melepaskan jalanmu setelah aku mati.\"",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.3",
+       "b": "Termasuk pula, “Aku memerdekakanmu setelah aku mati.” Tadbir juga sah dengan lafaz kinayah disertai niat, seperti, “Aku melepaskan jalanmu setelah aku mati.”"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Lafaz sharih tadbir: engkau merdeka setelah kematianku, aku mentadbirmu, atau engkau mudabbar (al-madzhab); kinayah butuh niat. Boleh terikat waktu atau digantungkan sifat.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00980.1",
+       "b": "demikian pula “Aku mentadbirmu” atau “Engkau mudabbar”, menurut al-madzhab. Tadbir sah dengan kinayah pemerdekaan disertai niat,"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila digantungkan sebulan sesudah wafat, ahli waris boleh mempekerjakannya selama sebulan namun tak boleh menjualnya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00980.2",
+       "b": "maka ahli waris boleh mempekerjakannya selama sebulan itu, tetapi tidak boleh menjualnya."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Tidak sah tadbir orang gila dan anak kecil termasuk yang mumayyiz (al-azhar); sah dari safih dan kafir asli; murtad sesudah tadbir tidak membatalkannya menurut al-madzhab.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00980.3",
+       "b": "Tidak sah tadbir orang gila dan anak kecil yang belum mumayyiz, demikian pula yang mumayyiz menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "kadar",
+     "t": "Budak mudabbar merdeka setelah wafatnya tuan dari sepertiga harta peninggalan setelah pelunasan utang.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00912",
+       "b": "maka ia mudabbar,() yang merdeka setelah wafatnya [tuan], dari sepertiga hartanya setelah [pelunasan] utang."
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "wasiat.kadar"
+    }
+   ]
+  },
+  {
+   "id": "itq.tadbir.menjual",
+   "judul": "Menjual budak mudabbar",
+   "ar": "بيع المدبر",
+   "padanan": [
+    "budak mudabbar boleh dijual?",
+    "tadbir batal kalau dijual",
+    "membeli kembali budak mudabbar"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Tuan boleh menjual budak mudabbar semasa hidupnya, dan tadbirnya batal; ia juga boleh melakukan tindakan yang menghilangkan kepemilikan, seperti menghibahkannya setelah diterima atau menjadikannya mahar.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0315",
+       "b": "Tuan boleh menjualnya semasa hidupnya, dan batallah tadbirnya"
+      },
+      {
+       "k": "fq",
+       "p": "00959.4",
+       "b": "Ia juga boleh melakukan segala tindakan yang menghilangkan kepemilikan atasnya, seperti menghibahkannya setelah diterima (oleh penerima hibah) atau menjadikannya mahar"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila tuan menjualnya lalu memilikinya kembali, tadbirnya tidak kembali menurut pendapat mazhab.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00959.5",
+       "b": "bila tuan menjualnya lalu memilikinya kembali, tadbir-nya tidak kembali menurut pendapat mazhab"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tuan boleh menjual mudabbar dan tadbir tak kembali bila dibeli lagi (al-madzhab). Tidak sah tadbir ummu walad; sah tadbir mukatab dan kitabah mudabbar.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00981",
+       "b": "Ia (tuan) boleh menjual mudabbar. Tadbir adalah menggantungkan kemerdekaan pada suatu sifat; menurut satu qaul: wasiat."
+      }
+     ]
+    },
+    {
+     "j": "batal",
+     "t": "Tadbir batal dengan penjualan budak mudabbar (penjualannya sah dan tadbir tidak kembali meski dibeli lagi). Tidak batal dengan penarikan kembali secara lisan maupun pengingkaran tadbir.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00912",
+       "b": "Batallah ia, yakni tadbīr (pemerdekaan setelah wafat) itu, dengan semisal penjualan budak mudabbar itu; maka [tadbīr] tidak kembali walaupun ia memilikinya untuk kedua kalinya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.tadbir.status",
+   "judul": "Status budak mudabbar semasa tuannya hidup",
+   "ar": "حكم المدبر في حياة السيد",
+   "padanan": [
+    "hasil kerja budak mudabbar milik siapa",
+    "budak mudabbar dibunuh siapa dapat ganti"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Hukum budak mudabbar semasa tuannya hidup sama dengan budak murni (qinn): hasil usahanya milik tuan, bila dibunuh tuan berhak atas nilainya, bila anggotanya dipotong tuan berhak atas arsy-nya, dan tadbirnya tetap.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0315",
+       "b": "Hukum budak mudabbar semasa tuannya masih hidup sama seperti hukum budak murni"
+      },
+      {
+       "k": "fq",
+       "p": "00960",
+       "b": "hasil usaha budak mudabbar menjadi milik tuannya. Bila ia dibunuh, tuannya berhak atas nilainya; bila anggota badannya dipotong, tuannya berhak atas arsy-nya, dan tadbir-nya tetap seperti semula"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Anak budak mudabbarah dari nikah atau zina tidak berstatus mudabbar (al-azhar); namun bila mentadbir budak yang sedang hamil maka kandungannya ikut mudabbar menurut al-madzhab.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00983.1",
+       "b": "(Jika) budak perempuan mudabbar melahirkan (anak) dari nikah atau zina, maka hukum tadbir tidak berlaku bagi anak itu menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Mudabbar merdeka dari sepertiga harta setelah utang; jinayahnya seperti budak murni. Bila berselisih dengan ahli waris soal waktu perolehan harta, mudabbar dibenarkan dengan sumpah.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00983.2",
+       "b": "Ia merdeka dengan kematian (tuan), dihitung dari sepertiga (harta), seluruhnya atau sebagiannya, sesudah (dilunasi) utang."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Selama tuan hidup, budak mudabbar berstatus seperti budak biasa dan tuan boleh menyetubuhi mudabbarah. Anak yang lahir dari nikah/zina tidak ikut tadbir kecuali sedang dalam kandungan saat tuan wafat atau ibunya dijadikan mudabbarah saat hamil (bila tak dikecualikan/dibatalkan). Sah mentadbir mukatab dan sebaliknya. Dalam sengketa harta yang dikuasai mudabbar setelah tuan wafat, mudabbar dibenarkan dengan sumpahnya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00913",
+       "b": "Budak mudabbar seperti budak [biasa] selama tuan masih hidup. Sah men-tadbīr budak mukatab dan sebaliknya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.kitabah",
+   "judul": "Kitabah: pengertian dan hukumnya",
+   "ar": "الكتابة",
+   "padanan": [
+    "apa itu budak mukatab",
+    "memerdekakan budak dengan cicilan",
+    "hukum kitabah",
+    "kapan kitabah disunahkan"
+   ],
+   "butir": [
+    {
+     "j": "takrif",
+     "t": "Kitabah secara bahasa dari al-katb (menggabungkan), karena ada penggabungan angsuran; secara syarak ialah pemerdekaan yang digantungkan pada pembayaran harta secara berangsur pada dua waktu yang diketahui atau lebih.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00962.1",
+       "b": "Secara syarak, kitabah ialah pemerdekaan yang digantungkan pada pembayaran harta secara berangsur pada dua waktu yang diketahui atau lebih"
+      }
+     ]
+    },
+    {
+     "j": "sunah",
+     "t": "Kitabah disunahkan bila budak (laki-laki atau perempuan) memintanya, ia amanah, dan mampu berusaha sehingga dapat melunasi angsuran.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Kitabah (pemerdekaan budak dengan cicilan) disunahkan apabila budak memintanya dan ia dapat dipercaya serta mampu berusaha"
+      },
+      {
+       "k": "fq",
+       "p": "00962.2",
+       "b": "yakni kuat bekerja sehingga dapat melunasi angsuran yang ia tanggung"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah sunah bila diminta budak amanah dan kuat bekerja, tidak makruh dalam keadaan apa pun; lafaz kitabah tanpa penggantungan dan niat tidak cukup menurut al-madzhab.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00985.1",
+       "b": "Tidak cukup lafaz kitabah tanpa penggantungan dan tanpa niat, menurut al-madzhab. Mukatab mengucapkan, “Aku terima.”"
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Kitabah adalah akad pemerdekaan dengan lafaz kitabah (dari kata kitab/tulisan) yang digantungkan pada harta yang diangsur minimal dua angsuran (najm). Hukumnya sunah (tidak wajib meski diminta budak) bila diminta budak amanah yang mampu berusaha mencukupi nafkah dan angsurannya; jika syarat tak terpenuhi maka mubah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00914",
+       "b": "Kitābah() menurut syariat ialah akad pemerdekaan dengan lafaz kitābah (pemerdekaan berangsur), yang digantungkan pada harta yang diangsur dengan dua angsuran (najm) atau lebih."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.kitabah.syarat",
+   "judul": "Syarat sah kitabah",
+   "ar": "شروط الكتابة",
+   "padanan": [
+    "minimal berapa kali angsuran kitabah",
+    "kitabah harus dengan harta yang jelas",
+    "contoh akad kitabah"
+   ],
+   "butir": [
+    {
+     "j": "syarat",
+     "t": "Kitabah tidak sah kecuali dengan harta yang diketahui, dibayar bertempo sampai waktu yang diketahui, paling sedikit dua angsuran; contohnya \"Engkau membayar dua dinar kepadaku, setiap angsuran satu dinar; bila telah melunasinya, engkau merdeka.\"",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Kitabah tidak sah kecuali dengan harta yang jelas, yang dibayar secara bertempo sampai waktu yang jelas, paling sedikit dua kali angsuran"
+      },
+      {
+       "k": "fq",
+       "p": "00962.3",
+       "b": "Engkau membayar dua dinar kepadaku, setiap angsuran satu dinar. Bila engkau telah melunasinya, engkau merdeka"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Syarat tuan dan budak: mukallaf dan bebas bertasharruf; kitabah orang sakit dari sepertiga harta; tidak sah kitabah budak tergadai atau tersewa.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00985.2",
+       "b": "Syarat keduanya (tuan dan budak) ialah mukallaf dan bebas bertasharruf. Kitabah orang sakit (menjelang wafat) dihitung dari sepertiga (hartanya);"
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Imbalan kitabah wajib berupa utang bertempo (meskipun jasa, mis. khidmah sebulan ditambah satu dinar sekitar 4,25 g emas) dan diangsur minimal dua angsuran (nujum); kitabah banyak budak sah dan imbalan dibagi sesuai nilai masing-masing.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00985.3",
+       "b": "Syarat imbalan ialah berupa utang yang bertempo, meskipun berupa manfaat, dan diangsur dengan dua angsuran atau lebih."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Sah mengkitabah sebagian budak yang sisanya merdeka (al-azhar); fasid mengkitabah sebagian budak yang sisanya milik lain atau miliknya sendiri menurut al-madzhab.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00986",
+       "b": "Sah mengkitabah sebagian budak yang sisanya merdeka; maka seandainya ia mengkitabah seluruhnya, sah pada bagian yang masih budak menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "syarat",
+     "t": "Syarat sah kitabah: lafaz ijab (katabtuka/anta mukatab dengan syarat merdeka bila lunas) dan kabul; imbalan (utang/manfaat) yang ditangguhkan dengan dua angsuran atau lebih (termasuk bagi budak muba''adh); serta penjelasan kadar, sifat, jumlah angsuran, dan besar cicilan tiap angsuran.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00915",
+       "b": "Disyaratkan pula padanya imbalan, berupa utang (dain) atau manfaat, yang ditangguhkan, di sini, agar [budak] dapat mengusahakannya lalu menunaikannya, yang diangsur dengan dua angsuran atau lebih"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.kitabah.sifat-akad",
+   "judul": "Kitabah mengikat bagi tuan, tidak bagi budak",
+   "ar": "لزوم الكتابة",
+   "padanan": [
+    "tuan membatalkan kitabah",
+    "budak mukatab membatalkan kitabah",
+    "mukatab tidak mampu bayar cicilan",
+    "kitabah fasid"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Kitabah yang sah mengikat dari pihak tuan, sehingga ia tidak boleh membatalkannya, kecuali bila budak tidak mampu membayar angsuran ketika jatuh tempo atau menolak membayar padahal mampu; ketika itu tuan boleh membatalkannya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Kitabah mengikat dari pihak tuan"
+      },
+      {
+       "k": "fq",
+       "p": "00963.1",
+       "b": "kecuali bila budak mukatab tidak mampu membayar angsuran atau sebagiannya ketika jatuh tempo"
+      },
+      {
+       "k": "fq",
+       "p": "00963.1",
+       "b": "Termasuk makna tidak mampu ialah budak mukatab menolak membayar angsuran padahal ia mampu"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah tidak mengikat dari pihak budak mukatab: ia boleh menyatakan diri tidak mampu dan membatalkannya kapan saja walaupun memiliki harta yang cukup untuk melunasinya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "tetapi tidak mengikat dari pihak budak mukatab, sehingga ia boleh membatalkannya kapan saja ia kehendaki"
+      },
+      {
+       "k": "fq",
+       "p": "00963.2",
+       "b": "walaupun ia memiliki harta yang cukup untuk melunasi angsuran kitabah"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah yang fasid tidak mengikat, baik dari pihak budak maupun tuannya.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00963.2",
+       "b": "Adapun kitabah yang fasid (rusak), ia tidak mengikat baik dari pihak budak mukatab maupun tuannya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah lazim bagi tuan (tak boleh fasakh kecuali mukatab tak mampu), jaiz bagi mukatab (boleh fasakh sendiri menurut al-ashah); sunah memberi tenggang waktu saat jatuh tempo (harta gaib di bawah dua marhalah atau sekitar 89 km ditunggu hingga tiba).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00991.1",
+       "b": "Kitabah itu lazim (mengikat) dari pihak tuan; ia tidak boleh memfasakhnya kecuali mukatab tidak mampu membayar."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah tak fasakh karena gila mukatab atau tuan. Bila mukatab membunuh tuan secara keliru atau dimaafkan dengan diat lalu tak punya harta, ahli waris boleh men-ta'jiz-nya (membatalkan kitabahnya) menurut al-ashah.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00991.2",
+       "b": "Kitabah tidak fasakh dengan gilanya mukatab, dan kadi membayarkan (angsuran) jika ia mendapati harta miliknya;"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Kitabah fasid membuat mukatab tetap mandiri bekerja dan merdeka saat lunas, tapi tuan boleh fasakh dan tak memiliki bayaran. Menurut Qultu an-Nawawi (qaul taqash paling sahih), dua utang sejenis saling gugur (taqash) otomatis tanpa perlu kerelaan.",
+     "q": "shahih",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00993",
+       "b": "Aku katakan: Qaul taqash yang paling sahih ialah gugurnya salah satu dari dua utang dengan yang lain tanpa kerelaan;"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Kitabah fasid batal karena gila, pingsan, atau hajr (dilarang mengelola harta) atas tuan, bukan budak (al-ashah). Perselisihan kadar angsuran diselesaikan tahaluf (saling bersumpah) tanpa otomatis fasakh bila belum diterima (al-ashah).",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00994.1",
+       "b": "Menurut pendapat al-ashah, kitabah yang fasid batal dengan gilanya tuan, pingsannya, dan hajr atasnya, tidak dengan gilanya budak."
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Dua anak mengakui ayahnya mengkitabah budak lalu satu memerdekakan bagiannya: menurut Qultu an-Nawawi (al-azhar) bagian itu langsung merdeka (bukan ditangguhkan).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00994.2",
+       "b": "Aku katakan: Bahkan menurut pendapat al-azhar, (bagian itu langsung) merdeka. Wallahu a‘lam."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Akad kitabah mengikat (lazim) bagi tuan sehingga tidak boleh mem-fasakh kecuali bila mukatab tak mampu, enggan bayar saat mampu, atau pergi saat jatuh tempo (meski kurang dari jarak qashar atau hartanya ada). Sebaliknya, akad tidak mengikat (ja'iz) bagi mukatab sehingga ia boleh berhenti dan membatalkan meski mampu melunasi (serupa gadai bagi murtahin).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00917",
+       "b": "Ia tidak boleh membatalkannya, yakni tuan tidak boleh mem-fasakh kitābah (pemerdekaan berangsur), kecuali jika budak mukatab tidak mampu membayar ketika jatuh tempo"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika tuan setelah menerima angsuran mengklaim dulu pernah mem-fasakh kitabah dan diingkari mukatab, mukatab dibenarkan dengan sumpah (asalnya tak ada fasakh). Jika tuan mengklaim dulu berakad saat masih kecil/gila/mahjur, tuan yang bersumpah bila keadaan itu diketahui pernah ada padanya; jika tidak, mukatab yang bersumpah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00919",
+       "b": "Seandainya tuan berkata setelah menerima harta [angsuran], “Aku dahulu telah membatalkan kitābah (pemerdekaan berangsur),” lalu budak mukatab mengingkarinya, [budak mukatab] dibenarkan dengan sumpahnya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.kitabah.tasaruf",
+   "judul": "Tasaruf budak mukatab atas hartanya",
+   "ar": "تصرف المكاتب",
+   "padanan": [
+    "budak mukatab boleh berdagang?",
+    "mukatab menghibahkan harta",
+    "hak budak mukatab atas hasil usahanya"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Budak mukatab boleh bertasaruf atas harta di tangannya dengan jual beli, sewa-menyewa, dan semisalnya, tetapi tidak dengan hibah dan semisalnya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Budak mukatab boleh bertasaruf atas harta yang ada di tangannya"
+      },
+      {
+       "k": "fq",
+       "p": "00963.3",
+       "b": "dengan jual beli, sewa-menyewa, dan semisalnya, tetapi tidak dengan hibah dan semisalnya"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Dengan akad kitabah ia memiliki manfaat dirinya dan hasil usahanya, hanya saja ia dibatasi tindakannya demi kepentingan tuannya agar tidak menghabiskan harta tanpa hak.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00963.3",
+       "b": "dengan akad kitabah, budak mukatab memiliki manfaat dirinya dan hasil usahanya. Hanya saja, ia dibatasi tindakannya (mahjur ‘alaih) demi kepentingan tuannya"
+      }
+     ]
+    },
+    {
+     "j": "haram",
+     "t": "Haram tuan menyetubuhi mukatabahnya (tanpa had, wajib mahar, anak merdeka, ia jadi mustauladah mukatabah); anak mukatabah dari nikah/zina ikut mukatab (al-azhar); mukatab tak merdeka sebelum lunas semua.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00988.2",
+       "b": "Tidak ada sedikit pun dari diri mukatab yang merdeka sampai ia melunasi seluruhnya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Mukatab bersumpah halal bila tuan menuduh harta bayarannya haram; tidak boleh menikah tanpa izin tuan dan tidak boleh tasarri (menggauli budak perempuan miliknya) meski diizinkan (al-madzhab).",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00988.3",
+       "b": "Mukatab tidak boleh menikah kecuali dengan izin tuannya, dan tidak boleh tasarri (mengambil budak perempuan untuk digauli) meskipun dengan izinnya, menurut al-madzhab."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Mukatab boleh membeli budak perempuan untuk dagang; bila digauli dan lahir di masa kitabah atau kurang dari 6 bulan pasca merdeka, anak mengikuti ayah dan ibu tak jadi mustauladah (al-azhar).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00989.1",
+       "b": "dan budak perempuan itu tidak menjadi mustauladah menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila mukatab mempercepat angsuran, tuan tak dipaksa menerima bila ada tujuan wajar (keamanan/biaya simpan); tidak sah percepat sebagian untuk membebaskan sisanya.",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00989.2",
+       "b": "Seandainya mukatab mempercepat (pembayaran) angsuran, tuan tidak dipaksa menerimanya jika ia mempunyai tujuan dalam penolakan itu,"
+      }
+     ]
+    },
+    {
+     "j": "haram",
+     "t": "Tidak sah menjual angsuran kitabah (bila dibayar ke pembeli tak merdeka menurut al-azhar) dan tidak sah menjual diri mukatab menurut qaul jadid.",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00989.3",
+       "b": "Tidak sah menjual angsuran dan tidak pula mengambil pengganti darinya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Mukatab mandiri pada tasaruf tanpa derma/risiko; bila mengandung derma/risiko sah dengan izin tuan menurut al-azhar. Tidak sah memerdekakan/mengkitabah budaknya meski diizinkan (al-madzhab).",
+     "q": "azhar",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00991.3",
+       "b": "Mukatab boleh melakukan sendiri setiap tasharruf yang tidak mengandung derma dan risiko; jika tidak, ia tidak boleh; dan tasharruf yang demikian sah dengan izin tuannya menurut pendapat al-azhar."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Haram bagi tuan bersenang-senang dengan mukatabah (bila disetubuhi wajib mahar bukan had dan anak merdeka). Budak mukatab boleh membeli budak perempuan untuk dagang, menjual, membeli, dan menyewakan tanpa izin tuan; tidak boleh menikah tanpa izin tuan; tidak boleh tasarri (menyetubuhi budak miliknya) maupun hibah, sedekah, atau pinjaman tanpa izin tuan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00918",
+       "b": "Haram baginya bersenang-senang dengan budak perempuan mukatabah, karena kepemilikannya [atas budak itu] tidak lagi sempurna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.kitabah.potongan",
+   "judul": "Potongan harta kitabah dan saat mukatab merdeka",
+   "ar": "الإيتاء والوضع من مال الكتابة",
+   "padanan": [
+    "tuan wajib mengurangi cicilan mukatab",
+    "kapan budak mukatab merdeka",
+    "potongan atau pemberian kepada mukatab"
+   ],
+   "butir": [
+    {
+     "j": "wajib",
+     "t": "Setelah kitabah sah, tuan wajib memotong sebagian harta kitabah yang dapat membantu budak membayar angsuran; sebagai gantinya ia boleh memberinya sebagian, tetapi pemotongan lebih utama karena bantuannya pasti terwujud.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Tuan wajib menggugurkan sebagian harta kitabah darinya yang dapat membantunya membayar angsuran-angsuran kitabah"
+      },
+      {
+       "k": "fq",
+       "p": "00964.1",
+       "b": "Sebagai ganti pemotongan, tuan boleh memberinya sebagian tertentu dari harta kitabah. Namun, pemotongan lebih utama daripada pemberian"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Budak mukatab tidak merdeka kecuali setelah melunasi seluruh harta kitabah, setelah dikurangi kadar yang dipotong tuannya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0317",
+       "b": "Ia tidak merdeka kecuali setelah membayar seluruh hartanya"
+      },
+      {
+       "k": "fq",
+       "p": "00964.2",
+       "b": "setelah dikurangi kadar yang dipotong oleh tuannya"
+      }
+     ]
+    },
+    {
+     "j": "wajib",
+     "t": "Tuan wajib mengurangi atau memberi kembali sebagian harta kitabah sebelum mukatab merdeka; cukup kadar yang pantas disebut bagian (al-ashah), sunah seperempat atau sepertujuh.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00988.1",
+       "b": "Menurut pendapat al-ashah, cukup kadar yang dapat disebut (sebagian), dan tidak berbeda menurut (banyak sedikitnya) harta, dan waktu wajibnya ialah sebelum kemerdekaan."
+      }
+     ]
+    },
+    {
+     "j": "wajib",
+     "t": "Dalam kitabah sah, sebelum budak merdeka, tuan wajib memotong sebagian nilai harta dari imbalan (QS. an-Nur: 33) untuk membantu kemerdekaannya. Kewajiban terpenuhi dengan potongan bernilai harta sedikit apa pun, namun paling utama seperempat, lalu sepertujuh.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00916",
+       "b": "Tuan wajib, dalam kitābah (pemerdekaan berangsur) yang sah, sebelum [budak] merdeka, memotong sesuatu yang bernilai harta (mutamawwal) darinya, yakni dari imbalan itu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.ummu-walad",
+   "judul": "Ummu walad: budak perempuan yang melahirkan anak tuannya",
+   "ar": "أم الولد",
+   "padanan": [
+    "apa itu ummu walad",
+    "budak melahirkan anak tuannya",
+    "mustauladah",
+    "keguguran budak jadi ummu walad?"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Bila tuan (muslim maupun kafir) menggauli budak perempuannya, lalu budak itu melahirkan sesuatu yang telah tampak padanya sebagian bentuk manusia, ia menjadi ummu walad (mustauladah) bagi tuannya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "Apabila seorang tuan menggauli budak perempuannya, lalu budak itu melahirkan sesuatu yang telah tampak padanya sebagian bentuk manusia"
+      },
+      {
+       "k": "fq",
+       "p": "00966.2",
+       "b": "maka dengan kelahiran itu tetaplah ia menjadi mustauladah (ummu walad) bagi tuannya"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Hukum ini berlaku walaupun budak itu sedang haid, mahram baginya, atau bersuami, atau budak itu sendiri yang memasukkan zakar atau mani tuannya yang muhtaram; yang dilahirkan boleh anak hidup atau mati, atau segumpal daging yang tampak bentuk manusianya walau hanya bagi perempuan ahli.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00966.2",
+       "b": "walaupun budak itu sedang haid, mahram baginya, atau sudah bersuami, atau ia tidak menggaulinya tetapi budak itu memasukkan zakar tuannya atau maninya yang muhtaram ke dalam dirinya"
+      },
+      {
+       "k": "fq",
+       "p": "00966.2",
+       "b": "baik tampak bagi setiap orang maupun hanya bagi perempuan-perempuan yang ahli"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Pasal ini membahas hukum-hukum ummahat al-aulad.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00966.1",
+       "b": "ini membahas hukum-hukum ummahat al-aulad"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Budak perempuan yang hamil dari tuannya lalu melahirkan hidup, mati, atau janin bergurrah menjadi ummu walad dan merdeka saat tuan wafat (dihitung dari pokok harta).",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00997",
+       "b": "Apabila seseorang menghamili budak perempuannya, lalu budak itu melahirkan anak yang hidup atau mati, atau (melahirkan) sesuatu yang padanya wajib ghurrah, maka ia merdeka dengan kematian tuan."
+      }
+     ]
+    },
+    {
+     "j": "takrif",
+     "t": "Jika seorang merdeka menghamili budak perempuan miliknya (walau sebagian, telah dinikahkan, atau haram disetubuhi—kecuali ahli waris mu'sir atas budak peninggalan orang berutang) lalu melahirkan anak hidup, mati, atau segumpal daging berbentuk manusia, budak itu menjadi umm walad dan merdeka dengan kematian tuan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00920",
+       "b": "Apabila seorang merdeka menghamili budak perempuannya, yakni [budak] yang ia memiliki bagian padanya walaupun sedikit, walaupun budak itu telah dinikahkan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.ummu-walad.hukum",
+   "judul": "Larangan dan kebolehan tuan terhadap ummu walad",
+   "ar": "أحكام أم الولد",
+   "padanan": [
+    "ummu walad boleh dijual?",
+    "menggadaikan ummu walad",
+    "tuan boleh menggauli ummu walad",
+    "menikahkan ummu walad"
+   ],
+   "butir": [
+    {
+     "j": "haram",
+     "t": "Haram bagi tuan menjual ummu walad (dan penjualannya batal), menggadaikan, menghibahkan, dan mewasiatkannya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "maka haram bagi tuan menjualnya, menggadaikannya, dan menghibahkannya"
+      },
+      {
+       "k": "fq",
+       "p": "00966.3",
+       "b": "dan penjualan itu juga batal"
+      },
+      {
+       "k": "fq",
+       "p": "00966.3",
+       "b": "Haram pula baginya (menggadaikannya, menghibahkannya), dan mewasiatkannya"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Menjual ummu walad kepada dirinya sendiri tidak haram dan tidak batal.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00966.3",
+       "b": "kecuali menjual kepada dirinya sendiri; hal itu tidak haram dan tidak batal"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tuan boleh memanfaatkannya dengan mempekerjakan, menggauli, menyewakan, dan meminjamkannya; ia berhak atas arsy tindak pidana terhadapnya dan anak-anaknya serta nilainya bila dibunuh.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "tetapi ia boleh memanfaatkannya dengan mempekerjakan dan menggaulinya"
+      },
+      {
+       "k": "fq",
+       "p": "00966.4",
+       "b": "juga dengan menyewakannya dan meminjamkannya"
+      },
+      {
+       "k": "fq",
+       "p": "00966.4",
+       "b": "Ia juga berhak atas arsy dari tindak pidana terhadap budak itu dan terhadap anak-anaknya yang mengikutinya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tuan boleh menikahkannya tanpa izinnya, kecuali bila tuannya kafir dan budak itu muslimah.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00966.4",
+       "b": "Ia juga boleh menikahkannya tanpa izinnya, kecuali bila tuannya kafir dan budak itu muslimah; ia tidak boleh menikahkannya"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tuan boleh menggauli, mempekerjakan, menyewakan, mengambil arasy jinayah, dan menikahkan ummu walad tanpa izinnya (al-ashah); haram menjual, menggadaikan, dan menghibahkannya.",
+     "q": "ashah",
+     "r": [
+      {
+       "k": "mn",
+       "p": "00997",
+       "b": "Haram menjualnya, menggadaikannya, dan menghibahkannya. Seandainya ia melahirkan (anak) dari suami atau zina, anak itu milik tuan dan merdeka dengan kematian tuan seperti ibunya."
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Tuan boleh menyetubuhi umm walad (ijmak), mempekerjakan, menyewakan, dan menikahkannya tanpa izinnya. Haram dan tidak sah memindah kepemilikannya atau anaknya kepada orang lain (jual beli, hibah, gadai); bahkan putusan hakim yang mengesahkannya dibatalkan. Namun sah mengadakan kitabah atau menjualnya kepada dirinya sendiri karena menyegerakan kemerdekaan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00921",
+       "b": "Ia boleh menyetubuhi umm walad berdasarkan ijmak, mempekerjakannya, menyewakannya, dan demikian pula menikahkannya tanpa izinnya"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.ummu-walad.merdeka",
+   "judul": "Kemerdekaan ummu walad dan anaknya setelah tuan wafat",
+   "ar": "عتق أم الولد بموت السيد",
+   "padanan": [
+    "ummu walad merdeka setelah tuannya meninggal",
+    "ummu walad merdeka sebelum utang dibayar",
+    "anak ummu walad dari suaminya ikut merdeka?"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Bila tuan meninggal, walaupun dibunuh oleh budak itu sendiri, ummu walad merdeka dari pokok harta peninggalan, sebelum dibayarkan utang dan wasiat; demikian pula anak-anaknya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "Apabila tuan meninggal dunia, budak itu merdeka dari pokok harta peninggalannya, sebelum dibayarkan utang-utang dan wasiat-wasiat"
+      },
+      {
+       "k": "fq",
+       "p": "00967",
+       "b": "walaupun karena dibunuh oleh budak itu"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Anak ummu walad dari laki-laki lain (suami atau zina) yang ia lahirkan setelah menjadi mustauladah berkedudukan sama dengannya, sehingga merdeka dengan wafatnya tuan.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "Anak budak itu dari laki-laki lain berkedudukan sama dengannya"
+      },
+      {
+       "k": "fq",
+       "p": "00967",
+       "b": "yaitu anak yang ia lahirkan setelah menjadi mustauladah, dari suaminya atau dari zina"
+      },
+      {
+       "k": "fq",
+       "p": "00968",
+       "b": "sehingga anak itu merdeka dengan wafatnya tuan"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Ummu walad merdeka dari ra'sul mal (pokok seluruh harta peninggalan, tanpa batas sepertiga dan didahulukan atas utang maupun wasiat), termasuk anaknya yang lahir dari nikah/zina setelah ia melahirkan anak tuan (walau ibunya wafat lebih dulu).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00920",
+       "b": "budak itu merdeka dengan kematiannya, yakni kematian tuan, dari ra’s al-māl (pokok harta peninggalan),() didahulukan atas utang dan wasiat"
+      }
+     ]
+    },
+    {
+     "j": "tafsil",
+     "t": "Jika ahli waris mengklaim harta tuan ada di tangan umm walad sebelum tuan wafat dan ia mengaku rusak sebelum wafat, ia dibenarkan dengan sumpah (posisi amanah); jika mengaku rusak setelah wafat, ia tidak dibenarkan tanpa bukti. Menurut fatwa al-Qadhi Husain, budak yang tuannya mengakui telah menyetubuhinya dan ia mengaku keguguran yang menjadikannya umm walad dibenarkan dengan sumpah bila mungkin.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00922",
+       "b": "Seandainya ahli waris tuannya mendakwakan [adanya] harta milik tuan di tangan umm walad sebelum kematiannya, lalu ia mengaku harta itu telah rusak"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.ummu-walad.budak-orang-lain",
+   "judul": "Menggauli budak perempuan milik orang lain",
+   "ar": "وطء أمة الغير",
+   "padanan": [
+    "menikahi budak orang lain anaknya milik siapa",
+    "tertipu mengira budak itu merdeka",
+    "menggauli budak orang lain karena syubhat",
+    "membeli budak yang pernah jadi istri"
+   ],
+   "butir": [
+    {
+     "j": "hukum",
+     "t": "Siapa yang menggauli budak perempuan orang lain dengan nikah atau zina lalu ia melahirkan, anaknya menjadi milik tuan budak itu.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "Barang siapa menggauli budak perempuan milik orang lain dengan nikah, maka anak darinya menjadi milik tuan budak itu"
+      },
+      {
+       "k": "fq",
+       "p": "00969.1",
+       "b": "budak perempuan orang lain dengan pernikahan) atau zina"
+      }
+     ]
+    },
+    {
+     "j": "kecuali",
+     "t": "Bila ia tertipu oleh pengakuan bahwa budak itu merdeka lalu memperoleh anak, anak itu merdeka dan ia wajib membayar nilai anak kepada tuan budak.",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00969.1",
+       "b": "bila seseorang tertipu oleh pengakuan bahwa seorang budak perempuan itu merdeka, lalu ia memperoleh anak darinya, anak itu merdeka, dan orang yang tertipu itu wajib membayar nilai anak itu kepada tuan budak tersebut"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila ia menggaulinya karena syubhat (mengira budaknya sendiri atau istrinya yang merdeka), anaknya merdeka dan ia wajib membayar nilai anak itu kepada tuannya; budak itu tidak menjadi ummu walad saat itu tanpa khilaf.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "Jika ia menggaulinya karena syubhat, anaknya darinya merdeka, dan ia wajib membayar harga anak itu kepada tuannya"
+      },
+      {
+       "k": "fq",
+       "p": "00969.2",
+       "b": "seperti ia mengira budak itu budaknya sendiri atau istrinya yang merdeka"
+      },
+      {
+       "k": "fq",
+       "p": "00969.2",
+       "b": "Budak itu tidak menjadi ummu walad saat itu, tanpa ada perbedaan pendapat"
+      }
+     ]
+    },
+    {
+     "j": "hukum",
+     "t": "Bila kemudian ia memiliki budak yang telah ia ceraikan itu, ia tidak menjadi ummu walad baginya karena persetubuhan dalam pernikahan sebelumnya.",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "budak itu tidak menjadi ummul walad baginya karena persetubuhan dalam nikah"
+      },
+      {
+       "k": "fq",
+       "p": "00969.3",
+       "b": "budak itu tidak menjadi ummu walad baginya karena persetubuhan dalam pernikahan) sebelumnya"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Abu Syuja' menyebut budak itu menjadi ummu walad karena persetubuhan syubhat menurut salah satu dari dua qaul.",
+     "q": "qil",
+     "r": [
+      {
+       "k": "mt",
+       "p": "0319",
+       "b": "ia menjadi ummul walad baginya karena persetubuhan syubhat menurut salah satu dari dua pendapat"
+      },
+      {
+       "k": "fq",
+       "p": "00969.3",
+       "b": "Budak itu menjadi ummu walad baginya karena persetubuhan syubhat menurut salah satu dari dua qaul"
+      }
+     ]
+    },
+    {
+     "j": "khilaf",
+     "t": "Menurut qaul kedua, yang diunggulkan dalam mazhab, ia tidak menjadi ummu walad karena persetubuhan syubhat itu.",
+     "q": "mutamad",
+     "r": [
+      {
+       "k": "fq",
+       "p": "00969.3",
+       "b": "Menurut qaul kedua, ia tidak menjadi ummu walad baginya, dan inilah pendapat yang diunggulkan dalam mazhab"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itq.hukum.penutup",
+   "judul": "Penutup dan kolofon Fathul Mu'in",
+   "butir": [
+    {
+     "j": "catatan",
+     "t": "Doa penutup penulis Zainuddin al-Malibari memohon kebebasan dari neraka, tempat di Firdaus, keikhlasan, manfaat luas, serta bekal saat datang ath-thammah (nama hari Kiamat, QS. an-Nazi'at: 34).",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00923",
+       "b": "Semoga Allah ta‘ala memerdekakan kita dari neraka, mengumpulkan kita dalam golongan orang-orang yang didekatkan"
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Pujian kepada Allah serta shalawat dan salam kepada Nabi Muhammad, keluarga, para sahabat, dan istri-istrinya, ditutup dengan hasbalah dan hauqalah.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00924",
+       "b": "Segala puji bagi Allah dengan pujian yang sebanding dengan nikmat-nikmat-Nya dan sepadan dengan tambahan karunia-Nya."
+      }
+     ]
+    },
+    {
+     "j": "sejarah",
+     "t": "Kolofon penulis: selesai menyalin bersih (tabyidh, dari naskah draf ke naskah bersih) syarah Fathul Mu'in pada waktu dhuha hari Jumat, 24 Ramadhan 982 Hijriah, disertai doa dan permintaan koreksi secara adil bila ada kekeliruan.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00925",
+       "b": "Aku selesai menyalin bersih (tabyīḍ)() syarah ini pada waktu dhuha hari Jumat, tanggal dua puluh empat bulan Ramadhan yang agung kedudukannya, tahun sembilan ratus delapan puluh dua [Hijriah]."
+      }
+     ]
+    },
+    {
+     "j": "catatan",
+     "t": "Penutup akhir kitab berupa hamdalah dan shalawat kepada Nabi Muhammad beserta keluarga dan sahabatnya.",
+     "r": [
+      {
+       "k": "fm",
+       "p": "2:00926",
+       "b": "Segala puji bagi Allah, Tuhan semesta alam. Ya Allah, limpahkanlah shalawat dan salam kepada junjungan kami, [Nabi] Muhammad"
+      }
+     ]
+    }
+   ],
+   "tali": [
+    {
+     "j": "lihat",
+     "ke": "itq.hukum"
+    }
+   ]
+  }
+ ]
 }
