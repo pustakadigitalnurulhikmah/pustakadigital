@@ -121,7 +121,7 @@ def periksa(simpul, keras=True):
 def main():
     a = sys.argv[1:]
     berkas = sorted(glob.glob(os.path.join(PETA, '*.json')))
-    berkas = [f for f in berkas if os.path.basename(f) not in ('kerangka.json', 'ganti.json')]
+    berkas = [f for f in berkas if os.path.basename(f) not in ('kerangka.json', 'ganti.json', 'hal.json')]
     if a and a[0] == '--kunci':
         inti = a[1]
         for s in muat(berkas):

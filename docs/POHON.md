@@ -27,6 +27,7 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
 - Berkas: `tanya/peta/<inti>.json`, kerangka, SKEMA.md, `kunci-terkunci.txt` (779 id dikunci; id terkunci tidak boleh hilang).
 - Alat: `alat/peta/periksa.py` (pemeriksa bukti, induk, tali, kunci; `--kunci <inti>` daftar id; `--kunci-simpan`), `alat/peta/gabung.py`.
 - Tashih 21 Des 2026 (thaharah): tali haid → junub.masjid; label qaul `qadim` (sentuh-dubur, diat.pembayaran); kalimat wajah butir 5 dirapikan.
+- Halaman publik **/p/peta-ilmu** (21 Des 2026): membaca langsung `tanya/peta/*.json` + `hal.json`, jadi otomatis ikut berkembang setiap pohon di-push. Kitab baru: jalankan `alat/peta/hal.py`.
 - Penumbuhan pohon oleh Antigravity: `docs/BRIEF-ANTIGRAVITY.md`.
 - Belum: pemuatan ke D1, vektor simpul, sambungan ke Tanya Kitab, uji. Situs belum berubah sama sekali.
 

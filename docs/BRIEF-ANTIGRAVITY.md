@@ -32,7 +32,7 @@ dengan id paragraf diberi awalan jilid bila bentrok.
 - Tandai `ragu: true` daripada menebak.
 
 ## D. Pemeriksaan wajib sebelum commit
-1. `python3 alat/peta/periksa.py` = **0 galat**; lalu `--kunci-simpan`.
+1. `python3 alat/peta/periksa.py` = **0 galat**; lalu `--kunci-simpan`; lalu `python3 alat/peta/hal.py` (peta halaman untuk /p/peta-ilmu).
 2. Cakupan: setiap paragraf berisi hukum di kitab baru dirujuk minimal satu butir.
 3. Sampel tashih: ambil 20 butir acak dari kitab baru, cocokkan maknanya dengan teks Arab paragraf rujukan; tulis hasilnya di laporan.
 
