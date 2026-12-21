@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Pohon Kitab Syarah">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f2e6"/>
+      <stop offset="60%" stop-color="#efe6d2"/>
+      <stop offset="100%" stop-color="#e5d9be"/>
+    </linearGradient>
+    <radialGradient id="glowS" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#14523d" stop-opacity=".1"/>
+      <stop offset="100%" stop-color="#14523d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grnS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c684c"/>
+      <stop offset="100%" stop-color="#0f3f2d"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="300" rx="10" fill="url(#bgS)"/>
+  <rect width="200" height="300" rx="10" fill="url(#glowS)"/>
+  <rect x="10" y="10" width="180" height="280" rx="6" fill="none" stroke="#b9933c" stroke-width="1.2" stroke-opacity=".6"/>
+  <!-- Akar -->
+  <g fill="none" stroke="#14523d" stroke-linecap="round" opacity=".82">
+    <path d="M100 224c-7 13-19 20-34 24" stroke-width="2.2"/>
+    <path d="M100 224c7 13 19 20 34 24" stroke-width="2.2"/>
+    <path d="M100 227c-3 11-10 18-16 22" stroke-width="1.5" opacity=".7"/>
+    <path d="M100 227c3 11 10 18 16 22" stroke-width="1.5" opacity=".7"/>
+  </g>
+  <!-- Batang & Cabang -->
+  <g fill="none" stroke="#14523d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 226V116" stroke-width="4.6"/>
+    <path d="M100 180c-16-8-30-20-40-36" stroke-width="2.8"/>
+    <path d="M100 180c16-8 30-20 40-36" stroke-width="2.8"/>
+    <path d="M100 152c-15-9-28-23-34-42" stroke-width="2.4"/>
+    <path d="M100 152c15-9 28-23 34-42" stroke-width="2.4"/>
+    <path d="M100 128c-10-10-16-22-18-36" stroke-width="2"/>
+    <path d="M100 128c10-10 16-22 18-36" stroke-width="2"/>
+    <path d="M100 116V80" stroke-width="2.2"/>
+  </g>
+  <!-- Kanopi Hijau Zamrud & Buah Emas -->
+  <g fill="url(#grnS)">
+    <circle cx="100" cy="68" r="10" opacity=".95"/>
+    <circle cx="80" cy="86" r="8.5" opacity=".9"/>
+    <circle cx="120" cy="86" r="8.5" opacity=".9"/>
+    <circle cx="62" cy="108" r="8.5" opacity=".88"/>
+    <circle cx="138" cy="108" r="8.5" opacity=".88"/>
+    <circle cx="56" cy="140" r="8" opacity=".84"/>
+    <circle cx="144" cy="140" r="8" opacity=".84"/>
+    <circle cx="82" cy="116" r="6.5" opacity=".82"/>
+    <circle cx="118" cy="116" r="6.5" opacity=".82"/>
+    <circle cx="100" cy="98" r="7.5" opacity=".9"/>
+    <circle cx="70" cy="134" r="5.5" opacity=".75"/>
+    <circle cx="130" cy="134" r="5.5" opacity=".75"/>
+  </g>
+  <g fill="#d6ae52">
+    <circle cx="100" cy="68" r="3.2"/>
+    <circle cx="80" cy="86" r="2.6"/>
+    <circle cx="120" cy="86" r="2.6"/>
+    <circle cx="62" cy="108" r="2.6"/>
+    <circle cx="138" cy="108" r="2.6"/>
+    <circle cx="100" cy="264" r="2.8"/>
+  </g>
+  <line x1="60" y1="264" x2="140" y2="264" stroke="#b9933c" stroke-width="1" stroke-opacity=".5"/>
+</svg>

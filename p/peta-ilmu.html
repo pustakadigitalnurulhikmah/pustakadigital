@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="/assets/t.css?v=102">
+<link rel="stylesheet" href="/assets/t.css?v=103">
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
@@ -44,51 +44,60 @@
 <main>
 <div class="pg-hero" aria-hidden="true"></div>
 <div class="wrap">
-<div class="pg-head"><small>Koleksi Pohon Pengetahuan</small><h1 id="ptJudulHal">Pohon Pengetahuan Fikih</h1><p id="ptSubHal">Pohon Utama gabungan seluruh kitab fikih yang sudah dicerna beserta koleksi pohon masing-masing kitab.</p></div>
+<div class="pg-head"><small>Koleksi Pohon Pengetahuan</small><h1 id="ptJudulHal">Pohon Pengetahuan Fikih</h1><p id="ptSubHal">Jelajahi struktur masalah fikih dari Pohon Utama maupun masing-masing kitab dalam daftar rincian atau bagan bercabang.</p></div>
 <div class="pg-body">
 
 <section class="pt-kol" aria-label="Koleksi Pohon Pengetahuan">
-  <div class="pt-kol-kep"><h2>Pilih Pohon Koleksi</h2><span>1 Pohon Utama · <em id="ptJmlKitab">4</em> Pohon Kitab</span></div>
+  <div class="pt-kol-kep"><h2>Pilih Pohon</h2><span>1 Pohon Utama · <em id="ptJmlKitab">4</em> Pohon Kitab</span></div>
   <div id="ptKoleksi" class="pt-kol-grid"></div>
 </section>
 
-<section class="pt-bar" aria-label="Pengaturan tampilan pohon">
-  <div class="pt-bar-info">
-    <span class="pt-badge-aktif" id="ptBadgeAktif">Pohon Utama</span>
-    <h2 id="ptNamaAktif">Pohon Utama Fikih Syafi'i</h2>
-    <p class="pt-stat" id="ptStat">Memuat peta…</p>
-  </div>
-  <div class="pt-bar-aksi">
-    <div class="pt-seg" id="ptSegSusun" role="group" aria-label="Susunan cabang" hidden>
-      <button type="button" data-susun="masalah" class="on">Kerangka Masalah</button>
-      <button type="button" data-susun="bab">Urutan Bab Kitab</button>
+<section class="pt-kendali" aria-label="Kendali dan pencarian pohon">
+  <div class="pt-ken-atas">
+    <div class="pt-bar-info">
+      <div class="pt-bar-baris"><span class="pt-badge-aktif" id="ptBadgeAktif">Pohon Utama</span><a class="pt-link-kitab" id="ptLinkKitab" href="#" hidden>Buka halaman kitab →</a></div>
+      <h2 id="ptNamaAktif">Pohon Utama Fikih Syafi'i</h2>
+      <p class="pt-stat" id="ptStat">Memuat peta…</p>
     </div>
     <div class="pt-seg" id="ptSegMode" role="group" aria-label="Bentuk tampilan">
       <button type="button" data-mode="daftar" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Daftar Rincian</button>
-      <button type="button" data-mode="bagan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7.2 12H12m0 0V6h4.8M12 12v6h4.8"/></svg>Bagan Pohon</button>
+      <button type="button" data-mode="bagan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M12 7.2V12m0 0H6v4.8M12 12h6v4.8"/></svg>Bagan Pohon</button>
+    </div>
+  </div>
+  <div class="pt-ken-bawah">
+    <div class="pt-cari">
+      <svg class="pt-cari-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="ptCari" type="search" placeholder="Cari masalah, mis. batal wudhu, qashar, wakaf…" autocomplete="off" aria-label="Cari di peta">
+      <div id="ptHasil" class="pt-hasil" hidden></div>
+    </div>
+    <div class="pt-seg pt-seg-sub" id="ptSegSusun" role="group" aria-label="Susunan cabang" hidden>
+      <button type="button" data-susun="masalah" class="on">Kerangka Masalah</button>
+      <button type="button" data-susun="bab">Urutan Bab Kitab</button>
     </div>
   </div>
 </section>
-
-<div class="pt-cari"><input id="ptCari" type="search" placeholder="Cari masalah, mis. batal wudhu, tindik telinga, qashar, wakaf" autocomplete="off" aria-label="Cari di peta"></div>
-<div id="ptHasil" class="pt-hasil" hidden></div>
 
 <div id="ptRubu"></div>
 
 <section id="ptBaganWrap" class="pt-bagan-wrap" hidden aria-label="Visualisasi Bagan Pohon">
   <div class="pt-bg-bar">
-    <span class="pt-bg-petunjuk">Ketuk lingkaran <b>+</b> untuk membuka cabang, ketuk kotak masalah untuk membaca butir hukumnya. Geser untuk berpindah.</span>
+    <span class="pt-bg-petunjuk">Ketuk <b>+</b> untuk membuka cabang ke bawah, ketuk kotak untuk membaca rincian hukum.</span>
     <div class="pt-bg-alat">
-      <button type="button" id="bgZoomIn" title="Perbesar" aria-label="Perbesar">+</button>
-      <button type="button" id="bgZoomOut" title="Perkecil" aria-label="Perkecil">−</button>
-      <button type="button" id="bgReset" title="Pusatkan ke akar">Pusatkan</button>
-      <button type="button" id="bgTutupSemua" title="Lipat cabang">Lipat</button>
-      <button type="button" id="bgPenuh" title="Layar penuh">Layar Penuh</button>
+      <span class="pt-bg-zoom-lbl" id="bgZoomLbl">100%</span>
+      <button type="button" id="bgFit" title="Paskan semua cabang terbuka ke layar">Pas Layar</button>
+      <button type="button" id="bgTutupSemua" title="Lipat kembali ke akar">Lipat</button>
+      <button type="button" id="bgPenuh" class="pt-btn-utama" title="Buka bagan dalam layar penuh">Layar Penuh</button>
     </div>
   </div>
   <div class="pt-bg-arena" id="bgArena">
     <div class="pt-bg-kanvas" id="bgKanvas">
       <svg id="bgSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="pt-bg-toast" id="bgToast" aria-hidden="true">Gunakan Ctrl + gulir atau tombol + / − untuk zoom</div>
+      <div class="pt-bg-hud" aria-label="Kontrol navigasi bagan">
+        <button type="button" id="bgZoomIn" title="Perbesar" aria-label="Perbesar">+</button>
+        <button type="button" id="bgZoomOut" title="Perkecil" aria-label="Perkecil">−</button>
+        <button type="button" id="bgReset" title="Pusatkan ke akar" aria-label="Pusatkan ke akar">⌖</button>
+      </div>
     </div>
     <aside class="pt-bg-panel" id="bgPanel" hidden aria-live="polite">
       <div class="pt-bgp-kep">
@@ -100,61 +109,73 @@
   </div>
 </section>
 
-<p class="pt-ket">Kitab yang sudah dipetakan: <span id="ptKitab">…</span>. <b>Pohon Utama</b> menggabungkan seluruh kitab untuk pencarian Tanya Kitab lengkap dengan derajat qaul dan tarjih; <b>Pohon Kitab</b> menampilkan isi murni masing-masing kitab. Label <b>tarjih</b> menandai penguatan pendapat pada kitab rujukan yang lebih tinggi; label <b>pendapat lemah</b> dan <b>qaul qadim</b> menandai cabang samping.</p>
+<p class="pt-ket">Kitab yang sudah dipetakan: <span id="ptKitab">…</span>. <b>Pohon Utama</b> menggabungkan seluruh kitab beserta tarjih lintas kitab; <b>Pohon Kitab</b> menampilkan isi murni masing-masing kitab.</p>
 </div>
 </div>
 </main>
 <style>
-.pt-kol{margin:0 0 26px}
-.pt-kol-kep{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.pt-kol{margin:0 0 22px}
+.pt-kol-kep{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 11px}
 .pt-kol-kep h2{font:600 18px var(--serif);color:var(--g8);margin:0}
 .pt-kol-kep span{font-size:12.5px;color:var(--muted)}
 .pt-kol-kep em{font-style:normal;font-weight:600;color:var(--g6)}
-.pt-kol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
-.pt-kartu{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-decoration:none;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .18s;position:relative;text-align:left}
-.pt-kartu:hover{border-color:var(--au);transform:translateY(-1px)}
-.pt-kartu.on{border-color:#14523d;box-shadow:0 0 0 2px rgba(20,82,61,.16);background:linear-gradient(180deg,#f5fbf7,var(--paper))}
+.pt-kol-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.pt-kartu{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .18s;position:relative;text-align:left;min-width:0}
+.pt-kartu:hover{border-color:var(--au);transform:translateY(-2px);box-shadow:0 6px 16px rgba(12,58,40,.07)}
+.pt-kartu.on{border-color:#14523d;box-shadow:0 0 0 2px rgba(20,82,61,.18);background:linear-gradient(180deg,#f3faf6,#fff)}
 .pt-kartu-utama{background:linear-gradient(135deg,#0f3f2d,#185c43);color:#fff;border-color:#0f3f2d}
 .pt-kartu-utama:hover{border-color:var(--au-l)}
-.pt-kartu-utama.on{background:linear-gradient(135deg,#0c3526,#14523d);border-color:var(--au);box-shadow:0 0 0 2.5px rgba(201,162,74,.45)}
-.pt-k-ikon{flex:0 0 46px;height:66px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#f3d999}
-.pt-k-ikon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pt-k-cov{flex:0 0 46px;width:46px;height:68px;border-radius:6px;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.14);background:var(--g1)}
+.pt-kartu-utama.on{background:linear-gradient(135deg,#0c3526,#14523d);border-color:var(--au);box-shadow:0 0 0 2.5px rgba(201,162,74,.48)}
+.pt-k-cov{flex:0 0 42px;width:42px;height:63px;border-radius:7px;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.15);background:#0f3f2d}
 .pt-k-teks{min-width:0;flex:1}
-.pt-k-teks small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--au-d);margin-bottom:2px}
+.pt-k-teks small{display:block;font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:var(--au-d);margin-bottom:2px}
 .pt-kartu-utama .pt-k-teks small{color:#f3d999}
-.pt-k-teks b{display:block;font:600 16px/1.25 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pt-k-teks span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pt-k-teks b{display:block;font:600 15px/1.22 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-k-teks span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .pt-kartu-utama .pt-k-teks span{color:rgba(255,255,255,.82)}
-.pt-k-angka{display:block;font-size:11.5px;font-weight:600;color:var(--g6);margin-top:4px}
+.pt-k-angka{display:block;font-size:11px;font-weight:600;color:var(--g6);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt-kartu-utama .pt-k-angka{color:#f6e3b4}
 
-.pt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;margin:0 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
-.pt-bar-info h2{font:600 clamp(20px,2.4vw,24px)/1.25 var(--serif);color:var(--ink);margin:4px 0 3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
-.pt-bar-info h2 a{font:500 13px var(--sans);color:var(--g6);text-decoration:none;border-bottom:1px dotted var(--g6)}
-.pt-badge-aktif{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#14523d;background:#e5f2eb;border-radius:999px;padding:2px 9px}
-.pt-stat{font-size:13.5px;color:var(--muted);margin:0}
-.pt-bar-aksi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pt-seg{display:inline-flex;background:var(--g0,#f2f6f3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.pt-seg[hidden]{display:none!important}
-.pt-seg button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink2);font:600 13px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .18s}
-.pt-seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pt-seg button.on{background:#14523d;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* Panel Kendali Terpadu */
+.pt-kendali{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 22px;box-shadow:0 4px 18px rgba(12,58,40,.05)}
+.pt-ken-atas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.pt-bar-info{min-width:0}
+.pt-bar-baris{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.pt-badge-aktif{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:#14523d;background:#e5f2eb;border-radius:999px;padding:3px 10px}
+.pt-link-kitab{font:600 12.5px var(--sans);color:var(--g6);text-decoration:none;border-bottom:1px dotted var(--g6)}
+.pt-link-kitab[hidden]{display:none!important}
+.pt-bar-info h2{font:600 clamp(20px,2.3vw,24px)/1.2 var(--serif);color:var(--ink);margin:0 0 3px}
+.pt-stat{font-size:13px;color:var(--muted);margin:0}
+.pt-ken-bawah{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid #efece4}
+.pt-cari{position:relative;flex:1 1 280px}
+.pt-cari-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:none;stroke:#6d7b73;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.pt-cari input{width:100%;padding:10px 16px 10px 40px;border:1px solid #ded9cc;border-radius:999px;font:14.5px var(--sans);background:#faf8f3;color:var(--ink);outline:0;transition:border-color .18s,background .18s,box-shadow .18s}
+.pt-cari input:focus{background:#fff;border-color:#14523d;box-shadow:0 0 0 3px rgba(20,82,61,.1)}
+.pt-hasil{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 36px rgba(12,58,40,.14);max-height:340px;overflow-y:auto}
+.pt-hasil a{display:block;padding:8px 12px;border-radius:9px;color:var(--ink);text-decoration:none;cursor:pointer;font-size:14px}
+.pt-hasil a:hover{background:var(--g0)}
+.pt-hasil a.pt-lintas{background:#fcf8ee;border:1px dashed var(--au-l);color:#6e4e10;font-weight:600;margin-top:4px}
+.pt-hasil small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:1px}
 
-.pt-cari{max-width:680px;margin:0 auto 24px}
-.pt-cari input{width:100%;padding:13px 18px;border:1px solid var(--line);border-radius:999px;font:15px var(--sans);background:var(--paper);box-shadow:var(--sh);outline:0}
-.pt-cari input:focus{border-color:var(--au)}
-.pt-rubu{margin:0 0 28px}
-.pt-rubu>h2{font:600 21px var(--serif);color:var(--g8);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.pt-seg{display:inline-flex;background:#f2f5f3;border:1px solid #dfe5e0;border-radius:999px;padding:3px;gap:2px}
+.pt-seg[hidden]{display:none!important}
+.pt-seg button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink2);font:600 13px var(--sans);padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.pt-seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-seg button.on{background:#14523d;color:#fff;box-shadow:0 2px 6px rgba(12,58,40,.2)}
+.pt-seg-sub button{padding:6px 12px;font-size:12.5px}
+
+/* Daftar Rincian */
+.pt-rubu{margin:0 0 26px}
+.pt-rubu>h2{font:600 20px var(--serif);color:var(--g8);margin:0 0 11px;display:flex;align-items:center;gap:10px}
 .pt-rubu>h2:after{content:"";flex:1;height:1px;background:var(--line)}
-.pt-inti{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin:0 0 10px;overflow:hidden}
+.pt-inti{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 9px;overflow:hidden}
 .pt-inti>summary{list-style:none;cursor:pointer;padding:13px 18px;display:flex;align-items:baseline;gap:10px}
 .pt-inti>summary::-webkit-details-marker,.pt-s>summary::-webkit-details-marker,.pt-g-det>summary::-webkit-details-marker{display:none}
-.pt-inti>summary b{font:600 18.5px var(--serif);color:var(--ink)}
+.pt-inti>summary b{font:600 18px var(--serif);color:var(--ink)}
 .pt-inti>summary .hal-bab{font-size:12px;color:var(--au-d);font-weight:500}
 .pt-inti>summary .ar,.pt-s>summary .ar,.pt-bgp-kep .ar{font-family:var(--arab);color:var(--au-d);font-size:17px}
 .pt-inti>summary .n{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
-.pt-inti[open]>summary{border-bottom:1px solid var(--line2)}
+.pt-inti[open]>summary{border-bottom:1px solid var(--line2);background:#fbfaf6}
 .pt-isi{padding:8px 14px 14px}
 .pt-s{margin:2px 0 2px 14px;border-left:2px solid var(--g2)}
 .pt-isi>.pt-s{margin-left:0}
@@ -183,46 +204,50 @@
 .pt-b .q.lemah{color:#8a5a2b;border-color:#e2c4a4;background:#fbf4ec}
 .pt-tali{margin:0 10px 8px 22px;font-size:13px;color:var(--muted)}
 .pt-tali a{color:var(--g6);text-decoration:none;border-bottom:1px solid var(--g2);margin-right:8px;cursor:pointer}
-.pt-hasil{max-width:760px;margin:-12px auto 24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--sh)}
-.pt-hasil a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer}
-.pt-hasil a:hover{background:var(--g0)}
-.pt-hasil a.pt-lintas{background:#fcf8ee;border:1px dashed var(--au-l);color:#6e4e10;font-weight:600;margin-top:4px}
-.pt-hasil small{display:block;color:var(--muted);font-size:12px;font-weight:400}
 
-/* Mode Bagan Pohon Visual (Tashjir) */
-.pt-bagan-wrap{border:1px solid var(--line);border-radius:var(--r);background:#faf7ef;overflow:hidden;margin:0 0 24px;box-shadow:var(--sh)}
-.pt-bagan-wrap.penuh{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;display:flex;flex-direction:column}
-.pt-bg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--paper);border-bottom:1px solid var(--line)}
+/* Mode Bagan Pohon Visual Vertikal (Top-Down) */
+.pt-bagan-wrap{border:1px solid var(--line);border-radius:18px;background:#faf7ef;overflow:hidden;margin:0 0 24px;box-shadow:0 8px 28px rgba(12,58,40,.08)}
+.pt-bagan-wrap.penuh{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;border:0;display:flex;flex-direction:column}
+.pt-bg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
 .pt-bg-petunjuk{font-size:12.5px;color:var(--muted)}
-.pt-bg-alat{display:flex;flex-wrap:wrap;gap:6px}
-.pt-bg-alat button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 11px;font:600 12.5px var(--sans);cursor:pointer}
-.pt-bg-alat button:hover{border-color:#14523d;color:#14523d}
-.pt-bg-arena{position:relative;height:clamp(460px,68vh,740px);display:flex;overflow:hidden}
+.pt-bg-alat{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pt-bg-zoom-lbl{font:600 12px var(--sans);color:var(--muted);padding:0 6px;min-width:44px;text-align:center}
+.pt-bg-alat button{border:1px solid #d9d4c7;background:#fff;color:var(--ink);border-radius:9px;padding:6px 12px;font:600 12.5px var(--sans);cursor:pointer;transition:all .16s}
+.pt-bg-alat button:hover{border-color:#14523d;color:#14523d;background:#f4faf6}
+.pt-bg-alat button.pt-btn-utama{background:#14523d;border-color:#14523d;color:#fff}
+.pt-bg-alat button.pt-btn-utama:hover{background:#0c3a28;color:#fff}
+.pt-bg-arena{position:relative;height:clamp(460px,64vh,700px);display:flex;overflow:hidden}
 .pt-bagan-wrap.penuh .pt-bg-arena{flex:1;height:auto}
-.pt-bg-kanvas{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(#dfd7c5 1px,transparent 1px);background-size:20px 20px}
+.pt-bg-kanvas{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none;background-color:#faf7ef;background-image:radial-gradient(#dcd3bf 1px,transparent 1px);background-size:22px 22px}
 .pt-bg-kanvas.geser{cursor:grabbing}
 .pt-bg-kanvas svg{width:100%;height:100%;display:block;user-select:none}
-.bg-link{fill:none;stroke:#c8bea6;stroke-width:1.6}
+.pt-bg-toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) translateY(-8px);background:rgba(12,58,40,.9);color:#fff;font:500 12.5px var(--sans);padding:7px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .22s,transform .22s;z-index:4;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pt-bg-toast.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
+.pt-bg-hud{position:absolute;right:14px;bottom:14px;z-index:4;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #dfd9cb;border-radius:12px;padding:5px;box-shadow:0 6px 20px rgba(12,58,40,.12)}
+.pt-bg-hud button{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#14523d;font:700 17px/1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.pt-bg-hud button:hover{background:#eaf4ee}
+
+.bg-link{fill:none;stroke:#c4b89d;stroke-width:1.7}
 .bg-node{cursor:pointer}
-.bg-node rect.kotak{rx:10;ry:10;stroke-width:1.5;transition:stroke .15s,fill .15s}
+.bg-node rect.kotak{rx:11;ry:11;stroke-width:1.5;transition:stroke .15s,fill .15s}
 .bg-node.lv0 rect.kotak{fill:#14523d;stroke:#0c3a28}
-.bg-node.lv1 rect.kotak{fill:#eef6f1;stroke:#9ec3ae}
+.bg-node.lv1 rect.kotak{fill:#edf6f0;stroke:#98bfa9}
 .bg-node.lv2 rect.kotak{fill:#fffdf8;stroke:#d5cbb4}
 .bg-node.lv3 rect.kotak{fill:#ffffff;stroke:#dfd8c8}
 .bg-node.aktif rect.kotak{stroke:#c9a24a;stroke-width:2.6;fill:#fff9e8}
 .bg-node.lv0.aktif rect.kotak{fill:#14523d;stroke:#e6c167}
-.bg-node text.jdl{font:600 12.5px Inter,system-ui,sans-serif;fill:#1b2821}
+.bg-node text.jdl{font:600 12.5px Inter,system-ui,sans-serif;fill:#1b2821;text-anchor:middle}
 .bg-node.lv0 text.jdl{fill:#ffffff;font-size:13.5px}
-.bg-node text.arab{font:13.5px 'ArabKitab','Traditional Arabic',serif;fill:#8b6914}
+.bg-node text.arab{font:13px 'ArabKitab','Traditional Arabic',serif;fill:#8b6914;text-anchor:middle}
 .bg-node.lv0 text.arab{fill:#f3d999}
-.bg-node text.sub{font:500 10.5px Inter,system-ui,sans-serif;fill:#6b7870}
+.bg-node text.sub{font:500 10.5px Inter,system-ui,sans-serif;fill:#6b7870;text-anchor:middle}
 .bg-node.lv0 text.sub{fill:#cfe5d8}
-.bg-exp circle{fill:#f5efe0;stroke:#b7a57a;stroke-width:1.3}
+.bg-exp circle{fill:#fffdf7;stroke:#b7a57a;stroke-width:1.4}
 .bg-exp:hover circle{fill:#14523d;stroke:#14523d}
-.bg-exp text{font:700 10.5px Inter,system-ui,sans-serif;fill:#4e3b10;text-anchor:middle;dominant-baseline:central}
+.bg-exp text{font:700 10px Inter,system-ui,sans-serif;fill:#4e3b10;text-anchor:middle;dominant-baseline:central}
 .bg-exp:hover text{fill:#ffffff}
 
-.pt-bg-panel{width:min(400px,100%);background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:100%;z-index:3;box-shadow:-4px 0 18px rgba(0,0,0,.06)}
+.pt-bg-panel{width:min(390px,100%);background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;max-height:100%;z-index:5;box-shadow:-6px 0 22px rgba(0,0,0,.08)}
 .pt-bg-panel[hidden]{display:none!important}
 .pt-bgp-kep{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2);background:#fbfaf6}
 .pt-bgp-kep small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
@@ -231,13 +256,23 @@
 .pt-bgp-isi{padding:10px 14px 18px;overflow-y:auto;flex:1}
 .pt-bgp-isi .pt-b,.pt-bgp-isi .pt-g,.pt-bgp-isi .pt-tali,.pt-bgp-isi .pt-banding{margin-left:0;margin-right:0}
 
-@media(max-width:760px){
-  .pt-bar{padding:14px}
-  .pt-kol-grid{grid-template-columns:1fr}
-  .pt-bg-arena{flex-direction:column;height:74vh}
-  .pt-bg-panel{width:100%;max-height:52%;border-left:0;border-top:1px solid var(--line)}
+@media(max-width:1100px){
+  .pt-kol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.pt-ket{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:760px){
+  .pt-kol-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .pt-kol-grid .pt-kartu{flex:0 0 236px;scroll-snap-align:start}
+  .pt-kendali{padding:14px;border-radius:15px}
+  .pt-ken-atas{flex-direction:column;align-items:stretch}
+  .pt-seg{width:100%;justify-content:stretch}
+  .pt-seg button{flex:1;justify-content:center}
+  .pt-bg-petunjuk{display:none}
+  .pt-bg-bar{justify-content:flex-end}
+  .pt-bg-arena{flex-direction:column;height:58vh;min-height:380px}
+  .pt-bagan-wrap.penuh .pt-bg-arena{height:auto;min-height:0}
+  .pt-bg-panel{width:100%;max-height:54%;border-left:0;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.1)}
+}
+.pt-ket{font-size:13px;color:var(--muted);margin-top:20px}
 </style>
 <script>
 (function(){
@@ -246,7 +281,7 @@ var RUBU_NAMA={ibadat:"Ibadat",muamalat:"Muamalat",munakahat:"Munakahat",jinayat
 var Q={ashah:'al-ashah',azhar:'al-azhar',shahih:'ash-shahih',mutamad:'',qil:'pendapat lemah',dhaif:'pendapat lemah',qadim:'qaul qadim','mazhab-lain':'mazhab lain'};
 
 var sp0=new URLSearchParams(location.search);
-var pohonAktif=sp0.get('kitab')||''; // '' = Pohon Utama, atau 'mt'|'fq'|'mn'|'fm'
+var pohonAktif=sp0.get('kitab')||'';
 var modeTampil=sp0.get('tampil')==='bagan'?'bagan':'daftar';
 var modeSusun=sp0.get('susun')==='bab'?'bab':'masalah';
 
@@ -254,6 +289,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function ambil(u){return fetch(B+u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function induk(id){var i=id.lastIndexOf('.');return i<0?'':id.slice(0,i)}
 function pastikanHal(){return H?Promise.resolve(H):(H_PR||(H_PR=ambil('hal.json').then(function(d){H=d;return d}).catch(function(){H={};return H})))}
+function sampulPohon(peran){return peran==='utama'?'/assets/pohon-utama.svg':(peran==='matan'?'/assets/pohon-matan.svg':'/assets/pohon-syarah.svg')}
 
 function muatInti(n){
   if(DATA[n])return pastikanHal().then(function(){return DATA[n]});
@@ -306,7 +342,7 @@ function butirTersaring(s,kd){
   });
 }
 function gantiHTML(id,kd){
-  if(kd)return ''; // catatan tarjih lintas kitab khusus Pohon Utama
+  if(kd)return '';
   var gs=GANTI[id];if(!gs||!gs.length)return '';
   return gs.map(function(g){
     return '<div class="pt-g"><span class="lbl">Tarjih</span>'+esc(g.ke)+'<span class="r">'+rujuk(g.rujuk)+'</span>'+
@@ -380,16 +416,16 @@ function renderKoleksi(){
   var kol=R.koleksi||[];
   document.getElementById('ptJmlKitab').textContent=kol.length;
   var html='<a class="pt-kartu pt-kartu-utama'+(pohonAktif===''?' on':'')+'" data-pilih="" href="/p/peta-ilmu">'+
-    '<span class="pt-k-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="19" r="2.2"/><circle cx="6" cy="7" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M12 16.8V7.2M12 13 6 9.2M12 13l6-3.8"/></svg></span>'+
-    '<span class="pt-k-teks"><small>Pohon Utama · Rujukan Tanya Kitab</small><b>Fikih Mazhab Syafi\'i</b><span>Gabungan &amp; Tarjih '+kol.length+' Kitab</span>'+
-    '<em class="pt-k-angka">'+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir · '+(R.tarjih||42)+' tarjih</em></span></a>';
+    '<img class="pt-k-cov" src="'+sampulPohon('utama')+'" alt="Pohon Utama" width="42" height="63">'+
+    '<span class="pt-k-teks"><small>Pohon Utama</small><b>Fikih Syafi\'i</b><span>Gabungan '+kol.length+' Kitab</span>'+
+    '<em class="pt-k-angka">'+R.simpul.toLocaleString('id-ID')+' masalah</em></span></a>';
   kol.forEach(function(k){
     var on=pohonAktif===k.kode?' on':'';
     var peran=k.peran==='matan'?'Pohon Matan':'Pohon Syarah';
     html+='<a class="pt-kartu'+on+'" data-pilih="'+esc(k.kode)+'" href="/p/peta-ilmu?kitab='+esc(k.kode)+'">'+
-      (k.sampul?'<img class="pt-k-cov" src="'+esc(k.sampul)+'" alt="'+esc(k.judul)+'" width="46" height="68" loading="lazy">':'')+
+      '<img class="pt-k-cov" src="'+sampulPohon(k.peran)+'" alt="Pohon '+esc(k.judul)+'" width="42" height="63" loading="lazy">'+
       '<span class="pt-k-teks"><small>'+esc(peran)+'</small><b>'+esc(k.judul)+'</b><span>'+esc(k.penulis)+'</span>'+
-      '<em class="pt-k-angka">'+k.simpul.toLocaleString('id-ID')+' masalah · '+k.butir.toLocaleString('id-ID')+' butir</em></span></a>';
+      '<em class="pt-k-angka">'+k.simpul.toLocaleString('id-ID')+' masalah</em></span></a>';
   });
   box.innerHTML=html;
 }
@@ -399,18 +435,20 @@ function renderKepalaDanDaftar(){
   var kd=pohonAktif,kk=kd&&KOL_MAP[kd];
   if(kd&&!kk){pohonAktif='';kd='';}
   var bdg=document.getElementById('ptBadgeAktif'),nm=document.getElementById('ptNamaAktif'),st=document.getElementById('ptStat'),inp=document.getElementById('ptCari');
-  var segSusun=document.getElementById('ptSegSusun');
+  var segSusun=document.getElementById('ptSegSusun'),lk=document.getElementById('ptLinkKitab');
   if(kk){
-    bdg.textContent='Koleksi Pohon Kitab · '+(kk.peran==='matan'?'Matan':'Syarah');
-    nm.innerHTML='Pohon Kitab '+esc(kk.judul)+(kk.url?' <a href="'+esc(kk.url)+'">Buka halaman kitab →</a>':'');
-    st.textContent=kk.penulis+' · '+Object.keys(kk.inti||{}).length+' inti · '+kk.simpul.toLocaleString('id-ID')+' masalah · '+kk.butir.toLocaleString('id-ID')+' butir ('+(kk.bab||[]).length+' bab asli)';
+    bdg.textContent='Pohon Kitab · '+(kk.peran==='matan'?'Matan':'Syarah');
+    nm.textContent='Pohon '+kk.judul;
+    if(kk.url){lk.href=kk.url;lk.hidden=false}else{lk.hidden=true}
+    st.textContent=kk.penulis+' · '+kk.simpul.toLocaleString('id-ID')+' masalah · '+kk.butir.toLocaleString('id-ID')+' butir';
     inp.placeholder='Cari masalah di Pohon '+kk.judul+'…';
     segSusun.hidden=false;
   }else{
     bdg.textContent='Pohon Utama · Gabungan & Tarjih';
     nm.textContent="Pohon Utama Fikih Syafi'i";
-    if(R)st.textContent=Object.keys(K.inti).length+' inti · '+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir · '+(R.tarjih||42)+' catatan tarjih';
-    inp.placeholder='Cari masalah, mis. batal wudhu, tindik telinga, qashar, wakaf';
+    lk.hidden=true;
+    if(R)st.textContent=Object.keys(K.inti).length+' inti · '+R.simpul.toLocaleString('id-ID')+' masalah · '+R.butir.toLocaleString('id-ID')+' butir · '+(R.tarjih||42)+' tarjih';
+    inp.placeholder='Cari masalah, mis. batal wudhu, qashar, wakaf…';
     segSusun.hidden=true;
   }
   document.querySelectorAll('#ptSegSusun button').forEach(function(b){b.classList.toggle('on',b.dataset.susun===modeSusun)});
@@ -459,11 +497,12 @@ function renderKepalaDanDaftar(){
   }
 }
 
-/* ==================== BAGAN POHON VISUAL (TASHJIR SVG) ==================== */
-var BG={mekar:{},aktif:'',zoom:1,tx:36,ty:36,pohon:null,peta:{}};
+/* ==================== BAGAN POHON VISUAL VERTIKAL (TOP-DOWN) ==================== */
+var W_BOX=192,H_BOX=64,GAP_X=22,GAP_Y=56;
+var BG={mekar:{},aktif:'',zoom:1,tx:0,ty:32,pohon:null,peta:{},barisan:[]};
+
 function bangunDataBagan(){
   var kd=pohonAktif,kk=kd&&KOL_MAP[kd],peta={};
-  // Indeks anak dari daftar cari di ringkas.json agar seluruh 1.299 simpul langsung siap tanpa unduh 5 MB
   var anakR={};
   if(R&&R.cari){
     R.cari.forEach(function(it){
@@ -473,7 +512,6 @@ function bangunDataBagan(){
   }
   function buatSimpul(id,lv){
     var ch=(anakR[id]||[]).slice();
-    // Tambahkan cabang tingkat 1 dari kerangka yang mungkin hanya berupa induk tanpa baris simpul sendiri
     if(lv===1&&K.inti[id]){
       (K.inti[id][1]||[]).forEach(function(c){
         var cid=id+'.'+c;
@@ -528,72 +566,100 @@ function siapkanBagan(resetKamera){
   bangunDataBagan();
   if(!Object.keys(BG.mekar).length||resetKamera){
     BG.mekar={_akar:true};
-    // Mekarkan tingkat Rubu'/Jilid pertama agar langsung tampak bercabang indah
-    if(BG.pohon&&BG.pohon.anak.length){BG.mekar[BG.pohon.anak[0].id]=true}
   }
-  gambarBagan(resetKamera);
+  gambarBagan(resetKamera?'fit':false);
 }
 
-function gambarBagan(pusatkanAkar){
+function gambarBagan(modeFokus){
   var akar=BG.pohon;if(!akar)return;
-  var W_BOX=224,H_BOX=58,GAP_X=72,GAP_Y=14;
-  var barisan=[],tautan=[],urutY=0;
+  var barisan=[],tautan=[],curX=0;
+
+  // Layout vertikal top-down: akar di atas, cabang turun ke bawah
   function ukur(nd,depth){
-    nd.x=depth*(W_BOX+GAP_X);
+    nd.y=depth*(H_BOX+GAP_Y);
     var terbuka=!!BG.mekar[nd.id]&&nd.anak&&nd.anak.length>0;
     if(!terbuka){
-      nd.y=urutY*(H_BOX+GAP_Y);
-      urutY++;
+      nd.x=curX;
+      curX+=W_BOX+GAP_X;
     }else{
       nd.anak.forEach(function(c){ukur(c,depth+1);tautan.push([nd,c])});
-      nd.y=(nd.anak[0].y+nd.anak[nd.anak.length-1].y)/2;
+      nd.x=(nd.anak[0].x+nd.anak[nd.anak.length-1].x)/2;
     }
     barisan.push(nd);
   }
   ukur(akar,0);
+  BG.barisan=barisan;
 
   var svg=document.getElementById('bgSvg');
   var gLinks=tautan.map(function(pair){
-    var a=pair[0],b=pair[1],x1=a.x+W_BOX+11,y1=a.y+H_BOX/2,x2=b.x,y2=b.y+H_BOX/2,mx=(x1+x2)/2;
-    return '<path class="bg-link" d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'"/>';
+    var a=pair[0],b=pair[1];
+    var x1=a.x+W_BOX/2,y1=a.y+H_BOX+11;
+    var x2=b.x+W_BOX/2,y2=b.y;
+    var my=(y1+y2)/2;
+    return '<path class="bg-link" d="M'+x1+','+y1+' C'+x1+','+my+' '+x2+','+my+' '+x2+','+y2+'"/>';
   }).join('');
 
   var gNodes=barisan.map(function(nd){
     var lvCls='lv'+Math.min(nd.lv,3)+(BG.aktif===nd.id?' aktif':'');
     var adaAnak=nd.anak&&nd.anak.length>0,terbuka=!!BG.mekar[nd.id];
-    var sub=nd.sub||(nd.tarjih?'★ Ada catatan tarjih':(adaAnak?nd.anak.length+' cabang':'Ketuk untuk rincian'));
-    var jdl=potong(nd.judul,nd.ar?24:30);
+    var sub=nd.sub||(nd.tarjih?'★ Catatan tarjih':(adaAnak?nd.anak.length+' cabang':'Lihat rincian'));
+    var jdl=potong(nd.judul,24);
     var ar=potong(nd.ar||'',18);
+    var cx=W_BOX/2;
     var tombol=adaAnak&&nd.id!=='_akar'?
-      '<g class="bg-exp" data-exp="'+esc(nd.id)+'" transform="translate('+(W_BOX+1)+','+(H_BOX/2)+')"><circle r="11"/><text>'+(terbuka?'−':'+'+nd.anak.length)+'</text></g>':'';
+      '<g class="bg-exp" data-exp="'+esc(nd.id)+'" transform="translate('+cx+','+(H_BOX+2)+')"><circle r="11"/><text>'+(terbuka?'−':'+'+nd.anak.length)+'</text></g>':'';
     return '<g class="bg-node '+lvCls+'" data-nid="'+esc(nd.id)+'" transform="translate('+nd.x+','+nd.y+')">'+
       '<rect class="kotak" width="'+W_BOX+'" height="'+H_BOX+'"/>'+
-      '<text class="jdl" x="12" y="22">'+esc(jdl)+'</text>'+
-      (ar?'<text class="arab" x="'+(W_BOX-16)+'" y="44" text-anchor="end">'+esc(ar)+'</text>':'')+
-      '<text class="sub" x="12" y="43">'+esc(potong(sub,ar?18:32))+'</text>'+
+      '<text class="jdl" x="'+cx+'" y="'+(ar?'22':'27')+'">'+esc(jdl)+'</text>'+
+      (ar?'<text class="arab" x="'+cx+'" y="40">'+esc(ar)+'</text>':'')+
+      '<text class="sub" x="'+cx+'" y="'+(ar?'55':'47')+'">'+esc(potong(sub,26))+'</text>'+
       tombol+'</g>';
   }).join('');
 
   svg.innerHTML='<g id="bgG" transform="translate('+BG.tx+','+BG.ty+') scale('+BG.zoom+')">'+gLinks+gNodes+'</g>';
-  if(pusatkanAkar){pusatkanSimpul('_akar')}
+  if(modeFokus==='fit'){pasKeLayar()}
+  else if(typeof modeFokus==='string'){pusatkanSimpul(modeFokus)}
 }
 
 function terapkanTransform(){
   var g=document.getElementById('bgG');
   if(g)g.setAttribute('transform','translate('+BG.tx+','+BG.ty+') scale('+BG.zoom+')');
+  var lbl=document.getElementById('bgZoomLbl');
+  if(lbl)lbl.textContent=Math.round(BG.zoom*100)+'%';
 }
+
+function pasKeLayar(){
+  var arr=BG.barisan;if(!arr||!arr.length)return;
+  var arena=document.getElementById('bgKanvas');
+  var cw=arena.clientWidth||800,ch=arena.clientHeight||480;
+  var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  arr.forEach(function(nd){
+    if(nd.x<minX)minX=nd.x;
+    if(nd.x+W_BOX>maxX)maxX=nd.x+W_BOX;
+    if(nd.y<minY)minY=nd.y;
+    if(nd.y+H_BOX+14>maxY)maxY=nd.y+H_BOX+14;
+  });
+  var pad=34,bw=Math.max(1,maxX-minX),bh=Math.max(1,maxY-minY);
+  var z=Math.min((cw-pad*2)/bw,(ch-pad*2)/bh,1.08);
+  BG.zoom=Math.max(0.32,Math.min(1.3,z));
+  BG.tx=Math.round((cw-bw*BG.zoom)/2-minX*BG.zoom);
+  BG.ty=Math.round(Math.max(26,(ch-bh*BG.zoom)/2)-minY*BG.zoom);
+  terapkanTransform();
+}
+
 function pusatkanSimpul(id){
   var nd=BG.peta[id]||BG.pohon;if(!nd)return;
   var arena=document.getElementById('bgKanvas');
-  var cw=arena.clientWidth||800,ch=arena.clientHeight||500;
-  BG.tx=Math.round((id==='_akar'?44:cw*0.28)-nd.x*BG.zoom);
-  BG.ty=Math.round(ch*0.45-(nd.y+29)*BG.zoom);
+  var cw=arena.clientWidth||800,ch=arena.clientHeight||480;
+  BG.tx=Math.round(cw/2-(nd.x+W_BOX/2)*BG.zoom);
+  BG.ty=Math.round((id==='_akar'?36:ch*0.26)-nd.y*BG.zoom);
   terapkanTransform();
 }
+
 function bukaRincianBagan(id){
   var nd=BG.peta[id];if(!nd)return;
   if(id.indexOf('_')===0){
-    if(id!=='_akar'){BG.mekar[id]=!BG.mekar[id];gambarBagan(false)}
+    if(id!=='_akar'){BG.mekar[id]=!BG.mekar[id];gambarBagan(BG.mekar[id]?id:false)}
     return;
   }
   BG.aktif=id;gambarBagan(false);
@@ -611,28 +677,73 @@ function bukaRincianBagan(id){
     if(anak.length){
       html+='<div class="pt-tali" style="margin-top:10px"><b>Sub-masalah ('+anak.length+'):</b> '+anak.map(function(c){return '<a data-ke="'+esc(c)+'">'+esc(judul(c))+'</a>'}).join('')+'</div>';
     }
-    isi.innerHTML=html||'<p class="pt-stat" style="text-align:left">Pilih salah satu sub-cabang di samping untuk membaca rincian butirnya.</p>';
+    isi.innerHTML=html||'<p class="pt-stat" style="text-align:left">Pilih salah satu cabang di bawah untuk membaca rincian butirnya.</p>';
   });
 }
 
 (function siapkanInteraksiBagan(){
-  var kanvas=document.getElementById('bgKanvas'),geser=false,sx=0,sy=0,stx=0,sty=0,pindah=0;
+  var kanvas=document.getElementById('bgKanvas'),wrap=document.getElementById('ptBaganWrap'),toast=document.getElementById('bgToast'),toastT=null;
+  var geser=false,sx=0,sy=0,stx=0,sty=0,pindah=0;
+  var ptrs={},pinchDist=0,pinchZoom=1;
+
+  function tampilToast(){
+    if(!toast)return;toast.classList.add('tampil');
+    clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('tampil')},1700);
+  }
+  function zoomKe(faktor,cx,cy){
+    var nz=Math.max(0.28,Math.min(2.2,BG.zoom*faktor));
+    var r=kanvas.getBoundingClientRect();
+    var mx=cx!=null?cx:r.width/2,my=cy!=null?cy:r.height/2;
+    BG.tx=mx-(mx-BG.tx)*(nz/BG.zoom);
+    BG.ty=my-(my-BG.ty)*(nz/BG.zoom);
+    BG.zoom=nz;terapkanTransform();
+  }
+
   kanvas.addEventListener('pointerdown',function(e){
-    if(e.target.closest('.bg-exp')||e.target.closest('.bg-node'))pindah=0;
+    if(e.target.closest('.pt-bg-hud'))return;
+    ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(ptrs);
+    if(ids.length===2){
+      var a=ptrs[ids[0]],b=ptrs[ids[1]];
+      pinchDist=Math.hypot(a.x-b.x,a.y-b.y)||1;pinchZoom=BG.zoom;geser=false;return;
+    }
     geser=true;pindah=0;sx=e.clientX;sy=e.clientY;stx=BG.tx;sty=BG.ty;
     kanvas.classList.add('geser');
   });
   window.addEventListener('pointermove',function(e){
+    if(ptrs[e.pointerId])ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(ptrs);
+    if(ids.length===2&&pinchDist){
+      var a=ptrs[ids[0]],b=ptrs[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y);
+      var r=kanvas.getBoundingClientRect();
+      var mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
+      var nz=Math.max(0.28,Math.min(2.2,pinchZoom*(d/pinchDist)));
+      BG.tx=mx-(mx-BG.tx)*(nz/BG.zoom);BG.ty=my-(my-BG.ty)*(nz/BG.zoom);BG.zoom=nz;
+      terapkanTransform();pindah=1;return;
+    }
     if(!geser)return;
     var dx=e.clientX-sx,dy=e.clientY-sy;
     if(Math.abs(dx)+Math.abs(dy)>5)pindah=1;
     if(pindah){BG.tx=stx+dx;BG.ty=sty+dy;terapkanTransform()}
   });
-  window.addEventListener('pointerup',function(){if(geser){geser=false;kanvas.classList.remove('geser')}});
+  function lepas(e){
+    delete ptrs[e.pointerId];
+    if(Object.keys(ptrs).length<2)pinchDist=0;
+    if(geser){geser=false;kanvas.classList.remove('geser')}
+  }
+  window.addEventListener('pointerup',lepas);
+  window.addEventListener('pointercancel',lepas);
+
   kanvas.addEventListener('click',function(e){
-    if(pindah)return;
+    if(pindah||e.target.closest('.pt-bg-hud'))return;
     var ex=e.target.closest('[data-exp]');
-    if(ex){var id=ex.getAttribute('data-exp');BG.mekar[id]=!BG.mekar[id];gambarBagan(false);return}
+    if(ex){
+      var id=ex.getAttribute('data-exp');
+      BG.mekar[id]=!BG.mekar[id];
+      gambarBagan(BG.mekar[id]?id:false);
+      return;
+    }
     var nd=e.target.closest('[data-nid]');
     if(nd){
       var nid=nd.getAttribute('data-nid');
@@ -641,22 +752,33 @@ function bukaRincianBagan(id){
       bukaRincianBagan(nid);
     }
   });
+
+  // Anti-tabrakan dengan scroll layar utama: mode normal hanya zoom dengan Ctrl+wheel; mode Layar Penuh bebas zoom
   kanvas.addEventListener('wheel',function(e){
+    var penuh=wrap.classList.contains('penuh');
+    if(!penuh&&!e.ctrlKey&&!e.metaKey){
+      tampilToast();
+      return; // biarkan halaman utama menggulir normal
+    }
     e.preventDefault();
-    var f=e.deltaY<0?1.12:0.89,nz=Math.max(0.35,Math.min(2.2,BG.zoom*f));
-    var r=kanvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
-    BG.tx=mx-(mx-BG.tx)*(nz/BG.zoom);BG.ty=my-(my-BG.ty)*(nz/BG.zoom);BG.zoom=nz;
-    terapkanTransform();
+    var f=e.deltaY<0?1.12:0.89;
+    var r=kanvas.getBoundingClientRect();
+    zoomKe(f,e.clientX-r.left,e.clientY-r.top);
   },{passive:false});
-  document.getElementById('bgZoomIn').onclick=function(){BG.zoom=Math.min(2.2,BG.zoom*1.18);terapkanTransform()};
-  document.getElementById('bgZoomOut').onclick=function(){BG.zoom=Math.max(0.35,BG.zoom/1.18);terapkanTransform()};
+
+  document.getElementById('bgZoomIn').onclick=function(){zoomKe(1.2)};
+  document.getElementById('bgZoomOut').onclick=function(){zoomKe(1/1.2)};
   document.getElementById('bgReset').onclick=function(){BG.zoom=1;pusatkanSimpul('_akar')};
-  document.getElementById('bgTutupSemua').onclick=function(){BG.mekar={_akar:true};gambarBagan(true)};
-  document.getElementById('bgPenuh').onclick=function(){
-    var w=document.getElementById('ptBaganWrap'),on=w.classList.toggle('penuh');
-    this.textContent=on?'Keluar Penuh':'Layar Penuh';
-    pusatkanSimpul(BG.aktif||'_akar');
-  };
+  document.getElementById('bgFit').onclick=function(){pasKeLayar()};
+  document.getElementById('bgTutupSemua').onclick=function(){BG.mekar={_akar:true};gambarBagan('fit')};
+  function aturPenuh(on){
+    wrap.classList.toggle('penuh',on);
+    document.body.style.overflow=on?'hidden':'';
+    document.getElementById('bgPenuh').textContent=on?'Keluar Penuh':'Layar Penuh';
+    setTimeout(function(){pasKeLayar()},60);
+  }
+  document.getElementById('bgPenuh').onclick=function(){aturPenuh(!wrap.classList.contains('penuh'))};
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.classList.contains('penuh'))aturPenuh(false)});
   document.getElementById('bgpTutup').onclick=function(){document.getElementById('bgPanel').hidden=true};
 })();
 
@@ -750,6 +872,7 @@ function cari(q){
 }
 
 document.addEventListener('click',function(e){
+  if(!e.target.closest('.pt-cari'))document.getElementById('ptHasil').hidden=true;
   var pk=e.target.closest('#ptKoleksi [data-pilih]');
   if(pk){
     e.preventDefault();

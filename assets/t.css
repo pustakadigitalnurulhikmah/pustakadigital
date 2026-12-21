@@ -1584,3 +1584,51 @@ body.hal-kitab.over .k-hero:before{background:linear-gradient(180deg,rgba(8,20,1
   .mus-situs.mus-gulir:active{opacity:1;transform:scale(1)}
 }
 
+/* revisi 102: latar masjid samar di koleksi kitab, koleksi pohon di beranda & sampul pohon */
+.h-koleksi-bg{position:relative;overflow:hidden;isolation:isolate;background:#f7f4ec}
+.h-koleksi-bg:before{content:"";position:absolute;inset:-24px;z-index:-2;background:url(/assets/hero-masjid.webp) center 28%/cover no-repeat;opacity:.16;filter:blur(3.5px) saturate(.88);transform:scale(1.03);pointer-events:none}
+.h-koleksi-bg:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg,#fbfbf9) 0%,rgba(251,250,246,.52) 16%,rgba(249,246,238,.46) 52%,rgba(244,239,229,.78) 88%,var(--krem,#f4efe5) 100%);pointer-events:none}
+.h-koleksi-bg .wrap{position:relative;z-index:1}
+.h-koleksi-bg .card{background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:10px 10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(12,58,40,.06);transition:transform .22s,box-shadow .22s,background .22s}
+.h-koleksi-bg .card:hover{background:rgba(255,255,255,.95);box-shadow:0 10px 24px rgba(12,58,40,.11)}
+@media (max-width:760px){
+  .h-koleksi-bg:before{background-image:url(/assets/hero-masjid-1000.webp);background-position:62% 25%;opacity:.14}
+  .h-koleksi-bg .card{padding:8px 8px 10px;border-radius:12px}
+}
+.kol-masjid-wrap{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:clamp(18px,3vw,30px);background:#f7f4ec;border:1px solid var(--line)}
+.kol-masjid-wrap:before{content:"";position:absolute;inset:-20px;z-index:-2;background:url(/assets/hero-masjid.webp) center 25%/cover no-repeat;opacity:.14;filter:blur(3.5px) saturate(.85);pointer-events:none}
+.kol-masjid-wrap:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(251,250,246,.72) 0%,rgba(250,247,240,.54) 45%,rgba(251,250,246,.82) 100%);pointer-events:none}
+.kol-masjid-wrap .card{background:rgba(255,255,255,.78);padding:9px 9px 11px;border-radius:13px;border:1px solid rgba(255,255,255,.85);box-shadow:0 3px 12px rgba(12,58,40,.05)}
+@media (max-width:760px){
+  .kol-masjid-wrap{padding:14px 10px;border-radius:14px}
+  .kol-masjid-wrap:before{background-image:url(/assets/hero-masjid-1000.webp);opacity:.12}
+}
+
+/* Koleksi Pohon Pengetahuan di Beranda */
+.h-pohon{background:linear-gradient(180deg,#fbfbf9 0%,#f5f8f5 100%)}
+.hp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.hp-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;transition:transform .22s,box-shadow .22s,border-color .22s;box-shadow:0 3px 12px rgba(12,58,40,.04)}
+.hp-card:hover{transform:translateY(-4px);border-color:var(--au);box-shadow:0 12px 26px rgba(12,58,40,.11)}
+.hp-card.hp-utama{background:linear-gradient(180deg,#0f3f2d 0%,#14523d 100%);border-color:#0f3f2d;color:#fff}
+.hp-card.hp-utama:hover{border-color:var(--au-l)}
+.hp-cov{position:relative;display:block;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#0f3f2d;box-shadow:0 6px 14px rgba(10,36,27,.14)}
+.hp-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.hp-card:hover .hp-cov img{transform:scale(1.03)}
+.hp-b{position:absolute;right:7px;bottom:7px;font:600 10.5px/1 var(--sans);letter-spacing:.3px;padding:4px 8px;border-radius:999px;background:rgba(12,58,40,.86);color:#f3dc9c;border:1px solid rgba(236,210,142,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hp-card h3{margin:11px 2px 2px;font:600 clamp(15.5px,1.3vw,18px)/1.25 var(--serif);color:var(--ink)}
+.hp-card.hp-utama h3{color:#fff}
+.hp-by{margin:0 2px;font-size:12.5px;color:var(--muted)}
+.hp-card.hp-utama .hp-by{color:rgba(255,255,255,.82)}
+.hp-n{margin:8px 2px 0;padding-top:7px;border-top:1px dashed var(--line2,#e6dfd0);font:600 11.5px/1.3 var(--sans);color:var(--g6,#14523d)}
+.hp-card.hp-utama .hp-n{border-top-color:rgba(255,255,255,.18);color:#f6e3b4}
+@media (max-width:1024px){
+  .hp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .hp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hp-card{padding:9px 9px 11px;border-radius:13px}
+  .hp-card.hp-utama{grid-column:1/-1;display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center}
+  .hp-card.hp-utama .hp-cov{grid-row:1/4}
+  .hp-card.hp-utama h3{margin:0}
+  .hp-card.hp-utama .hp-n{margin-top:4px;padding-top:6px}
+}

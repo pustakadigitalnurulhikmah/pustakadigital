@@ -3,11 +3,18 @@
 > Dibaca PERTAMA oleh agen mana pun (Claude / Antigravity). Diperbarui SEBELUM berhenti.
 
 ## Terakhir dikerjakan
-- Tanggal & agen: 2026-12-22, Antigravity (Orkestrator Carbon + 2 Subagen Neon)
-- Tahap: Modernisasi menyeluruh tampilan UI/UX Beranda, Halaman Koleksi, dan Halaman Detail Kitab (`revisi 101`)
-- Posisi terakhir: Uji visual Desktop (`1440×900`) & Mobile (`390×844`) lulus 100% (0 console error, 0 overflow); siap/sudah commit & push ke `main`
+- Tanggal & agen: 2026-12-22, Antigravity
+- Tahap: Revisi tata letak beranda, latar masjid koleksi kitab, halaman Tanya Kitab, Koleksi Pohon (sampul pohon), dan Bagan Pohon vertikal (`revisi 102`, `t.css?v=103`)
+- Posisi terakhir: Uji visual Desktop (`1440×900`) & Mobile (`390×844`) lulus; siap commit & push ke `main`
 
 ## Sudah selesai
+- **Revisi 102 (22 Des 2026)**:
+  - **Urutan Beranda (`index.html`)**: Koleksi Kitab (`#koleksi`) → Ulama (`#ulama`) → Bidang Ilmu (`#bidang`) → Keunggulan (`#keunggulan`) → Koleksi Pohon Pengetahuan (`#pohon`) → Ayat → Donasi → Kontak.
+  - **Latar Masjid Samar di Koleksi Kitab**: `#koleksi` di beranda dan `.kol-masjid-wrap` di `/p/daftar-kitab` menggunakan `/assets/hero-masjid.webp` (dan `-1000.webp` di HP) dengan blur lembut & fade gradient atas-bawah + kartu kaca tipis agar kontras tetap tajam.
+  - **Koleksi Pohon Pengetahuan bersampul Gambar Pohon**: Membuat 3 ilustrasi SVG pohon (`assets/pohon-utama.svg`, `assets/pohon-matan.svg`, `assets/pohon-syarah.svg`), dipasang di Beranda (`#pohon`), `/p/daftar-kitab`, dan `/p/peta-ilmu` (menggantikan sampul kitab).
+  - **Halaman Tanya Kitab (`/p/tanya.html`)**: Contoh pertanyaan (`#tkContoh`) otomatis disembunyikan begitu pertanyaan diajukan (muncul lagi saat tombol hapus `×` diklik); filter diringkas menjadi 2 dropdown (Bidang & Kitab) sebaris; teks catatan/disclaimer berulang dibuang agar fokus dan lapang.
+  - **Halaman Pohon Ilmu & Bagan Vertikal (`/p/peta-ilmu.html`)**: Menu disatukan ke dalam 1 panel kendali terpadu (`.pt-kendali`); bagan SVG diubah menjadi **bercabang ke bawah (top-down)** dengan tombol `+`/`−` di tengah bawah induk, HUD zoom/pusat mengambang, tombol **Pas Layar** & **Layar Penuh**, serta anti-tabrakan dengan scroll layar utama (scroll halaman tidak dibajak saat mode normal; zoom bebas via `Ctrl+gulir`, pinch 2 jari, tombol HUD, atau mode Layar Penuh).
+  - **Cache-busting**: `/assets/t.css?v=103` diperbarui pada seluruh 89 berkas HTML.
 - **Koleksi Beranda & Rak Seri *Ihya’ ‘Ulumiddin***: Beranda kini menampilkan 15 judul kitab unik (tanpa sampul kembar), dilengkapi *segmented tabs* saring edisi (`Semua Edisi` · `Terjemah` · `Arab / Tahqiq`), pembaruan angka chip kategori otomatis, serta **Rak Seri *Ihya’ ‘Ulumiddin*** (42 kitab) bergaya kipas 3 sampul yang dapat dibuka/tutup.
 - **Kartu Kitab & Keunggulan**: Penambahan lencana edisi (`.ed-b`: `Terjemah`, `Arab`, `Tahqiq`, `Jawi`, `Mushaf`) di sudut kanan bawah sampul, efek lipatan punggung buku (`.cover:after`), serta 4 ikon garis tipis (`.ft-ic`) pada seksi `#keunggulan`.
 - **Koleksi per Ulama (`#ulama`)**: Dibatasi maksimal 5 judul unik per kartu ulama + tautan `Lihat +N kitab lainnya →` dalam CSS Grid 4 kolom yang sejajar tingginya.
