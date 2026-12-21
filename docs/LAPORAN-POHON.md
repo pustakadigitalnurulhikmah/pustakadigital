@@ -1,5 +1,20 @@
 # Laporan Penumbuhan Pohon Pengetahuan Tanya Kitab
 
+## 2026-12-22 — Penyempurnaan Pohon, Indeks Ringan `ringkas.json`, & Tampilan `/p/peta-ilmu`
+
+- **Kelengkapan simpul (`100%`)**: melengkapi **35 simpul** baru dari `fm` Jilid 2 yang sebelumnya belum memiliki istilah Arab (`ar`, tanpa harakat) dan kata kunci pertanyaan awam (`padanan`, 3–4 ungkapan sehari-hari per simpul) pada inti `hudud`, `itq`, `jihad`, `jinayah`, `muamalah`, `nikah`, dan `qadha`. Kini seluruh **1.299 / 1.299 simpul** memiliki `judul`, `ar`, dan `padanan` lengkap.
+- **Tashih butir `ragu` (`0 ragu`)**: memverifikasi satu-satunya butir bertanda `ragu` (`nikah.khiyar-aib.istri` butir #4) terhadap teks Arab `fq 00670.2` (*«فَلَا يَثْبُتُ بِهِ الْخِيَارُ فِيْ فَسْخِ النِّكَاحِ وَلَوْ دَامَ، خِلَافًا لِلْمُتَوَلِّيْ»*), merapikan redaksinya, dan menghapus tanda `ragu` sehingga seluruh **8.748 butir** kini `0 ragu`.
+- **Tambahan `tali` lintas inti (+13 tali; total 1.034 tali, 134 lintas inti)**: menyambungkan jembatan masalah terkait antar-inti (`nikah.wali.muhakkam` ↔ `qadha.qadhi.tahkim`, `nikah.walimah.adab-makan` ↔ `shiyam.sunah.memutus-puasa`, `qadha.bayyinah.ahli-waris` → `faraidh.ahli-waris`, `qadha.bayyinah.zhafar` → `muamalah.ghashb`, `muamalah.salam.qardh.manfaat` → `muamalah.riba`, `jinayah.diat.janin.aborsi` → `faraidh.ahli-waris.kandungan`, `nikah.mahram` → `thaharah.wudhu.batal.sentuh`, `thaharah.hadas-larangan.haid` ↔ `shiyam.batal.haid-gila-murtad`, dkk.).
+- **Normalisasi transliterasi**: membersihkan **139 bidang teks** (`t`/`judul`/`padanan`) yang masih memuat diakritik Latin (`ṣ/ḍ/ṭ/ẓ/ḥ/ā/ī/ū`) menjadi transliterasi baku tanpa diakritik (`sh/dh/th/zh/h/a/i/u`, `al-ashah`, `mudhtar`) tanpa menyentuh kutipan bukti `b`.
+- **Muat tunda & penyempurnaan `/p/peta-ilmu` (`alat/peta/hal.py`, `tanya/peta/ringkas.json`, `p/peta-ilmu.html`)**:
+  - `hal.py` kini juga membangun `tanya/peta/ringkas.json` (267 KB) berisi statistik per inti dan indeks pencarian ringan seluruh 1.299 simpul.
+  - Beban unduhan awal `/p/peta-ilmu` turun **±94%** (dari **5,14 MB** / 21 berkas JSON sekaligus menjadi **~302 KB**: `kerangka.json` + `ringkas.json` + `ganti.json`), sedangkan berkas `<inti>.json` dan `hal.json` hanya diunduh saat bab dibuka (tanpa duplikasi fetch, mendukung lompatan langsung `#hash` maupun `hashchange`).
+  - Tautan rujukan kitab berjilid kini menampilkan nomor jilid secara otomatis (*Minhaj ath-Thalibin Jilid 1–4 hlm. N →*, *Fathul Mu'in Jilid 1–2 hlm. N →*).
+  - Menambahkan lencana `TARJIH` dan kotak penjelasan tarjih dari `tanya/peta/ganti.json` (42 entri) beserta rincian lipat perbandingan pendapat sebelumnya dan rujukan halamannya, serta memperbarui meta description halaman.
+- **Kebersihan repo & uji browser lokal**: menambahkan `_kerja/` ke `.gitignore`; validasi `python alat/peta/periksa.py` → **`1299 simpul, 8748 butir, 10759 rujukan, 0 galat, 0 peringatan`**; diuji di browser lokal (`1280×800` & HP `390×780`) dengan `0` galat JS dan `0` elemen meluber.
+
+---
+
 ## 2026-12-21 — Tinjauan 11 `ganti_usul` Fathul Mu'in (`fm` J1–J2)
 
 - **Diperiksa**: 11 usulan `ganti_usul` (6 dari Jilid 1, 5 dari Jilid 2) dicocokkan terhadap butir `mt`/`fq`/`mn`/`fm` di pohon dan teks Arab *Fathul Mu'in*.
