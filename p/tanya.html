@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="/assets/t.css?v=103">
+<link rel="stylesheet" href="/assets/t.css?v=104">
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
@@ -38,7 +38,7 @@
 .tk-kotak button[type="submit"]:disabled{opacity:.6;cursor:wait}
 .tk-saring{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #efece4}
 .tk-saring label{font:600 12px var(--sans);color:var(--muted);letter-spacing:.03em}
-.tk-saring select{border:1px solid #ded9cc;background:#faf8f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314523d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/13px no-repeat;border-radius:999px;padding:7px 32px 7px 14px;font:500 13px var(--sans);color:var(--ink);max-width:100%;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;transition:border-color .18s}
+.tk-saring select{border:1px solid #ded9cc;background:#faf8f3;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);color:var(--ink);max-width:100%;cursor:pointer;transition:border-color .18s}
 .tk-saring select:focus,.tk-saring select:hover{border-color:#14523d;outline:none}
 .tk-contoh{margin:18px 2px 0;transition:opacity .2s}
 .tk-contoh[hidden]{display:none!important}
@@ -46,8 +46,11 @@
 .tk-contoh-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tk-contoh button{text-align:left;border:1px solid #e6e0d2;background:#fff;border-radius:12px;padding:10px 14px;font:500 13.5px/1.4 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .18s,background .18s,transform .15s}
 .tk-contoh button:hover{border-color:#14523d;background:#f5faf7;transform:translateY(-1px)}
-.tk-catat{margin:20px 2px 0;font:13px/1.6 var(--sans);color:var(--muted);text-align:center}
-.tk-catat[hidden]{display:none!important}
+.tk-catat{display:none}
+.tk-meta-pohon{margin:14px 2px 0;text-align:center}
+.tk-meta-pohon p{margin:0;font:13.5px/1.55 var(--sans);color:var(--muted)}
+.tk-meta-pohon a{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 14px;border-radius:999px;background:#eef6f1;border:1px solid #cce2d5;color:#14523d;font:600 13px var(--sans);text-decoration:none;transition:all .18s}
+.tk-meta-pohon a:hover{background:#14523d;border-color:#14523d;color:#fff}
 
 /* Hasil Pencarian — Fokus & Lapang */
 .tk-muat{display:flex;gap:10px;align-items:center;margin:22px 2px;font:14px var(--sans);color:var(--muted)}
@@ -144,6 +147,11 @@
   <select id="tkKitab" aria-label="Pilih kitab"><option value="">Semua kitab</option></select>
 </div>
 </form>
+
+<div class="tk-meta-pohon" id="tkMetaPohon">
+  <p>Dibuat berdasarkan pohon pengetahuan yang dibentuk dari kumpulan kitab-kitab.</p>
+  <a href="/p/peta-ilmu">Jelajahi Pohon →</a>
+</div>
 
 <div class="tk-contoh" id="tkContoh">
   <span class="tk-contoh-jdl">Contoh pertanyaan</span>

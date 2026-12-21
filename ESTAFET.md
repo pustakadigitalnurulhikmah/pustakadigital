@@ -4,10 +4,17 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-22, Antigravity
-- Tahap: Revisi tata letak beranda, latar masjid koleksi kitab, halaman Tanya Kitab, Koleksi Pohon (sampul pohon), dan Bagan Pohon vertikal (`revisi 102`, `t.css?v=103`)
-- Posisi terakhir: Uji visual Desktop (`1440×900`) & Mobile (`390×844`) lulus; siap commit & push ke `main`
+- Tahap: Penyempurnaan Koleksi Pohon (penamaan "Pohon …", statistik inti/cabang/masalah, tampilan fokus 1 pohon & 2 tingkat opsi), Koleksi Kitab, dan Tanya Kitab (`revisi 103`, `t.css?v=104`)
+- Posisi terakhir: Uji visual Desktop (`1440×900`) & Mobile (`390×844`) lulus; siap/sudah commit & push ke `main`
 
 ## Sudah selesai
+- **Revisi 103 (22 Des 2026)**:
+  - Penamaan seragam seluruh pohon menjadi **Pohon Utama Fikih Syafi‘i**, **Pohon Matan Taqrib**, **Pohon Fathul Qarib**, **Pohon Minhaj ath-Thalibin**, dan **Pohon Fathul Mu‘in** di Beranda, `/p/daftar-kitab`, dan `/p/peta-ilmu`.
+  - Statistik tiap pohon diubah ke format **inti · cabang · masalah** (dihitung akurat dari `kerangka.json` & `ringkas.json`: mis. Pohon Utama `5 inti · 21 cabang · 1.299 masalah`, Pohon Fathul Mu‘in `4 inti · 19 cabang · 798 masalah`).
+  - `/p/daftar-kitab`: tautan `Buka Bagan Pohon →` dihapus karena sudah otomatis tersedia saat pohon dibuka.
+  - `/p/peta-ilmu`: mode galeri vs **mode fokus 1 pohon** (saat satu pohon dipilih, pohon lain tidak ditampilkan di sampingnya; tombol `← Semua Pohon` untuk kembali; kotak cari masalah tepat di bawah gambar & profil pohon; 2 tingkat pilihan jelas dengan penjelasan singkat: **1. Bentuk Tampilan** [`Pohon dalam Bentuk Rincian` / `Pohon dalam Bentuk Bagan`] dan **2. Urutan Susunan** [`Urutan Pembahasan` / `Urutan Kitab`]).
+  - Di bawah kolom pencarian Tanya Kitab (Beranda `#tanya` & `/p/tanya`): teks *"Dibuat berdasarkan pohon pengetahuan yang dibentuk dari kumpulan kitab-kitab."* diikuti tombol `Jelajahi Pohon →`.
+  - Cache-busting dinaikkan ke `/assets/t.css?v=104` di seluruh 89 HTML.
 - **Revisi 102 (22 Des 2026)**:
   - **Urutan Beranda (`index.html`)**: Koleksi Kitab (`#koleksi`) → Ulama (`#ulama`) → Bidang Ilmu (`#bidang`) → Keunggulan (`#keunggulan`) → Koleksi Pohon Pengetahuan (`#pohon`) → Ayat → Donasi → Kontak.
   - **Latar Masjid Samar di Koleksi Kitab**: `#koleksi` di beranda dan `.kol-masjid-wrap` di `/p/daftar-kitab` menggunakan `/assets/hero-masjid.webp` (dan `-1000.webp` di HP) dengan blur lembut & fade gradient atas-bawah + kartu kaca tipis agar kontras tetap tajam.

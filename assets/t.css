@@ -1632,3 +1632,8 @@ body.hal-kitab.over .k-hero:before{background:linear-gradient(180deg,rgba(8,20,1
   .hp-card.hp-utama h3{margin:0}
   .hp-card.hp-utama .hp-n{margin-top:4px;padding-top:6px}
 }
+/* revisi 103: tautan Jelajahi Pohon di bawah Tanya Kitab beranda */
+.h-tanya-ket{display:block;margin-top:14px}
+.h-tanya-pohon{margin-top:10px}
+.h-tanya-pohon a{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:999px;background:#eef6f1;border:1px solid #c9e0d3;color:#14523d;font:600 13.5px var(--sans);text-decoration:none;transition:all .18s}
+.h-tanya-pohon a:hover{background:#14523d;border-color:#14523d;color:#fff}

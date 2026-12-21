@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="/assets/t.css?v=103">
+<link rel="stylesheet" href="/assets/t.css?v=104">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pustakadigital.com/#org","name":"Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/","logo":"https://pustakadigital.com/assets/logo.png"},{"@type":"WebSite","@id":"https://pustakadigital.com/#web","name":"Pustaka Kitab Digital","alternateName":["Pustaka Digital Nurul Hikmah","Pustaka Digital","pustakadigital.com"],"description":"Kumpulan kitab Arab klasik populer berharakat lengkap, bertanda baca tepat, dan diterjemahkan dengan baik ke bahasa Indonesia, tersusun per paragraf.","url":"https://pustakadigital.com/","inLanguage":"id","publisher":{"@id":"https://pustakadigital.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://pustakadigital.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 <link rel="preload" as="image" href="/assets/hero-nawawi-v2.webp" media="(min-width:761px)"><link rel="preload" as="image" href="/assets/hero-nawawi-m.webp" media="(max-width:760px)">
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
@@ -70,7 +70,8 @@
 <h2>Punya Pertanyaan? Tanyakan pada Kitab</h2>
 <p>Tulis pertanyaan Anda, lalu temukan jawabannya langsung dari teks kitab: lengkap dengan teks Arab, terjemah, dan halamannya.</p>
 <form action="/p/tanya" method="get" role="search"><input name="q" type="search" maxlength="300" placeholder="Misalnya: apa saja yang membatalkan wudhu?" aria-label="Pertanyaan" required><button type="submit">Cari di Kitab</button></form>
-<small>Didukung Pohon Pengetahuan Fikih (Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu‘in) &amp; puluhan kitab lainnya · <a href="/p/peta-ilmu">Jelajahi Koleksi Pohon →</a></small>
+<small class="h-tanya-ket">Dibuat berdasarkan pohon pengetahuan yang dibentuk dari kumpulan kitab-kitab.</small>
+<div class="h-tanya-pohon"><a href="/p/peta-ilmu">Jelajahi Pohon →</a></div>
 </div>
 </section>
 <section class="h-sec" id="tentang">
@@ -127,15 +128,14 @@
 </section>
 <section class="h-sec h-pohon" id="pohon">
 <div class="wrap">
-<div class="h-head"><span class="h-pil">Peta Ilmu</span><h2>Koleksi Pohon Pengetahuan</h2><p>Jaringan masalah dan hukum fikih yang dipetakan dari kitab-kitab pokok — tersedia dalam daftar rincian maupun bagan pohon bercabang.</p></div>
+<div class="h-head"><span class="h-pil">Peta Ilmu</span><h2>Koleksi Pohon Pengetahuan</h2><p>Jaringan masalah dan hukum fikih yang dipetakan dari kitab-kitab pokok — tersedia dalam bentuk rincian maupun bagan pohon.</p></div>
 <div class="hp-grid">
-<a class="hp-card hp-utama" href="/p/peta-ilmu"><span class="hp-cov"><img src="/assets/pohon-utama.svg" alt="Pohon Utama Fikih Mazhab Syafi‘i" width="200" height="300" loading="lazy"><em class="hp-b">Pohon Utama</em></span><h3>Fikih Mazhab Syafi‘i</h3><p class="hp-by">Gabungan &amp; Tarjih 4 Kitab</p><span class="hp-n">1.299 masalah · 8.748 butir</span></a>
-<a class="hp-card" href="/p/peta-ilmu?kitab=mt"><span class="hp-cov"><img src="/assets/pohon-matan.svg" alt="Pohon Matan Taqrib" width="200" height="300" loading="lazy"><em class="hp-b">Matan</em></span><h3>Matan Taqrib</h3><p class="hp-by">Abu Syuja‘</p><span class="hp-n">676 masalah · 1.084 butir</span></a>
-<a class="hp-card" href="/p/peta-ilmu?kitab=fq"><span class="hp-cov"><img src="/assets/pohon-syarah.svg" alt="Pohon Fathul Qarib" width="200" height="300" loading="lazy"><em class="hp-b">Syarah</em></span><h3>Fathul Qarib</h3><p class="hp-by">Ibnu Qasim al-Ghazzi</p><span class="hp-n">772 masalah · 2.364 butir</span></a>
-<a class="hp-card" href="/p/peta-ilmu?kitab=mn"><span class="hp-cov"><img src="/assets/pohon-matan.svg" alt="Pohon Minhaj ath-Thalibin" width="200" height="300" loading="lazy"><em class="hp-b">Matan</em></span><h3>Minhaj ath-Thalibin</h3><p class="hp-by">Imam an-Nawawi</p><span class="hp-n">1.111 masalah · 4.425 butir</span></a>
-<a class="hp-card" href="/p/peta-ilmu?kitab=fm"><span class="hp-cov"><img src="/assets/pohon-syarah.svg" alt="Pohon Fathul Mu‘in" width="200" height="300" loading="lazy"><em class="hp-b">Syarah</em></span><h3>Fathul Mu‘in</h3><p class="hp-by">Zainuddin al-Malibari</p><span class="hp-n">798 masalah · 1.938 butir</span></a>
+<a class="hp-card hp-utama" href="/p/peta-ilmu?pohon=utama"><span class="hp-cov"><img src="/assets/pohon-utama.svg" alt="Pohon Utama Fikih Syafi‘i" width="200" height="300" loading="lazy"><em class="hp-b">Pohon Utama</em></span><h3>Pohon Utama Fikih Syafi‘i</h3><p class="hp-by">Gabungan &amp; Tarjih 4 Kitab</p><span class="hp-n">5 inti · 21 cabang · 1.299 masalah</span></a>
+<a class="hp-card" href="/p/peta-ilmu?kitab=mt"><span class="hp-cov"><img src="/assets/pohon-matan.svg" alt="Pohon Matan Taqrib" width="200" height="300" loading="lazy"><em class="hp-b">Matan</em></span><h3>Pohon Matan Taqrib</h3><p class="hp-by">Abu Syuja‘</p><span class="hp-n">5 inti · 21 cabang · 676 masalah</span></a>
+<a class="hp-card" href="/p/peta-ilmu?kitab=fq"><span class="hp-cov"><img src="/assets/pohon-syarah.svg" alt="Pohon Fathul Qarib" width="200" height="300" loading="lazy"><em class="hp-b">Syarah</em></span><h3>Pohon Fathul Qarib</h3><p class="hp-by">Ibnu Qasim al-Ghazzi</p><span class="hp-n">5 inti · 21 cabang · 772 masalah</span></a>
+<a class="hp-card" href="/p/peta-ilmu?kitab=mn"><span class="hp-cov"><img src="/assets/pohon-matan.svg" alt="Pohon Minhaj ath-Thalibin" width="200" height="300" loading="lazy"><em class="hp-b">Matan</em></span><h3>Pohon Minhaj ath-Thalibin</h3><p class="hp-by">Imam an-Nawawi</p><span class="hp-n">5 inti · 21 cabang · 1.111 masalah</span></a>
+<a class="hp-card" href="/p/peta-ilmu?kitab=fm"><span class="hp-cov"><img src="/assets/pohon-syarah.svg" alt="Pohon Fathul Mu‘in" width="200" height="300" loading="lazy"><em class="hp-b">Syarah</em></span><h3>Pohon Fathul Mu‘in</h3><p class="hp-by">Zainuddin al-Malibari</p><span class="hp-n">4 inti · 19 cabang · 798 masalah</span></a>
 </div>
-<div class="h-more"><a class="hb hb-o" href="/p/peta-ilmu?tampil=bagan">Jelajahi Bagan Pohon Ilmu →</a></div>
 </div>
 </section>
 <section class="h-ayat">
