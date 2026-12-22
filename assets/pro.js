@@ -35,8 +35,8 @@
   }
   window.PD_PUNYA = punyaAkses;
 
-  /* SAKLAR PRO: true = edisi Arab tetap gratis penuh; edisi terjemah pratinjau gratis lalu bisa dibuka per kitab atau sekaligus. */
-  var PRO_AKTIF = true;
+  /* SAKLAR PRO: false = sementara gratis semua sampai QRIS aktif (ubah ke true untuk mengaktifkan kembali). */
+  var PRO_AKTIF = false;
   window.PD_PRO_AKTIF = PRO_AKTIF;
 
   var buku = d.querySelector('#book[data-dir]');

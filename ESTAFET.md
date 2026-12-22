@@ -4,8 +4,8 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-22, Antigravity
-- Tahap: Integrasi **DOKU Checkout (Production)** untuk pembelian edisi terjemah per kitab (Rp10.000, bisa diatur khusus per kitab di Admin) & sekaligus semua kitab / Pustaka Pro (Rp100.000 selamanya), aktivasi saklar `PRO_AKTIF = true` (edisi Arab tetap 100% gratis, terjemah tetap ada pratinjau gratis 15% halaman awal), serta pengarsipan halaman & menu Donasi (`/p/donasi` → 301 `/p/pro`, arsip di `alat/arsip-donasi.html`)
-- Posisi terakhir: Siap commit & push ke `main` (Workers Builds); secrets `DOKU_CLIENT_ID` & `DOKU_SECRET_KEY` sudah terpasang di Worker `pustakadigital`, Notification URL `https://pustakadigital.com/api/doku/webhook` sudah tersimpan di 23 channel aktif DOKU Dashboard. QRIS di DOKU masih `UPDATING` (begitu `ACTIVE`, tinggal geser ke urutan #1 di Checkout Appearance tanpa ubah kode).
+- Tahap: Integrasi **DOKU Checkout (Production)** selesai & teruji transaksi nyata (`PD-20261222-46543175`, VA BSI Rp10.000 `SUCCESS` otomatis membuka `bidayatul-hidayah`). Sesuai arahan Teungku, saklar **`PRO_AKTIF` dimatikan sementara (`false`)** agar seluruh terjemah gratis dulu sampai QRIS aktif.
+- Posisi terakhir: Semua backend DOKU, secrets, Notification URL (23 channel), `/p/pro`, `/p/admin`, dan pengarsipan Donasi sudah tayang; saklar `PRO_AKTIF = false` (`pro.js?v=4`, `a.js?v=53`). **PENGINGAT:** begitu QRIS di DOKU berubah `ACTIVE`, geser QRIS ke posisi #1 di *Checkout Appearance*, cek *Kredensial QRIS* / Notification URL QR Payment, lalu nyalakan kembali `PRO_AKTIF = true` di `assets/pro.js` & `assets/a.js` (naikkan `?v=`).
 
 ## Sudah selesai
 - **Integrasi DOKU Checkout & Akses Terjemah (22 Des 2026)**:
