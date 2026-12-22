@@ -267,3 +267,17 @@ body{background:#d9c3a0 url(/assets/latar-flip3.webp) center/cover no-repeat fix
 .pt-dua{color:#0c3a28;background:rgba(12,58,40,.07)}
 .pt-balik{border:0;background:none;color:#0c3a28;font:500 13.5px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
 .pt-cat{font-size:12px!important;color:#8a938d!important;margin:6px 0 0!important}
+.pt-pilihan{display:flex;flex-direction:column;gap:10px;margin:14px 0 10px;text-align:left}
+.pt-opsi{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 16px;border-radius:16px;border:1px solid #d9d2be;background:#fff;color:#0c3a28;font-family:Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.pt-opsi:hover{transform:translateY(-1px);border-color:#c9a64c;box-shadow:0 8px 20px rgba(12,58,40,.1)}
+.pt-opsi:disabled{opacity:.7;cursor:wait;transform:none}
+.pt-opsi span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt-opsi b{font-size:14.5px;font-weight:600;line-height:1.25}
+.pt-opsi small{display:block;font-size:11.5px;letter-spacing:0!important;font-weight:400!important;color:#5f6d65!important;line-height:1.35}
+.pt-opsi strong{font-family:"Crimson Pro",Georgia,serif;font-size:21px;font-weight:700;color:#0c3a28;white-space:nowrap}
+.pt-opsi-pro{background:linear-gradient(150deg,#0f4630,#0a2c1f);border-color:#0f4630;color:#f5f9f6;box-shadow:0 10px 24px rgba(12,58,40,.22)}
+.pt-opsi-pro small{color:#c4d6cb!important}
+.pt-opsi-pro strong{color:#ecd07e}
+.pt-opsi-pro:hover{border-color:#d9b456;box-shadow:0 12px 26px rgba(12,58,40,.3)}
+.pt-akun a{color:#a8862f;font-weight:600;text-decoration:none}
+.pt-err{font-size:13px!important;color:#9b2c2c!important;background:#fdf2f2;border:1px solid #f5c6c6;border-radius:10px;padding:8px 12px;margin:8px 0!important}

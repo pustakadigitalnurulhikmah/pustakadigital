@@ -4,10 +4,15 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-22, Antigravity
-- Tahap: Optimasi SEO teknis (`_redirects` 301 www→apex, `robots.txt`, `sitemap.xml` dengan `<lastmod>`, `search.html` noindex, title/JSON-LD beranda & halaman utama, 75 tautan statis kitab di `p/daftar-kitab.html`) + pembersihan sitemap lama & pengindeksan di Google Search Console
-- Posisi terakhir: Perbaikan SEO di-commit & push ke `main`; dilanjutkan kirim ulang sitemap & minta indeks URL prioritas di Google Search Console
+- Tahap: Integrasi **DOKU Checkout (Production)** untuk pembelian edisi terjemah per kitab (Rp10.000, bisa diatur khusus per kitab di Admin) & sekaligus semua kitab / Pustaka Pro (Rp100.000 selamanya), aktivasi saklar `PRO_AKTIF = true` (edisi Arab tetap 100% gratis, terjemah tetap ada pratinjau gratis 15% halaman awal), serta pengarsipan halaman & menu Donasi (`/p/donasi` → 301 `/p/pro`, arsip di `alat/arsip-donasi.html`)
+- Posisi terakhir: Siap commit & push ke `main` (Workers Builds); secrets `DOKU_CLIENT_ID` & `DOKU_SECRET_KEY` sudah terpasang di Worker `pustakadigital`, Notification URL `https://pustakadigital.com/api/doku/webhook` sudah tersimpan di 23 channel aktif DOKU Dashboard. QRIS di DOKU masih `UPDATING` (begitu `ACTIVE`, tinggal geser ke urutan #1 di Checkout Appearance tanpa ubah kode).
 
 ## Sudah selesai
+- **Integrasi DOKU Checkout & Akses Terjemah (22 Des 2026)**:
+  - `src/doku.js` + `src/index.js`: endpoint `POST /api/bayar/buat`, `GET /api/bayar/status`, `GET /api/bayar/riwayat`, `GET /api/harga`, webhook `POST /api/doku/webhook` (verifikasi HMAC-SHA256), serta admin `GET /api/admin/transaksi`, `POST /api/admin/harga`, `POST /api/admin/kitab`. Tabel D1 baru: `beli_kitab`, `harga_kitab`, `pesanan`.
+  - `assets/pro.js?v=3`, `assets/flip.css?v=76`, `assets/akun.js?v=6`, `assets/a.js?v=52`: saklar `PRO_AKTIF = true`, pratinjau gratis 12–30 halaman awal terjemah, ajakan sopan 2 pilihan (Buka Kitab Ini Rp10.000 / Buka Semua Kitab Rp100.000), redirect login Google otomatis kembali ke checkout.
+  - `p/pro.html`, `p/admin.html`, `index.html`: halaman Akses Penuh terhubung langsung ke DOKU Checkout (tanpa transfer manual WA), panel Admin transaksi & harga khusus, seksi `#donasi` diganti `#akses` yang sopan.
+  - Pengarsipan Donasi: `p/donasi.html` → `alat/arsip-donasi.html`, `_redirects` 301 `/p/donasi` → `/p/pro`, menu & footer 162 HTML diganti `Akses Penuh` (`/p/pro`), `sitemap.xml` diperbarui.
 - **Optimasi SEO & Pengindeksan Google (22 Des 2026)**:
   - `_redirects`: tambah redirect 301 `https://www.pustakadigital.com/*` → `https://pustakadigital.com/:splat` untuk mencegah duplikasi `www` vs apex.
   - `robots.txt`: tambah `Disallow: /api/` dan `Disallow: /tanya/data/`.

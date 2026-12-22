@@ -150,6 +150,10 @@
     }).catch(function () { box.querySelector('#akG').innerHTML = '<span class="ak-muat">Gagal memuat. Periksa koneksi internet.</span>'; });
   }
   function balik() {
+    try {
+      var q = new URLSearchParams(location.search).get('kembali');
+      if (q && q.charAt(0) === '/' && q.charAt(1) !== '/') return q;
+    } catch (e) {}
     try { var r = new URL(d.referrer); if (r.origin === location.origin && !/^\/p\/login/.test(r.pathname)) return r.pathname + r.search + r.hash; } catch (e) {}
     return '/';
   }
