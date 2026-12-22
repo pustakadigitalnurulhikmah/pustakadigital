@@ -77,7 +77,7 @@
 <main>
 <div class="pg-hero" aria-hidden="true"></div>
 <div class="wrap">
-<div class="pg-head"><small>Akses Terjemah</small><h1>Baca Terjemah Kitab dengan Nyaman</h1><p>Edisi Arab berharakat tetap gratis sepenuhnya. Untuk edisi terjemah, Anda dapat mencoba pratinjau halaman awal secara gratis lalu memilih buka per kitab atau semua kitab sekaligus.</p></div>
+<div class="pg-head"><small>Akses Terjemah</small><h1>Baca Terjemah Kitab dengan Nyaman</h1><p>Buka terjemah per kitab atau semua kitab sekaligus. Edisi Arab tetap gratis sepenuhnya.</p></div>
 <div class="pg-body pro-hal">
 <div class="pro-status" id="proStatus" aria-live="polite">Memeriksa status akun Anda…</div>
 <p class="pro-err" id="proErr" hidden></p>
@@ -159,12 +159,11 @@ function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
 function tampilErr(m){err.hidden=!m;err.textContent=m||''}
 if(window.PD_TWA)d.body.classList.add('twa');
 
-/* Muat daftar kitab terjemah dari feed.js untuk dropdown beli per kitab */
+/* Muat daftar kitab terjemah dari feed.js (JSONP callback) untuk dropdown beli per kitab */
 var daftarKitab=[];
 function muatDaftarKitab(){
-  if(window.D&&D.feed){isiDropdown(D.feed.entry||[]);return}
-  var s=d.createElement('script');s.src='/feed.js';
-  s.onload=function(){if(window.D&&D.feed)isiDropdown(D.feed.entry||[])};
+  window.__proFeed=function(o){if(o&&o.feed)isiDropdown(o.feed.entry||[])};
+  var s=d.createElement('script');s.src='/feed.js?callback=__proFeed&max-results=500';
   d.head.appendChild(s);
 }
 function isiDropdown(entries){
@@ -173,12 +172,13 @@ function isiDropdown(entries){
     var l=(e.link||[]).filter(function(k){return k.rel==='alternate'})[0];
     if(!l||!l.href)return;
     var slug=l.href.replace(/^https?:\/\/[^\/]+/,'').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop();
-    if(!/-terjemah$/.test(slug))return;
+    var ttl=(e.title&&e.title.$t)||'';
+    if(!/\bterjemah\b/i.test(ttl)||/-(arab|tahqiq)$/.test(slug)||slug==='al-quran')return;
     var dasar=slug.replace(/-terjemah$/,'');
     if(map[dasar])return;
-    map[dasar]=e.title.$t.replace(/\s*\(Terjemah\)\s*$/i,'').trim();
+    map[dasar]=ttl.replace(/\s*\(Terjemah\)\s*$/i,'').replace(/\s+Terjemah$/i,'').trim();
   });
-  daftarKitab=Object.keys(map).sort().map(function(k){return{slug:k,judul:map[k]}});
+  daftarKitab=Object.keys(map).sort(function(a,b){return map[a].localeCompare(map[b],'id')}).map(function(k){return{slug:k,judul:map[k]}});
   if(kitabParam&&!map[kitabParam])daftarKitab.unshift({slug:kitabParam,judul:judulParam||kitabParam.replace(/-/g,' ')});
   sel.innerHTML=daftarKitab.map(function(x){return '<option value="'+esc(x.slug)+'"'+(x.slug===kitabParam?' selected':'')+'>'+esc(x.judul)+'</option>'}).join('');
   perbaruiHargaKitab();
