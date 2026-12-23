@@ -162,6 +162,24 @@ async function api(req, env, url) {
     const inv = String((data.order && data.order.invoice_number) || '').trim();
     const st = String((data.transaction && data.transaction.status) || '').toUpperCase();
     const kanal = String((data.channel && data.channel.id) || (data.service && data.service.id) || '');
+    // Teruskan webhook produk lain yang berbagi akun DOKU Pustaka Digital (Kas Umum: prefix KU-).
+    if (inv.startsWith('KU-')) {
+      const fwdHeaders = new Headers({ 'Content-Type': 'application/json' });
+      for (const h of ['Client-Id', 'Request-Id', 'Request-Timestamp', 'Signature', 'Request-Target']) {
+        const v = req.headers.get(h);
+        if (v) fwdHeaders.set(h, v);
+      }
+      try {
+        const r = await fetch('https://kasumum.my.id/api/doku/webhook', {
+          method: 'POST',
+          headers: fwdHeaders,
+          body: rawBody,
+        });
+        return json({ ok: r.ok, forwarded: 'kasumum' }, r.ok ? 200 : 502);
+      } catch {
+        return json({ ok: false, galat: 'forward' }, 502);
+      }
+    }
     // Sesuai panduan DOKU Checkout: abaikan status FAILED karena pengguna bisa ganti metode; proses hanya saat SUCCESS.
     if (st === 'SUCCESS' && inv) {
       const order = await env.DB.prepare('SELECT * FROM pesanan WHERE invoice = ?').bind(inv).first();
