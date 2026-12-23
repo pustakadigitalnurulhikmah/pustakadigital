@@ -1637,3 +1637,46 @@ body.hal-kitab.over .k-hero:before{background:linear-gradient(180deg,rgba(8,20,1
 .h-tanya-pohon{margin-top:10px}
 .h-tanya-pohon a{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:999px;background:#eef6f1;border:1px solid #c9e0d3;color:#14523d;font:600 13.5px var(--sans);text-decoration:none;transition:all .18s}
 .h-tanya-pohon a:hover{background:#14523d;border-color:#14523d;color:#fff}
+
+/* revisi 105: pilihan edisi & jilid + daftar isi statis halaman kitab (SEO & UX) */
+#kitab.buka .k-edisi,#kitab.buka .k-toc-seo{display:none!important}
+.k-edisi{max-width:var(--wrap);margin:20px auto 0;padding:0 var(--gut)}
+.ke-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(12,58,40,.04)}
+.ke-lbl{font:600 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ke-list{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ke-pil{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font:600 13.5px/1.2 var(--sans);text-decoration:none;border:1px solid #d7e3dc;background:#f7faf8;color:#14523d;transition:all .18s}
+.ke-pil:hover{background:#14523d;border-color:#14523d;color:#fff}
+.ke-pil.aktif{background:#0c3a28;border-color:#0c3a28;color:#fff;cursor:default}
+.ke-pil.ke-rel{background:#faf6eb;border-color:#e5d3a3;color:#6e4f12}
+.ke-pil.ke-rel:hover{background:#8c6419;border-color:#8c6419;color:#fff}
+.ke-pil.ke-pohon{background:#eef6f1;border-color:#b8d7c5;color:#0e4a34}
+.ke-pil.ke-pohon:hover{background:#0e4a34;border-color:#0e4a34;color:#fff}
+
+.k-toc-seo{max-width:var(--wrap);margin:18px auto 8px;padding:0 var(--gut)}
+.kt-in{padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(12,58,40,.04)}
+.kt-head{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kt-head h2{margin:0 0 4px;font:700 clamp(18px,1.8vw,22px)/1.28 var(--serif);color:var(--ink)}
+.kt-head p{margin:0;font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+.kt-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.kt-grid li{min-width:0}
+.kt-grid li a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font:500 14px/1.38 var(--sans);border-bottom:1px dashed #ebe6da;transition:background .15s,color .15s}
+.kt-grid li.kt-bab a{font-weight:600;color:#0c3a28}
+.kt-grid li.kt-sub a{padding-left:18px;font-weight:400;color:#334039}
+.kt-grid li a:hover{background:#f3f8f5;color:#0c3a28}
+.kt-grid li a span{min-width:0;overflow-wrap:anywhere}
+.kt-grid li a span.ar{font-family:'ArabKitab',serif;font-size:17px;line-height:1.65;text-align:right;flex:1}
+.kt-grid li a small{flex:none;font:600 11.5px/1 var(--sans);color:var(--muted);background:#f4f2eb;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.kt-grid li a:hover small{background:#dcece3;color:#0c3a28}
+.kt-more{margin-top:12px}
+.kt-more summary{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#eef6f1;border:1px solid #c9e0d3;color:#14523d;font:600 13.5px/1.2 var(--sans);cursor:pointer;list-style:none;transition:all .18s}
+.kt-more summary::-webkit-details-marker{display:none}
+.kt-more summary:hover{background:#14523d;border-color:#14523d;color:#fff}
+.kt-more[open] summary{margin-bottom:12px;background:#0c3a28;border-color:#0c3a28;color:#fff}
+@media (max-width:760px){
+  .ke-in{padding:12px 14px}
+  .ke-pil{font-size:13px;padding:6px 12px}
+  .kt-in{padding:16px 15px;border-radius:14px}
+  .kt-grid{grid-template-columns:1fr;gap:2px}
+  .kt-grid li.kt-sub a{padding-left:14px}
+  .kt-grid li a{padding:8px 6px;font-size:13.5px}
+}

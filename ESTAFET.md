@@ -3,11 +3,16 @@
 > Dibaca PERTAMA oleh agen mana pun (Claude / Antigravity). Diperbarui SEBELUM berhenti.
 
 ## Terakhir dikerjakan
-- Tanggal & agen: 2026-12-22, Antigravity
-- Tahap: Integrasi **DOKU Checkout (Production)** selesai & teruji transaksi nyata (`PD-20261222-46543175`, VA BSI Rp10.000 `SUCCESS` otomatis membuka `bidayatul-hidayah`). Sesuai arahan Teungku, saklar **`PRO_AKTIF` dimatikan sementara (`false`)** agar seluruh terjemah gratis dulu sampai QRIS aktif.
-- Posisi terakhir: Semua backend DOKU, secrets, Notification URL (23 channel), `/p/pro`, `/p/admin`, dan pengarsipan Donasi sudah tayang; saklar `PRO_AKTIF = false` (`pro.js?v=4`, `a.js?v=53`). **PENGINGAT:** begitu QRIS di DOKU berubah `ACTIVE`, geser QRIS ke posisi #1 di *Checkout Appearance*, cek *Kredensial QRIS* / Notification URL QR Payment, lalu nyalakan kembali `PRO_AKTIF = true` di `assets/pro.js` & `assets/a.js` (naikkan `?v=`).
+- Tanggal & agen: 2026-12-23, Antigravity
+- Tahap: **Optimasi SEO Halaman Kitab (Revisi 105, 75/75 kitab)** agar halaman kitab langsung muncul di hasil pencarian Google (mis. *terjemah fathul muin*, *terjemah fathul qarib*, *terjemah minhajut thalibin*) lengkap dengan pilihan edisi/jilid dan daftar isi langsung ke halaman flipbook.
+- Posisi terakhir: 75 halaman kitab di-pre-render statis penuh (`.k-ar`, `.k-pen`, `.kh-meta`, `.kh-desk`, `.kh-info`), ditambah blok **Pilihan Edisi & Jilid** statis (16 keluarga multi-edisi/jilid + 4 tautan Pohon Pengetahuan) dan **Daftar Isi Kitab** dari `#toc` flipbook dengan tautan langsung `#hal-NN`; `<title>`, `<meta description>`, `og:site_name`, `JSON-LD` (`Book` + `BreadcrumbList`), `assets/t.css?v=105`, dan `sitemap.xml` (`lastmod 2026-12-23`) diperbarui. (Pengingat Midtrans tetap di `ESTAFET-PUSAT.md`: `PRO_AKTIF = false` sementara sampai Midtrans+QRIS Production disetujui.)
 
 ## Sudah selesai
+- **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:
+  - Pre-render hero & info kitab ke HTML statis pada seluruh 75 halaman kitab (mengatasi *thin HTML* akibat konten tersembunyi di `data-*`).
+  - Tambah seksi statis **Pilihan Edisi & Jilid** (`.k-edisi`) untuk 16 keluarga kitab multi-edisi/jilid (Fathul Mu‘in Jilid 1–2 + Arab, Minhajut Thalibin Jilid 1–4 + Arab, Fathul Qarib Terjemah + Tahqiq + Matan Taqrib, dll.) + tautan Pohon Pengetahuan.
+  - Tambah seksi statis **Daftar Isi Kitab** (`.k-toc-seo`) dari `#toc` seluruh 75 flipbook dengan tautan langsung `/baca/<slug>#hal-NN` (14 bab tampil + `<details>` sisanya agar ringkas namun 100% terindeks Google).
+  - Optimasi `<title>` (tajam kata kunci di awal), `<meta description>` (≤158 karakter), `og:site_name` (*Pustaka Digital Nurul Hikmah*), `JSON-LD` `@graph` (`Book` + `numberOfPages` + `translator` + `alternateName` variasi ejaan populer + `BreadcrumbList`), dan `sitemap.xml` (`lastmod 2026-12-23`).
 - **Integrasi DOKU Checkout & Akses Terjemah (22 Des 2026)**:
   - `src/doku.js` + `src/index.js`: endpoint `POST /api/bayar/buat`, `GET /api/bayar/status`, `GET /api/bayar/riwayat`, `GET /api/harga`, webhook `POST /api/doku/webhook` (verifikasi HMAC-SHA256), serta admin `GET /api/admin/transaksi`, `POST /api/admin/harga`, `POST /api/admin/kitab`. Tabel D1 baru: `beli_kitab`, `harga_kitab`, `pesanan`.
   - `assets/pro.js?v=3`, `assets/flip.css?v=76`, `assets/akun.js?v=6`, `assets/a.js?v=52`: saklar `PRO_AKTIF = true`, pratinjau gratis 12–30 halaman awal terjemah, ajakan sopan 2 pilihan (Buka Kitab Ini Rp10.000 / Buka Semua Kitab Rp100.000), redirect login Google otomatis kembali ke checkout.
