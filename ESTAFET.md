@@ -11,7 +11,9 @@
   3. Lengkapi `sameAs` & `email` di `Organization` JSON-LD `index.html`, serta tambah JSON-LD (`ContactPage`/`OfferCatalog`/`WebPage` + `BreadcrumbList`) pada `p/kontak.html`, `p/pro.html`, dan `p/kebijakan-privasi.html`.
   4. Tambah atribut `width` & `height` akurat (CLS) ke **151 `<img>`** di 77 HTML.
   5. Upgrade `sitemap.xml` dengan **75 `<image:image>`** (Google Image Sitemap).
-  6. Tambah kunci IndexNow (`5a60ed2a44b5e462df1820eb6b0440ca.txt`) untuk pengindeksan cepat Bing/Yandex/DuckDuckGo.
+  6. Tambah kunci IndexNow (`5a60ed2a44b5e462df1820eb6b0440ca.txt`) & kirim **85 URL (`HTTP 202`)**; tambah `User-agent: Applebot` (Safari/Siri/Spotlight), `OAI-SearchBot`, dan `PerplexityBot` di `robots.txt`.
+  7. Perbaiki rasio `width`/`height` pada 12 berkas kitab (`250×375`, nol distorsi), bersihkan `&amp;` di JSON-LD `/p/peta-ilmu`, serta tambah `ItemList` 75 kitab di JSON-LD `/p/daftar-kitab`.
+  8. Di **Google Search Console**, `sitemap.xml` dikirim ulang & dibaca **`23 Des 2026`** status **`Sukses`** (`85` halaman ditemukan).
 
 ## Sudah selesai
 - **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:

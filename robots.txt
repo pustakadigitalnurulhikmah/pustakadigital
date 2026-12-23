@@ -3,4 +3,19 @@ Allow: /
 Disallow: /api/
 Disallow: /tanya/data/
 
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /tanya/data/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /tanya/data/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /tanya/data/
+
 Sitemap: https://pustakadigital.com/sitemap.xml
