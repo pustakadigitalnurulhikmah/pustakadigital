@@ -58,7 +58,7 @@
     var kitab = jenis === 'kitab' ? (opsi.kitab || slugKitab || '') : '';
     var judul = opsi.judul || judulKitab || '';
     var kembali = opsi.kembali || jalurBaca || '/p/daftar-kitab';
-    var metode = opsi.metode || 'va';
+    var metode = opsi.metode || '';
     if (!s.masuk) {
       var tujuan = '/p/pro?beli=' + encodeURIComponent(jenis)
         + '&metode=' + encodeURIComponent(metode)

@@ -1,5 +1,6 @@
 import { tanya, otomatis } from './tanya.js';
 import { buatCheckoutDoku, cekStatusDoku, verifikasiWebhookDoku, opsiMetodeDoku } from './doku.js';
+import { midtransAktif, buatCheckoutMidtrans, cekStatusMidtrans, verifikasiWebhookMidtrans, opsiMetodeMidtrans, petakanStatusMidtrans } from './midtrans.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google), riwayat baca, akses kitab & DOKU Checkout (D1).
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
@@ -149,7 +150,48 @@ async function api(req, env, url) {
   const p = url.pathname;
   const m = req.method;
 
-  if (p === '/api/konfig') return json({ clientId: env.GOOGLE_CLIENT_ID || '' }, 200, { 'cache-control': 'public, max-age=300' });
+  if (p === '/api/konfig') return json({ clientId: env.GOOGLE_CLIENT_ID || '', provider: midtransAktif(env) ? 'midtrans' : 'doku' }, 200, { 'cache-control': 'public, max-age=60' });
+
+  // Webhook HTTP Notification dari Midtrans (server-to-server, diverifikasi dengan SHA-512).
+  if (p === '/api/midtrans/webhook' && m === 'POST') {
+    await siapkanSkema(env);
+    const rawBody = await req.text();
+    let data;
+    try { data = JSON.parse(rawBody); } catch { return json({ ok: false, galat: 'json' }, 400); }
+    const cek = await verifikasiWebhookMidtrans(data, env);
+    if (!cek.sah) return json({ ok: false, galat: cek.alasan }, 401);
+    const inv = String(data.order_id || '').trim();
+    const fwdTarget = inv.startsWith('KU-')
+      ? 'https://kasumum.my.id/api/midtrans/webhook'
+      : inv.startsWith('BA')
+        ? 'https://beritaaceh.my.id/api/midtrans/webhook'
+        : inv.startsWith('IW-')
+          ? 'https://iqbalweb.my.id/api/midtrans/webhook'
+          : '';
+    if (fwdTarget) {
+      try {
+        const r = await fetch(fwdTarget, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: rawBody });
+        return json({ ok: r.ok, forwarded: fwdTarget }, r.ok ? 200 : 502);
+      } catch {
+        return json({ ok: false, galat: 'forward' }, 502);
+      }
+    }
+    const { status, kanal } = petakanStatusMidtrans(data);
+    if (inv) {
+      const order = await env.DB.prepare('SELECT * FROM pesanan WHERE invoice = ?').bind(inv).first();
+      if (order && order.status !== 'SUCCESS') {
+        if (status === 'SUCCESS') {
+          const amt = Number(data.gross_amount);
+          if (!amt || Math.round(amt) === Math.round(order.jumlah)) {
+            await aktifkanPesanan(env, order, kanal);
+          }
+        } else if (status === 'EXPIRED' && order.status === 'PENDING') {
+          await env.DB.prepare("UPDATE pesanan SET status = 'EXPIRED' WHERE invoice = ? AND status = 'PENDING'").bind(inv).run();
+        }
+      }
+    }
+    return json({ ok: true });
+  }
 
   // Webhook HTTP Notification dari DOKU (server-to-server, diverifikasi dengan HMAC-SHA256).
   if (p === '/api/doku/webhook' && m === 'POST') {
@@ -278,7 +320,8 @@ async function api(req, env, url) {
     }
 
     const hargaDasar = jenis === 'pro' ? await hargaKitab(env, '__pro__') : await hargaKitab(env, kitab);
-    const opsi = opsiMetodeDoku(d.metode);
+    const pakaiMidtrans = midtransAktif(env);
+    const opsi = pakaiMidtrans ? opsiMetodeMidtrans(d.metode) : opsiMetodeDoku(d.metode);
     const jumlah = hargaDasar + opsi.biayaAdminBank;
     const judulInput = String(d.judul || '').trim().slice(0, 80);
     const judul = jenis === 'pro'
@@ -295,19 +338,32 @@ async function api(req, env, url) {
 
     let doku;
     try {
-      doku = await buatCheckoutDoku(env, {
-        invoice,
-        jumlah: hargaDasar,
-        biayaAdminBank: opsi.biayaAdminBank,
-        paymentMethodTypes: opsi.paymentMethodTypes,
-        email,
-        nama: u.nama || email,
-        judul,
-        callbackUrl,
-        callbackUrlCancel,
-      });
+      doku = pakaiMidtrans
+        ? await buatCheckoutMidtrans(env, {
+            invoice,
+            jumlah: hargaDasar,
+            biayaAdminBank: opsi.biayaAdminBank,
+            enabledPayments: opsi.enabledPayments,
+            email,
+            nama: u.nama || email,
+            judul,
+            callbackUrl,
+            callbackUrlCancel,
+            overrideNotificationUrl: `${origin}/api/midtrans/webhook`,
+          })
+        : await buatCheckoutDoku(env, {
+            invoice,
+            jumlah: hargaDasar,
+            biayaAdminBank: opsi.biayaAdminBank,
+            paymentMethodTypes: opsi.paymentMethodTypes,
+            email,
+            nama: u.nama || email,
+            judul,
+            callbackUrl,
+            callbackUrlCancel,
+          });
     } catch (e) {
-      return json({ galat: String(e && e.message || 'Gagal menghubungi DOKU Checkout.') }, 502);
+      return json({ galat: String(e && e.message || 'Gagal menghubungi halaman pembayaran.') }, 502);
     }
 
     const kini = Math.floor(Date.now() / 1000);
@@ -329,7 +385,8 @@ async function api(req, env, url) {
     let kanal = order.kanal || '';
     if (status !== 'SUCCESS') {
       try {
-        const cek = await cekStatusDoku(env, inv);
+        const isMidtrans = String(order.doku_url || '').includes('midtrans.com');
+        const cek = isMidtrans ? await cekStatusMidtrans(env, inv) : await cekStatusDoku(env, inv);
         if (cek.status === 'SUCCESS') {
           await aktifkanPesanan(env, order, cek.kanal);
           status = 'SUCCESS';

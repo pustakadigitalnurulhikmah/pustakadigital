@@ -91,7 +91,7 @@
 
 <div class="pro-metode-box non-twa" id="proMetodeBox">
 <label class="pm-lbl">Pilih Metode Pembayaran</label>
-<div class="pro-metode-opsi">
+<div class="pro-metode-opsi" id="proMetodeOpsi">
 <label><input type="radio" name="proMetode" value="va" checked><span><b>Transfer Bank / Virtual Account</b><small>BSI, BRI, BNI, CIMB, Permata, dll. · + Biaya admin bank Rp4.500</small></span></label>
 <label><input type="radio" name="proMetode" value="ewallet"><span><b>DOKU e-Wallet</b><small>Tanpa biaya tambahan (Rp0)</small></span></label>
 </div>
@@ -142,7 +142,7 @@
 <h2>Cara Pembelian yang Mudah &amp; Otomatis</h2>
 <ol>
 <li><b>Pilih akses yang diinginkan</b> (per kitab Rp10.000 atau semua kitab Rp100.000). Jika belum masuk, Anda akan diarahkan masuk dengan Google terlebih dahulu agar akses tersimpan aman di akun Anda.</li>
-<li><b>Selesaikan pembayaran lewat DOKU Checkout.</b> Mendukung Virtual Account Bank (BSI, BRI, BNI, Mandiri, dll.), Alfamart/Indomaret, dan QRIS.</li>
+<li id="proCaraBayar"><b>Selesaikan pembayaran lewat DOKU Checkout.</b> Mendukung Virtual Account Bank (BSI, BRI, BNI, Mandiri, dll.), Alfamart/Indomaret, dan QRIS.</li>
 <li><b>Langsung terbuka seketika.</b> Setelah pembayaran berhasil, akses otomatis aktif di akun Anda tanpa perlu mengirim bukti transfer.</li>
 </ol>
 </section>
@@ -169,7 +169,19 @@ var sel=$('pilihKitab'),btnK=$('btnBeliKitab'),btnP=$('btnBeliPro');
 var q=new URLSearchParams(location.search);
 var invParam=q.get('inv')||'',batalParam=q.get('batal')||'',beliParam=q.get('beli')||'',metodeParam=q.get('metode')||'';
 if(metodeParam){var rM=d.querySelector('input[name="proMetode"][value="'+metodeParam+'"]');if(rM)rM.checked=true}
-function metodeDipilih(){var r=d.querySelector('input[name="proMetode"]:checked');return r?r.value:'va'}
+function metodeDipilih(){var r=d.querySelector('input[name="proMetode"]:checked');return r?r.value:''}
+fetch('/api/konfig').then(function(r){return r.ok?r.json():null}).then(function(k){
+  if(k&&k.provider==='midtrans'){
+    var box=$('proMetodeOpsi');
+    if(box){
+      box.innerHTML='<label><input type="radio" name="proMetode" value="qris" checked><span><b>QRIS (Semua Bank &amp; e-Wallet)</b><small>Tanpa biaya tambahan (Rp0)</small></span></label>'
+        +'<label><input type="radio" name="proMetode" value="va"><span><b>Transfer Bank / Virtual Account</b><small>BCA, BSI, BRI, BNI, Mandiri, Permata, dll. · + Biaya admin bank Rp4.500</small></span></label>';
+      if(metodeParam){var r2=box.querySelector('input[name="proMetode"][value="'+metodeParam+'"]');if(r2)r2.checked=true}
+    }
+    var cb=$('proCaraBayar');
+    if(cb)cb.innerHTML='<b>Selesaikan pembayaran lewat Midtrans.</b> Mendukung QRIS (tanpa biaya tambahan) dan Virtual Account Bank (BCA, BSI, BRI, BNI, Mandiri, Permata, dll.).';
+  }
+}).catch(function(){});
 var kitabParam=(q.get('kitab')||'').toLowerCase(),judulParam=q.get('judul')||'',kembaliParam=q.get('kembali')||'';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
