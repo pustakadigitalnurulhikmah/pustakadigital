@@ -4,12 +4,14 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-23, Antigravity
-- Tahap: **Optimasi SEO Besar-Besaran Seluruh Ekosistem Kitab (Revisi 105–106, `t.css?v=106`)** + backlink alami lintas situs (`beritaaceh.my.id`, `iqbalweb.my.id`, GitHub `README.md`).
+- Tahap: **Audit & Optimasi SEO Teknis Lanjutan** (`og:image`, CLS `width`/`height`, JSON-LD, Image Sitemap, IndexNow).
 - Posisi terakhir:
-  1. Seluruh 75 halaman kitab di-pre-render penuh, dilengkapi **Pilihan Edisi & Jilid**, **Daftar Isi Kitab** (`#hal-NN`), dan **Cuplikan Isi Kitab** (4 paragraf terjemahan asli dari `tanya/data/` pada 57 kitab).
-  2. Halaman induk baru **`/p/ihya-ulumiddin`** (*Terjemah Kitab Ihya’ ‘Ulumiddin Lengkap 40 Kitab* dalam 4 Rubu‘ + `ItemList` JSON-LD 40 item); 42 halaman kitab Ihya’ kini memuat *"Ihya’ ‘Ulumiddin"* di `<title>` & navigasi antar-kitab (Kitab 1–40).
-  3. **`/p/penulis`** diperkaya biografi lengkap 12 ulama + tautan ke seluruh 75 karya kitabnya.
-  4. `sitemap.xml` diperbarui (85 URL, `lastmod 2026-12-23`). (Pengingat Midtrans tetap di `ESTAFET-PUSAT.md`: `PRO_AKTIF = false` sementara sampai Midtrans+QRIS Production disetujui.)
+  1. Perbaiki `og:image` rusak di `p/ihya-ulumiddin.html` (`og-ihya-kitab-al-ilm.jpg` → `og-ihya-kitab-al-ilm-v3.jpg`), rapikan `<title>` & `<meta description>`.
+  2. Ringkas `<meta description>` / `og:description` `p/peta-ilmu.html` & `p/tanya.html` ke ≤155 karakter (`Long descs >165: 0`).
+  3. Lengkapi `sameAs` & `email` di `Organization` JSON-LD `index.html`, serta tambah JSON-LD (`ContactPage`/`OfferCatalog`/`WebPage` + `BreadcrumbList`) pada `p/kontak.html`, `p/pro.html`, dan `p/kebijakan-privasi.html`.
+  4. Tambah atribut `width` & `height` akurat (CLS) ke **151 `<img>`** di 77 HTML.
+  5. Upgrade `sitemap.xml` dengan **75 `<image:image>`** (Google Image Sitemap).
+  6. Tambah kunci IndexNow (`5a60ed2a44b5e462df1820eb6b0440ca.txt`) untuk pengindeksan cepat Bing/Yandex/DuckDuckGo.
 
 ## Sudah selesai
 - **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:
