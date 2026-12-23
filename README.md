@@ -30,7 +30,7 @@ Perpustakaan digital kitab-kitab klasik Islam (*kitab kuning* / *turats*) berbah
 - [Terjemah Nurul Yaqin (Sirah Nabawiyah)](https://pustakadigital.com/2026/11/nurul-yaqin)
 - [Terjemah Kitab Jurumiyah (Ilmu Nahwu)](https://pustakadigital.com/2026/11/al-jurumiyah)
 - [Terjemah Mawaizh al-Badiah – Syekh Abdurrauf as-Singkili](https://pustakadigital.com/2026/12/mawaizh-al-badiah)
-- [Seri Terjemah Ihya' 'Ulumiddin – Imam al-Ghazali](https://pustakadigital.com/2026/12/ihya-kitab-al-ilm)
+- [Seri Terjemah Ihya' 'Ulumiddin Lengkap (40 Kitab) – Imam al-Ghazali](https://pustakadigital.com/p/ihya-ulumiddin)
 
 ## Kontak Pengelola
 - **Penerjemah & Pengelola:** Muhammad Iqbal

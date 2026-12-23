@@ -1680,3 +1680,56 @@ body.hal-kitab.over .k-hero:before{background:linear-gradient(180deg,rgba(8,20,1
   .kt-grid li.kt-sub a{padding-left:14px}
   .kt-grid li a{padding:8px 6px;font-size:13.5px}
 }
+
+/* revisi 106: cuplikan isi kitab, halaman seri Ihya' (40 kitab), dan biografi ulama statis */
+#kitab.buka .k-cuplikan{display:none!important}
+.k-cuplikan{max-width:var(--wrap);margin:16px auto 12px;padding:0 var(--gut)}
+.kc-in{padding:22px 24px;background:#fcfbf7;border:1px solid #e6dfd0;border-radius:16px;box-shadow:0 2px 12px rgba(12,58,40,.03)}
+.kc-head{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #ebe4d5}
+.kc-head h2{margin:0 0 4px;font:700 clamp(18px,1.8vw,22px)/1.28 var(--serif);color:var(--ink)}
+.kc-head p{margin:0;font:400 13.5px/1.5 var(--sans);color:var(--muted)}
+.kc-list{display:grid;gap:12px}
+.kc-p{padding:12px 15px;background:#fff;border:1px solid #ece7db;border-left:3px solid #14523d;border-radius:10px}
+.kc-sub{display:block;margin-bottom:5px;font:600 12px/1.3 var(--sans);color:#14523d;letter-spacing:.01em}
+.kc-p p{margin:0;font:400 14.5px/1.68 var(--sans);color:#23302a}
+.kc-foot{margin-top:16px}
+.kc-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#0c3a28;color:#fff;font:600 14px/1.2 var(--sans);text-decoration:none;transition:background .18s}
+.kc-btn:hover{background:#14523d;color:#fff}
+
+.ih-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ih-nav a{display:inline-flex;padding:7px 14px;border-radius:999px;background:#eef6f1;border:1px solid #c9e0d3;color:#14523d;font:600 13px/1.2 var(--sans);text-decoration:none;transition:all .18s}
+.ih-nav a:hover{background:#14523d;border-color:#14523d;color:#fff}
+.ih-wrap{display:grid;gap:24px}
+.ih-rubu{padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(12,58,40,.04)}
+.ih-rh{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ih-tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:#eef6f1;color:#14523d;font:600 11.5px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.ih-rh h2{margin:0 0 4px;font:700 clamp(19px,2vw,24px)/1.25 var(--serif);color:#0c3a28}
+.ih-rh p{margin:0;font:400 14px/1.55 var(--sans);color:var(--muted)}
+.ih-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.ih-item{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px;border:1px solid #ebe6da;border-radius:12px;background:#fcfbf8;transition:border-color .15s,background .15s}
+.ih-item:hover{border-color:#b8d7c5;background:#f4faf6}
+.ih-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.ih-no{flex:none;width:30px;height:30px;border-radius:9px;background:#0c3a28;color:#f3dc9c;font:700 12.5px/30px var(--sans);text-align:center}
+.ih-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ih-txt b{font:600 14.5px/1.3 var(--sans);color:#143628}
+.ih-txt i.ar{font-style:normal;font-family:'ArabKitab',serif;font-size:15.5px;line-height:1.5;color:#5c6861}
+.ih-main small{flex:none;font:600 11.5px/1 var(--sans);color:var(--muted);background:#efeae0;padding:4px 8px;border-radius:999px}
+.ih-ar-btn{flex:none;padding:5px 10px;border-radius:999px;border:1px solid #e5d3a3;background:#faf6eb;color:#6e4f12;font:600 11.5px/1.2 var(--sans);text-decoration:none;white-space:nowrap}
+.ih-ar-btn:hover{background:#8c6419;border-color:#8c6419;color:#fff}
+
+.ulama-seo{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.us-card{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(12,58,40,.03)}
+.us-card h2{margin:0 0 2px;font:700 20px/1.25 var(--serif);color:#0c3a28}
+.us-full{margin:0 0 4px;font:600 13.5px/1.4 var(--sans);color:#2b473b}
+.us-hidup{margin:0 0 10px;font:400 12.5px/1.45 var(--sans);color:var(--muted)}
+.us-bio p{margin:0 0 8px;font:400 14px/1.62 var(--sans);color:#2b3832}
+.us-karya{margin-top:12px;padding-top:10px;border-top:1px dashed #e2dccf}
+.us-karya h3{margin:0 0 8px;font:600 13px/1.3 var(--sans);color:#14523d;text-transform:uppercase;letter-spacing:.04em}
+.us-karya ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.us-karya li a{display:inline-block;padding:5px 11px;border-radius:999px;background:#f4f8f5;border:1px solid #d5e5dc;color:#14523d;font:500 12.5px/1.25 var(--sans);text-decoration:none}
+.us-karya li a:hover{background:#14523d;border-color:#14523d;color:#fff}
+@media (max-width:760px){
+  .kc-in,.ih-rubu,.us-card{padding:16px 15px;border-radius:14px}
+  .ih-list,.ulama-seo{grid-template-columns:1fr}
+  .ih-item{flex-wrap:wrap}
+}

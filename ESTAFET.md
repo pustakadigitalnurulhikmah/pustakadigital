@@ -4,8 +4,12 @@
 
 ## Terakhir dikerjakan
 - Tanggal & agen: 2026-12-23, Antigravity
-- Tahap: **Optimasi SEO Halaman Kitab (Revisi 105, 75/75 kitab)** agar halaman kitab langsung muncul di hasil pencarian Google (mis. *terjemah fathul muin*, *terjemah fathul qarib*, *terjemah minhajut thalibin*) lengkap dengan pilihan edisi/jilid dan daftar isi langsung ke halaman flipbook.
-- Posisi terakhir: 75 halaman kitab di-pre-render statis penuh (`.k-ar`, `.k-pen`, `.kh-meta`, `.kh-desk`, `.kh-info`), ditambah blok **Pilihan Edisi & Jilid** statis (16 keluarga multi-edisi/jilid + 4 tautan Pohon Pengetahuan) dan **Daftar Isi Kitab** dari `#toc` flipbook dengan tautan langsung `#hal-NN`; `<title>`, `<meta description>`, `og:site_name`, `JSON-LD` (`Book` + `BreadcrumbList`), `assets/t.css?v=105`, dan `sitemap.xml` (`lastmod 2026-12-23`) diperbarui. (Pengingat Midtrans tetap di `ESTAFET-PUSAT.md`: `PRO_AKTIF = false` sementara sampai Midtrans+QRIS Production disetujui.)
+- Tahap: **Optimasi SEO Besar-Besaran Seluruh Ekosistem Kitab (Revisi 105–106, `t.css?v=106`)** + backlink alami lintas situs (`beritaaceh.my.id`, `iqbalweb.my.id`, GitHub `README.md`).
+- Posisi terakhir:
+  1. Seluruh 75 halaman kitab di-pre-render penuh, dilengkapi **Pilihan Edisi & Jilid**, **Daftar Isi Kitab** (`#hal-NN`), dan **Cuplikan Isi Kitab** (4 paragraf terjemahan asli dari `tanya/data/` pada 57 kitab).
+  2. Halaman induk baru **`/p/ihya-ulumiddin`** (*Terjemah Kitab Ihya’ ‘Ulumiddin Lengkap 40 Kitab* dalam 4 Rubu‘ + `ItemList` JSON-LD 40 item); 42 halaman kitab Ihya’ kini memuat *"Ihya’ ‘Ulumiddin"* di `<title>` & navigasi antar-kitab (Kitab 1–40).
+  3. **`/p/penulis`** diperkaya biografi lengkap 12 ulama + tautan ke seluruh 75 karya kitabnya.
+  4. `sitemap.xml` diperbarui (85 URL, `lastmod 2026-12-23`). (Pengingat Midtrans tetap di `ESTAFET-PUSAT.md`: `PRO_AKTIF = false` sementara sampai Midtrans+QRIS Production disetujui.)
 
 ## Sudah selesai
 - **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:
