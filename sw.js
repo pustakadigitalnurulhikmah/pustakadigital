@@ -18,7 +18,7 @@ async function simpanAset(cache, req, res) {
 }
 async function hangatkan() { // simpan kerangka situs: semua halaman di sitemap + aset kecil yang dipakainya
   const hal = await caches.open(HAL), aset = await caches.open(ASET);
-  const halaman = ['/', '/offline', '/search', '/p/daftar-kitab', '/p/peta-ilmu', '/p/penulis', '/p/tentang', '/p/donasi', '/p/kontak'];
+  const halaman = ['/', '/offline', '/search', '/p/daftar-kitab', '/p/ihya-ulumiddin', '/p/peta-ilmu', '/p/tanya', '/p/penulis', '/p/tentang', '/p/pro', '/p/kontak'];
   try {
     const sm = await (await fetch('/sitemap.xml', { cache: 'no-cache' })).text();
     for (const m of sm.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)) if (!halaman.includes(m[1])) halaman.push(m[1]);
