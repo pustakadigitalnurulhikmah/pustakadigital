@@ -67,7 +67,29 @@ export async function buatSignatureDoku({ clientId, secretKey, requestId, timest
   return { signature: `HMACSHA256=${sig}`, digest };
 }
 
-export async function buatCheckoutDoku(env, { invoice, jumlah, email, nama, judul, callbackUrl, callbackUrlCancel }) {
+export const BIAYA_ADMIN_BANK_VA = 4500;
+export const DOKU_VA_METHODS = [
+  'VIRTUAL_ACCOUNT_BANK_SYARIAH_MANDIRI',
+  'VIRTUAL_ACCOUNT_BRI',
+  'VIRTUAL_ACCOUNT_BNI',
+  'VIRTUAL_ACCOUNT_BANK_CIMB',
+  'VIRTUAL_ACCOUNT_BANK_PERMATA',
+  'VIRTUAL_ACCOUNT_BANK_DANAMON',
+  'VIRTUAL_ACCOUNT_BTN',
+  'VIRTUAL_ACCOUNT_BNC',
+  'VIRTUAL_ACCOUNT_BSS',
+  'VIRTUAL_ACCOUNT_BJB',
+  'VIRTUAL_ACCOUNT_DOKU',
+];
+
+export function opsiMetodeDoku(metode) {
+  const m = String(metode || 'va').toLowerCase();
+  if (m === 'qris') return { metode: 'qris', biayaAdminBank: 0, paymentMethodTypes: ['QRIS'] };
+  if (m === 'ewallet' || m === 'doku') return { metode: 'ewallet', biayaAdminBank: 0, paymentMethodTypes: ['EMONEY_DOKU'] };
+  return { metode: 'va', biayaAdminBank: BIAYA_ADMIN_BANK_VA, paymentMethodTypes: DOKU_VA_METHODS };
+}
+
+export async function buatCheckoutDoku(env, { invoice, jumlah, biayaAdminBank = 0, paymentMethodTypes, email, nama, judul, callbackUrl, callbackUrlCancel }) {
   const clientId = String(env.DOKU_CLIENT_ID || '').trim();
   const secretKey = String(env.DOKU_SECRET_KEY || '').trim();
   if (!clientId || !secretKey) throw new Error('DOKU belum dikonfigurasi.');
@@ -77,28 +99,26 @@ export async function buatCheckoutDoku(env, { invoice, jumlah, email, nama, judu
   const timestamp = isoUtcNow();
   const namaBersih = String(nama || email || 'Pembaca Pustaka Digital').replace(/[^\w\s.\-']/g, ' ').trim().slice(0, 60) || 'Pembaca';
   const judulBersih = String(judul || 'Akses Pustaka Digital').replace(/[^\w\s.\-()–'']/g, ' ').trim().slice(0, 60) || 'Pustaka Digital';
+  const hargaDasar = Math.round(Number(jumlah));
+  const adminBank = Math.max(0, Math.round(Number(biayaAdminBank || 0)));
+  const total = hargaDasar + adminBank;
+  const lineItems = [{ id: invoice, name: judulBersih, price: hargaDasar, quantity: 1 }];
+  if (adminBank > 0) lineItems.push({ id: `${invoice}-ADM`, name: 'Biaya admin bank', price: adminBank, quantity: 1 });
+  const payment = { payment_due_date: 60 };
+  if (Array.isArray(paymentMethodTypes) && paymentMethodTypes.length) payment.payment_method_types = paymentMethodTypes;
 
   const payload = {
     order: {
-      amount: Math.round(Number(jumlah)),
+      amount: total,
       invoice_number: invoice,
       currency: 'IDR',
       callback_url: callbackUrl,
       callback_url_cancel: callbackUrlCancel || callbackUrl,
       language: 'ID',
       auto_redirect: true,
-      line_items: [
-        {
-          id: invoice,
-          name: judulBersih,
-          price: Math.round(Number(jumlah)),
-          quantity: 1,
-        },
-      ],
+      line_items: lineItems,
     },
-    payment: {
-      payment_due_date: 60,
-    },
+    payment,
     customer: {
       id: String(email || invoice).slice(0, 64),
       name: namaBersih,

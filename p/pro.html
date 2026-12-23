@@ -38,6 +38,13 @@
 .pro-tbl:hover{transform:translateY(-1px)}.pro-tbl:disabled{opacity:.7;cursor:wait;transform:none}
 .pro-tbl-hijau{background:#0c3a28;box-shadow:0 8px 20px rgba(12,58,40,.22)}
 .pro-pilih-kitab{width:100%;margin:4px 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #d9d2be;background:#faf8f2;color:#1d2a24;font:500 .92em Inter,system-ui,sans-serif}
+.pro-metode-box{max-width:680px;margin:0 auto 20px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid #e7e2d2;box-shadow:0 6px 20px rgba(12,58,40,.05)}
+.pro-metode-box label.pm-lbl{display:block;font-size:.82em;font-weight:600;color:#0c3a28;margin-bottom:8px;letter-spacing:.03em}
+.pro-metode-opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.pro-metode-opsi label{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:12px;border:1.5px solid #e2dccb;background:#faf8f2;cursor:pointer;font-size:.88em;line-height:1.4;color:#27352e}
+.pro-metode-opsi label:has(input:checked){border-color:#0c3a28;background:#eef6f0}
+.pro-metode-opsi input{margin-top:3px;accent-color:#0c3a28}
+.pro-metode-opsi small{display:block;color:#627068;font-size:.86em}
 .pro-err{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#fdf2f2;border:1px solid #f5c6c6;color:#9b2c2c;font-size:.88em;text-align:center}
 .pro-gratis-box{max-width:780px;margin:0 auto clamp(28px,5vw,44px);padding:clamp(20px,3vw,28px);border-radius:20px;background:#f7f4ea;border:1px solid #e7e2d2}
 .pro-gratis-box h2{font-family:"Crimson Pro",Georgia,serif;font-size:1.55em;color:#0c3a28;margin:4px 0 10px}
@@ -81,6 +88,14 @@
 <div class="pg-body pro-hal">
 <div class="pro-status" id="proStatus" aria-live="polite">Memeriksa status akun Anda…</div>
 <p class="pro-err" id="proErr" hidden></p>
+
+<div class="pro-metode-box non-twa" id="proMetodeBox">
+<label class="pm-lbl">Pilih Metode Pembayaran</label>
+<div class="pro-metode-opsi">
+<label><input type="radio" name="proMetode" value="va" checked><span><b>Transfer Bank / Virtual Account</b><small>BSI, BRI, BNI, CIMB, Permata, dll. · + Biaya admin bank Rp4.500</small></span></label>
+<label><input type="radio" name="proMetode" value="ewallet"><span><b>DOKU e-Wallet</b><small>Tanpa biaya tambahan (Rp0)</small></span></label>
+</div>
+</div>
 
 <div class="pro-grid non-twa">
 <section class="pro-kartu">
@@ -152,7 +167,9 @@
 var d=document,$=function(i){return d.getElementById(i)},st=$('proStatus'),err=$('proErr');
 var sel=$('pilihKitab'),btnK=$('btnBeliKitab'),btnP=$('btnBeliPro');
 var q=new URLSearchParams(location.search);
-var invParam=q.get('inv')||'',batalParam=q.get('batal')||'',beliParam=q.get('beli')||'';
+var invParam=q.get('inv')||'',batalParam=q.get('batal')||'',beliParam=q.get('beli')||'',metodeParam=q.get('metode')||'';
+if(metodeParam){var rM=d.querySelector('input[name="proMetode"][value="'+metodeParam+'"]');if(rM)rM.checked=true}
+function metodeDipilih(){var r=d.querySelector('input[name="proMetode"]:checked');return r?r.value:'va'}
 var kitabParam=(q.get('kitab')||'').toLowerCase(),judulParam=q.get('judul')||'',kembaliParam=q.get('kembali')||'';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rp(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')}
@@ -268,7 +285,7 @@ function jalankanBeli(jenis,btn){
   if(!window.PD_BAYAR){tampilErr('Halaman masih memuat, silakan coba sebentar lagi.');return}
   var teks=btn?btn.textContent:'';
   if(btn){btn.disabled=true;btn.textContent='Membuka halaman pembayaran…'}
-  PD_BAYAR({jenis:jenis,kitab:kitab,judul:judul,kembali:kembali}).then(function(j){
+  PD_BAYAR({jenis:jenis,kitab:kitab,judul:judul,kembali:kembali,metode:metodeDipilih()}).then(function(j){
     if(j&&j.sudahAktif){
       if(btn){btn.disabled=false;btn.textContent=teks}
       st.className='pro-status ok';
@@ -308,6 +325,6 @@ else if(window.PD_PRO)gambarStatus(PD_PRO());
 <script src="/assets/a.js?v=53"></script>
 <script defer src="/assets/lib/lenis.min.js?v=1328"></script><script defer src="/assets/lib/gsap.min.js?v=3151"></script><script defer src="/assets/lib/ScrollTrigger.min.js?v=3151"></script><script defer src="/assets/lib/motion.min.js?v=14140"></script><script defer src="/assets/gerak.js?v=1"></script>
 <script defer src="/assets/akun.js?v=6"></script>
-<script defer src="/assets/pro.js?v=4"></script>
+<script defer src="/assets/pro.js?v=5"></script>
 <script defer src="/assets/simpan.js?v=2"></script>
 </body></html>

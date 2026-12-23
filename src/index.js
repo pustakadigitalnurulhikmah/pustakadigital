@@ -1,5 +1,5 @@
 import { tanya, otomatis } from './tanya.js';
-import { buatCheckoutDoku, cekStatusDoku, verifikasiWebhookDoku } from './doku.js';
+import { buatCheckoutDoku, cekStatusDoku, verifikasiWebhookDoku, opsiMetodeDoku } from './doku.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google), riwayat baca, akses kitab & DOKU Checkout (D1).
 const HARI = 86400;
 const UMUR_SESI = 180 * HARI;
@@ -277,7 +277,9 @@ async function api(req, env, url) {
       if (milik) return json({ sudahAktif: true, jenis: 'kitab', kitab, pesan: 'Kitab terjemah ini sudah terbuka di akun Anda.' });
     }
 
-    const jumlah = jenis === 'pro' ? await hargaKitab(env, '__pro__') : await hargaKitab(env, kitab);
+    const hargaDasar = jenis === 'pro' ? await hargaKitab(env, '__pro__') : await hargaKitab(env, kitab);
+    const opsi = opsiMetodeDoku(d.metode);
+    const jumlah = hargaDasar + opsi.biayaAdminBank;
     const judulInput = String(d.judul || '').trim().slice(0, 80);
     const judul = jenis === 'pro'
       ? 'Pustaka Pro - Semua Kitab Terjemah'
@@ -295,7 +297,9 @@ async function api(req, env, url) {
     try {
       doku = await buatCheckoutDoku(env, {
         invoice,
-        jumlah,
+        jumlah: hargaDasar,
+        biayaAdminBank: opsi.biayaAdminBank,
+        paymentMethodTypes: opsi.paymentMethodTypes,
         email,
         nama: u.nama || email,
         judul,
@@ -311,7 +315,7 @@ async function api(req, env, url) {
       'INSERT INTO pesanan (invoice, email, jenis, kitab, judul, jumlah, status, doku_url, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'PENDING\', ?7, ?8)'
     ).bind(invoice, email, jenis, kitab, judul, jumlah, doku.url, kini).run();
 
-    return json({ ok: true, invoice, url: doku.url, jumlah, jenis, kitab });
+    return json({ ok: true, invoice, url: doku.url, jumlah, biaya_admin_bank: opsi.biayaAdminBank, jenis, kitab });
   }
 
   if (p === '/api/bayar/status' && m === 'GET') {

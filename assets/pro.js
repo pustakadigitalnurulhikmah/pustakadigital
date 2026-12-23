@@ -58,8 +58,10 @@
     var kitab = jenis === 'kitab' ? (opsi.kitab || slugKitab || '') : '';
     var judul = opsi.judul || judulKitab || '';
     var kembali = opsi.kembali || jalurBaca || '/p/daftar-kitab';
+    var metode = opsi.metode || 'va';
     if (!s.masuk) {
       var tujuan = '/p/pro?beli=' + encodeURIComponent(jenis)
+        + '&metode=' + encodeURIComponent(metode)
         + (kitab ? '&kitab=' + encodeURIComponent(kitab) : '')
         + (judul ? '&judul=' + encodeURIComponent(judul) : '')
         + '&kembali=' + encodeURIComponent(kembali);
@@ -70,7 +72,7 @@
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ jenis: jenis, kitab: kitab, judul: judul, kembali: kembali })
+      body: JSON.stringify({ jenis: jenis, kitab: kitab, judul: judul, kembali: kembali, metode: metode })
     }).then(function (r) {
       return r.json().then(function (j) { if (!r.ok) throw j; return j; });
     }).then(function (j) {
