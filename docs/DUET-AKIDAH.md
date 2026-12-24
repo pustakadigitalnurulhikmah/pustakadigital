@@ -91,7 +91,7 @@ Tanyakan dulu bila: harus menghapus atau mengubah data lama, mengubah id terkunc
 | Tahap | Status | Catatan |
 |---|---|---|
 | 1 Cerna | selesai (24 Des) | 4 inti + ulama.al-fudhali: 95 simpul, 305 butir; 333 dari 334 paragraf dirujuk (00001 basmalah saja); periksa.py 0 galat; peta bab di `alat/peta/bab.json` |
-| 2 Tashih butir | belum | |
+| 2 Tashih butir | selesai (24 Des) | 305 butir dibandingkan dengan kolom Arab; 2 diperbaiki (istilah hadits an-nafs, kalimat wali), 0 ragu; `--kunci-simpan` (1.394 id) dan `hal.py` dijalankan. Catatan Tahap 5: `ringkas.json` kini menjumlah akidah ke total, perlu dipisah per akar |
 | 3 Jawaban baku | belum | |
 | 4 Tashih jawaban | belum | |
 | 5 Mesin dan tampilan | belum | |
