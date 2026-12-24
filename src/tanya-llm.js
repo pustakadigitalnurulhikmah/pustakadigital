@@ -28,7 +28,8 @@ const OAI = {
 // Workers AI TIDAK dipakai untuk menulis jawaban: jatah gratisnya (10.000 neuron/hari) harus dihemat untuk pencarian
 // (bge-m3 + reranker). Ia hanya dipakai bila tidak ada satu pun kunci penyedia lain (atau ditulis di URUTAN).
 // Bentuk 'penyedia:model' memilih satu model saja dari penyedia itu.
-const URUT_BAKU = 'claude,gemini,groq:openai/gpt-oss-120b,mistral,cerebras,openrouter,gemini-lite,groq:openai/gpt-oss-20b';
+// Mistral dikeluarkan dari urutan baku (24 Des 2026): kuncinya terpasang tetapi paketnya tidak aktif (402/403), hanya membuang waktu.
+const URUT_BAKU = 'claude,gemini,groq:openai/gpt-oss-120b,cerebras,openrouter,gemini-lite,groq:openai/gpt-oss-20b';
 const WAI = '@cf/aisingapore/gemma-sea-lion-v4-27b-it';
 const daftarM = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 
@@ -200,6 +201,8 @@ export async function llm(env, o, ctx) {
       return { teks: t2, model: p === 'workers' ? 'workers' : m, penyedia: p, ke };
     } catch (e) {
       galat = e;
+      // server penuh (503) atau tidak menjawab: lewati model ini 10 menit, jangan membuat setiap pembaca menunggu ulang
+      if (p === 'gemini' && /aborted|timeout|gemini 50\d/i.test(String(e && e.message || e))) BLOK.set(m, Date.now() + 600000);
       log.push([Date.now(), o.tahap || '', p, m, Date.now() - t0, 0, String(e && e.message || e).slice(0, 240)]);
     }
   }

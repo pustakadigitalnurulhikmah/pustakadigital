@@ -23,7 +23,7 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
-import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta } from './tanya-peta.js';
+import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -352,7 +352,24 @@ async function hasilCari(env, url, ctx) {
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   if (q.length < 3) return { status: 400, data: { galat: 'Pertanyaan terlalu pendek.' } };
+  // jalan pintas pohon: pertanyaan (atau maksud bakunya) sama dengan salah satu frasa di pohon → jawaban baku tanpa AI, atau simpulnya sudah pasti
+  const pintas = petaAktif(env, url) && !['bidang', 'grup', 'kitab', 'mesin', 'debug'].some(k => sp.get(k));
+  const lewatPohon = async (teks, P) => {
+    const f = await simpulFrasa(env, url, teks, aset).catch(() => null);
+    if (!f) return null;
+    const D = await daftar(env, url), info = Object.fromEntries(D.kitab.map(k => [k.slug, k]));
+    let h = f.baku ? await hasilBaku(env, url, f.id, { info, asetFn: aset }).catch(() => null) : null;
+    if (!h) h = await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih: D.kitab, kataFn: kata, asetFn: aset, pasti: f.id }).catch(() => null);
+    if (!h || !h.hasil || !h.hasil.length) return null;
+    const data = { q, hasil: h.hasil, kitab: D.kitab.length, pohon: h.pohon };
+    if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: true };
+    catat(env, ctx, q, sp, h.hasil, null, P);
+    return { status: 200, data };
+  };
+  const cepat = pintas ? await lewatPohon(q, null) : null;
+  if (cepat) return cepat;
   const [D, S, TP, P] = await Promise.all([daftar(env, url), semua(env), topik(env).catch(() => null), sp.get('mesin') === '1' ? null : pahami(env, q, sebelum, ctx)]);
+  if (pintas && P && P.langsung !== false && (!P.bidang || P.bidang === 'Fikih')) { const h = await lewatPohon(P.ulang, P); if (h) return h; }
   if (!S) return { status: 503, data: { galat: 'Tanya Kitab sedang disiapkan. Coba lagi beberapa menit lagi.' } };
   const pilih = saring(D, sp);
   const info = Object.fromEntries(D.kitab.map(k => [k.slug, k]));
@@ -457,9 +474,7 @@ async function hasilCari(env, url, ctx) {
     pilihan.push(c); if (pilihan.length === 6) break;
   }
   const bentuk = c => {
-    const k = info[c.slug], [pid, bab, sub, hal, ar, tr] = c.d;
-    return { kitab: c.slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis, pid, bab, sub, hal, ar, tr,
-      url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman, skor: Math.round(c.nilai * 1000) / 1000 };
+    return bentukKutipan(info[c.slug], c.d, c.slug, Math.round(c.nilai * 1000) / 1000);
   };
   const hasil = pilihan.map(bentuk);
   let data = { q, hasil, kitab: pilih.length };
@@ -535,9 +550,7 @@ async function cariKata(env, url, q, P, S, TP, pilih, info, sp, ctx) {
     pilihan.push(c); if (pilihan.length === 6) break;
   }
   const hasil = pilihan.map(c => {
-    const k = info[c.slug], [pid, bab, sub, hal, ar, tr] = c.d;
-    return { kitab: c.slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis, pid, bab, sub, hal, ar, tr,
-      url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman, skor: Math.round(c.nilai * 1000) / 1000 };
+    return bentukKutipan(info[c.slug], c.d, c.slug, Math.round(c.nilai * 1000) / 1000);
   });
   const data = { q, hasil, kitab: pilih.length, cadangan: true };
   if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
@@ -574,7 +587,7 @@ function kunciCache(url, jalur) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c5' : '/api/tanya/c4'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c6' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -674,14 +687,14 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r9' : '/api/tanya/r8'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r10' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
   const q0 = d.arsip || d.q;
-  const awalanKV = (d.pohon ? 'r9:' : 'r8:');
+  const awalanKV = (d.pohon ? 'r10:' : 'r8b:');
   const kv = awalanKV + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = uji ? null : await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
@@ -697,8 +710,9 @@ async function ringkas(env, url, ctx) {
   if (d.pohon && d.pohon.butir && d.pohon.butir.length) {
     const hp = await ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn: periksaJawaban }).catch(() => null);
     if (hp && hp.ringkas) {
-      if (ctx && !uji) ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(hp), { expirationTtl: 60 * 86400 }));
-      return kirim(hp, 86400);
+      // butir apa adanya (AI sedang penuh) hanya disimpan sebentar supaya nanti dicoba lagi; jawaban baku tidak perlu disimpan di KV
+      if (ctx && !uji && !/^pohon-/.test(hp.model)) ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(hp), { expirationTtl: 60 * 86400 }));
+      return kirim(hp, hp.model === 'pohon-langsung' ? 300 : 86400);
     }
   }
   const pesan = `Pertanyaan: ${d.q}` + (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') +

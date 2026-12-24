@@ -240,7 +240,7 @@ function paham(d){
 function kartu(x,i,tanda){
   var jalur=[x.bab,x.sub].filter(function(t){return t&&!/^(pasal|fasal)$/i.test(t)}).join(' › ');
   var pjg=(x.tr.length+x.ar.length)>1100;
-  return '<article class="tk-k'+(tanda?' tk-dekat':'')+'" id="tk'+(i+1)+'" style="animation-delay:'+(i*60)+'ms"><header><b>'+esc(x.judul)+'</b><span class="lbl">'+esc(x.bidang)+'</span>'+(jalur?'<span>'+esc(jalur)+'</span>':'')+'</header><div class="isi'+(pjg?' ringkas':'')+'">'+(x.ar?'<p class="ar" lang="ar">'+esc(x.ar)+'</p>':'')+'<p class="tr">'+tebal(x.tr)+'</p></div>'+(pjg?'<button type="button" class="buka">Tampilkan seluruhnya</button>':'')+'<footer><small>'+esc(x.penulis)+'</small>'+(x.hal?'<a href="'+esc(x.url)+'">Lihat di halaman '+x.hal+' →</a>':'')+'</footer></article>';
+  return '<article class="tk-k'+(tanda?' tk-dekat':'')+'" id="tk'+(i+1)+'" style="animation-delay:'+(i*60)+'ms"><header><b>'+esc(x.judul)+'</b><span class="lbl">'+esc(x.bidang)+'</span>'+(jalur?'<span>'+esc(jalur)+'</span>':'')+'</header><div class="isi'+(pjg?' ringkas':'')+'">'+(x.ar?'<p class="ar" lang="ar">'+esc(x.ar)+'</p>':'')+String(x.tr).split(/\n\s*\n/).map(function(t){return '<p class="tr">'+tebal(t)+'</p>'}).join('')+'</div>'+(pjg?'<button type="button" class="buka">Tampilkan seluruhnya</button>':'')+'<footer><small>'+esc(x.penulis)+'</small>'+(x.hal?'<a href="'+esc(x.url)+'">Lihat di halaman '+x.hal+' →</a>':'')+'</footer></article>';
 }
 function tampil(d){
   if(d.galat){H.innerHTML='<p class="tk-info">'+esc(d.galat)+'</p>';return}
@@ -266,7 +266,7 @@ function ringkas(n){
     sorot(d.sorot||{});if(d.tegas===false)luar();
   }).catch(function(){var m=box.querySelector('.tk-muat');if(m)m.outerHTML='<p class="tk-ai-kosong">Ringkasan belum dapat dimuat. Silakan baca kutipan kitab di bawah.</p>'});
 }
-function sorot(o){Object.keys(o).forEach(function(n){var el=document.querySelector('#tk'+n+' .tr');if(!el)return;(o[n]||[]).forEach(function(b){var e=esc(String(b).trim());if(e.length<12)return;var h=el.innerHTML,i=h.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;el.innerHTML=h.slice(0,i)+'<mark>'+h.slice(i,i+e.length)+'</mark>'+h.slice(i+e.length)})})}
+function sorot(o){Object.keys(o).forEach(function(n){document.querySelectorAll('#tk'+n+' .tr').forEach(function(el){(o[n]||[]).forEach(function(b){var e=esc(String(b).trim());if(e.length<12)return;var h=el.innerHTML,i=h.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;el.innerHTML=h.slice(0,i)+'<mark>'+h.slice(i,i+e.length)+'</mark>'+h.slice(i+e.length)})})})}
 function luar(){
   var box=document.getElementById('tkLuar'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
   box.innerHTML='<div class="tk-muat"><i></i>Mencari tambahan di kitab fikih Syafi‘i di luar koleksi…</div>';

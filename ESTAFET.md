@@ -3,20 +3,30 @@
 > Dibaca PERTAMA oleh agen mana pun (Claude / Antigravity). Diperbarui SEBELUM berhenti.
 
 ## Terakhir dikerjakan
-- Tanggal & agen: 2026-12-23, Antigravity
-- Tahap: **Audit & Optimasi SEO Teknis Lanjutan** (`og:image`, CLS `width`/`height`, JSON-LD, Image Sitemap, IndexNow).
+- Tanggal & agen: 2026-12-24, Claude
+- Tahap: **Tanya Kitab: jawaban lengkap untuk pertanyaan umum + kutipan bersih**.
 - Posisi terakhir:
-  1. Perbaiki `og:image` rusak di `p/ihya-ulumiddin.html` (`og-ihya-kitab-al-ilm.jpg` → `og-ihya-kitab-al-ilm-v3.jpg`), rapikan `<title>` & `<meta description>`.
-  2. Ringkas `<meta description>` / `og:description` `p/peta-ilmu.html` & `p/tanya.html` ke ≤155 karakter (`Long descs >165: 0`).
-  3. Lengkapi `sameAs` & `email` di `Organization` JSON-LD `index.html`, serta tambah JSON-LD (`ContactPage`/`OfferCatalog`/`WebPage` + `BreadcrumbList`) pada `p/kontak.html`, `p/pro.html`, dan `p/kebijakan-privasi.html`.
-  4. Tambah atribut `width` & `height` akurat (CLS) ke **151 `<img>`** di 77 HTML.
-  5. Upgrade `sitemap.xml` dengan **75 `<image:image>`** (Google Image Sitemap).
-  6. Tambah kunci IndexNow (`5a60ed2a44b5e462df1820eb6b0440ca.txt`) & kirim **85 URL (`HTTP 202`)**; tambah `User-agent: Applebot` (Safari/Siri/Spotlight), `OAI-SearchBot`, dan `PerplexityBot` di `robots.txt`.
-  7. Perbaiki rasio `width`/`height` pada 12 berkas kitab (`250×375`, nol distorsi), bersihkan `&amp;` di JSON-LD `/p/peta-ilmu`, serta tambah `ItemList` 75 kitab di JSON-LD `/p/daftar-kitab`.
-  8. Optimasi Core Web Vitals & keamanan: Google Fonts non-blocking di 89 HTML (`media="print" onload`), `fetchpriority="high"` di preload LCP beranda, judul beranda 60 karakter, deskripsi `/p/penulis` 148 karakter, header keamanan di `_headers`, dan rute hangat `sw.js` diperbarui (`/p/pro`, `/p/ihya-ulumiddin`, `/p/tanya`).
-  9. Di **Google Search Console**, `sitemap.xml` dikirim ulang & dibaca **`23 Des 2026`** status **`Sukses`** (`85` halaman ditemukan).
+  1. Pohon diperiksa: isinya lengkap; yang keliru cara mengambilnya (memilih simpul anak, paling banyak 5 anak, lalu menunggu AI gratis sampai ±110 detik).
+  2. 97 jawaban baku (`tanya/peta/jawab/jawab.txt`) dan ±6.600 frasa pertanyaan dijawab langsung tanpa AI. Panduan: `docs/POHON.md` §6.
+  3. Pertanyaan umum lain: semua cabang diambil, AI diminta menyebut seluruh butir; model yang macet dilewati 10 menit; Mistral dikeluarkan dari urutan (paket tidak aktif).
+  4. `⟪M: … ¶ …⟫` tampil sebagai paragraf "Maksudnya", `()` kosong dibuang (saat tampil saja; data kitab tidak diubah).
+  5. Uji lokal: `node alat/peta/uji.mjs` (104 soal umum).
+- Langkah berikutnya: tambah jawaban baku dari pertanyaan nyata di D1 `tanya_log`; lalu pohon non-fikih.
 
 ## Sudah selesai
+- **23 Des 2026 (Antigravity)**, catatan sebelumnya:
+  - Tanggal & agen: 2026-12-23, Antigravity
+  - Tahap: **Audit & Optimasi SEO Teknis Lanjutan** (`og:image`, CLS `width`/`height`, JSON-LD, Image Sitemap, IndexNow).
+  - Posisi terakhir:
+    1. Perbaiki `og:image` rusak di `p/ihya-ulumiddin.html` (`og-ihya-kitab-al-ilm.jpg` → `og-ihya-kitab-al-ilm-v3.jpg`), rapikan `<title>` & `<meta description>`.
+    2. Ringkas `<meta description>` / `og:description` `p/peta-ilmu.html` & `p/tanya.html` ke ≤155 karakter (`Long descs >165: 0`).
+    3. Lengkapi `sameAs` & `email` di `Organization` JSON-LD `index.html`, serta tambah JSON-LD (`ContactPage`/`OfferCatalog`/`WebPage` + `BreadcrumbList`) pada `p/kontak.html`, `p/pro.html`, dan `p/kebijakan-privasi.html`.
+    4. Tambah atribut `width` & `height` akurat (CLS) ke **151 `<img>`** di 77 HTML.
+    5. Upgrade `sitemap.xml` dengan **75 `<image:image>`** (Google Image Sitemap).
+    6. Tambah kunci IndexNow (`5a60ed2a44b5e462df1820eb6b0440ca.txt`) & kirim **85 URL (`HTTP 202`)**; tambah `User-agent: Applebot` (Safari/Siri/Spotlight), `OAI-SearchBot`, dan `PerplexityBot` di `robots.txt`.
+    7. Perbaiki rasio `width`/`height` pada 12 berkas kitab (`250×375`, nol distorsi), bersihkan `&amp;` di JSON-LD `/p/peta-ilmu`, serta tambah `ItemList` 75 kitab di JSON-LD `/p/daftar-kitab`.
+    8. Optimasi Core Web Vitals & keamanan: Google Fonts non-blocking di 89 HTML (`media="print" onload`), `fetchpriority="high"` di preload LCP beranda, judul beranda 60 karakter, deskripsi `/p/penulis` 148 karakter, header keamanan di `_headers`, dan rute hangat `sw.js` diperbarui (`/p/pro`, `/p/ihya-ulumiddin`, `/p/tanya`).
+    9. Di **Google Search Console**, `sitemap.xml` dikirim ulang & dibaca **`23 Des 2026`** status **`Sukses`** (`85` halaman ditemukan).
 - **24 Des 2026 (Claude)**: `.wrangler/` (sisa pengembangan) dikeluarkan dari repo dan `.assetsignore` agar tidak ikut terbit. Pembagian peran baru: Claude orkestrator (`Panduan-AI/ALUR-KOLABORASI.md`).
 - **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:
   - Pre-render hero & info kitab ke HTML statis pada seluruh 75 halaman kitab (mengatasi *thin HTML* akibat konten tersembunyi di `data-*`).

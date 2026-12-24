@@ -4,6 +4,7 @@
 // Saklar: aktif bila parameter URL &peta=1, atau env.PETA === '1' (kecuali &peta=0).
 
 import { llm, ambilJSON } from './tanya-llm.js';
+import { kunciFrasa, tokenKunci, laci, bersihKutip } from './tanya-kunci.js';
 
 const EMB = '@cf/baai/bge-m3';
 const DIM = 1024, NB = 128, POTONG_VEK = 200;
@@ -167,8 +168,67 @@ async function muatVektorPeta(env) {
   return VEK_PETA;
 }
 
+// ---------- Jawaban baku (tanya/jawab/*.json, dibangun alat/peta/jawab.mjs) ----------
+// Pertanyaan umum ("apa saja rukun shalat") jawabannya sudah disusun dan diperiksa dari butir pohon, jadi langsung ditampilkan
+// tanpa AI: cepat, lengkap, dan tidak memakan kuota. Frasa yang menunjuk simpul tanpa jawaban baku tetap memastikan simpulnya.
+const BERKAS = new Map();
+function berkasJawab(env, url, nama, asetFn) {
+  if (!BERKAS.has(nama)) BERKAS.set(nama, asetFn(env, url, `/tanya/jawab/${nama}.json`).catch(e => { BERKAS.delete(nama); throw e; }));
+  return BERKAS.get(nama);
+}
+// → {id, baku: bool} atau null
+export async function simpulFrasa(env, url, teks, asetFn) {
+  const k = kunciFrasa(teks);
+  if (!k) return null;
+  const L = await berkasJawab(env, url, 'frasa-' + laci(k), asetFn);
+  const x = Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null;
+  return x ? { id: x[0], baku: !!x[1] } : null;
+}
+export async function hasilBaku(env, url, id, { info, asetFn }) {
+  const J = (await berkasJawab(env, url, id.split('.')[0], asetFn))[id];
+  if (!J) return null;
+  // paragraf yang paling banyak menyandari jawaban didahulukan; urutan kalimat menentukan bila seri
+  const par = new Map();
+  J.k.forEach(([, n], i) => n.forEach(x => {
+    const [slug, pid, unit] = J.r[x], kk = slug + ':' + pid;
+    const p = par.get(kk) || { slug, pid, unit, skor: 0, i };
+    p.skor += i === 0 ? 1.5 : 1; par.set(kk, p);
+  }));
+  // tiap kalimat harus punya sedikitnya satu kutipan di bawahnya
+  const pilih = [], ambil = p => { if (p && !pilih.includes(p) && info[p.slug] && pilih.length < 7) pilih.push(p); };
+  for (const [, n] of J.k) {
+    const c = n.map(x => par.get(J.r[x][0] + ':' + J.r[x][1]));
+    if (!c.some(p => pilih.includes(p))) ambil(c.slice().sort((a, b) => b.skor - a.skor)[0]);
+  }
+  const sisa = [...par.values()].sort((a, b) => b.skor - a.skor || a.i - b.i);
+  for (const p of sisa) if (pilih.length < 4 || (p.i === 0 && pilih.length < 6)) ambil(p);
+  await Promise.all(pilih.map(async p => { p.d = (await asetFn(env, url, `/tanya/data/${p.slug}/p${String(Math.floor(p.unit / 20)).padStart(3, '0')}.json`))[p.unit % 20]; }));
+  const ada = pilih.filter(p => p.d && String(p.d[0]) === p.pid);
+  if (!ada.length) return null;
+  const no = new Map(ada.map((p, i) => [p.slug + ':' + p.pid, i + 1]));
+  const sorot = {}, sumber = new Set();
+  for (const [, n] of J.k) for (const x of n) {
+    const [slug, pid, , b] = J.r[x], m = no.get(slug + ':' + pid);
+    if (m) { sumber.add(m); (sorot[m] = sorot[m] || []).includes(b) || sorot[m].push(b); }
+  }
+  return {
+    hasil: ada.map(p => bentukKutipan(info[p.slug], p.d, p.slug, 0.99)),
+    pohon: { simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot } },
+  };
+}
+export function bentukKutipan(k, d, slug, skor) {
+  const [pid, bab, sub, hal, ar, tr] = d;
+  return {
+    kitab: slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis,
+    pid: String(pid), bab, sub, hal, ar: bersihKutip(ar), tr: bersihKutip(tr),
+    url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman, skor,
+  };
+}
+// pertanyaan yang meminta seluruh butir, bukan satu masalah
+const UMUM = /\b(apa ?(saja|2)|apa apa saja|siapa saja|ada berapa|berapa (macam|jumlah|syarat|rukun)|sebutkan|macam|jenis|rukun|syarat|fard?[dl]?h?u|sunn?ah?|larangan|golongan|pembatal|(yang|hal|perkara) (yang )?(membatalkan|mewajibkan|diharamkan|haram|dimakruhkan|disunn?ahkan))/i;
+
 // ---------- Penelusuran simpul pohon & penyusunan kutipan ----------
-export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, info, pilih, kataFn, asetFn }) {
+export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, info, pilih, kataFn, asetFn, pasti }) {
   // Bila pengguna sedang membatasi bidang non-Fikih yang belum ada di pohon fikih, biarkan alur lama bekerja
   const bidSaring = (url.searchParams.get('bidang') || '').trim();
   if (bidSaring && bidSaring !== 'Fikih') return null;
@@ -183,6 +243,8 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
 
   const pilihSet = new Set(pilih.map(k => k.slug));
   const skorSimpul = new Map();
+  if (pasti) skorSimpul.set(pasti, 9);
+  const umum = UMUM.test(q) || !!(P && UMUM.test(P.ulang));
   const tambahSkor = (sid, v) => { if (sid) skorSimpul.set(sid, (skorSimpul.get(sid) || 0) + v); };
 
   // 1. Suara dari paragraf kitab fikih terpilih (mt, fq, mn, fm)
@@ -231,8 +293,9 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
 
   // 3. Pencocokan kata & padanan pada peta_simpul (urutkan menurut jumlah kecocokan kata di SQL agar inti di akhir abjad seperti thaharah/shalat/zakat tidak terpotong LIMIT)
   const kataCari = kataFn(q + (P ? ' ' + P.ulang + ' ' + (P.istilah || []).join(' ') : '')).slice(0, 8);
-  if (kataCari.length) {
+  if (kataCari.length && !pasti) {
     const qkAsli = new Set(kataFn(q));
+    const tokQ = [q, P && P.ulang].filter(Boolean).map(t => new Set(tokenKunci(t))).filter(x => x.size);
     const skorSQL = kataCari.map(w => `(CASE WHEN lower(judul) LIKE ? THEN ${qkAsli.has(w) ? 3 : 2} WHEN lower(COALESCE(padanan, '')) LIKE ? THEN ${qkAsli.has(w) ? 2 : 1} ELSE 0 END)`).join(' + ');
     const likeK = kataCari.map(() => '(lower(judul) LIKE ? OR lower(COALESCE(padanan, \'\')) LIKE ?)').join(' OR ');
     const bindSkor = [], bindWhere = [];
@@ -242,7 +305,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
       bindWhere.push(pat, pat);
     }
     const { results: cocokS } = await env.DB.prepare(
-      `SELECT id, judul, padanan, tingkat, samping, (${skorSQL}) AS hit
+      `SELECT id, judul, padanan, tingkat, samping, EXISTS (SELECT 1 FROM peta_simpul a WHERE a.induk = peta_simpul.id) AS berinduk, (${skorSQL}) AS hit
        FROM peta_simpul
        WHERE tingkat >= 1 AND alih IS NULL AND (${likeK})
        ORDER BY hit DESC, bobot DESC
@@ -260,6 +323,14 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
       const rasio = hit / kataCari.length
         + (qkAsli.size ? 0.65 * (hitAsli / qkAsli.size) + 0.35 * (hitJudul / qkAsli.size) : 0);
       if (rasio >= 0.5) tambahSkor(s.id, rasio * (VP ? 0.45 : 0.95) * (s.samping ? 0.85 : 1));
+      // kemiripan frasa utuh: "syarat sah shalat Jumat" harus menang atas "syarat sah shalat", dan induk atas anaknya bila yang ditanya umum
+      let f = 0;
+      for (const t of [s.judul, ...String(s.padanan || '').split('|')]) {
+        const tk = tokenKunci(t);
+        if (!tk.length) continue;
+        for (const x of tokQ) { let n = 0; for (const w of tk) if (x.has(w)) n++; f = Math.max(f, 2 * n / (tk.length + x.size)); }
+      }
+      if (f >= 0.6) tambahSkor(s.id, f * f * (umum && s.berinduk ? 1.5 : 1));
     }
   }
 
@@ -274,21 +345,21 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   if (!urutKandidat.length || urutKandidat[0][1] < 0.48) return null;
   const puncakSkor = urutKandidat[0][1];
   const utamaIds = urutKandidat
-    .filter(([, sk], idx) => idx === 0 || (idx < 3 && sk >= puncakSkor * 0.78))
+    .filter(([, sk], idx) => idx === 0 || (idx < 3 && sk >= puncakSkor * (umum ? 0.9 : 0.78)))
     .map(([sid]) => sid);
 
   // Ambil metadata simpul utama, anak langsung, tali penting, dan catatan ganti/tarjih
   const tandaU = utamaIds.map(() => '?').join(',');
   const [resSimpul, resAnak, resTali] = await env.DB.batch([
     env.DB.prepare(`SELECT id, judul, ar, bobot, samping, alih FROM peta_simpul WHERE id IN (${tandaU})`).bind(...utamaIds),
-    env.DB.prepare(`SELECT id, induk, judul, ar, bobot FROM peta_simpul WHERE induk IN (${tandaU}) AND samping = 0 AND alih IS NULL ORDER BY urut ASC LIMIT 5`).bind(...utamaIds),
+    env.DB.prepare(`SELECT id, induk, judul, ar, bobot FROM peta_simpul WHERE induk IN (${tandaU}) AND samping = 0 AND alih IS NULL ORDER BY urut ASC LIMIT ${umum ? 24 : 5}`).bind(...utamaIds),
     env.DB.prepare(`SELECT dari, jenis, ke FROM peta_tali WHERE dari IN (${tandaU}) AND jenis IN ('syarat','kecuali','khilaf','sama') LIMIT 4`).bind(...utamaIds),
   ]);
 
   // Pertahankan urutan peringkat skor utamaIds (jangan terurut abjad PRIMARY KEY SQLite!)
   const mapUtama = Object.fromEntries((resSimpul.results || []).map(s => [s.id, s]));
   const alihIds = [...new Set(utamaIds.map(id => mapUtama[id] && (mapUtama[id].alih || mapUtama[id].id)).filter(Boolean))];
-  const kumpulIds = [...new Set([...alihIds, ...(resAnak.results || []).map(a => a.id), ...(resTali.results || []).map(t => t.ke)])].slice(0, 8);
+  const kumpulIds = [...new Set([...alihIds, ...(resAnak.results || []).map(a => a.id), ...(resTali.results || []).map(t => t.ke)])].slice(0, umum ? 28 : 8);
   const tandaK = kumpulIds.map(() => '?').join(',');
 
   const [resMetaAll, resButir, resRujuk, resGanti] = await env.DB.batch([
@@ -315,12 +386,19 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     .filter(b => rujukPerButir[b.id] && rujukPerButir[b.id].length)
     .sort((a, b) => (pangkatSimpul(a.simpul) - pangkatSimpul(b.simpul)) || (a.urut - b.urut));
 
-  const butirDipakai = [];
+  // pertanyaan umum: semua cabang harus terwakili, jadi tiap anak menyumbang 1–2 butir terkuat, bukan satu anak menghabiskan jatah
+  const butirDipakai = [], perAnak = {};
+  const jatahAnak = (resAnak.results || []).length > 12 ? 1 : 2, maksButir = umum ? 40 : 18;
   for (const b of semuaButir) {
+    if (umum) {
+      const batas = alihIds.includes(b.simpul) ? 20 : jatahAnak;
+      if ((perAnak[b.simpul] || 0) >= batas) continue;
+    }
     const lemah = ['qil', 'qadim', 'dhaif', 'mazhab-lain'].includes(b.qaul);
-    if (lemah && !tanyaKhilaf && butirDipakai.length >= 10) continue;
+    if (lemah && !tanyaKhilaf && (umum || butirDipakai.length >= 10)) continue;
     butirDipakai.push(b);
-    if (butirDipakai.length >= 18) break;
+    perAnak[b.simpul] = (perAnak[b.simpul] || 0) + 1;
+    if (butirDipakai.length >= maksButir) break;
   }
   if (!butirDipakai.length) return null;
 
@@ -353,13 +431,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   }));
 
   const kutipanPohon = parTerpilih.filter(p => p.d).map(p => {
-    const k = info[p.slug], [pid, bab, sub, hal, ar, tr] = p.d;
-    return {
-      kitab: p.slug, judul: k.judul, grup: k.grup, bidang: k.bidang, penulis: k.penulis,
-      pid: String(pid), bab, sub, hal, ar, tr,
-      url: k.baca + (hal ? '#hal-' + hal : ''), halaman: k.halaman,
-      skor: Math.round(Math.min(0.999, 0.8 + p.skor * 0.03) * 1000) / 1000,
-    };
+    return bentukKutipan(info[p.slug], p.d, p.slug, Math.round(Math.min(0.999, 0.8 + p.skor * 0.03) * 1000) / 1000);
   });
   if (!kutipanPohon.length) return null;
 
@@ -377,6 +449,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   return {
     hasil: hasilGabung,
     pohon: {
+      umum,
       simpul: simpulInfo,
       ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
       butir: butirDipakai.map((b, i) => ({
@@ -400,6 +473,7 @@ Aturan mutlak:
 - Kalimat pertama langsung menjawab inti pertanyaan secara jernih menurut pendapat muktamad/kuat (atau sesuai Catatan Tarjih bila ada).
 - Kalimat berikutnya menjelaskan syarat, rukun, rincian, kadar, atau pengecualian yang ada pada butir. Pendapat lemah (qil/qaul qadim/dhaif) hanya disebut bila relevan sebagai perbandingan, dengan tetap menyebut status lemahnya.
 - SETIAP kalimat WAJIB mencantumkan "n": daftar nomor Butir Pohon yang menjadi sandarannya (mis. [1] atau [1, 3]). Kalimat tanpa nomor butir yang sah akan dibuang mesin.
+- Bila pertanyaan meminta beberapa hal (syarat, rukun, sebab, macam, golongan), kalimat pertama WAJIB menyebut SEMUANYA secara lengkap dalam satu kalimat yang mengalir; jangan hanya menyebut yang pertama. Bila kitab berbeda bilangan, jelaskan singkat bahwa bedanya pada cara menghitung.
 - 2–6 kalimat bahasa Indonesia baku yang mengalir seperti penjelasan guru, hangat dan mudah dipahami. Jangan menulis nomor [1] atau tanda bintang di dalam teks kalimat. Jangan berfatwa untuk kasus pribadi.
 - "tegas" = true bila butir-butir tersebut menjawab pertanyaan secara langsung; false bila hanya membahas masalah yang berdekatan.
 
@@ -408,6 +482,12 @@ Balas HANYA dengan JSON:
 
 export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn }) {
   const ph = d.pohon;
+  if (ph && ph.baku) {
+    return {
+      ringkas: ph.baku.teks, n: kut.length, model: 'pohon-baku', pemeriksa: null, tegas: true, sumber: ph.baku.sumber, sorot: ph.baku.sorot, pohon: ph.simpul,
+      cek: { kalimat: ph.baku.kalimat, lolos: ph.baku.kalimat, ai: false, buang: [] },
+    };
+  }
   if (!ph || !Array.isArray(ph.butir) || !ph.butir.length) return null;
 
   const petaKut = new Map(); // "slug:pid" -> nomor kutipan 1-based
@@ -424,6 +504,7 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawa
   const pesan = `Pertanyaan: ${d.q}` +
     (d.paham ? `\nMaksud pertanyaan: ${d.paham.ulang}` : '') +
     (d.paham && d.paham.langsung === false ? '\nCatatan: persoalan spesifik ini belum ada di zaman pengarang kitab klasik; nyatakan hal itu di kalimat pertama lalu terangkan kaidah/masalah terdekat dari butir yang tersedia tanpa menetapkan hukum baru.' : '') +
+    (ph.umum ? '\nPertanyaan ini bersifat umum: sebutkan seluruh butir yang diminta secara lengkap di kalimat pertama.' : '') +
     `\n\n${teksTarjih}${teksButir}`;
 
   const petakanKeKutipan = (kalimatMentah) => {
@@ -453,7 +534,7 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawa
   let terbaik = null;
   const coba = async (mulai, lewati) => {
     const o = await llm(env, {
-      sistem: SIS_JAWAB_PETA, pesan, tingkat: 'mutu', tahap: 'ringkas-peta', json: true, maks: 3500, suhu: 0.15, mulai, lewati,
+      sistem: SIS_JAWAB_PETA, pesan, tingkat: 'mutu', tahap: 'ringkas-peta', json: true, maks: 3500, suhu: 0.15, waktu: 30000, mulai, lewati,
       cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.kalimat) && j.kalimat.length); },
     }, ctx);
     const j = ambilJSON(o.teks);
@@ -483,7 +564,7 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawa
       }
     }
     return {
-      ringkas: butirPokok.map(b => b.t.replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')).join(' '),
+      ringkas: butirPokok.map(b => b.t.replace(/\(\d+\)\s*/g, '').replace(/\s+/g, ' ').replace(/([^.!?])$/, '$1.')).join(' '),
       n: kut.length, model: 'pohon-langsung', pemeriksa: null, tegas: true,
       sumber: [...sumberCad].sort((a, b) => a - b), sorot: sorotCad,
       pohon: ph.simpul,

@@ -1,0 +1,418 @@
+[
+[
+"apa yang membatalkan wudhu",
+"thaharah.wudhu.batal"
+],
+[
+"apa saja yang membatalkan wudhu?",
+"thaharah.wudhu.batal"
+],
+[
+"pembatal wudhu ada berapa",
+"thaharah.wudhu.batal"
+],
+[
+"rukun wudhu",
+"thaharah.wudhu.fardhu"
+],
+[
+"fardhu wudhu ada berapa",
+"thaharah.wudhu.fardhu"
+],
+[
+"sunnah wudhu apa saja",
+"thaharah.wudhu.sunah"
+],
+[
+"syarat sah wudhu",
+"thaharah.wudhu.syarat"
+],
+[
+"macam-macam air",
+"thaharah.air.pembagian"
+],
+[
+"air apa saja yang sah untuk bersuci",
+"thaharah.air"
+],
+[
+"adab buang hajat",
+"thaharah.istinja.adab"
+],
+[
+"apa yang mewajibkan mandi",
+"thaharah.mandi.sebab"
+],
+[
+"sebab mandi wajib",
+"thaharah.mandi.sebab"
+],
+[
+"rukun mandi wajib",
+"thaharah.mandi.fardhu"
+],
+[
+"sunah mandi",
+"thaharah.mandi.sunah"
+],
+[
+"syarat mengusap khuf",
+"thaharah.khuf.syarat"
+],
+[
+"syarat tayamum",
+"thaharah.tayamum.syarat"
+],
+[
+"rukun tayamum",
+"thaharah.tayamum.fardhu"
+],
+[
+"apa yang membatalkan tayamum",
+"thaharah.tayamum.batal"
+],
+[
+"benda najis apa saja",
+"thaharah.najis"
+],
+[
+"najis yang dimaafkan",
+"thaharah.najis.dimaafkan"
+],
+[
+"berapa lama haid",
+"thaharah.haid.masa"
+],
+[
+"berapa lama nifas",
+"thaharah.haid.masa-nifas"
+],
+[
+"larangan orang haid",
+"thaharah.hadas-larangan.haid"
+],
+[
+"apa yang haram bagi wanita haid",
+"thaharah.hadas-larangan.haid"
+],
+[
+"larangan orang junub",
+"thaharah.hadas-larangan.junub"
+],
+[
+"shalat fardhu ada berapa",
+"shalat.fardhu-waktu"
+],
+[
+"syarat wajib shalat",
+"shalat.syarat-wajib"
+],
+[
+"syarat sah shalat",
+"shalat.syarat-sah"
+],
+[
+"rukun shalat ada berapa",
+"shalat.rukun"
+],
+[
+"rukun sholat",
+"shalat.rukun"
+],
+[
+"sunah shalat",
+"shalat.sunah"
+],
+[
+"apa saja yang membatalkan shalat",
+"shalat.batal"
+],
+[
+"hal yang makruh dalam shalat",
+"shalat.sunah.makruh"
+],
+[
+"sebab sujud sahwi",
+"shalat.sujud-sahwi"
+],
+[
+"waktu yang dilarang shalat",
+"shalat.waktu-makruh"
+],
+[
+"shalat sunah rawatib berapa rakaat",
+"shalat.sunah-rawatib.rawatib"
+],
+[
+"syarat qashar shalat",
+"shalat.qashar"
+],
+[
+"syarat jamak taqdim",
+"shalat.jamak.taqdim"
+],
+[
+"syarat wajib shalat jumat",
+"shalat.jumat.syarat-wajib"
+],
+[
+"syarat sah shalat jumat",
+"shalat.jumat.syarat-sah"
+],
+[
+"sunah hari jumat",
+"shalat.jumat.sunah"
+],
+[
+"kewajiban terhadap jenazah",
+"jenazah.kewajiban"
+],
+[
+"tata cara shalat jenazah",
+"jenazah.shalat"
+],
+[
+"harta yang wajib dizakati",
+"zakat.wajib"
+],
+[
+"syarat zakat emas",
+"zakat.emas-perak.syarat"
+],
+[
+"syarat zakat fitrah",
+"zakat.fitrah.syarat"
+],
+[
+"siapa yang berhak menerima zakat",
+"zakat.mustahiq"
+],
+[
+"golongan penerima zakat",
+"zakat.mustahiq"
+],
+[
+"8 asnaf zakat",
+"zakat.mustahiq"
+],
+[
+"syarat wajib puasa",
+"shiyam.syarat-wajib"
+],
+[
+"rukun puasa",
+"shiyam.rukun"
+],
+[
+"apa saja yang membatalkan puasa",
+"shiyam.batal"
+],
+[
+"sunah puasa",
+"shiyam.sunah"
+],
+[
+"puasa sunah apa saja",
+"shiyam.sunah.puasa-sunah"
+],
+[
+"hari yang diharamkan puasa",
+"shiyam.hari-haram"
+],
+[
+"siapa yang boleh tidak puasa ramadhan",
+"shiyam.uzur"
+],
+[
+"kafarat jimak di siang ramadhan",
+"shiyam.kafarat"
+],
+[
+"syarat itikaf",
+"itikaf.hukum-syarat.syarat"
+],
+[
+"syarat wajib haji",
+"hajj.syarat-wajib"
+],
+[
+"rukun haji",
+"hajj.rukun"
+],
+[
+"rukun umrah",
+"hajj.umrah"
+],
+[
+"wajib haji",
+"hajj.wajib"
+],
+[
+"sunah haji",
+"hajj.sunah"
+],
+[
+"larangan ihram",
+"hajj.larangan-ihram"
+],
+[
+"macam-macam dam",
+"hajj.dam"
+],
+[
+"macam-macam jual beli",
+"muamalah.bai.macam"
+],
+[
+"syarat barang yang dijual",
+"muamalah.bai.syarat-barang"
+],
+[
+"macam-macam riba",
+"muamalah.riba"
+],
+[
+"macam-macam khiyar",
+"muamalah.khiyar"
+],
+[
+"syarat jual beli salam",
+"muamalah.salam.syarat-akad"
+],
+[
+"syarat hawalah",
+"muamalah.hawalah.syarat"
+],
+[
+"syarat syirkah",
+"muamalah.syirkah.syarat"
+],
+[
+"syarat qiradh",
+"muamalah.qiradh.syarat"
+],
+[
+"hukum menikah",
+"nikah.hukum"
+],
+[
+"rukun nikah",
+"nikah.rukun-syarat"
+],
+[
+"syarat saksi nikah",
+"nikah.rukun-syarat.saksi"
+],
+[
+"syarat wali nikah",
+"nikah.wali.syarat"
+],
+[
+"urutan wali nikah",
+"nikah.wali.urutan"
+],
+[
+"wali nikah siapa saja",
+"nikah.wali.urutan"
+],
+[
+"perempuan yang haram dinikahi",
+"nikah.mahram"
+],
+[
+"siapa saja mahram",
+"nikah.mahram"
+],
+[
+"hukum talak",
+"nikah.talak.hukum"
+],
+[
+"masa iddah berapa lama",
+"nikah.iddah"
+],
+[
+"syarat hak asuh anak",
+"nikah.hadhanah.syarat"
+],
+[
+"sunah menyembelih",
+"shayd.dzabh.sunah"
+],
+[
+"hewan yang tidak sah untuk kurban",
+"shayd.udhhiyah.cacat"
+],
+[
+"hukum kurban",
+"shayd.udhhiyah"
+],
+[
+"hukum akikah",
+"shayd.aqiqah"
+],
+[
+"ahli waris siapa saja",
+"faraidh.ahli-waris"
+],
+[
+"penghalang waris",
+"faraidh.penghalang"
+],
+[
+"bagian warisan dalam al-quran",
+"faraidh.bagian"
+],
+[
+"syarat saksi",
+"qadha.syahid"
+],
+[
+"macam-macam pembunuhan",
+"jinayah.macam-pembunuhan"
+],
+[
+"syarat wakaf",
+"muamalah.wakaf"
+],
+[
+"apa2 saja yang bikin batal wudhu",
+"thaharah.wudhu.batal"
+],
+[
+"jelaskan rukun-rukun sholat",
+"shalat.rukun"
+],
+[
+"sebutkan syarat sah sholat jum'at",
+"shalat.jumat.syarat-sah"
+],
+[
+"hal-hal yang membatalkan puasa menurut mazhab Syafi'i",
+"shiyam.batal"
+],
+[
+"siapa saja yang wajib berzakat fitrah",
+"zakat.fitrah.syarat"
+],
+[
+"apa larangan bagi orang yang sedang ihram",
+"hajj.larangan-ihram"
+],
+[
+"rukun-rukun haji sebutkan",
+"hajj.rukun"
+],
+[
+"berapa hari paling lama haid",
+"thaharah.haid.masa"
+],
+[
+"apa saja syarat menjadi wali dalam pernikahan",
+"nikah.wali.syarat"
+],
+[
+"air yang boleh dipakai wudhu",
+"thaharah.air"
+]
+]

@@ -52,6 +52,17 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
 - **Pemeriksa kalimat** (`periksaJawaban`) tetap jadi penjaga akhir jawaban dari pohon.
 - **Indeks otomatis kitab baru** (`otomatis()`) tetap mengindeks paragraf; penempelan ke pohon menyusul dengan langkah §5 (perlu pencerna kuat, bukan otomatis).
 
+## 6. Jawaban baku untuk pertanyaan umum (24 Des 2026)
+
+Pertanyaan yang jawabannya beberapa butir (rukun, syarat, pembatal, golongan) tidak lagi diserahkan ke AI saat pembaca bertanya.
+- Sumber: `tanya/peta/jawab/jawab.txt` — kalimat jawaban + nomor butir sandarannya + baris `~` (cara orang bertanya). Kalimat hanya boleh berisi apa yang ada pada butirnya.
+- `node alat/peta/jawab.mjs --uji` memeriksa dan membangun `tanya/jawab/*.json` (32 laci frasa + jawaban per inti). `kunci.json` mengikat rujukan ke isi butir: bila butirnya berubah, skrip berhenti dengan galat.
+- Urutan mesin: frasa pertanyaan cocok → jawaban baku (tanpa AI); cocok tetapi belum ada jawaban baku → simpulnya pasti, AI menyusun dari butir; tidak cocok → AI memahami pertanyaan, maksud bakunya dicocokkan lagi; terakhir pencarian vektor.
+- Padanan kata & pangkal kata: `src/tanya-kunci.js` (satu sumber untuk Worker dan skrip). Setelah mengubahnya, bangun ulang.
+- Uji: `tanya/uji-umum.json` lewat `node alat/peta/uji.mjs <peta.sql>` (tanpa jaringan, tanpa AI).
+- Tidak perlu memuat ulang D1; cukup push. Jika **padanan** simpul diubah, jalankan ulang `jawab.mjs`.
+- Titik lanjut: tambah jawaban baku untuk simpul lain yang sering ditanya (lihat tabel D1 `tanya_log`).
+
 ## 5. Menambah kitab baru ke pohon
 
 1. Pastikan kitab sudah ada di `tanya/data/<slug>/` (alur Tanya Kitab biasa).
