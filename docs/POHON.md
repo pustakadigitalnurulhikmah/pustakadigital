@@ -65,6 +65,7 @@ Pertanyaan yang jawabannya beberapa butir (rukun, syarat, pembatal, golongan) ti
 - Padanan kata & pangkal kata: `src/tanya-kunci.js` (satu sumber untuk Worker dan skrip). Setelah mengubahnya, bangun ulang.
 - Uji: `tanya/uji-umum.json` lewat `node alat/peta/uji.mjs <peta.sql>` (tanpa jaringan, tanpa AI).
 - Tidak perlu memuat ulang D1; cukup push. Jika **padanan** simpul diubah, jalankan ulang `jawab.mjs`.
+- Setelah **mengubah** jawaban baku yang sudah tayang, naikkan nomor kunci simpanan di `src/tanya.js` (`/api/tanya/cNN` dan `/api/tanya/rNN`); tanpa itu pembaca masih menerima jawaban lama.
 - Titik lanjut: tambah jawaban baku untuk simpul lain yang sering ditanya (lihat tabel D1 `tanya_log`).
 
 ## 5. Menambah kitab baru ke pohon
