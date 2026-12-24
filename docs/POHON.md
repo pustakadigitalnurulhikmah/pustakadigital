@@ -95,4 +95,9 @@ Catatan: `tanya_log` sampai 24 Des 2026 sebagian besar berisi soal uji, jadi pis
 Kalimat jawaban baku boleh dirujuk dengan `| luar:kode`; ibaratnya dicatat di `tanya/peta/jawab/luar.json` (kitab, penulis, hal, bab, url, ar, tr).
 Pembaca melihatnya sebagai kartu "Keterangan dari kitab syarah", terpisah dari kutipan kitab koleksi. Kalimat pertama jawaban selalu dari kitab koleksi (diperiksa `jawab.mjs`).
 Ibarat disalin dari halaman yang benar-benar dibuka, disertai tautan; harakat boleh ditambahkan, lafaz tidak diubah.
-Baru dipakai untuk satu jawaban (Tuhfatul Murid, disetujui Teungku). Aturan pemakaian yang lebih luas masih usulan Claude dan menunggu persetujuan Teungku.
+Berlaku untuk semua jawaban baku (disetujui Teungku 24 Des 2026), dua tingkat:
+1. **Keterangan** (`luar:`), hanya bila perlu: membatasi hukum yang mutlak, menyebut pendapat yang kuat, menjelaskan lafaz sulit, atau mencegah salah paham.
+2. **Kitab penuh**: syarah yang paling sering dirujuk disiapkan utuh dan masuk pohon lewat §5; sesudah itu rujukan `luar:` kitab tersebut diganti rujukan butir.
+
+Kalimat syarah menyebut nama kitab dan pemilik pendapatnya. Bila syarah berbeda dengan matan, sebut keduanya. Yang tidak ditemukan ibaratnya tidak ditulis.
+Tersedia di Thahabi: Tuhfatul Murid (25756), I'anatut Thalibin (231), Ithafus Sadah al-Muttaqin (15488). Maraqil 'Ubudiyyah belum ditemukan.
