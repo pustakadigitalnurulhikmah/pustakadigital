@@ -38,3 +38,6 @@ Bab berikutnya memakai panduan yang sama dengan cabang dan berkas baru, urut: sh
 | wudhu | 31 (8 sudah ada) | belum |
 | istinja | 9 (1 sudah ada) | belum |
 | mandi | 17 (3 sudah ada) | belum |
+| khuf | 6 (2 sudah ada) | belum |
+| tayamum | 16 (4 sudah ada) | belum |
+| jabirah | 2 | belum |

@@ -502,3 +502,149 @@ Untuk melempar jumrah pada tiga hari tasyriq disunahkan mandi sekali setiap hari
 Orang yang mandi dengan niat janabah dan mandi Jumat sekaligus mendapat keduanya, walaupun memisahkannya lebih utama; bila hanya meniatkan salah satunya, hanya yang diniatkan yang didapat. | 1, 2, 4
 Orang yang berhadas kecil lalu junub, atau junub lalu berhadas kecil, cukup mandi saja tanpa wudhu tersendiri menurut al-madzhab, karena hadas kecil masuk ke dalam hadas besar. | 3, 5
 Tetapi bila ia berhadas kecil di tengah mandi setelah anggota wudhunya terbasuh, mandinya tetap sah dan diteruskan, namun untuk shalat ia wajib berwudhu lagi dengan tertib dan niat. | /thaharah.mandi.sunah:12
+
+## thaharah.khuf
+~ hukum mengusap khuf; mengusap sepatu saat wudhu; apa itu mengusap khuf; mengusap khuf saat mandi junub; mengusap satu sepatu saja; lebih utama membasuh kaki atau mengusap khuf
+Mengusap kedua khuf (sepatu kulit penutup mata kaki) hukumnya boleh dalam wudhu, tetapi tidak dalam mandi wajib, mandi sunah, atau menghilangkan najis. | 1, 5
+Karena hanya boleh, membasuh kedua kaki tetap lebih utama. | 3
+Yang diusap harus kedua khuf, bukan salah satunya saja, kecuali bagi orang yang hanya memiliki satu kaki. | 4
+Orang junub yang kakinya berdarah tidak cukup mengusap khuf; ia harus membasuh kakinya. | 2
+
+## thaharah.khuf.berlapis
+~ sepatu dua lapis saat wudhu; mengusap sepatu luar atau dalam; khuf rangkap; memakai dua lapis khuf
+Bila memakai khuf berlapis, misalnya karena udara sangat dingin, dan yang atas layak diusap, sah mengusap yang atas; bila hanya yang bawah yang layak, sah mengusap yang bawah. | 1
+Bila ia mengusap yang atas lalu basahnya tembus ke yang bawah, sah bila ia menyengaja yang bawah atau keduanya, atau menyengaja mengusap secara umum menurut pendapat al-ashah; tidak sah bila ia menyengaja yang atas saja. | 2, 3
+Menurut Minhaj, mengusap jurmuq, yaitu khuf luar yang dipakai di atas khuf dalam, tidak mencukupi menurut pendapat al-azhar. | 4
+
+## thaharah.khuf.masa
+~ berapa lama boleh mengusap khuf; masa mengusap khuf; masa usap khuf musafir; masa mengusap sepatu orang mukim; awal masa mengusap khuf; mengusap khuf lalu bepergian
+Orang mukim boleh mengusap khuf selama sehari semalam, dan musafir selama tiga hari tiga malam. | 1, 5
+Masa itu dihitung sejak hadas pertama yang terjadi setelah selesai memakai kedua khuf, bukan sejak memakai atau sejak mengusap. | 2, 5
+Bila ia mulai mengusap ketika mukim lalu bepergian, atau mengusap ketika bepergian lalu bermukim, ia hanya menyempurnakan masa orang mukim. | 4, 6
+Orang yang bepergian untuk maksiat atau berkelana tanpa tujuan mengusap seperti orang mukim. | 3
+
+## thaharah.khuf.daim-hadas
+~ orang beser mengusap khuf; mustahadhah mengusap khuf; hadas terus menerus memakai sepatu
+Orang yang hadasnya terus-menerus boleh mengusap khuf. | 1, 2
+Bila ia berhadas lain setelah memakai khuf sebelum shalat fardu dengan wudhunya, usapan itu membolehkan satu shalat fardu dan beberapa shalat sunah; bila ia sudah shalat fardu dengan wudhu itu, usapannya hanya untuk shalat-shalat sunah. | 1, 2
+
+## thaharah.khuf.cara
+~ cara mengusap khuf; bagian sepatu yang diusap; mengusap bawah sepatu; mengusap tumit sepatu
+Yang wajib cukup usapan sekadarnya pada bagian luar atas khuf yang sejajar dengan tempat fardu kaki. | 1, 4
+Mengusap bagian bawah, tumit, tepi, atau bagian dalam khuf saja tidak mencukupi. | 1, 4, 5
+Yang sunah, bagian atas dan bawah khuf diusap dengan jari-jari yang direnggangkan sehingga usapannya berbentuk garis-garis. | 2, 3
+
+## thaharah.khuf.masa.ragu
+~ ragu masa usap khuf habis; lupa kapan mulai mengusap khuf; ragu waktu mengusap sepatu
+Orang yang ragu apakah masa mengusap khufnya masih tersisa tidak boleh mengusap khuf. | 1
+
+## thaharah.jabirah
+~ wudhu pakai gips; wudhu pakai perban; wudhu dengan plester luka; mandi wajib pakai perban; cara wudhu orang patah tulang; apa itu jabirah
+Orang yang memakai jabirah, yaitu pembalut tulang patah, dan tidak bisa melepasnya karena khawatir bahaya, membasuh bagian yang sehat, mengusap seluruh jabirahnya dengan air, dan bertayamum, lalu shalat. | 1, 2, 5
+Plester, perban, salep, dan sejenisnya di atas luka hukumnya sama dengan jabirah. | 4
+Jabirah tidak boleh menutupi bagian yang sehat, kecuali sebatas yang perlu untuk menahannya. | 3
+Ada pendapat lemah bahwa cukup mengusap sebagian jabirah dengan air. | 6
+
+## thaharah.jabirah.iadah
+~ shalat pakai gips diulang; qadha shalat orang yang diperban; perban dipasang tanpa wudhu; mengulang shalat karena jabirah
+Pemakai jabirah tidak wajib mengulang shalat bila jabirah itu dipasang dalam keadaan suci, menurut pendapat al-azhar. | 1, 3
+Bila dipasang dalam keadaan berhadas, ia wajib melepasnya; bila sulit dilepas, ia wajib mengqadha shalatnya menurut pendapat al-masyhur. | 4
+Dalam ar-Raudhah an-Nawawi menambahkan syarat bahwa jabirah itu bukan pada anggota tayamum; tetapi dalam al-Majmu' ia menyatakan perkataan jumhur tidak membedakan anggota tayamum dan selainnya. | 1, 2
+
+## thaharah.tayamum
+~ pengertian tayamum; apa itu tayamum; arti tayamum; tayamum pengganti wudhu; tayamum pengganti mandi wajib; bersuci dengan debu
+Tayamum ialah mengusapkan debu yang menyucikan ke wajah dan kedua tangan sebagai pengganti wudhu, mandi, atau membasuh suatu anggota, dengan syarat-syarat tertentu. | 1
+Ia boleh bagi orang yang berhadas kecil maupun junub, karena tidak ada air, air dibutuhkan untuk minum makhluk yang dilindungi syarak, atau karena sakit. | 2, 3
+Rukunnya niat agar dibolehkan shalat fardu bersamaan dengan memindahkan debu, mengusap wajah, lalu mengusap kedua tangan; satu tayamum hanya untuk satu shalat fardu. | 3
+
+## thaharah.tayamum.uzur
+~ tayamum karena sakit; tayamum karena luka; air membahayakan boleh tayamum; tayamum karena takut sakit; air jauh dan berbahaya boleh tayamum; tayamum saat musafir
+Tayamum boleh karena uzur safar atau sakit, yaitu bila memakai air dikhawatirkan menyebabkan kematian atau hilangnya fungsi suatu anggota badan. | 1, 2
+Menurut pendapat al-azhar boleh juga bila dikhawatirkan sembuhnya lambat atau timbul cacat yang buruk pada anggota yang biasa terlihat, seperti wajah dan tangan, dengan berpegang pada keterangan dokter yang adil. | 4
+Termasuk uzur pula bila ada air di dekatnya, tetapi menuju ke sana mengancam dirinya dari binatang buas atau musuh, atau mengancam hartanya dari pencuri. | 3
+
+## thaharah.tayamum.debu
+~ tayamum pakai pasir; tayamum pakai tembok; tayamum pakai batu; debu bekas tayamum; tayamum pakai debu kuburan; debu untuk tayamum; tayamum pakai keramik
+Tayamum harus dengan debu yang suci, menyucikan, dan tidak basah; debu kuburan yang belum digali dan pasir yang mengandung debu juga sah. | 1, 3, 5
+Tidak sah dengan selain debu, seperti kapur, barang tambang, dan serbuk tembikar, juga dengan debu najis atau debu yang bercampur tepung dan sejenisnya. | 4, 6, 7
+Debu musta'mal, yaitu debu yang tersisa di anggota atau berjatuhan darinya, tidak sah dipakai lagi. | 4, 8, 9
+Debu yang bercampur kapur atau pasir tidak mencukupi menurut sebagian naskah matan dan an-Nawawi dalam Syarh al-Muhadzdzab, tetapi dalam ar-Raudhah ia membolehkannya. | 2
+
+## thaharah.tayamum.fardhu.niat
+~ niat tayamum; lafaz niat tayamum; kapan niat tayamum; tayamum niat shalat sunah untuk shalat fardu; niat tayamum untuk shalat fardu
+Niat tayamum ialah niat agar dibolehkan shalat (istibahah), bukan niat mengangkat hadas, dan niat "fardu tayamum" saja tidak cukup menurut pendapat al-ashah. | 1, 5
+Niat itu dibarengkan dengan memindahkan debu dan dijaga sampai mengusap sebagian wajah. | 3, 6
+Niat untuk fardu membolehkan fardu sekaligus sunah dan shalat jenazah; niat untuk sunah saja atau shalat secara umum hanya membolehkan sunah. | 2, 7
+Bila ia berhadas setelah memindahkan debu, debu itu tidak boleh dipakai, dan ia harus mengambil debu lagi. | 4
+
+## thaharah.tayamum.fardhu.usap
+~ berapa kali tepukan tayamum; tayamum sampai siku; cara mengusap tangan saat tayamum; tayamum satu tepukan; mengusap wajah saat tayamum
+Dalam tayamum wajah diusap, lalu kedua tangan sampai siku. | 1, 3
+Wajib dengan dua tepukan menurut pendapat al-ashah yang dinashkan Imam asy-Syafi'i; bila tangan diletakkan di debu halus lalu debunya menempel tanpa menepuk, itu sudah mencukupi. | 2, 5
+Debu tidak wajib disampaikan ke tempat tumbuh rambut yang tipis. | 4
+
+## thaharah.tayamum.fardhu.tertib
+~ urutan tayamum; tayamum mengusap tangan dulu; tayamum junub harus tertib; tertib tayamum
+Mengusap wajah wajib didahulukan atas mengusap kedua tangan, baik tayamum dari hadas kecil maupun besar; bila tertib ditinggalkan, tayamumnya tidak sah. | 1, 3
+Mengambil debu tidak harus berurutan: boleh menepukkan kedua tangan sekaligus, lalu mengusap wajah dengan tangan kanan dan mengusap tangan kanan dengan tangan kiri. | 2
+
+## thaharah.tayamum.batal.melihat-air
+~ menemukan air setelah tayamum; melihat air saat shalat dengan tayamum; ada air setelah tayamum; musafir menemukan air di tengah shalat
+Orang yang bertayamum karena tidak ada air lalu melihat atau menyangka ada air sebelum shalat, tayamumnya batal, selama air itu tidak terhalang, misalnya dibutuhkan untuk minum. | 1, 2, 5
+Bila ia melihat air di tengah shalat, shalatnya batal bila shalat itu tetap wajib diqadha, seperti shalat orang mukim; tidak batal bila kewajibannya gugur dengan tayamum, seperti shalat musafir. | 3, 6, 7
+Untuk shalat yang tidak batal itu, memutusnya lalu berwudhu lebih utama menurut pendapat al-ashah. | 9
+Orang yang bertayamum karena sakit tidak terpengaruh dengan melihat air. | 4
+
+## thaharah.tayamum.anggota-sakit
+~ luka tidak boleh kena air; wudhu dengan luka terbuka; tayamum dan membasuh yang sehat; junub dengan luka; cara wudhu tangan sakit
+Bila suatu anggota tidak boleh terkena air karena dikhawatirkan bahaya dan tidak tertutup apa pun, ia wajib membasuh bagian yang sehat dan bertayamum. | 1, 3
+Orang junub boleh mendahulukan yang mana saja antara tayamum dan membasuh bagian sehat, sedangkan orang yang berhadas kecil bertayamum ketika tiba giliran anggota yang sakit. | 2, 4
+Bila dua anggota wudhunya terluka, ia bertayamum dua kali. | 5
+Untuk shalat fardu berikutnya, bila ia belum berhadas, cukup mengulang tayamum tanpa mengulang basuhan, menurut pendapat yang disahihkan an-Nawawi. | 6, 7
+
+## thaharah.tayamum.satu-fardhu
+~ satu tayamum untuk dua shalat; tayamum untuk shalat jamak; satu tayamum untuk banyak shalat sunah; tayamum untuk shalat jumat; tayamum untuk tawaf; tayamum untuk shalat jenazah
+Satu tayamum hanya untuk satu shalat fardu, termasuk shalat nazar, sehingga shalat jamak, dua tawaf, atau shalat Jumat beserta khutbahnya masing-masing memerlukan tayamum sendiri. | 1, 4, 5
+Dengan satu tayamum boleh mengerjakan shalat sunah sebanyak yang dikehendaki, dan beberapa shalat jenazah bersama satu shalat fardu menurut pendapat al-ashah. | 2, 4, 6
+Orang yang lupa satu dari lima shalat cukup satu tayamum untuk mengerjakan kelimanya menurut pendapat al-ashah. | 7
+Istri yang bertayamum agar boleh melayani suaminya boleh melayaninya berulang kali dan shalat dengan tayamum itu. | 3
+
+## thaharah.tayamum.mencari-air
+~ wajib mencari air sebelum tayamum; cara mencari air untuk tayamum; jarak mencari air untuk wudhu; menunggu air di akhir waktu atau tayamum; air sedikit tidak cukup untuk wudhu
+Musafir yang yakin tidak ada air boleh langsung bertayamum; bila ia menyangka ada, ia mencarinya di barang bawaan dan rombongannya, serta melihat sekelilingnya sejauh pandangan. | 1, 2
+Bila ia tahu ada air pada jarak yang biasa ditempuh musafir untuk keperluannya, ia wajib ke sana bila tidak khawatir atas diri dan hartanya; bila lebih jauh, ia bertayamum. | 4
+Bila yakin mendapat air di akhir waktu, menunggu lebih utama; bila hanya menduga, menyegerakan tayamum lebih utama menurut pendapat al-azhar. | 5
+Air yang tidak cukup untuk seluruh bersuci tetap wajib dipakai lebih dulu, lalu bertayamum untuk sisanya, menurut pendapat al-azhar. | 6
+Bila ia tetap di tempat itu, ia wajib mencari air lagi untuk shalat berikutnya menurut pendapat al-ashah. | 3
+
+## thaharah.tayamum.membeli-air
+~ wajib membeli air untuk wudhu; diberi air untuk wudhu wajib diterima; lupa ada air di tas setelah tayamum; diberi uang untuk membeli air
+Air wajib dibeli dengan harga sepadan, kecuali uangnya dibutuhkan untuk utang, biaya perjalanan, atau nafkah hewan yang dilindungi syarak. | 1
+Air yang diberikan atau timba yang dipinjamkan wajib diterima menurut pendapat al-ashah, tetapi pemberian uang seharga air tidak wajib diterima. | 2, 3
+Orang yang lupa ada air di barang bawaannya, atau kehilangan air di dalamnya, lalu bertayamum dan shalat, wajib mengqadha shalatnya menurut pendapat al-azhar; bila yang hilang seluruh barangnya di antara barang orang lain, ia tidak wajib mengqadha. | 4, 5
+
+## thaharah.tayamum.uzur.dahaga
+~ air hanya cukup untuk minum; tayamum karena air untuk minum; menyimpan air minum untuk hewan
+Air yang dibutuhkan untuk menghilangkan dahaga makhluk yang dilindungi syarak, termasuk kebutuhan yang baru akan datang, membolehkan tayamum. | 1
+
+## thaharah.tayamum.uzur.dingin
+~ tayamum karena dingin; air terlalu dingin boleh tayamum; tidak kuat mandi karena dingin; tayamum karena dingin wajib qadha
+Dingin yang sangat sama dengan sakit dalam membolehkan tayamum. | 1
+Tetapi shalat dengan tayamum karena dingin wajib diqadha menurut pendapat al-azhar. | 2
+
+## thaharah.tayamum.fardhu.naql
+~ memindahkan debu dalam tayamum; debu tertiup angin ke wajah; ditayamumkan orang lain; tayamum dibantu orang lain
+Memindahkan debu adalah rukun tayamum dan harus disengaja; debu yang diterbangkan angin ke wajah lalu digerakkan dengan niat tidak mencukupi. | 1, 4
+Memindahkan debu dari wajah ke tangan atau sebaliknya sudah cukup menurut pendapat al-ashah, dan tidak harus berurutan. | 4, 5
+Ditayamumkan orang lain dengan izinnya boleh; ada pendapat lemah yang mensyaratkan adanya uzur. | 2, 3
+
+## thaharah.tayamum.faqid-thahurain
+~ tidak ada air dan debu; shalat tanpa wudhu dan tayamum; shalat di pesawat tanpa wudhu; faqid thahurain
+Orang yang tidak mendapatkan air dan tidak pula debu tetap wajib shalat fardu menurut qaul jadid, lalu mengulanginya. | 1
+
+## thaharah.tayamum.qadha
+~ shalat dengan tayamum diulang; kapan shalat tayamum wajib diqadha; tayamum di rumah wajib mengulang; tayamum karena sakit wajib qadha
+Orang mukim yang bertayamum karena tidak ada air, di tempat yang biasanya ada air, wajib mengqadha shalatnya. | 1
+Musafir yang bertayamum karena tidak ada air tidak wajib mengqadha, kecuali yang bepergian untuk maksiat menurut pendapat al-ashah. | 2
+Yang bertayamum karena dingin wajib mengqadha menurut pendapat al-azhar. | 3
+Yang bertayamum karena sakit yang melarang memakai air, atau karena anggota yang sakit tanpa penutup, tidak wajib mengqadha, kecuali bila lukanya berdarah banyak. | 4
