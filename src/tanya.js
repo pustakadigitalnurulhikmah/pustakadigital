@@ -480,8 +480,8 @@ async function hasilCari(env, url, ctx) {
   };
   const hasil = pilihan.map(bentuk);
   let data = { q, hasil, kitab: pilih.length };
-  if (petaAktif(env, url)) {
-    const hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
+  if (petaAktif(env, url) && (susunAI(env) || !(P && P.langsung === false))) { // persoalan modern: jangan dijawab dengan masalah yang sekadar mirip
+    let hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
     // pertanyaan umum dengan kata tambahan ("yang bikin puasa rusak"): simpul teratasnya punya jawaban baku dan frasanya termuat utuh → pakai yang baku
     if (hp && hp.pohon && hp.pohon.bakuId && pintas) {
       const hb = await hasilBaku(env, url, hp.pohon.bakuId, { info, asetFn: aset }).catch(() => null);
@@ -490,13 +490,15 @@ async function hasilCari(env, url, ctx) {
     // AI hanya menunjuk masalah yang tepat di antara calon; isi jawabannya dari jawaban baku atau butir pohon
     if (hp && hp.pohon && !hp.pohon.baku && pintas) {
       const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat }).catch(() => null);
+      // '' = tidak ada masalah yang menjawab langsung → kutipan saja; null = AI tidak tersedia → tampil sebagai "yang paling dekat"
+      if (id === '' || (id === null && hp.pohon.ragu)) hp = null;
       if (id) {
         const hb = await hasilBaku(env, url, id, { info, asetFn: aset }).catch(() => null)
           || await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih, kataFn: kata, asetFn: aset, pasti: id }).catch(() => null);
         if (hb && hb.hasil && hb.hasil.length) { hp.hasil = hb.hasil; hp.pohon = hb.pohon; }
       }
     }
-    if (hp && hp.pohon) delete hp.pohon.kandidat;
+    if (hp && hp.pohon) { delete hp.pohon.kandidat; delete hp.pohon.ragu; }
     if (hp && hp.hasil && hp.hasil.length) {
       data = { q, hasil: hp.hasil, kitab: pilih.length, pohon: hp.pohon };
     }
@@ -607,11 +609,11 @@ const susunAI = env => env.SUSUN_AI === '1';
 async function jawabSiap(env, ctx, d) {
   if (!d.hasil || !d.hasil.length) return null;
   if (d.pohon && d.pohon.baku) {
-    const o = await ringkasDenganPeta(env, ctx, { d, kut: d.hasil });
-    if (o && d.paham && d.paham.langsung === false) { o.tegas = false; o.catatan = 'Persoalan ini tidak dibahas secara langsung dalam kitab-kitab ini. Masalah yang paling dekat:'; }
-    return o;
+    return ringkasDenganPeta(env, ctx, { d, kut: d.hasil });
   }
-  return jawabanButir(d) || { ringkas: null, tegas: false, model: 'kutipan', galat: 'Jawaban untuk pertanyaan ini belum disiapkan. Kutipan kitab yang paling dekat ada di bawah.' };
+  return jawabanButir(d) || { ringkas: null, tegas: false, model: 'kutipan', galat: d.paham && d.paham.langsung === false
+    ? 'Persoalan ini tidak dibahas secara langsung dalam kitab-kitab di sini, jadi tidak dijawab dengan masalah lain yang sekadar mirip. Kutipan yang mungkin berkaitan ada di bawah; hukumnya tanyakan kepada guru/teungku.'
+    : 'Jawaban untuk pertanyaan ini belum disiapkan. Kutipan kitab yang paling dekat ada di bawah.' };
 }
 
 // daftar kerja: pertanyaan yang belum punya jawaban baku (tabel tanya_belum; n = berapa kali ditanyakan)
@@ -628,7 +630,7 @@ function catatBelum(env, ctx, d) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c13' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c14' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -730,7 +732,7 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r18' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r19' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);

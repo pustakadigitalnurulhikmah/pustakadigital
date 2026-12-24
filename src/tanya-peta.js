@@ -245,12 +245,14 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   // tanpa bidang: dua kutipan teratas menentukan akar (mis. taubat → Kitab at-Taubah: di luar pohon; sifat 20 → akidah)
   if (!akar && hasilLama && hasilLama.length > 1) {
     const b0 = BIDANG_AKAR[hasilLama[0].bidang], b1 = BIDANG_AKAR[hasilLama[1].bidang];
-    if (!b0 && !b1) return null;
-    akar = b0 && b0 === b1 ? b0 : b0 || b1;
+    akar = b0 || b1 || hasilLama.map(h => BIDANG_AKAR[h.bidang]).find(Boolean);
+    if (!akar) return null;
   }
   akar = akar || 'fikih';
   const bidAkar = akar === 'akidah' ? 'Tauhid' : 'Fikih';
-  if (!pasti && hasilLama && hasilLama.length > 1 && hasilLama[0].bidang !== bidAkar && hasilLama[1].bidang !== bidAkar) return null;
+  // dua kutipan teratas dari bidang lain (mis. adab makmum di Bidayah): pohon masih dicoba bila ada kutipan sebidang, tetapi hanya dipakai bila masalahnya ditunjuk pasti
+  const ragu = !pasti && !!hasilLama && hasilLama.length > 1 && hasilLama[0].bidang !== bidAkar && hasilLama[1].bidang !== bidAkar;
+  if (ragu && !hasilLama.some(h => h.bidang === bidAkar)) return null;
 
   const st = await cekD1Peta(env);
   if (!st || !st.siap) return null;
@@ -475,7 +477,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     pohon: {
       umum,
       akar,
-      ...(pasti ? { tepat: true } : { kandidat }),
+      ...(pasti ? { tepat: true } : { kandidat, ragu }),
       ...(bakuBoleh(alihIds[0]) ? { bakuId: alihIds[0] } : {}),
       simpul: simpulInfo,
       ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
@@ -550,11 +552,11 @@ export function jawabanButir(d) {
     const n = noKut.get(`${slug}:${pid}`);
     if (n) { sumber.add(n); if (bk) (sorot[n] ||= []).push(bk); }
   }
-  const modern = !!(d.paham && d.paham.langsung === false), tepat = !!ph.tepat && !modern;
+  const tepat = !!ph.tepat;
   const kal = pakai.map(b => b.t.replace(/\s+/g, ' ').trim().replace(/([^.!?])$/, '$1.'));
   return {
     ringkas: kal[0] + (kal.length > 1 ? '\n\n' + kal.slice(1).join(' ') : ''), n: d.hasil.length, model: 'pohon-langsung', pemeriksa: null, tegas: tepat,
-    ...(tepat ? {} : { catatan: modern ? 'Persoalan ini tidak dibahas secara langsung dalam kitab-kitab ini. Masalah yang paling dekat:' : 'Jawaban khusus untuk pertanyaan ini belum disiapkan. Masalah yang paling dekat dalam kitab:' }),
+    ...(tepat ? {} : { catatan: 'Jawaban khusus untuk pertanyaan ini belum disiapkan. Masalah yang paling dekat dalam kitab:' }),
     sumber: [...sumber].sort((a, b) => a - b), sorot, luar: [], pohon: ph.simpul,
     cek: { kalimat: kal.length, lolos: kal.length, ai: false, buang: [] },
   };

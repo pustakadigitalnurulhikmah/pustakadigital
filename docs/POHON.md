@@ -108,7 +108,7 @@ Tersedia di Thahabi: Tuhfatul Murid (25756), I'anatut Thalibin (231), Ithafus Sa
 2. **Belum ada jawaban baku** → butir pohon apa adanya (`jawabanButir`): matan didahulukan, butir yang paling cocok dengan pertanyaan di depan, pendapat lemah tidak ikut.
 3. **Tidak ada di pohon** → kutipan kitab saja, dengan keterangan bahwa jawabannya belum disiapkan.
 
-AI hanya memahami kalimat pertanyaan (`paham`) dan menunjuk masalah yang tepat di antara calon (`pilihMasalah`, boleh menjawab 0). Bila ia menjawab 0 atau tidak tersedia, jawaban diberi catatan "masalah yang paling dekat".
+AI hanya memahami kalimat pertanyaan (`paham`) dan menunjuk masalah yang tepat di antara calon (`pilihMasalah`, boleh menjawab 0). Bila ia menjawab 0, atau persoalannya modern (mis. asuransi), pohon tidak dipakai dan hanya kutipan yang tampil, supaya masalah yang sekadar mirip tidak terbaca sebagai hukum. Bila AI tidak tersedia, butir tampil dengan catatan "masalah yang paling dekat".
 Bahasa dipoles saat jawaban baku ditulis, bukan saat ditanyakan. Alur lama (AI menyusun) masih ada di kode dan hidup lagi dengan var `SUSUN_AI=1`.
 Pertanyaan yang belum punya jawaban baku tercatat di D1 `tanya_belum` (q, simpul, tepat, n): bahan jawaban baku berikutnya.
 Jawaban baku per bab ditulis di `tanya/peta/jawab/<inti>.txt`; `jawab.txt` untuk yang sudah ada.
