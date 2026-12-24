@@ -29,19 +29,21 @@ Butir dan rujukan: `tanya/peta/thaharah.json`. Teks kitab: `tanya/data/<slug>/p*
 Bab berikutnya memakai panduan yang sama dengan cabang dan berkas baru, urut: shalat, jenazah, shiyam, zakat, nikah, muamalah, hajj, lalu sisanya.
 
 ## Progres
+Status 24 Des 2026: thaharah selesai di cabang `jawab-thaharah` (150 jawaban baru, uji 354/354), belum digabung ke `main`; menunggu pemeriksaan kedua Claude chat dan izin Teungku.
+
 | Cabang pokok | Jawaban baru | Tashih |
 |---|---|---|
-| air | 11 (2 sudah ada di jawab.txt) | belum |
-| bejana | 4 | belum |
-| kulit-bangkai | 3 | belum |
-| siwak | 4 | belum |
-| wudhu | 31 (8 sudah ada) | belum |
-| istinja | 9 (1 sudah ada) | belum |
-| mandi | 17 (3 sudah ada) | belum |
-| khuf | 6 (2 sudah ada) | belum |
-| tayamum | 16 (4 sudah ada) | belum |
-| jabirah | 2 | belum |
-| najis | 22 (2 sudah ada) | belum |
-| haid | 17 (3 sudah ada) | belum |
-| hadas-larangan | 7 (4 sudah ada) | belum |
-| thaharah (simpul induk) | 1 | belum |
+| air | 11 (2 sudah ada di jawab.txt) | sudah (docs/TASHIH-THAHARAH.md) |
+| bejana | 4 | sudah (docs/TASHIH-THAHARAH.md) |
+| kulit-bangkai | 3 | sudah (docs/TASHIH-THAHARAH.md) |
+| siwak | 4 | sudah (docs/TASHIH-THAHARAH.md) |
+| wudhu | 31 (8 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| istinja | 9 (1 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| mandi | 17 (3 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| khuf | 6 (2 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| tayamum | 16 (4 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| jabirah | 2 | sudah (docs/TASHIH-THAHARAH.md) |
+| najis | 22 (2 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| haid | 17 (3 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| hadas-larangan | 7 (4 sudah ada) | sudah (docs/TASHIH-THAHARAH.md) |
+| thaharah (simpul induk) | 1 | sudah (docs/TASHIH-THAHARAH.md) |
