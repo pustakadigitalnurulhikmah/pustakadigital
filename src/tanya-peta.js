@@ -238,6 +238,9 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     if (hasilLama && hasilLama.length && (hasilLama[0].bidang !== 'Fikih' || nonFikih >= hasilLama.length / 2)) return null;
   }
 
+  // dua kutipan teratas sama-sama bukan fikih (mis. taubat → Kitab at-Taubah): pokoknya di luar pohon fikih
+  if (!pasti && hasilLama && hasilLama.length > 1 && hasilLama[0].bidang !== 'Fikih' && hasilLama[1].bidang !== 'Fikih') return null;
+
   const st = await cekD1Peta(env);
   if (!st || !st.siap) return null;
 
