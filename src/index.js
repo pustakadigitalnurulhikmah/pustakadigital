@@ -1,4 +1,5 @@
-import { tanya, otomatis } from './tanya.js';
+import { tanya, otomatis, buatDraf } from './tanya.js';
+import { adminDraf } from './tanya-draf.js';
 import { buatCheckoutDoku, cekStatusDoku, verifikasiWebhookDoku, opsiMetodeDoku } from './doku.js';
 import { midtransAktif, buatCheckoutMidtrans, cekStatusMidtrans, verifikasiWebhookMidtrans, opsiMetodeMidtrans, petakanStatusMidtrans } from './midtrans.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google), riwayat baca, akses kitab & DOKU Checkout (D1).
@@ -146,7 +147,7 @@ const asalSah = (req, url) => {
   return !o || o === url.origin;
 };
 
-async function api(req, env, url) {
+async function api(req, env, url, ctx) {
   const p = url.pathname;
   const m = req.method;
 
@@ -420,6 +421,8 @@ async function api(req, env, url) {
   // Panel admin: daftar pengguna, aktivasi Pro/per-kitab, transaksi DOKU, & harga khusus per kitab.
   if (p.startsWith('/api/admin/')) {
     if (!isAdmin(u)) return json({ galat: 'khusus admin' }, 403);
+    // Tanya Kitab: draf jawaban dari jalur pertanyaan baru, untuk ditashih (docs/POHON.md §11)
+    if (p.startsWith('/api/admin/tanya-draf')) return adminDraf(req, env, url, q => buatDraf(env, ctx, q));
     if (p === '/api/admin/pengguna' && m === 'GET') {
       const q = '%' + String(url.searchParams.get('q') || '').toLowerCase().slice(0, 80) + '%';
       const { results } = await env.DB.prepare(
@@ -538,7 +541,7 @@ export default {
       catch (e) { return json({ galat: 'server', pesan: String(e && e.message || e) }, 500); }
     }
     if (url.pathname.startsWith('/api/')) {
-      try { return await api(req, env, url); }
+      try { return await api(req, env, url, ctx); }
       catch (e) { return json({ galat: 'server', pesan: String(e && e.message || e) }, 500); }
     }
     return env.ASSETS.fetch(req);

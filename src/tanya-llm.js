@@ -184,8 +184,16 @@ function catatAI(env, ctx, baris) {
 
 // o: {sistem, pesan, json, tingkat:'cepat'|'mutu', tahap (nama untuk log), maks, suhu, waktu, cek(teks)->bool, lewati:[model], mulai:index}
 // Hasil: {teks, model, penyedia, ke (urutan penyedia yang dipakai)}
+// o.hanya = "penyedia:model" (mis. "gemini:gemini-3.5-flash"): pakai SATU model itu saja, tanpa rantai cadangan.
+// Dipakai jalur pertanyaan baru (pencari ibarat): lebih baik menunggu kuota pulih daripada turun ke model yang lemah.
+export function satuModel(env, spek) {
+  const i = String(spek || '').indexOf(':'), p = i > 0 ? spek.slice(0, i) : '', m = i > 0 ? spek.slice(i + 1) : '';
+  const ada = p === 'claude' ? !!env.ANTHROPIC_API_KEY : p === 'gemini' ? !!env.GEMINI_API_KEY : p === 'workers' ? !!env.AI : OAI[p] ? !!env[OAI[p][1]] : false;
+  return ada && m ? [[p, m]] : [];
+}
 export async function llm(env, o, ctx) {
-  const urut = urutan(env, o.tingkat || (o.cepat ? 'cepat' : 'mutu'));
+  const urut = o.hanya ? satuModel(env, o.hanya) : urutan(env, o.tingkat || (o.cepat ? 'cepat' : 'mutu'));
+  if (!urut.length) throw new Error('model tidak tersedia: ' + o.hanya);
   const log = [];
   let galat;
   for (let ke = o.mulai || 0; ke < urut.length; ke++) {

@@ -23,6 +23,8 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
+import { arNorm } from './tanya-periksa.js';
+import { cariIbarat, simpanDraf, adaDraf, drafAktif, drafDisetujui, pakaiHariIni } from './tanya-draf.js';
 import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul, pilihMasalah, daftarLepas, jawabanButir } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
@@ -165,7 +167,7 @@ function cocokFrasa(fr, teks) {
   for (const f of fr) { const w = kata(f); if (w.length && w.every(x => t.includes(x))) n++; }
   return n / fr.length;
 }
-const arNorm = t => String(t || '').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+
 function cocokArab(ar, teks) {
   if (!ar.length || !teks) return 0;
   const t = arNorm(teks);
@@ -675,7 +677,13 @@ async function cari(env, url, ctx) {
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
   const arsip = (url.searchParams.has('segar') || pakaiPeta) ? null : await arsipCari(env, url).catch(() => null);
   const { status, data } = arsip ? { status: 200, data: arsip } : await hasilCari(env, url, ctx);
-  if (status === 200 && pakaiPeta && !susunAI(env)) { data.jawab = await jawabSiap(env, ctx, data); if (data.jawab && data.jawab.model !== 'pohon-baku') catatBelum(env, ctx, data); }
+  if (status === 200 && pakaiPeta && !susunAI(env)) {
+    data.jawab = await jawabSiap(env, ctx, data);
+    // jawaban yang sudah ditashih Teungku di panel admin (jalur pertanyaan baru) dipakai sebelum dibukukan ke bank berkas
+    const dd = (!data.jawab || data.jawab.model !== 'pohon-baku') ? await drafDisetujui(env, data.q || '').catch(() => null) : null;
+    if (dd) { if (dd.hasil.length) data.hasil = dd.hasil; data.jawab = dd.jawab; }
+    else if (data.jawab && data.jawab.model !== 'pohon-baku') catatBelum(env, ctx, data);
+  }
   const res = json(data, status, { 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store' });
   if (status === 200 && !data.cadangan && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
   return res;
@@ -892,21 +900,14 @@ async function arsipTambah(env, url, d) {
   await env.TANYA.put('arsip-m', JSON.stringify(metaB));
 }
 
-// ---------- sumber luar koleksi (lapis kedua) ----------
-// Dipakai bila koleksi Pustaka Digital tidak menjawab secara tegas. Sumber: perpustakaan Turath (api.turath.io), kategori fikih Syafi'i.
-// Syarat mutlak: ibarat Arab disalin dari halaman yang benar-benar diambil saat itu, dan dicocokkan huruf demi huruf (setelah harakat
-// dan tanda baca dinormalkan). Yang tidak cocok dibuang. Terjemah & poin disusun AI lalu diperiksa AI kedua. Matikan dengan variabel LUAR=0.
+// ---------- jalur pertanyaan yang belum disiapkan (sumber luar koleksi + draf tashih) ----------
+// Dipakai bila pohon/bank tidak menjawab. Sumber luar: perpustakaan Turath (api.turath.io), kategori fikih Syafi'i.
+// SATU model kuat (src/tanya-draf.js) memilih ibarat dari kutipan koleksi + halaman Turath dan menulis draf jawaban; pemeriksaan ibarat
+// dan kalimat dilakukan kode (src/tanya-periksa.js). Pembaca hanya melihat ibarat Turath yang lolos, dengan terjemah bertanda "belum ditashih";
+// draf jawaban masuk panel admin untuk ditashih Teungku. Matikan sumber luar dengan variabel LUAR=0.
+// Sebelum 25 Des 2026: rantai model + pemeriksa AI kedua, ±86 dtk (model pertama macet 60 dtk). Lihat docs/POHON.md §11.
 const TURATH_KAT = { Fikih: 16 };
-const arKetat = t => ' ' + arNorm(String(t || '').replace(/<[^>]+>/g, ' ')).replace(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9]+/g, ' ').trim() + ' ';
 const bersihHTML = t => String(t || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').trim();
-const SIS_LUAR = `Anda membantu meneliti kitab fikih mazhab Syafi'i. Diberikan pertanyaan dan beberapa halaman kitab bernomor (teks Arab asli).
-Pilih paling banyak 5 ibarat dari halaman yang BENAR-BENAR membahas pokok pertanyaan secara langsung. Abaikan halaman yang hanya menyebut kata yang sama atau membahas mazhab lain sebagai pendapatnya sendiri.
-Untuk tiap halaman yang dipilih, salin ibarat (8–80 kata) yang paling langsung menjawab, PERSIS huruf demi huruf dari teks halaman itu, satu bagian yang bersambung (jangan menggabungkan dua tempat, jangan menambah atau mengubah kata). Lalu tulis terjemah Indonesianya yang setia, dan satu kalimat poin isi hukumnya menurut ibarat itu saja.
-Baca tiap halaman sampai habis sebelum memilih. Bila ulama berselisih, ambil ibarat dari tiap pihak (boleh dua ibarat dari satu halaman) dan jangan menampilkan satu pihak saja; pendapat ulama Syafi'iyyah didahulukan. Poin menyebut pemilik pendapatnya: ucapan pada bagian hasyiyah adalah milik penulis hasyiyah, bukan pengarang kitab asal; bila ia menukil, sebut siapa yang dinukil; bila tidak jelas, tulis "sebagian ulama Syafi'iyyah".
-Bila tidak ada halaman yang membahas langsung, kembalikan daftar kosong. Ketepatan lebih penting daripada jumlah.
-Balas HANYA dengan JSON: {"pilih": [{"h": nomor halaman, "ibarat": "salinan persis teks Arab", "arti": "terjemah Indonesia", "poin": "satu kalimat"}]}`;
-const SIS_LUAR_PERIKSA = `Anda pemeriksa terjemah dan isi. Untuk setiap butir, periksa: (1) apakah "arti" setia pada ibarat Arab, tanpa tambahan; (2) apakah "poin" benar-benar dikatakan oleh ibarat itu; (3) apakah ibarat itu menjawab pertanyaan. (4) apakah pemilik pendapat pada "poin" benar menurut keterangan sumber dan ibaratnya. Buang butir yang gagal salah satunya.
-Balas HANYA dengan JSON: {"buang": [nomor butir], "alasan": {"nomor": "alasan singkat"}}`;
 
 async function turath(q, kat) {
   const u = 'https://api.turath.io/search?ver=3&q=' + encodeURIComponent(q) + (kat ? '&cat_id=' + kat : '');
@@ -916,54 +917,14 @@ async function turath(q, kat) {
   return (d.data || []).map(x => { let m = {}; try { m = JSON.parse(x.meta || '{}'); } catch (e) {} return { book_id: x.book_id, page_id: m.page_id, page: m.page, vol: m.vol, kitab: m.book_name || '', penulis: m.author_name || '', bab: (m.headings || []).slice(-1)[0] || '', teks: bersihHTML(x.text) }; }).filter(x => x.book_id && x.page_id && x.teks.length > 40);
 }
 
-// halaman panjang (mis. berhasyiyah): ambil bagian di sekitar istilah yang dicari, bukan awal halaman saja
-// Halaman Turath sering memuat kitab dan hasyiyahnya sekaligus: "… ــ [حاشية الشرواني] …". Pemilik ucapan ditentukan dari bagiannya, bukan dari nama kitab.
-function bagian(teks) {
-  const p = String(teks).split(/\[(حاشية [^\]]{2,40})\]/), out = [{ label: '', teks: p[0] }];
-  for (let i = 1; i < p.length; i += 2) out.push({ label: p[i], teks: p[i + 1] || '' });
-  return out;
-}
-function sekitar(teks, kueri, maks) {
-  const kt = kueri.split(' ').map(w => w.replace(/^ال/, '')).filter(w => w.length > 2);
-  const B = bagian(teks);
-  if (B.length > 1) {
-    const kena = B.filter(b => { const t = arNorm(b.teks); return kt.some(w => t.includes(w)); }), pakai = kena.length ? kena : B.slice(0, 1);
-    return pakai.map(b => `(bagian: ${b.label || 'kitab asal'})\n` + sekitar(b.teks, kueri, Math.floor(maks / pakai.length))).join('\n');
-  }
-  if (teks.length <= maks) return teks;
-  const potong = teks.split(/(?<=[.،؛:\n])/), n = potong.map(p => { const t = arNorm(p); return kt.filter(w => t.includes(w)).length; });
-  let pusat = 0; for (let i = 1; i < n.length; i++) if (n[i] > n[pusat]) pusat = i;
-  let a = pusat, b = pusat, pj = potong[pusat].length;
-  while (pj < maks && (a > 0 || b < potong.length - 1)) {
-    if (a > 0) { a--; pj += potong[a].length; }
-    if (pj < maks && b < potong.length - 1) { b++; pj += potong[b].length; }
-  }
-  return potong.slice(a, b + 1).join('');
-}
-
-async function luar(env, url, ctx) {
-  const sp = url.searchParams;
-  const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  if (q.length < 3) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
-  if (env.LUAR === '0') return json({ luar: true, hasil: [], alasan: 'Sumber luar sedang dinonaktifkan.' });
-  const kunci = kunciCache(url, '/api/tanya/l3'), c = caches.default;
-  const ada = await c.match(kunci);
-  if (ada) return ada;
-  const kv = 'l3:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
-  const kirim = (o, umur) => { const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur }); if (ctx) ctx.waitUntil(c.put(kunci, res.clone())); return res; };
-  const simpan = await env.TANYA.get(kv, { type: 'json' });
-  if (simpan) return kirim(simpan, 86400);
-
-  const P = await pahami(env, q, sebelum, ctx);
-  const bid = P && P.bidang ? P.bidang : 'Fikih';
-  const kat = TURATH_KAT[bid];
-  if (!kat) return kirim({ luar: true, hasil: [], alasan: 'Sumber luar koleksi baru tersedia untuk fikih mazhab Syafi\'i.' }, 3600);
-  // istilah khusus ulama belakangan didahulukan (mis. rokok = الدخان, التنباك), lalu istilah umum bab
+// halaman Turath untuk istilah yang dipahami (istilah khusus ulama belakangan didahulukan, mis. rokok = الدخان, التنباك, lalu istilah umum bab)
+async function halamanTurath(P) {
+  const kat = TURATH_KAT[P && P.bidang ? P.bidang : 'Fikih'];
+  if (!kat) return { hal: [], alasan: 'Sumber luar koleksi baru tersedia untuk fikih mazhab Syafi\'i.' };
   const bersih = a => [...new Set((a || []).map(x => arNorm(x).trim()).filter(x => x.length > 2))];
   const khusus = bersih(P && P.luar), umum = bersih(P && P.arab);
   const kueri = [...new Set([...khusus.slice(0, 4), ...(khusus.length ? umum.slice(0, 1) : [umum.slice(0, 2).join(' '), ...umum.slice(0, 3)])].filter(Boolean))].slice(0, 5);
-  if (!kueri.length) return kirim({ luar: true, hasil: [], alasan: 'Istilah Arab pertanyaan belum dapat dirumuskan.' }, 600);
+  if (!kueri.length) return { hal: [], alasan: 'Istilah Arab pertanyaan belum dapat dirumuskan.' };
   const hal = [], lihat = new Set();
   let gagal = 0;
   const hs = await Promise.all(kueri.map(k => turath(k, kat).then(r => ({ k, r })).catch(() => { gagal++; return { k, r: [] }; })));
@@ -973,49 +934,89 @@ async function luar(env, url, ctx) {
     const id = x.book_id + ':' + x.page_id;
     if (!lihat.has(id) && hal.length < 14) { lihat.add(id); hal.push({ ...x, k }); }
   }
-  if (!hal.length) return gagal
+  return { hal, gagal: gagal === kueri.length };
+}
+
+// kutipan koleksi untuk pertanyaan ini: dari simpanan jawaban utama (pembaca baru saja bertanya), atau dicari ulang (pekerjaan latar)
+async function kutipanKoleksi(env, url, ctx, cariUlang) {
+  const u = new URL(url.origin + '/api/tanya'); u.searchParams.set('q', url.searchParams.get('q') || '');
+  for (const k of ['sebelum', 'peta']) if (url.searchParams.get(k)) u.searchParams.set(k, url.searchParams.get(k));
+  try {
+    const ada = await caches.default.match(kunciCache(u, petaAktif(env, u) ? '/api/tanya/c18' : '/api/tanya/c4b'));
+    if (ada) return ((await ada.json()).hasil || []);
+    if (cariUlang) { const r = await hasilCari(env, u, ctx); return (r.status === 200 && r.data.hasil) || []; }
+  } catch (e) {}
+  return [];
+}
+
+// satu pertanyaan → ibarat terperiksa + draf (disimpan bila DRAF=1). Dipakai /api/tanya/luar, panel admin, dan pekerjaan latar.
+export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = true } = {}) {
+  const sp = url.searchParams;
+  const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const t0 = Date.now(), waktu = {};
+  const P = await pahami(env, q, sebelum, ctx); waktu.paham = Date.now() - t0;
+  const t1 = Date.now();
+  const [T, kutipan] = await Promise.all([env.LUAR === '0' ? { hal: [], alasan: 'Sumber luar sedang dinonaktifkan.' } : halamanTurath(P), kutipanKoleksi(env, url, ctx, cariUlang)]);
+  waktu.sumber = Date.now() - t1;
+  const h = await cariIbarat(env, ctx, { q, P, kutipan, halaman: T.hal });
+  waktu.model = h.ms || 0; waktu.total = Date.now() - t0;
+  if (simpan && h.status === 'ok') {
+    const kerja = simpanDraf(env, q, h).then(id => { h.id = id; }).catch(() => {});
+    if (ctx) ctx.waitUntil(kerja); else await kerja;
+  }
+  return { q, sebelum, P, T, h, waktu };
+}
+
+async function luar(env, url, ctx) {
+  const sp = url.searchParams;
+  const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (q.length < 3) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
+  if (env.LUAR === '0') return json({ luar: true, hasil: [], alasan: 'Sumber luar sedang dinonaktifkan.' });
+  const kunci = kunciCache(url, '/api/tanya/l4'), c = caches.default;
+  const ada = await c.match(kunci);
+  if (ada) return ada;
+  const kv = 'l4:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
+  const kirim = (o, umur) => { const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur }); if (ctx) ctx.waitUntil(c.put(kunci, res.clone())); return res; };
+  const simpan = await env.TANYA.get(kv, { type: 'json' });
+  if (simpan) return kirim(simpan, 86400);
+
+  const { P, T, h, waktu } = await jalurBaru(env, ctx, url);
+  if (!T.hal.length && T.alasan) return kirim({ luar: true, hasil: [], alasan: T.alasan }, 3600);
+  if (!T.hal.length) return T.gagal
     ? json({ luar: true, hasil: [], galat: 'Sumber luar belum dapat dihubungi. Silakan coba lagi nanti.' }, 200, { 'cache-control': 'no-store' })
     : kirim({ luar: true, hasil: [], alasan: 'Tidak ditemukan pembahasan di sumber luar.' }, 3600);
-
-  const soal = `Pertanyaan: ${q}` + (P ? `\nMaksud: ${P.ulang}` : '');
-  let pilih = [];
-  try {
-    const o = await llm(env, {
-      sistem: SIS_LUAR, tingkat: 'mutu', tahap: 'luar', json: true, maks: 4096, suhu: 0,
-      pesan: soal + '\n\n' + hal.map((x, i) => `Halaman ${i + 1} — ${x.kitab} (${x.penulis}), juz ${x.vol || '-'} hlm ${x.page || '-'}${x.bab ? ', bab: ' + x.bab : ''}:\n${sekitar(x.teks, x.k, 3600)}`).join('\n\n'),
-      cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.pilih)); },
-    }, ctx);
-    pilih = ambilJSON(o.teks).pilih;
-  } catch (e) { return json({ luar: true, hasil: [], galat: 'Sumber luar belum dapat diperiksa saat ini.' }, 200, { 'cache-control': 'no-store' }); }
-  // pagar tanpa AI: ibarat wajib ada huruf demi huruf di halaman yang diambil
-  let lolos = [];
-  for (const x of pilih.slice(0, 5)) {
-    const h = hal[Number(x.h) - 1];
-    const ib = String(x.ibarat || '').trim(), ibN = arKetat(ib);
-    if (!h || ibN.trim().split(' ').length < 6 || !arKetat(h.teks).includes(ibN)) continue;
-    const bg = bagian(h.teks).find(b => arKetat(b.teks).includes(ibN));
-    if (!bg) continue; // ibarat menyeberang dari kitab ke hasyiyah: pemiliknya tidak pasti
-    lolos.push({ h, bg: bg.label, ar: ib, tr: String(x.arti || '').trim(), poin: String(x.poin || '').trim() });
-  }
-  const dicocok = lolos.length;
-  if (lolos.length) {
-    try {
-      const o = await llm(env, {
-        sistem: SIS_LUAR_PERIKSA, tingkat: 'mutu', tahap: 'luar-periksa', json: true, maks: 1500, suhu: 0,
-        pesan: soal + '\n\n' + lolos.map((x, i) => `Butir ${i + 1}:\nSumber: ${x.bg || x.h.kitab + ' (' + x.h.penulis + ')'}\nIbarat: ${x.ar}\nArti: ${x.tr}\nPoin: ${x.poin}`).join('\n\n'),
-        cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.buang)); },
-      }, ctx);
-      const bu = new Set(ambilJSON(o.teks).buang.map(Number));
-      lolos = lolos.filter((_, i) => !bu.has(i + 1));
-    } catch (e) { lolos = []; } // tanpa pemeriksa kedua, tidak ditampilkan
-  }
-  const hasil = lolos.map(x => ({
-    kitab: x.bg ? x.bg + ' (' + x.h.kitab + ')' : x.h.kitab, penulis: x.bg ? x.bg : x.h.penulis, juz: x.h.vol || '', hal: x.h.page || '', bab: x.h.bab,
-    url: `https://app.turath.io/book/${x.h.book_id}?page=${x.h.page_id}`, ar: x.ar, tr: x.tr, poin: x.poin,
+  if (h.status === 'kuota' || h.status === 'galat') return json({ luar: true, hasil: [], waktu, galat: h.status === 'kuota'
+    ? 'Pencarian di luar koleksi sudah mencapai batas hari ini. Pertanyaan ini dicatat untuk disiapkan jawabannya.'
+    : 'Sumber luar belum dapat diperiksa saat ini. Pertanyaan ini dicatat untuk disiapkan jawabannya.' }, 200, { 'cache-control': 'no-store' });
+  const hasil = h.ibarat.filter(x => x.jenis === 'luar').map(x => ({
+    kitab: x.pemilik && x.pemilik !== x.penulis ? x.pemilik + ' (' + x.kitab + ')' : x.kitab, penulis: x.pemilik || x.penulis, juz: x.juz, hal: x.hal, bab: x.bab,
+    url: x.url, ar: x.ar, tr: x.tr, tashih: false,
   }));
-  const o = { luar: true, sumber: 'Turath', hasil, diambil: hal.length, dicocok };
+  const o = { luar: true, sumber: 'Turath', hasil, diambil: T.hal.length, dicocok: h.ibarat.length, model: h.model, waktu, paham: P ? P.ulang : '' };
   if (ctx) ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(o), { expirationTtl: 30 * 86400 }));
   return kirim(o, hasil.length ? 86400 : 3600);
+}
+
+// pekerjaan latar: pertanyaan nyata yang belum berjawaban (tanya_belum) → draf, satu per putaran, dibatasi DRAF_HARIAN (baku 10)
+async function drafOtomatis(env, ctx) {
+  if (!drafAktif(env)) return 'draf tidak aktif';
+  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 10)) return 'batas harian draf';
+  const { results } = await env.DB.prepare('SELECT q FROM tanya_belum WHERE tepat = 0 ORDER BY n DESC, w DESC LIMIT 30').all();
+  for (const r of results) {
+    if (await adaDraf(env, r.q)) continue;
+    const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', r.q);
+    const j = await jalurBaru(env, ctx, u, { cariUlang: true });
+    return 'draf ' + j.h.status + ': ' + r.q;
+  }
+  return 'tidak ada pertanyaan baru';
+}
+export async function buatDraf(env, ctx, q) {
+  const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', q);
+  const j = await jalurBaru(env, ctx, u, { cariUlang: true, simpan: false });
+  if (j.h.status === 'ok') j.h.id = await simpanDraf(env, q, j.h);
+  return j.h;
 }
 
 // ---------- indeks otomatis untuk kitab baru ----------
@@ -1027,7 +1028,8 @@ async function jadwalOto(env) {
   if (Date.now() - w < 900000) return;
   await env.TANYA.put('oto-w', String(Date.now()));
   const st = await otomatis(env);
-  await env.TANYA.put('oto-status', JSON.stringify({ w: Date.now(), st }));
+  const dr = await drafOtomatis(env, null).catch(e => 'draf galat: ' + String(e && e.message || e).slice(0, 120));
+  await env.TANYA.put('oto-status', JSON.stringify({ w: Date.now(), st, dr }));
 }
 // Tiap kali dijalankan: bila daftar.json berubah (kitab baru/diperbarui), kerjakan sedikit demi sedikit: indeks paragraf → gabung → peta topik → gabung.
 export async function otomatis(env) {
