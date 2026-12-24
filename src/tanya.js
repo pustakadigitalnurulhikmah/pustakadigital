@@ -592,7 +592,7 @@ function kunciCache(url, jalur) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c7' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c8' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -693,14 +693,14 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r12' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r13' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
   const q0 = d.arsip || d.q;
-  const awalanKV = (d.pohon ? 'r12:' : 'r8b:');
+  const awalanKV = (d.pohon ? 'r13:' : 'r8b:');
   const kv = awalanKV + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = uji ? null : await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {

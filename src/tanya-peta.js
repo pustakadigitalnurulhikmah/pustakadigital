@@ -235,7 +235,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   if (P && P.bidang && !['Fikih', ''].includes(P.bidang)) {
     // Cek apakah hasil teratas alur lama didominasi non-Fikih
     const nonFikih = (hasilLama || []).filter(h => h.bidang !== 'Fikih').length;
-    if (nonFikih >= 2 && nonFikih > (hasilLama.length / 2)) return null;
+    if (hasilLama && hasilLama.length && (hasilLama[0].bidang !== 'Fikih' || nonFikih >= hasilLama.length / 2)) return null;
   }
 
   const st = await cekD1Peta(env);
