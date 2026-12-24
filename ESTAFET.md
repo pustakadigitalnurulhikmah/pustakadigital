@@ -12,7 +12,8 @@
   4. `⟪M: … ¶ …⟫` tampil sebagai paragraf "Maksudnya", `()` kosong dibuang (saat tampil saja; data kitab tidak diubah).
   5. Uji lokal: `node alat/peta/uji.mjs` (114 soal).
   6. 108 jawaban baku sudah ditashih (`docs/TASHIH-JAWABAN.md`); keputusan rancangan di `docs/POHON.md` §7.
-- Langkah berikutnya: pohon akidah dari Kifayatul Awam, lalu tasawuf; tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
+- **Diserahkan ke Claude Duet (24 Des 2026)**: pohon akidah dari Kifayatul Awam sampai tayang, cabang `akidah`, panduan dan progres di `docs/DUET-AKIDAH.md`. Agen lain jangan mengerjakan bagian ini.
+- Langkah berikutnya sesudah itu: tasawuf; tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai
 - **23 Des 2026 (Antigravity)**, catatan sebelumnya:
