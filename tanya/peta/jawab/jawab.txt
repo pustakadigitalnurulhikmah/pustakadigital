@@ -622,7 +622,7 @@ Bila ia hanya mampu berkata "makhluk-makhluk ini" tanpa penjelasan lanjutan, itu
 Sebagian ulama mensyaratkan dalil tafshili, tetapi jumhur ulama berpendapat dalil ijmali sudah cukup. | 2
 
 ## tauhid.taklid
-~ taklid dalam akidah; iman orang taklid; iman muqallid; sahkah iman orang yang taklid; beriman tanpa tahu dalil
+~ taklid dalam akidah; bolehkah taklid dalam akidah; bolehkah taklid dalam akidah tanpa mengetahui dalil; taklid tanpa mengetahui dalil; iman orang taklid; iman muqallid; sahkah iman orang yang taklid; beriman tanpa tahu dalil
 Taklid dalam akidah ialah mengetahui lima puluh akidah tanpa mengetahui dalilnya sama sekali. | 1
 Ulama berbeda pendapat tentangnya. Ibnul 'Arabi dan as-Sanusi berpendapat taklid tidak cukup; dinukil bahwa as-Sanusi rujuk dari pendapat itu, tetapi pengarang hanya menemukan pendapat tidak cukup dalam kitab-kitabnya. | 2, 3
 Menurut tahqiq dalam pembahasan iman, pembenaran ialah bisikan jiwa yang mengikuti keyakinan yang teguh, baik berdasar dalil maupun taklid, sehingga muqallid masuk dalam pengertian mukmin. | 6
@@ -641,7 +641,7 @@ Dalilnya ialah barunya alam: alam yang terdiri dari jirim (benda) dan 'aradh (si
 Sebelum ada, ada dan tiadanya alam sama kuat; maka adanya pasti karena ada yang menguatkan selain dirinya, yaitu Allah. | dalil:2, dalil:9
 
 ## ilahiyat.sifat-wajib.qidam
-~ sifat qidam; arti qidam; allah qadim; dalil qidam; allah tidak ada permulaan; makna qadim
+~ sifat qidam; arti qidam; arti sifat qidam dan dalilnya; arti sifat qidam; allah qadim; dalil qidam; allah tidak ada permulaan; makna qadim
 Sifat kedua ialah qidam, artinya tidak ada permulaan bagi wujud Allah. | 1
 Dalilnya: seandainya Allah tidak qadim, niscaya Dia baru dan butuh kepada yang mengadakan, lalu terjadi daur atau tasalsul yang keduanya mustahil. | dalil:1, dalil:4
 Tasalsul ialah berturut-turutnya sesuatu tanpa ujung, dan daur ialah bergantungnya sesuatu kepada sesuatu lain yang bergantung kepadanya. | dalil:2, dalil:3
@@ -777,7 +777,7 @@ Yang benar, hamba tidak menciptakan perbuatannya sendiri sebagaimana kata Qadari
 Ikhtiar itu dirasakan dari bedanya gerak tangan yang digerakkan sendiri dengan gerak tangan yang digerakkan angin secara paksa. | 5
 
 ## ilahiyat.ruyatullah
-~ melihat allah di akhirat; apakah allah bisa dilihat; orang mukmin melihat allah; ruyatullah; dalil melihat allah
+~ melihat allah di akhirat; apakah allah bisa dilihat; orang mukmin melihat allah di akhirat; apakah allah bisa dilihat di akhirat; orang mukmin melihat allah; ruyatullah; dalil melihat allah
 Wajib diyakini bahwa Allah jaiz dilihat oleh orang mukmin di akhirat. | 1
 Dalilnya, Allah menggantungkan melihat-Nya pada tetapnya gunung (QS. Al-A'raf: 143), dan tetapnya gunung itu jaiz. | 2
 Melihat-Nya tanpa bagaimana, tidak pada suatu arah, tidak berwarna, dan tidak sebagai jisim. | 3
@@ -811,7 +811,7 @@ Wajib atas setiap mukalaf mengetahui dan membenarkan secara terperinci para rasu
 Delapan belas dari mereka disebut dalam ayat "Tilka hujjatuna", dan tujuh lainnya ialah Idris, Hud, Syu'aib, Shalih, Dzulkifli, Adam, dan Nabi Muhammad sebagai penutup. | 3
 
 ## nubuwwat.keutamaan.ulul-azmi
-~ ulul azmi; siapa ulul azmi; nabi ulul azmi; urutan ulul azmi; ulul azmi ada berapa
+~ ulul azmi; siapa ulul azmi; rasul ulul azmi; nabi dan rasul ulul azmi; nabi ulul azmi; urutan ulul azmi; ulul azmi ada berapa
 Ulul 'Azmi ada lima menurut pendapat yang sahih: Nabi Muhammad, lalu Nabi Ibrahim, Nabi Musa, Nabi 'Isa, dan Nabi Nuh, menurut urutan keutamaan ini. | 1, 2
 Nabi Muhammad shallallahu 'alaihi wa sallam adalah makhluk paling utama secara mutlak; sesudah Ulul 'Azmi ialah sisa para rasul, lalu sisa para nabi, lalu para malaikat. | /nubuwwat.keutamaan:1, /nubuwwat.keutamaan:2
 
