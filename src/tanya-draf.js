@@ -37,23 +37,25 @@ export function susunSumber(kutipan, halaman) {
   (halaman || []).forEach((x, i) => s.push({ kode: 'H' + (i + 1), jenis: 'luar', teks: x.teks, kueri: x.k || '', kitab: x.kitab, penulis: x.penulis || '', juz: x.vol || '', hal: x.page || '', bab: x.bab || '', url: `https://app.turath.io/book/${x.book_id}?page=${x.page_id}` }));
   return s;
 }
-function pesan(q, P, S) {
+// ringan: untuk pekerjaan latar dalam waitUntil (±30 dtk) — sumber lebih sedikit dan lebih pendek supaya model selesai ±15 dtk
+function pesan(q, P, S, ringan) {
   const kepala = `Pertanyaan: ${q}` + (P && P.ulang ? `\nMaksud: ${P.ulang}` : '');
+  const nK = ringan ? 1200 : 2400, nH = ringan ? 1800 : 3200;
   return kepala + '\n\n' + S.map(s => s.jenis === 'koleksi'
-    ? `${s.kode} — ${s.kitab} (${s.penulis})${s.bab ? ', ' + s.bab : ''}:\nArab: ${s.teks.slice(0, 2400)}\nTerjemah: ${s.terjemah.slice(0, 2400)}`
-    : `${s.kode} — ${s.kitab} (${s.penulis}), juz ${s.juz || '-'} hlm ${s.hal || '-'}${s.bab ? ', bab: ' + s.bab : ''}:\n${sekitar(s.teks, s.kueri, 3200)}`).join('\n\n');
+    ? `${s.kode} — ${s.kitab} (${s.penulis})${s.bab ? ', ' + s.bab : ''}:\nArab: ${s.teks.slice(0, nK)}\nTerjemah: ${s.terjemah.slice(0, nK)}`
+    : `${s.kode} — ${s.kitab} (${s.penulis}), juz ${s.juz || '-'} hlm ${s.hal || '-'}${s.bab ? ', bab: ' + s.bab : ''}:\n${sekitar(s.teks, s.kueri, nH)}`).join('\n\n');
 }
 
 // → {status: 'ok'|'kosong'|'kuota'|'galat', judul, arab, tegas, ibarat:[...], kalimat:[...], buang:[...], cat:[...], model, ms}
-export async function cariIbarat(env, ctx, { q, P, kutipan, halaman, waktu }) {
-  const S = susunSumber(kutipan, halaman), spek = modelIbarat(env);
+export async function cariIbarat(env, ctx, { q, P, kutipan, halaman, waktu, ringan }) {
+  const S = susunSumber(ringan ? (kutipan || []).slice(0, 5) : kutipan, ringan ? (halaman || []).slice(0, 8) : halaman), spek = modelIbarat(env);
   if (!S.length) return { status: 'kosong', alasan: 'tidak ada sumber', ibarat: [], kalimat: [], buang: [], cat: [], model: spek };
   const t0 = Date.now();
   let j;
   try {
     const o = await llm(env, {
       sistem: SIS, hanya: spek, tahap: 'ibarat', json: true, maks: 8192, suhu: 0, waktu: waktu || +(env.IBARAT_WAKTU || 50000),
-      pesan: pesan(q, P, S),
+      pesan: pesan(q, P, S, ringan), pikir: env.IBARAT_PIKIR || 'low',
       cek: t => { const x = ambilJSON(t); return !!(x && Array.isArray(x.ibarat)); },
     }, ctx);
     j = ambilJSON(o.teks);

@@ -956,7 +956,7 @@ async function kutipanKoleksi(env, url, ctx, cariUlang) {
 }
 
 // satu pertanyaan → ibarat terperiksa + draf (disimpan bila DRAF=1). Dipakai /api/tanya/luar, panel admin, dan pekerjaan latar.
-export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = true, kutipan: kutipanAda = null, waktu: batasModel = 0 } = {}) {
+export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = true, kutipan: kutipanAda = null, waktu: batasModel = 0, ringan = false } = {}) {
   const sp = url.searchParams;
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -965,9 +965,9 @@ export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = tru
   const t1 = Date.now();
   const [T, kutipan] = await Promise.all([env.LUAR === '0' ? { hal: [], alasan: 'Sumber luar sedang dinonaktifkan.' } : halamanTurath(P), kutipanAda || kutipanKoleksi(env, url, ctx, cariUlang)]);
   waktu.sumber = Date.now() - t1;
-  const h = await cariIbarat(env, ctx, { q, P, kutipan, halaman: T.hal, waktu: batasModel });
+  const h = await cariIbarat(env, ctx, { q, P, kutipan, halaman: T.hal, waktu: batasModel, ringan });
   waktu.model = h.ms || 0; waktu.total = Date.now() - t0;
-  if (simpan && h.status === 'ok') {
+  if (simpan && (h.status === 'ok' || (h.status === 'kosong' && h.sumber))) {
     const kerja = simpanDraf(env, q, h).then(id => { h.id = id; }).catch(() => {});
     if (ctx) ctx.waitUntil(kerja); else await kerja;
   }
@@ -1014,7 +1014,7 @@ async function drafLatar(env, ctx, url, kutipan) {
   if (await env.TANYA.get(tanda)) return; // sudah dicoba dalam satu jam terakhir
   await env.TANYA.put(tanda, '1', { expirationTtl: 3600 });
   if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12)) return;
-  await jalurBaru(env, ctx, url, { kutipan, waktu: +(env.IBARAT_WAKTU_LATAR || 24000) });
+  await jalurBaru(env, ctx, url, { kutipan, waktu: +(env.IBARAT_WAKTU_LATAR || 22000), ringan: true });
 }
 
 // pekerjaan latar: pertanyaan nyata yang belum berjawaban (tanya_belum) dan belum punya draf (mis. saat itu kuota habis) → draf,
@@ -1027,7 +1027,7 @@ async function drafOtomatis(env, ctx) {
     if (await adaDraf(env, r.q)) continue;
     const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', r.q);
     // berjalan dalam waitUntil (batas ±30 dtk sesudah jawaban): tanpa pencarian koleksi ulang; kutipan koleksi ditambahkan lewat "Cari ulang" di admin
-    const j = await jalurBaru(env, ctx, u, { cariUlang: false });
+    const j = await jalurBaru(env, ctx, u, { cariUlang: false, ringan: true });
     return 'draf ' + j.h.status + ': ' + r.q;
   }
   return 'tidak ada pertanyaan baru';
@@ -1035,7 +1035,7 @@ async function drafOtomatis(env, ctx) {
 export async function buatDraf(env, ctx, q) {
   const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', q);
   const j = await jalurBaru(env, ctx, u, { cariUlang: true, simpan: false });
-  if (j.h.status === 'ok') j.h.id = await simpanDraf(env, q, j.h);
+  if (j.h.status === 'ok' || (j.h.status === 'kosong' && j.h.sumber)) j.h.id = await simpanDraf(env, q, j.h);
   return j.h;
 }
 

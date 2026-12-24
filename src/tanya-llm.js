@@ -52,6 +52,8 @@ async function gemini1(env, model, o, ulang) {
   if ((BLOK.get(model) || 0) > Date.now()) throw new Error('gemini dilewati (kuota)');
   const cfg = { temperature: o.suhu ?? 0.3, maxOutputTokens: o.maks || 2048 };
   if (o.json) cfg.responseMimeType = 'application/json';
+  // tingkat berpikir (Gemini 3.x): "low" mempercepat jalur ibarat; bila model menolak parameternya, dicoba sekali tanpa itu
+  if (o.pikir && !o.tanpaPikir) cfg.thinkingConfig = { thinkingLevel: o.pikir };
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
@@ -74,6 +76,7 @@ async function gemini1(env, model, o, ulang) {
       if (!harian && !ulang && jeda > 0 && jeda <= 30) { await new Promise(z => setTimeout(z, (jeda + 1) * 1000)); return gemini1(env, model, o, true); }
       BLOK.set(model, Date.now() + (harian ? Math.max(jeda, 3600) : Math.max(jeda, 20)) * 1000);
     }
+    if (r.status === 400 && cfg.thinkingConfig && /think/i.test(x)) return gemini1(env, model, { ...o, tanpaPikir: true }, ulang);
     if (r.status === 404) BLOK.set(model, Date.now() + 86400000); // model tidak tersedia untuk kunci ini
     // "high demand" (503) biasanya sebentar: jalur satu model menunggu 4 dtk lalu mencoba sekali lagi
     if (r.status === 503 && o.hanya && !ulang) { await new Promise(z => setTimeout(z, 4000)); return gemini1(env, model, o, true); }
