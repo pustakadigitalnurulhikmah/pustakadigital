@@ -999,7 +999,8 @@ async function luar(env, url, ctx) {
   return kirim(o, hasil.length ? 86400 : 3600);
 }
 
-// pekerjaan latar: pertanyaan nyata yang belum berjawaban (tanya_belum) → draf, satu per putaran, dibatasi DRAF_HARIAN (baku 10)
+// pekerjaan latar: pertanyaan nyata yang belum berjawaban (tanya_belum) dan belum punya draf (mis. saat itu kuota habis) → draf,
+// satu per putaran (paling sering tiap 15 menit), berhenti bila panggilan model hari ini sudah mencapai DRAF_HARIAN (baku 10)
 async function drafOtomatis(env, ctx) {
   if (!drafAktif(env)) return 'draf tidak aktif';
   if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 10)) return 'batas harian draf';
@@ -1007,7 +1008,8 @@ async function drafOtomatis(env, ctx) {
   for (const r of results) {
     if (await adaDraf(env, r.q)) continue;
     const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', r.q);
-    const j = await jalurBaru(env, ctx, u, { cariUlang: true });
+    // berjalan dalam waitUntil (batas ±30 dtk sesudah jawaban): tanpa pencarian koleksi ulang; kutipan koleksi ditambahkan lewat "Cari ulang" di admin
+    const j = await jalurBaru(env, ctx, u, { cariUlang: false });
     return 'draf ' + j.h.status + ': ' + r.q;
   }
   return 'tidak ada pertanyaan baru';
