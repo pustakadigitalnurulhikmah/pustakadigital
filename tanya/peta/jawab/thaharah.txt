@@ -298,6 +298,7 @@ Bila lubang itu di atas pusar walaupun jalan aslinya tersumbat, atau di bawah pu
 Orang yang yakin sudah berwudhu lalu ragu apakah sudah batal tetap dihukumi masih berwudhu, dan orang yang yakin berhadas lalu ragu sudah berwudhu tetap dihukumi berhadas. | 1
 Kaidahnya, keyakinan tidak hilang karena keraguan, bahkan tidak pula karena dugaan kuat. | 3
 Bila ia yakin pernah berwudhu dan pernah batal tetapi lupa mana yang lebih dulu, ia dihukumi kebalikan keadaannya sebelum kedua kejadian itu menurut pendapat al-ashah: bila sebelumnya berhadas ia dihukumi suci, dan bila sebelumnya suci ia dihukumi berhadas. | 2
+Dihukumi berhadas itu bila ia biasa memperbarui wudhu; bila tidak biasa, ia tetap dihukumi suci. Bila keadaan sebelumnya pun tidak diketahui, ia wajib berwudhu. Demikian diterangkan dalam as-Siraj al-Wahhaj. | 2, luar:siraj-wahhaj-13
 
 ## thaharah.wudhu.fardhu.niat.daim-hadas
 ~ niat wudhu orang beser; niat wudhu mustahadhah; niat wudhu istihadhah; niat wudhu orang yang kencingnya terus menetes
@@ -568,6 +569,7 @@ Rukunnya niat agar dibolehkan shalat fardu bersamaan dengan memindahkan debu, me
 ~ tayamum karena sakit; tayamum karena luka; air membahayakan boleh tayamum; tayamum karena takut sakit; air jauh dan berbahaya boleh tayamum; tayamum saat musafir
 Tayamum boleh karena uzur safar atau sakit, yaitu bila memakai air dikhawatirkan menyebabkan kematian atau hilangnya fungsi suatu anggota badan. | 1, 2
 Menurut pendapat al-azhar boleh juga bila dikhawatirkan sembuhnya lambat atau timbul cacat yang buruk pada anggota yang tampak. | 4
+Untuk memastikan kekhawatiran itu, yang dipegang ialah perkataan dokter yang adil (tepercaya agamanya), sebagaimana diterangkan dalam as-Siraj al-Wahhaj. | 4, luar:siraj-wahhaj-26
 Termasuk uzur pula bila ada air di dekatnya, tetapi menuju ke sana mengancam dirinya dari binatang buas atau musuh, atau mengancam hartanya dari pencuri. | 3
 
 ## thaharah.tayamum.debu
@@ -684,6 +686,7 @@ Mushaf yang tulisan Al-Qur'annya terkena najis yang tidak dimaafkan wajib dicuci
 Air kencing bayi laki-laki yang belum makan dan minum apa pun selain susu untuk gizi suci dengan dipercikkan air, tanpa harus mengalir. | 1, 4
 Bila bayi laki-laki itu sudah makan untuk gizi, kencingnya wajib dibasuh. | 2
 Kencing bayi perempuan dan khuntsa wajib dibasuh, walaupun belum makan. | 3
+Keringanan ini berlaku selama bayi itu belum lewat dua tahun, dan kain yang basah oleh kencingnya diperas dulu sebelum dipercikkan air merata, sebagaimana diterangkan dalam as-Siraj al-Wahhaj. | 4, luar:siraj-wahhaj-24
 
 ## thaharah.najis.dimaafkan.darah-nanah
 ~ sedikit darah di baju; darah nyamuk di pakaian; nanah jerawat kena baju; shalat dengan bercak darah; darah sedikit dimaafkan
@@ -854,6 +857,7 @@ Bila darahnya berhenti setelah wudhu, ia wajib berwudhu lagi, kecuali bila darah
 ~ haid pertama lebih dari lima belas hari; mubtadaah mumayyizah; darah kuat dan darah lemah; syarat tamyiz darah haid; cara membedakan darah haid dan istihadhah
 Perempuan yang baru pertama kali darahnya melebihi lima belas hari dan bisa membedakan darah kuat dan lemah (mubtada'ah mumayyizah) menghitung darah yang kuat sebagai haid dan yang lemah sebagai istihadhah. | 1, 2
 Syaratnya tiga: darah kuat tidak kurang dari sehari semalam, tidak lebih dari lima belas hari, dan darah lemah tidak kurang dari lima belas hari. | 3
+Urutan darah dari yang terkuat ialah hitam, merah, kuning, lalu keruh; yang berbau tidak sedap lebih kuat daripada yang tidak berbau, dan yang kental lebih kuat daripada yang encer, sebagaimana diterangkan dalam as-Siraj al-Wahhaj. | 1, luar:siraj-wahhaj-32
 
 ## thaharah.haid.istihadhah.mubtadaah-ghairu-mumayyizah
 ~ haid pertama lebih dari lima belas hari satu warna; mubtadaah ghairu mumayyizah; darah pertama tidak bisa dibedakan; syarat tamyiz tidak terpenuhi

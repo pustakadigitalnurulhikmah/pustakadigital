@@ -69,4 +69,4 @@ Tidak ada. Semua 179 simpul thaharah kini berjawaban; simpul yang isinya sempit 
 ## Frasa dicabut (tidak dijawab oleh jawabannya)
 "operasi caesar wajib mandi", "ulat buah termakan", "wudhu pakai sepatu" (di simpul kaki).
 
-Keputusan Teungku (24 Des 2026) atas empat titik di atas: ikut saran. Nomor 1, 3, 4 dipertahankan; nomor 2 dikembalikan sebagai `luar:` bila ibaratnya ditemukan.
+Keputusan Teungku (24 Des 2026) atas empat titik di atas: ikut saran. Nomor 1, 3, 4 dipertahankan; nomor 2 dikembalikan sebagai `luar:` dari as-Siraj al-Wahhaj (hlm 24 kencing bayi, 26 dokter adil, 13 kebiasaan memperbarui wudhu, 32 urutan kekuatan darah). Kunci simpanan c17/r22.
