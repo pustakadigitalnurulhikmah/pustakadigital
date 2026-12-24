@@ -244,6 +244,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   const pilihSet = new Set(pilih.map(k => k.slug));
   const skorSimpul = new Map();
   if (pasti) skorSimpul.set(pasti, 9);
+  const frasaUtuh = new Set(), judulCocok = [];
   const umum = UMUM.test(q) || !!(P && UMUM.test(P.ulang));
   const tambahSkor = (sid, v) => { if (sid) skorSimpul.set(sid, (skorSimpul.get(sid) || 0) + v); };
 
@@ -312,6 +313,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
        LIMIT 35`
     ).bind(...bindSkor, ...bindWhere).all();
     for (const s of cocokS) {
+      judulCocok.push([s.id, new Set(tokenKunci(s.judul))]);
       const teksJ = ' ' + lat(s.judul) + ' ';
       const teksS = teksJ + lat(s.padanan || '') + ' ';
       let hit = 0, hitAsli = 0, hitJudul = 0;
@@ -328,7 +330,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
       for (const t of [s.judul, ...String(s.padanan || '').split('|')]) {
         const tk = tokenKunci(t);
         if (!tk.length) continue;
-        for (const x of tokQ) { let n = 0; for (const w of tk) if (x.has(w)) n++; f = Math.max(f, 2 * n / (tk.length + x.size)); }
+        for (const x of tokQ) { let n = 0; for (const w of tk) if (x.has(w)) n++; if (n === tk.length && n >= 2) frasaUtuh.add(s.id); f = Math.max(f, 2 * n / (tk.length + x.size)); }
       }
       if (f >= 0.6) tambahSkor(s.id, f * f * (umum && s.berinduk ? 1.5 : 1));
     }
@@ -355,6 +357,13 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     env.DB.prepare(`SELECT id, induk, judul, ar, bobot FROM peta_simpul WHERE induk IN (${tandaU}) AND samping = 0 AND alih IS NULL ORDER BY urut ASC LIMIT ${umum ? 24 : 5}`).bind(...utamaIds),
     env.DB.prepare(`SELECT dari, jenis, ke FROM peta_tali WHERE dari IN (${tandaU}) AND jenis IN ('syarat','kecuali','khilaf','sama') LIMIT 4`).bind(...utamaIds),
   ]);
+
+  // jawaban baku hanya bila kata sisanya bukan nama masalah lain di inti yang sama ("syarat sah shalat GERHANA" bukan "syarat sah shalat")
+  const bakuBoleh = id => {
+    if (!umum || !frasaUtuh.has(id)) return false;
+    const inti = id.split('.')[0] + '.', milik = new Set((judulCocok.find(x => x[0] === id) || [0, []])[1]);
+    return !tokenKunci(q).some(w => !milik.has(w) && judulCocok.some(([x, t]) => x !== id && x.startsWith(inti) && !x.startsWith(id + '.') && t.has(w)));
+  };
 
   // Pertahankan urutan peringkat skor utamaIds (jangan terurut abjad PRIMARY KEY SQLite!)
   const mapUtama = Object.fromEntries((resSimpul.results || []).map(s => [s.id, s]));
@@ -450,6 +459,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     hasil: hasilGabung,
     pohon: {
       umum,
+      ...(bakuBoleh(alihIds[0]) ? { bakuId: alihIds[0] } : {}),
       simpul: simpulInfo,
       ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
       butir: butirDipakai.map((b, i) => ({
@@ -470,8 +480,9 @@ Anda diberikan daftar BUTIR POHON PENGETAHUAN yang telah ditashih dari kitab-kit
 
 Aturan mutlak:
 - Susun jawaban HANYA dari informasi yang tertulis di dalam Butir Pohon bernomor (dan Catatan Tarjih). Jangan menambah hukum, syarat, angka, atau dalil dari luar butir.
-- Kalimat pertama langsung menjawab inti pertanyaan secara jernih menurut pendapat muktamad/kuat (atau sesuai Catatan Tarjih bila ada).
+- Kalimat pertama langsung menjawab inti pertanyaan (sebut ya/tidak, batal/tidak, boleh/tidak bila itu yang ditanya) secara jernih menurut pendapat muktamad/kuat (atau sesuai Catatan Tarjih bila ada).
 - Kalimat berikutnya menjelaskan syarat, rukun, rincian, kadar, atau pengecualian yang ada pada butir. Pendapat lemah (qil/qaul qadim/dhaif) hanya disebut bila relevan sebagai perbandingan, dengan tetap menyebut status lemahnya.
+- Istilah: istri BUKAN mahram suaminya (mahram = haram dinikahi karena nasab, persusuan, atau mushaharah); dalam bab wudhu, istri termasuk perempuan ajnabiyah.
 - SETIAP kalimat WAJIB mencantumkan "n": daftar nomor Butir Pohon yang menjadi sandarannya (mis. [1] atau [1, 3]). Kalimat tanpa nomor butir yang sah akan dibuang mesin.
 - Bila pertanyaan meminta beberapa hal (syarat, rukun, sebab, macam, golongan), kalimat pertama WAJIB menyebut SEMUANYA secara lengkap dalam satu kalimat yang mengalir; jangan hanya menyebut yang pertama. Bila kitab berbeda bilangan, jelaskan singkat bahwa bedanya pada cara menghitung.
 - 2–6 kalimat bahasa Indonesia baku yang mengalir seperti penjelasan guru, hangat dan mudah dipahami. Jangan menulis nomor [1] atau tanda bintang di dalam teks kalimat. Jangan berfatwa untuk kasus pribadi.

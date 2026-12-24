@@ -480,6 +480,11 @@ async function hasilCari(env, url, ctx) {
   let data = { q, hasil, kitab: pilih.length };
   if (petaAktif(env, url)) {
     const hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
+    // pertanyaan umum dengan kata tambahan ("yang bikin puasa rusak"): simpul teratasnya punya jawaban baku dan frasanya termuat utuh → pakai yang baku
+    if (hp && hp.pohon && hp.pohon.bakuId && pintas) {
+      const hb = await hasilBaku(env, url, hp.pohon.bakuId, { info, asetFn: aset }).catch(() => null);
+      if (hb) { hp.hasil = hb.hasil; hp.pohon = hb.pohon; }
+    }
     if (hp && hp.hasil && hp.hasil.length) {
       data = { q, hasil: hp.hasil, kitab: pilih.length, pohon: hp.pohon };
     }
@@ -587,7 +592,7 @@ function kunciCache(url, jalur) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c6' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c7' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -624,6 +629,7 @@ Periksa setiap kalimat dengan ketat. Buang kalimat bila:
 - isinya tidak tertulis atau tidak tersirat jelas dalam kutipan yang disebut;
 - menambah hukum, syarat, angka, dalil, atau pengecualian yang tidak ada dalam kutipan;
 - salah memahami istilah, salah menerjemahkan, atau menisbatkan pendapat kepada yang bukan pemiliknya;
+- (perhatian istilah: istri BUKAN mahram suaminya; dalam bab wudhu istri termasuk perempuan ajnabiyah, jadi kalimat yang menyatakan demikian benar)
 - menyimpulkan lebih jauh dari kutipan, atau tidak menjawab pertanyaan (tidak relevan).
 Kalimat yang menyatakan bahwa kutipan belum menjawab secara tegas dipertahankan bila memang demikian.
 Balas HANYA dengan JSON: {"buang": [nomor kalimat yang harus dibuang], "alasan": {"nomor": "alasan singkat"}, "tegas": true/false}

@@ -24,7 +24,7 @@ Syarat sah wudhu ada lima: memakai air mutlak, air itu mengalir pada anggota yan
 Contoh penghalang ialah lilin dan minyak yang membeku; adapun bekas warna tinta atau inai tidak menghalangi. | 3
 
 ## thaharah.air
-~ air yang sah untuk bersuci; air untuk bersuci; air yang boleh untuk wudhu; air yang suci dan menyucikan
+~ air yang boleh dipakai wudhu; air apa yang boleh dipakai wudhu; air yang sah untuk wudhu; air yang bisa dipakai wudhu; air yang sah untuk bersuci; air untuk bersuci; air yang boleh untuk wudhu; air yang suci dan menyucikan
 Air yang sah dipakai bersuci ada tujuh macam: air hujan, air laut, air sungai, air sumur, mata air, air salju, dan air embun beku. | 2
 Ringkasnya, semua air yang turun dari langit atau keluar dari bumi menurut keadaan aslinya. | 4
 
@@ -478,3 +478,61 @@ Qishash hanya berlaku pada pembunuhan sengaja. | 2
 Wakaf ialah menahan harta yang dapat dimanfaatkan dengan tetap utuh zatnya agar manfaatnya disalurkan ke jalan kebaikan. | 1
 Pewakafnya disyaratkan sah ucapannya dan layak berderma, barangnya dapat dimanfaatkan tanpa habis, dan penerimanya ada serta berkelanjutan. | 2, 5, barang:1, penerima:1
 Wakaf tidak boleh dibatasi waktu atau digantungkan pada syarat. | 4, 8, 9
+
+# ---- Masalah khusus yang paling sering ditanyakan (dari catatan tanya_log) ----
+
+## thaharah.wudhu.batal.sentuh
+~ hukum menyentuh istri setelah wudhu; menyentuh istri batal wudhu; apakah menyentuh istri membatalkan wudhu; bersentuhan dengan istri membatalkan wudhu; bersentuhan suami istri membatalkan wudhu; hukum bersentuhan dengan istri setelah wudhu; apakah menyentuh kulit perempuan ajnabi membatalkan wudhu; menyentuh perempuan membatalkan wudhu; bersentuhan laki-laki dan perempuan membatalkan wudhu; apakah bersentuhan kulit membatalkan wudhu; hukum menyentuh lawan jenis setelah wudhu; suami menyentuh istri batal wudhu
+Bersentuhan kulit antara laki-laki dan perempuan yang bukan mahram tanpa penghalang membatalkan wudhu, baik wudhu yang menyentuh maupun yang disentuh, walaupun tanpa syahwat. | 1, 7, 10
+Ini berlaku juga antara suami dan istri, karena istri bukan mahram; mahram ialah perempuan yang haram dinikahi karena nasab, persusuan, atau hubungan perkawinan, seperti ibu mertua. | 1, 3
+Wudhu tidak batal bila yang disentuh mahram, anak kecil yang belum menimbulkan syahwat, atau hanya rambut, gigi, dan kuku, juga bila ada penghalang. | 3, 4, 8, 9
+
+## thaharah.wudhu.batal.tidur
+~ tidur membatalkan wudhu; apakah tidur membatalkan wudhu; hukum tidur setelah wudhu; tidur batal wudhu; apakah tidur duduk membatalkan wudhu
+Tidur membatalkan wudhu, kecuali tidur sambil duduk dengan pantat menetap rapat pada tempat duduknya. | 1, 3, 4
+Karena itu tidur berbaring atau berdiri membatalkan wudhu, begitu pula tidur duduk yang pantatnya tidak menetap. | 2
+
+## thaharah.wudhu.batal.sentuh-kemaluan
+~ menyentuh kemaluan membatalkan wudhu; apakah menyentuh kemaluan membatalkan wudhu; memegang kemaluan membatalkan wudhu; hukum menyentuh kemaluan setelah wudhu
+Menyentuh kemaluan manusia dengan bagian dalam telapak tangan membatalkan wudhu, baik kemaluan sendiri maupun orang lain, dewasa maupun anak kecil. | 1, 6
+Wudhu tidak batal bila tersentuh dengan punggung telapak tangan, dan tidak pula karena menyentuh kemaluan hewan. | 3, 5
+
+## thaharah.wudhu.batal.keluar-dua-jalan
+~ kentut membatalkan wudhu; apakah kentut membatalkan wudhu; buang angin membatalkan wudhu; apakah buang angin membatalkan wudhu; habis buang angin apakah wudhu batal; keluar angin batal wudhu
+Segala sesuatu yang keluar dari kemaluan depan atau dubur membatalkan wudhu, baik yang biasa maupun yang jarang keluar, baik najis maupun suci. | 1, 2
+Karena itu buang angin (kentut) membatalkan wudhu, sebab angin itu keluar dari dubur. | 1, 2
+
+## shalat.batal.hadas-najis
+~ kentut waktu shalat; saya kentut waktu shalat gimana; kentut ketika shalat; buang angin saat shalat; berhadas ketika shalat; batal wudhu saat shalat
+Berhadas ketika shalat, seperti buang angin, membatalkan shalat, walaupun terjadi tanpa sengaja. | 1, 4, 7
+Shalat juga batal bila terkena najis yang tidak dimaafkan, kecuali najis kering yang seketika disingkirkan. | 2, 3, 7
+
+## shiyam.batal.muntah
+~ muntah membatalkan puasa; puasa batal kalau muntah; apakah muntah membatalkan puasa; hukum muntah saat puasa; muntah ketika puasa; muntah tidak sengaja saat puasa
+Muntah yang disengaja membatalkan puasa, sedangkan muntah yang tidak disengaja tidak membatalkannya. | 1, 2, 3, 4
+
+## shalat.sujud-sahwi.ragu-rakaat
+~ kalau lupa sudah berapa rakaat shalat; lupa jumlah rakaat shalat; ragu jumlah rakaat; ragu jumlah rakaat shalat; ragu rakaat shalat; lupa rakaat shalat
+Orang yang ragu jumlah rakaatnya, misalnya tiga atau empat, berpegang pada jumlah yang paling sedikit, lalu menambah satu rakaat dan sujud sahwi. | 1
+Ia tidak boleh mengandalkan dugaan kuatnya atau ucapan orang lain. | 2
+
+## zakat.emas-perak.nisab
+~ berapa nisab zakat emas; nisab zakat emas; nisab emas; berapa nisab zakat emas dan berapa kadar zakatnya; nisab zakat emas dan perak; nisab dan kadar zakat emas; berapa gram nisab emas; zakat emas berapa persen
+Nisab emas ialah dua puluh mitsqal, sekitar 85 gram, dan nisab perak dua ratus dirham, sekitar 595 gram. | 1, 3, 6
+Zakat keduanya dua setengah persen, dan kelebihan di atas nisab ikut dihitung. | 1, 3, 4, 6
+
+## zakat.fitrah.kadar
+~ cara menghitung zakat fitrah; berapa zakat fitrah; kadar zakat fitrah; ukuran zakat fitrah; berapa zakat fitrah per orang; zakat fitrah berapa liter; zakat fitrah berapa kilo
+Zakat fitrah untuk setiap orang ialah satu sha' dari makanan pokok negerinya. | 1
+Satu sha' sama dengan empat mud, sekitar 2,75 kilogram beras; di Indonesia lazim dikeluarkan 2,5 sampai 3 kilogram. | 2, 13
+Orang yang hanya mampu sebagian wajib mengeluarkan sebagian itu. | 5
+
+## nikah.iddah.wafat
+~ iddah perempuan ditinggal mati suami; iddah istri yang ditinggal mati suaminya; iddah wafat; masa iddah istri yang suaminya meninggal; iddah karena suami meninggal; berapa lama iddah istri yang ditinggal mati suami
+Istri yang ditinggal mati suaminya beriddah empat bulan sepuluh hari, walaupun belum pernah digauli. | 3, 4
+Bila ia hamil, iddahnya sampai melahirkan. | 1
+
+## shalat.jumat.khutbah
+~ rukun khutbah; rukun khutbah jumat; syarat khutbah; syarat khutbah jumat; rukun dan syarat khutbah jumat; syarat sah khutbah jumat
+Rukun khutbah Jumat ada lima: memuji Allah, bershalawat kepada Nabi, dan berwasiat takwa pada kedua khutbah, membaca satu ayat Al-Qur'an pada salah satunya, serta mendoakan kaum mukminin pada khutbah kedua. | 3, 8, 16, 17
+Syaratnya antara lain dilakukan sesudah tergelincir matahari, berdiri bila mampu, duduk di antara dua khutbah, suci dari hadas dan najis, menutup aurat, berkesinambungan, serta rukunnya dibaca dalam bahasa Arab dan terdengar oleh empat puluh orang yang menjadikan Jumat sah. | 10, 12, 19, 21, 22

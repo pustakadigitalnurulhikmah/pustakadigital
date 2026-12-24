@@ -31,7 +31,7 @@ const arg = process.argv.slice(3);
 if (arg.length) for (const q of arg) {
   const { jalur, h } = await satu(q);
   console.log(`\n# ${q} [${jalur}]`); if (!h) { console.log('  (kosong)'); continue; }
-  console.log('  simpul:', h.pohon.simpul.map(s => s.id).join(', '), h.pohon.umum ? '(umum)' : '');
+  console.log('  simpul:', h.pohon.simpul.map(s => s.id).join(', '), h.pohon.umum ? '(umum)' : '', h.pohon.bakuId ? '→ baku' : '');
   if (h.pohon.baku) console.log('  ' + h.pohon.baku.teks); else console.log(h.pohon.butir.map(b => `  ${b.no}. [${b.simpul}] ${b.t.slice(0, 90)}`).join('\n'));
   console.log(h.hasil.map((x, i) => `  kutipan ${i + 1}: ${x.judul} hlm ${x.hal} ${x.tr.length} huruf`).join('\n'));
 } else {

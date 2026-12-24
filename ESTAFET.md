@@ -7,10 +7,10 @@
 - Tahap: **Tanya Kitab: jawaban lengkap untuk pertanyaan umum + kutipan bersih**.
 - Posisi terakhir:
   1. Pohon diperiksa: isinya lengkap; yang keliru cara mengambilnya (memilih simpul anak, paling banyak 5 anak, lalu menunggu AI gratis sampai ±110 detik).
-  2. 97 jawaban baku (`tanya/peta/jawab/jawab.txt`) dan ±6.600 frasa pertanyaan dijawab langsung tanpa AI. Panduan: `docs/POHON.md` §6.
+  2. 108 jawaban baku (`tanya/peta/jawab/jawab.txt`) dan ±6.700 frasa pertanyaan dijawab langsung tanpa AI. Panduan: `docs/POHON.md` §6.
   3. Pertanyaan umum lain: semua cabang diambil, AI diminta menyebut seluruh butir; model yang macet dilewati 10 menit; Mistral dikeluarkan dari urutan (paket tidak aktif).
   4. `⟪M: … ¶ …⟫` tampil sebagai paragraf "Maksudnya", `()` kosong dibuang (saat tampil saja; data kitab tidak diubah).
-  5. Uji lokal: `node alat/peta/uji.mjs` (104 soal umum).
+  5. Uji lokal: `node alat/peta/uji.mjs` (114 soal).
 - Langkah berikutnya: tambah jawaban baku dari pertanyaan nyata di D1 `tanya_log`; lalu pohon non-fikih.
 
 ## Sudah selesai

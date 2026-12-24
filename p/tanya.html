@@ -224,7 +224,7 @@ function cari(){
   CT.hidden=true;CAT.hidden=true;sinkronHapus();
   var kx=konteks(q);B.disabled=true;H.innerHTML='<div class="tk-muat"><i></i>Mencari jawaban di dalam kitab…</div>';akhir=q+saring()+kx;CTX=kx;
   try{history.replaceState(null,'','/p/tanya?q='+encodeURIComponent(q)+saring())}catch(e){}
-  var u='/api/tanya?q='+encodeURIComponent(q)+saring()+kx;
+  var u='/api/tanya?v=12&q='+encodeURIComponent(q)+saring()+kx;
   fetch(u).then(function(r){return r.json()}).catch(function(){return new Promise(function(z){setTimeout(z,700)}).then(function(){return fetch(u).then(function(r){return r.json()})})}).then(function(d){
     if(d&&d.hasil&&d.hasil.length)lalu={q:(d.paham&&d.paham.lanjutan?d.paham.ulang:q),w:Date.now()};
     tampil(d);
@@ -257,7 +257,7 @@ function tampil(d){
 }
 function ringkas(n){
   var box=document.getElementById('tkAi'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box)return;
-  var ur='/api/tanya/ringkas?q='+encodeURIComponent(q)+saring()+CTX;
+  var ur='/api/tanya/ringkas?v=12&q='+encodeURIComponent(q)+saring()+CTX;
   fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})}).then(function(d){
     if(kunci!==akhir)return;var m=box.querySelector('.tk-muat');if(!m)return;
     if(!d.ringkas){m.outerHTML='<p class="tk-ai-kosong">'+esc(d.galat||'Silakan baca langsung kutipan kitab di bawah.')+'</p>';luar();return}
