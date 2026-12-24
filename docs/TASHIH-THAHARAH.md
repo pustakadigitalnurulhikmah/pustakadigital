@@ -69,4 +69,4 @@ Tidak ada. Semua 179 simpul thaharah kini berjawaban; simpul yang isinya sempit 
 ## Frasa dicabut (tidak dijawab oleh jawabannya)
 "operasi caesar wajib mandi", "ulat buah termakan", "wudhu pakai sepatu" (di simpul kaki).
 
-Empat titik "Perlu diputuskan Teungku" di atas belum diubah.
+Keputusan Teungku (24 Des 2026) atas empat titik di atas: ikut saran. Nomor 1, 3, 4 dipertahankan; nomor 2 dikembalikan sebagai `luar:` bila ibaratnya ditemukan.
