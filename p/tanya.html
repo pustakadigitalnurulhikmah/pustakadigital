@@ -276,7 +276,7 @@ function syarah(h){var box=document.getElementById('tkLuar');if(!box||!h||!h.len
 function luar(){
   var box=document.getElementById('tkLuar'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
   box.innerHTML='<div class="tk-muat"><i></i>Mencari tambahan di kitab fikih Syafi‘i di luar koleksi…</div>';
-  fetch('/api/tanya/luar?v=2&q='+encodeURIComponent(q)+CTX).then(function(x){return x.json()}).then(function(d){
+  fetch('/api/tanya/luar?v=3&q='+encodeURIComponent(q)+CTX).then(function(x){return x.json()}).then(function(d){
     if(kunci!==akhir)return;var h=d.hasil||[];
     if(!h.length){box.innerHTML=d.alasan||d.galat?'<p class="tk-info">'+esc(d.alasan||d.galat)+'</p>':'';return}
     var s='<section class="tk-luar"><h3>Dari kitab di luar koleksi Pustaka Digital</h3><p>Sumber: perpustakaan Turath (fikih mazhab Syafi‘i). Bukan fatwa.</p>';

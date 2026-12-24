@@ -120,3 +120,4 @@ Jawaban baku per bab ditulis di `tanya/peta/jawab/<inti>.txt`; `jawab.txt` untuk
 - **Saringan kutipan** (`saringKutipan`): bila tidak ada jawaban pohon/bank, AI membuang kutipan yang hanya mirip katanya. Boleh kosong.
 - **Premis**: `paham.premis` = pertanyaan sudah menisbatkan sesuatu kepada kitab; `ulang` dibuat netral dan halaman menampilkan peringatan.
 - **Sumber luar**: `paham.luar` = istilah ulama belakangan (rokok → الدخان, التنباك); 5 kueri bergiliran, sampai 14 halaman, potongan diambil di sekitar istilahnya; gangguan jaringan tidak lagi dilaporkan "tidak ditemukan" dan tidak disimpan.
+- **Pemilik ucapan di halaman berhasyiyah** ditentukan dari penanda `[حاشية …]` (`bagian`), bukan dari nama kitab; ibarat yang menyeberang dibuang.

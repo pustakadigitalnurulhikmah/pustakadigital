@@ -902,10 +902,10 @@ const bersihHTML = t => String(t || '').replace(/<[^>]+>/g, '').replace(/&quot;/
 const SIS_LUAR = `Anda membantu meneliti kitab fikih mazhab Syafi'i. Diberikan pertanyaan dan beberapa halaman kitab bernomor (teks Arab asli).
 Pilih paling banyak 5 ibarat dari halaman yang BENAR-BENAR membahas pokok pertanyaan secara langsung. Abaikan halaman yang hanya menyebut kata yang sama atau membahas mazhab lain sebagai pendapatnya sendiri.
 Untuk tiap halaman yang dipilih, salin ibarat (8–80 kata) yang paling langsung menjawab, PERSIS huruf demi huruf dari teks halaman itu, satu bagian yang bersambung (jangan menggabungkan dua tempat, jangan menambah atau mengubah kata). Lalu tulis terjemah Indonesianya yang setia, dan satu kalimat poin isi hukumnya menurut ibarat itu saja.
-Baca tiap halaman sampai habis sebelum memilih. Bila ulama berselisih, ambil ibarat dari tiap pihak (boleh dua ibarat dari satu halaman) dan jangan menampilkan satu pihak saja; pendapat ulama Syafi'iyyah didahulukan. Poin menyebut pemilik pendapatnya.
+Baca tiap halaman sampai habis sebelum memilih. Bila ulama berselisih, ambil ibarat dari tiap pihak (boleh dua ibarat dari satu halaman) dan jangan menampilkan satu pihak saja; pendapat ulama Syafi'iyyah didahulukan. Poin menyebut pemilik pendapatnya: ucapan pada bagian hasyiyah adalah milik penulis hasyiyah, bukan pengarang kitab asal; bila ia menukil, sebut siapa yang dinukil; bila tidak jelas, tulis "sebagian ulama Syafi'iyyah".
 Bila tidak ada halaman yang membahas langsung, kembalikan daftar kosong. Ketepatan lebih penting daripada jumlah.
 Balas HANYA dengan JSON: {"pilih": [{"h": nomor halaman, "ibarat": "salinan persis teks Arab", "arti": "terjemah Indonesia", "poin": "satu kalimat"}]}`;
-const SIS_LUAR_PERIKSA = `Anda pemeriksa terjemah dan isi. Untuk setiap butir, periksa: (1) apakah "arti" setia pada ibarat Arab, tanpa tambahan; (2) apakah "poin" benar-benar dikatakan oleh ibarat itu; (3) apakah ibarat itu menjawab pertanyaan. Buang butir yang gagal salah satunya.
+const SIS_LUAR_PERIKSA = `Anda pemeriksa terjemah dan isi. Untuk setiap butir, periksa: (1) apakah "arti" setia pada ibarat Arab, tanpa tambahan; (2) apakah "poin" benar-benar dikatakan oleh ibarat itu; (3) apakah ibarat itu menjawab pertanyaan. (4) apakah pemilik pendapat pada "poin" benar menurut keterangan sumber dan ibaratnya. Buang butir yang gagal salah satunya.
 Balas HANYA dengan JSON: {"buang": [nomor butir], "alasan": {"nomor": "alasan singkat"}}`;
 
 async function turath(q, kat) {
@@ -917,9 +917,20 @@ async function turath(q, kat) {
 }
 
 // halaman panjang (mis. berhasyiyah): ambil bagian di sekitar istilah yang dicari, bukan awal halaman saja
+// Halaman Turath sering memuat kitab dan hasyiyahnya sekaligus: "… ــ [حاشية الشرواني] …". Pemilik ucapan ditentukan dari bagiannya, bukan dari nama kitab.
+function bagian(teks) {
+  const p = String(teks).split(/\[(حاشية [^\]]{2,40})\]/), out = [{ label: '', teks: p[0] }];
+  for (let i = 1; i < p.length; i += 2) out.push({ label: p[i], teks: p[i + 1] || '' });
+  return out;
+}
 function sekitar(teks, kueri, maks) {
-  if (teks.length <= maks) return teks;
   const kt = kueri.split(' ').map(w => w.replace(/^ال/, '')).filter(w => w.length > 2);
+  const B = bagian(teks);
+  if (B.length > 1) {
+    const kena = B.filter(b => { const t = arNorm(b.teks); return kt.some(w => t.includes(w)); }), pakai = kena.length ? kena : B.slice(0, 1);
+    return pakai.map(b => `(bagian: ${b.label || 'kitab asal'})\n` + sekitar(b.teks, kueri, Math.floor(maks / pakai.length))).join('\n');
+  }
+  if (teks.length <= maks) return teks;
   const potong = teks.split(/(?<=[.،؛:\n])/), n = potong.map(p => { const t = arNorm(p); return kt.filter(w => t.includes(w)).length; });
   let pusat = 0; for (let i = 1; i < n.length; i++) if (n[i] > n[pusat]) pusat = i;
   let a = pusat, b = pusat, pj = potong[pusat].length;
@@ -936,10 +947,10 @@ async function luar(env, url, ctx) {
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   if (q.length < 3) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
   if (env.LUAR === '0') return json({ luar: true, hasil: [], alasan: 'Sumber luar sedang dinonaktifkan.' });
-  const kunci = kunciCache(url, '/api/tanya/l2'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/l3'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) return ada;
-  const kv = 'l2:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
+  const kv = 'l3:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
   const kirim = (o, umur) => { const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur }); if (ctx) ctx.waitUntil(c.put(kunci, res.clone())); return res; };
   const simpan = await env.TANYA.get(kv, { type: 'json' });
   if (simpan) return kirim(simpan, 86400);
@@ -982,14 +993,16 @@ async function luar(env, url, ctx) {
     const h = hal[Number(x.h) - 1];
     const ib = String(x.ibarat || '').trim(), ibN = arKetat(ib);
     if (!h || ibN.trim().split(' ').length < 6 || !arKetat(h.teks).includes(ibN)) continue;
-    lolos.push({ h, ar: ib, tr: String(x.arti || '').trim(), poin: String(x.poin || '').trim() });
+    const bg = bagian(h.teks).find(b => arKetat(b.teks).includes(ibN));
+    if (!bg) continue; // ibarat menyeberang dari kitab ke hasyiyah: pemiliknya tidak pasti
+    lolos.push({ h, bg: bg.label, ar: ib, tr: String(x.arti || '').trim(), poin: String(x.poin || '').trim() });
   }
   const dicocok = lolos.length;
   if (lolos.length) {
     try {
       const o = await llm(env, {
         sistem: SIS_LUAR_PERIKSA, tingkat: 'mutu', tahap: 'luar-periksa', json: true, maks: 1500, suhu: 0,
-        pesan: soal + '\n\n' + lolos.map((x, i) => `Butir ${i + 1}:\nIbarat: ${x.ar}\nArti: ${x.tr}\nPoin: ${x.poin}`).join('\n\n'),
+        pesan: soal + '\n\n' + lolos.map((x, i) => `Butir ${i + 1}:\nSumber: ${x.bg || x.h.kitab + ' (' + x.h.penulis + ')'}\nIbarat: ${x.ar}\nArti: ${x.tr}\nPoin: ${x.poin}`).join('\n\n'),
         cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.buang)); },
       }, ctx);
       const bu = new Set(ambilJSON(o.teks).buang.map(Number));
@@ -997,7 +1010,7 @@ async function luar(env, url, ctx) {
     } catch (e) { lolos = []; } // tanpa pemeriksa kedua, tidak ditampilkan
   }
   const hasil = lolos.map(x => ({
-    kitab: x.h.kitab, penulis: x.h.penulis, juz: x.h.vol || '', hal: x.h.page || '', bab: x.h.bab,
+    kitab: x.bg ? x.bg + ' (' + x.h.kitab + ')' : x.h.kitab, penulis: x.bg ? x.bg : x.h.penulis, juz: x.h.vol || '', hal: x.h.page || '', bab: x.h.bab,
     url: `https://app.turath.io/book/${x.h.book_id}?page=${x.h.page_id}`, ar: x.ar, tr: x.tr, poin: x.poin,
   }));
   const o = { luar: true, sumber: 'Turath', hasil, diambil: hal.length, dicocok };
