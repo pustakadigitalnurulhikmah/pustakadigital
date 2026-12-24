@@ -17,6 +17,7 @@
   9. Di **Google Search Console**, `sitemap.xml` dikirim ulang & dibaca **`23 Des 2026`** status **`Sukses`** (`85` halaman ditemukan).
 
 ## Sudah selesai
+- **24 Des 2026 (Claude)**: `.wrangler/` (sisa pengembangan) dikeluarkan dari repo dan `.assetsignore` agar tidak ikut terbit. Pembagian peran baru: Claude orkestrator (`Panduan-AI/ALUR-KOLABORASI.md`).
 - **Optimasi SEO Halaman Kitab (23 Des 2026, `t.css?v=105`)**:
   - Pre-render hero & info kitab ke HTML statis pada seluruh 75 halaman kitab (mengatasi *thin HTML* akibat konten tersembunyi di `data-*`).
   - Tambah seksi statis **Pilihan Edisi & Jilid** (`.k-edisi`) untuk 16 keluarga kitab multi-edisi/jilid (Fathul Mu‘in Jilid 1–2 + Arab, Minhajut Thalibin Jilid 1–4 + Arab, Fathul Qarib Terjemah + Tahqiq + Matan Taqrib, dll.) + tautan Pohon Pengetahuan.
@@ -65,8 +66,9 @@
 - 88 berkas `*.html` lainnya (pembaruan `?v=102` untuk `t.css` dan `?v=51` untuk `a.js`)
 
 ## Langkah berikutnya (urut)
-1. Pantau hasil tayang produksi di `https://pustakadigital.com` setelah Cloudflare Workers Builds selesai memasang commit terbaru.
-2. Lanjutkan penerbitan kitab baru sesuai jadwal di `ESTAFET-PUSAT.md` (mis. *Fathul Qarib* Terjemah + Tahqiq).
+1. **Tanya Kitab** (tugas 1 estafet pusat): pertanyaan umum harus menampilkan semua butir. Uji 24 Des "apa yang membatalkan wudhu" hanya memunculkan sebab pertama dari empat. Bersihkan juga kode mentah `⟪M: … ¶ …⟫` dan `()` di kutipan.
+2. Kunci terjemah di server sebelum `PRO_AKTIF` dinyalakan (sekarang hanya di browser).
+3. Tambah Mawa'izh al-Badi'ah ke indeks Tanya Kitab.
 
 ## Keputusan pengguna (khusus proyek ini)
 - Seluruh 6 poin saran modernisasi UI/UX Pustaka Digital disetujui untuk dirapikan sekaligus (22 Des 2026).

@@ -9,4 +9,5 @@ ihya-cdn
 package.json
 package-lock.json
 .gitignore
+.wrangler
 alat
