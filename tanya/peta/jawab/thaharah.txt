@@ -27,14 +27,14 @@ Makruh pula memakai air yang sangat panas atau sangat dingin. | 6
 Air musta'mal suci pada dirinya, tetapi tidak dapat menyucikan, sehingga tidak bisa dipakai bersuci lagi. | 1, 4
 Air musta'mal ialah air sedikit, kurang dari dua qullah, yang sudah dipakai dalam bersuci yang fardu, yaitu mengangkat hadas atau menghilangkan najis. | 2, 7
 Air bekas bersuci yang sunah, seperti basuhan kedua dan ketiga atau wudhu pembaruan (tajdid), tidak menjadi musta'mal; ada pendapat lemah yang menganggapnya musta'mal juga. | 7, 5
-Air baru dihukumi musta'mal setelah terpisah dari anggota yang dibasuh, dan selama ia tidak berubah dan beratnya tidak bertambah. | 3, 8
+Air baru menjadi musta'mal setelah terpisah dari anggota yang dibasuh, dan ia tetap suci selama tidak berubah dan beratnya tidak bertambah. | 3, 8
 Orang junub yang sudah berniat mandi, atau orang berwudhu yang sudah selesai membasuh wajah, lalu mencelupkan tangan ke air sedikit tanpa niat menciduk (ightiraf), menjadikan air itu musta'mal bagi anggota selain tangannya. | 9
 Bila air musta'mal dikumpulkan hingga mencapai dua qullah, ia kembali menyucikan menurut pendapat al-ashah. | 6, 7
 
 ## thaharah.air.berubah
 ~ air berubah warna; air berubah bau; air berubah rasa; air bercampur benda suci; air kena lumut; air tergenang lama; air kemasukan daun; air keruh untuk wudhu; air kemasukan teh
 Air yang berubah rasa, warna, atau baunya karena bercampur benda suci sampai tidak lagi disebut "air" begitu saja hukumnya suci, tetapi tidak menyucikan. | 1, 6, 11
-Contohnya air yang berubah banyak karena za'faran yang larut atau daun yang sengaja dilempar ke dalamnya. | 6, 12
+Contohnya air yang berubah banyak karena za'faran yang larut atau daun yang sengaja dilempar ke dalamnya lalu hancur. | 6, 12
 Bila perubahannya sedikit atau meragukan, air itu tetap menyucikan. | 3, 7, 12
 Tetap menyucikan pula air yang berubah karena benda yang sekadar berdampingan dan tidak larut (mujawir), seperti gaharu, minyak, dan dupa, walaupun perubahannya banyak. | 4, 9, 13
 Demikian juga air yang berubah karena hal yang sulit dihindari: tanah liat, lumut, belerang di tempat menetap atau alirannya, lama tergenang, dan daun yang gugur sendiri. | 5, 8, 14
@@ -67,13 +67,13 @@ Air dua qullah atau lebih yang najis karena berubah kembali suci bila perubahann
 Perubahan yang hanya tertutupi kesturi atau za'faran tidak menyucikannya, begitu pula bila tertutup debu atau kapur menurut pendapat al-azhar. | 2, 3, 7
 Air sedikit yang najis kembali suci lagi menyucikan bila ditambah air hingga mencapai dua qullah dan tidak berubah, walaupun tambahannya air yang terkena najis. | 4, 7
 Bila setelah ditambah masih kurang dari dua qullah, air itu tetap najis; ada pendapat lemah bahwa ia menjadi suci tetapi tidak menyucikan. | 5, 6
-Sumur yang airnya sedikit dan najis tidak suci dengan dikuras, karena dindingnya tetap najis; sepatutnya dibiarkan atau ditambah air sampai dua qullah. | 8
-Bila di sumur yang airnya banyak tersisa najis seperti bulu tikus tanpa mengubah air, airnya suci, tetapi dikuras seluruhnya atau sampai diduga kuat bulunya ikut keluar. | 8
+Sumur yang airnya sedikit dan najis tidak suci dengan dikuras; sepatutnya dibiarkan sampai airnya banyak oleh mata air, atau ditambah air, sampai dua qullah. | 8
+Bila di sumur yang airnya banyak tersisa najis seperti bulu tikus tanpa mengubah air, airnya suci dan menyucikan, tetapi sulit dipakai karena hampir setiap timba mengandung bulu itu, sehingga hendaknya dikuras seluruhnya. | 8
 
 ## thaharah.air.mengalir
 ~ air sungai kena najis; air mengalir kena najis; air parit kena najis; air selokan kena najis; hukum air mengalir
 Air mengalir hukumnya sama dengan air diam: bila kurang dari dua qullah ia najis karena terkena najis, dan bila dua qullah atau lebih ia hanya najis bila berubah. | 1, 3
-Yang dihitung pada air mengalir ialah satu aliran (jiryah), yaitu gelombang yang membentang selebar sungai. | 1
+Yang dihitung pada air mengalir ialah satu aliran (jiryah), yaitu gelombang air di antara kedua tepi sungai: bila satu aliran itu kurang dari dua qullah, ia najis begitu terkena najis. | 1, luar:ianah-1-44
 Menurut qaul qadim Imam asy-Syafi'i, yang juga mazhab Imam Malik, air mengalir yang sedikit tidak najis selama tidak berubah, dan banyak ulama mazhab Syafi'i memilih pendapat Imam Malik bahwa air tidak najis kecuali bila berubah; tetapi Minhaj memegang qaul jadid di atas. | 2, 3
 
 ## thaharah.air.ijtihad
@@ -137,7 +137,8 @@ Kecuali manusia: rambut dan bulunya suci sebagaimana jasadnya suci walaupun suda
 Bersiwak disunahkan dalam setiap keadaan dan termasuk sunah wudhu. | 1, 2, 3
 Siwak juga nama alatnya; sunahnya tercapai dengan setiap benda yang kasar, termasuk kain. | 1, 4, 5
 Kayu lebih utama, yang harum lebih utama lagi, dan yang paling utama kayu arak. | 5
-Menggosok dengan jari sendiri tidak mencukupi menurut pendapat al-ashah, sedangkan jari orang lain yang kasar mencukupi menurut pendapat mu'tamad. | 4, 5
+Menggosok dengan jari sendiri tidak mencukupi walaupun kasar, menurut pendapat al-ashah; Imam an-Nawawi memilih bahwa jari sendiri yang kasar mencukupi. | 4, 5
+Jari orang lain mencukupi, sebagaimana diterangkan dalam I'anatut Thalibin. | 5, luar:ianah-1-58
 
 ## thaharah.siwak.makruh-puasa
 ~ sikat gigi saat puasa; siwak saat puasa; gosok gigi setelah dzuhur waktu puasa; bersiwak sore hari ketika puasa; siwak orang puasa makruh; memakai siwak orang lain
@@ -156,7 +157,8 @@ Bersiwak tetap dianjurkan walaupun tidak bergigi, tetapi jangan bila khawatir mu
 
 ## thaharah.siwak.cara
 ~ cara bersiwak; cara siwak yang benar; siwak tangan kanan; niat bersiwak; siwak mulai dari kanan; siwak melintang
-Bersiwak disunahkan secara melintang pada gigi luar dan dalam, dan memanjang pada lidah; menggosok gigi memanjang makruh karena bisa melukai gusi, walaupun sunahnya tetap didapat. | 2, 3
+Bersiwak disunahkan secara melintang pada gigi luar dan dalam, dan memanjang pada lidah. | 2, 3
+Menggosok memanjang pada selain lidah makruh, sebagaimana diterangkan dalam I'anatut Thalibin. | 3, luar:ianah-1-56
 Disunahkan berniat sunah, memakai tangan kanan, mulai dari sisi kanan mulut, dan menjalankan siwak dengan lembut pada langit-langit dan gigi geraham. | 1, 4
 Disunahkan pula menelan ludah di awal, tidak mengisap siwak, dan menyela-nyela gigi dari sisa makanan; bersiwak lebih utama daripada menyela-nyela gigi. | 4
 
@@ -201,7 +203,7 @@ Membasuh kepala sebagai ganti mengusap boleh, begitu pula meletakkan tangan yang
 Al-Baghawi berpendapat sepatutnya tidak cukup kurang dari kadar ubun-ubun, yang juga satu riwayat dari Abu Hanifah; tetapi yang ditetapkan dalam mazhab cukup walaupun sedikit. | 7
 
 ## thaharah.wudhu.fardhu.kaki
-~ membasuh kaki saat wudhu sampai mana; mata kaki ikut dibasuh; kaki pecah-pecah saat wudhu; duri di kaki saat wudhu; lepuh di kaki saat wudhu; wudhu pakai sepatu
+~ membasuh kaki saat wudhu sampai mana; mata kaki ikut dibasuh; kaki pecah-pecah saat wudhu; duri di kaki saat wudhu; lepuh di kaki saat wudhu
 Membasuh kedua kaki beserta kedua mata kaki adalah fardu wudhu yang kelima, bila tidak memakai khuf. | 1, 4, 5
 Orang yang memakai khuf boleh memilih antara mengusap khuf atau membasuh kaki. | 2
 Rambut, benjolan daging, jari tambahan, serta bagian dalam lubang dan retakan pada kaki wajib dibasuh. | 3, 5
@@ -239,7 +241,7 @@ Bagi yang tidak berpuasa disunahkan bersungguh-sungguh (mubalaghah), yaitu menya
 ~ mengusap seluruh kepala; wudhu pakai peci; wudhu pakai sorban; mengusap di atas kerudung; cara mengusap kepala yang sunah; mengusap leher saat wudhu
 Mengusap seluruh kepala hukumnya sunah, sedangkan mengusap sebagiannya wajib. | 1, 3, 4
 Caranya, kedua tangan diletakkan di depan kepala, jari-jari ditarik ke tengkuk, lalu dikembalikan ke depan bila rambutnya bisa terbalik. | 4
-Bila memakai sorban atau peci dan tidak ingin melepasnya, ia mengusap ubun-ubun lalu menyempurnakan usapan di atas sorban atau peci itu. | 2, 3, 4
+Bila memakai sorban atau peci dan tidak ingin melepasnya, ia mengusap ubun-ubun lalu menyempurnakan usapan di atas penutup kepala itu; begitu pula penutup kepala lain, seperti kerudung. | 2, 3, 4
 Mengusap leher tidak disunahkan karena tidak ada riwayat sahihnya; Imam an-Nawawi menyebutnya bid'ah dan hadisnya palsu. | 5
 
 ## thaharah.wudhu.sunah.telinga
@@ -288,8 +290,8 @@ Menurut qaul qadim Imam asy-Syafi'i, menyentuhnya tidak membatalkan wudhu. | 2
 
 ## thaharah.wudhu.batal.keluar-dua-jalan.insidad
 ~ keluar kotoran dari lubang perut; stoma batal wudhu; kolostomi batal wudhu; lubang buatan di perut batal wudhu; jalan keluar kotoran tersumbat
-Bila jalan keluar asli tersumbat lalu terbuka lubang di bawah mi'dah, yang dijelaskan sebagai pusar, apa yang biasa keluar dari lubang itu membatalkan wudhu, begitu pula yang jarang keluar seperti cacing menurut pendapat al-azhar. | 1, 2
-Bila lubang itu di atas pusar, atau di bawah pusar tetapi jalan aslinya masih terbuka, keluarnya sesuatu dari lubang itu tidak membatalkan wudhu menurut pendapat al-azhar. | 3
+Bila jalan keluar asli tersumbat lalu terbuka lubang di bawah mi'dah (maksudnya pusar), apa yang biasa keluar dari lubang itu membatalkan wudhu, begitu pula yang jarang keluar seperti cacing menurut pendapat al-azhar. | 1, 2
+Bila lubang itu di atas pusar walaupun jalan aslinya tersumbat, atau di bawah pusar tetapi jalan aslinya masih terbuka, keluarnya sesuatu dari lubang itu tidak membatalkan wudhu menurut pendapat al-azhar. | 3
 
 ## thaharah.wudhu.batal.ragu-hadas
 ~ ragu batal wudhu; ragu sudah kentut; ragu masih punya wudhu; yakin wudhu lalu ragu batal; ragu sudah wudhu atau belum; lupa wudhu dulu atau batal dulu
@@ -378,7 +380,7 @@ Kotoran yang menyebar melebihi biasanya tetap boleh dibersihkan dengan batu sela
 
 ## thaharah.istinja.kiblat
 ~ buang air menghadap kiblat; kloset menghadap kiblat; kencing membelakangi kiblat; arah wc menghadap kiblat; buang air di tempat terbuka menghadap kiblat; buang air menghadap Baitul Maqdis
-Haram menghadap atau membelakangi kiblat ketika buang hajat di tempat terbuka yang tidak ada penutupnya. | 1, 5
+Haram menghadap atau membelakangi kiblat ketika buang hajat tanpa penutup, baik di tempat terbuka maupun di bangunan yang tidak disediakan untuk buang hajat. | 1, 3, 5
 Yang dimaksud tidak ada penutup: tidak ada penghalang, atau penghalangnya kurang dari dua pertiga hasta (sekitar 30 cm), atau jaraknya lebih dari tiga hasta (sekitar 1,4 meter). | 2, 5, 6
 Di WC atau bangunan yang memang disediakan untuk buang hajat tidak haram; di situ hanya sunah dihindari. | 3, 5
 Bila dada menghadap kiblat tetapi kemaluan dipalingkan ketika kencing, tidak mengapa. | 6
@@ -443,13 +445,13 @@ Haid dan nifas mewajibkan mandi. | 1, 2
 Haid ialah darah yang keluar dari perempuan yang sudah mencapai usia sembilan tahun, dan nifas ialah darah yang keluar setelah melahirkan. | 1
 
 ## thaharah.mandi.sebab.wiladah
-~ melahirkan wajib mandi; melahirkan tanpa darah; operasi caesar wajib mandi; mandi setelah melahirkan
-Melahirkan mewajibkan mandi, baik disertai darah maupun tidak, menurut pendapat al-ashah. | 1, 2, 3
+~ melahirkan wajib mandi; melahirkan tanpa darah; mandi setelah melahirkan
+Melahirkan mewajibkan mandi; bila bayi keluar tanpa disertai cairan sama sekali, mandi tetap wajib menurut pendapat al-ashah. | 1, 2, 3
 
 ## thaharah.mandi.fardhu.niat
 ~ niat mandi junub; niat mandi wajib; lafaz niat mandi wajib; niat mandi setelah haid; kapan niat mandi wajib; lupa niat di awal mandi; tertidur di tengah mandi wajib
 Niat mandi wajib ialah niat mengangkat janabah atau hadas besar; perempuan haid atau nifas berniat mengangkat hadas haid atau nifas; boleh juga niat fardu mandi atau niat agar dibolehkan shalat. | 1, 4, 6
-Niat "mandi" saja tidak cukup, karena bisa berarti mandi biasa untuk membersihkan badan. | 6
+Niat "mandi" saja tidak cukup. | 6
 Niat dilakukan bersamaan dengan bagian badan yang pertama kali dibasuh, dari atas maupun dari bawah; bagian yang dibasuh sebelum niat wajib dibasuh ulang. | 2, 3, 5, 7
 Mandi tidak harus bersambung tanpa jeda, sehingga orang yang tertidur di tengah mandi tidak perlu mengulang niatnya. | 7
 
@@ -516,15 +518,16 @@ Orang junub yang kakinya berdarah tidak cukup mengusap khuf; ia harus membasuh k
 
 ## thaharah.khuf.berlapis
 ~ sepatu dua lapis saat wudhu; mengusap sepatu luar atau dalam; khuf rangkap; memakai dua lapis khuf
-Bila memakai khuf berlapis, misalnya karena udara sangat dingin, dan yang atas layak diusap, sah mengusap yang atas; bila hanya yang bawah yang layak, sah mengusap yang bawah. | 1
-Bila ia mengusap yang atas lalu basahnya tembus ke yang bawah, sah bila ia menyengaja yang bawah atau keduanya, atau menyengaja mengusap secara umum menurut pendapat al-ashah; tidak sah bila ia menyengaja yang atas saja. | 2, 3
+Bila memakai khuf berlapis, misalnya karena udara sangat dingin, yang diusap ialah yang memenuhi syarat: bila hanya yang atas yang layak, sah mengusap yang atas; bila hanya yang bawah yang layak, sah mengusap yang bawah. | 1
+Bila hanya yang bawah yang layak, tetapi ia mengusap yang atas lalu basahnya tembus ke yang bawah, sah bila ia menyengaja yang bawah atau keduanya, atau menyengaja mengusap secara umum menurut pendapat al-ashah; tidak sah bila ia menyengaja yang atas saja. | 2, 3
 Menurut Minhaj, mengusap jurmuq, yaitu khuf luar yang dipakai di atas khuf dalam, tidak mencukupi menurut pendapat al-azhar. | 4
+Mughnil Muhtaj menjelaskan bahwa mengusap yang atas tetap sah bila hanya yang atas yang layak diusap, karena yang bawah dianggap seperti kain pembalut. | 1, luar:mughni-1-209
 
 ## thaharah.khuf.masa
 ~ berapa lama boleh mengusap khuf; masa mengusap khuf; masa usap khuf musafir; masa mengusap sepatu orang mukim; awal masa mengusap khuf; mengusap khuf lalu bepergian
 Orang mukim boleh mengusap khuf selama sehari semalam, dan musafir selama tiga hari tiga malam. | 1, 5
-Masa itu dihitung sejak hadas pertama yang terjadi setelah selesai memakai kedua khuf, bukan sejak memakai atau sejak mengusap. | 2, 5
-Bila ia mulai mengusap ketika mukim lalu bepergian, atau mengusap ketika bepergian lalu bermukim, ia hanya menyempurnakan masa orang mukim. | 4, 6
+Masa itu dihitung sejak selesainya hadas pertama setelah memakai kedua khuf, bukan sejak memakai, sejak awal hadas, atau sejak mengusap. | 2, 5
+Bila ia mulai mengusap ketika mukim lalu bepergian, atau mengusap ketika bepergian lalu bermukim sebelum lewat sehari semalam, ia hanya menyempurnakan masa orang mukim. | 4, 6
 Orang yang bepergian untuk maksiat atau berkelana tanpa tujuan mengusap seperti orang mukim. | 3
 
 ## thaharah.khuf.daim-hadas
@@ -648,7 +651,8 @@ Orang yang tidak mendapatkan air dan tidak pula debu tetap wajib shalat fardu me
 
 ## thaharah.tayamum.qadha
 ~ shalat dengan tayamum diulang; kapan shalat tayamum wajib diqadha; tayamum di rumah wajib mengulang; tayamum karena sakit wajib qadha
-Orang mukim yang bertayamum karena tidak ada air, di tempat yang biasanya ada air, wajib mengqadha shalatnya. | 1
+Orang mukim yang bertayamum karena tidak ada air wajib mengqadha shalatnya. | 1
+Yang dimaksud orang mukim di sini ialah orang yang shalat di tempat yang biasanya ada air, sebagaimana diterangkan dalam as-Siraj al-Wahhaj. | 1, luar:siraj-wahhaj-30
 Musafir yang bertayamum karena tidak ada air tidak wajib mengqadha, kecuali yang bepergian untuk maksiat menurut pendapat al-ashah. | 2
 Yang bertayamum karena dingin wajib mengqadha menurut pendapat al-azhar. | 3
 Yang bertayamum karena sakit yang melarang memakai air, atau karena anggota yang sakit tanpa penutup, tidak wajib mengqadha, kecuali bila lukanya berdarah banyak. | 4
@@ -662,7 +666,8 @@ Yang dikecualikan dari benda cair ini hanyalah mani, karena mani suci. | /thahar
 
 ## thaharah.najis.mani
 ~ mani najis atau suci; sperma kena pakaian; celana kena mani; mani hewan najis; air liur orang tidur najis; dahak najis
-Mani manusia dan hewan suci, kecuali mani anjing, babi, dan keturunan keduanya, menurut pendapat al-ashah; walaupun suci, disunahkan mencucinya. | 1, 2, 4
+Mani manusia dan hewan suci, kecuali mani anjing, babi, dan keturunan keduanya, menurut pendapat al-ashah. | 1, 2, 4
+Walaupun suci, mencucinya disunahkan untuk keluar dari khilaf, sebagaimana diterangkan dalam Nihayatul Muhtaj. | 4, luar:nihayah-1-244
 Ada pendapat lemah bahwa mani selain manusia najis, dan Imam Malik juga berbeda pendapat. | 3, 4
 Suci pula dahak dari kepala atau dada dan air liur orang tidur, selama tidak dipastikan dari lambung; bila dipastikan dari lambung, najis tetapi dimaafkan bagi yang selalu mengalaminya. | 4
 
@@ -687,9 +692,9 @@ Yang dimaafkan termasuk sedikit darah orang lain selain darah anjing dan babi, d
 Ukuran sedikit dan banyak dikembalikan kepada kebiasaan, dan bila ragu dihukumi sedikit. | 2
 
 ## thaharah.najis.dimaafkan.hewan-tak-berdarah
-~ lalat jatuh ke minuman; nyamuk mati di gelas; serangga mati di makanan; cicak mati di air; ulat buah termakan; katak mati di air
+~ lalat jatuh ke minuman; nyamuk mati di gelas; serangga mati di makanan; cicak mati di air; katak mati di air
 Hewan yang darahnya tidak mengalir, seperti lalat, semut, kalajengking, dan cicak, bila jatuh sendiri ke benda cair lalu mati di dalamnya, tidak menajiskannya, selama tidak mengubahnya. | 1, 3, 5
-Bila hewan itu sengaja dilemparkan, atau bangkainya banyak sampai mengubah benda cair itu, ia menajiskannya. | 2, 3, 5
+Bila bangkai hewan itu sengaja dilemparkan, atau bangkainya banyak sampai mengubah benda cair itu, ia menajiskannya. | 2, 3, 5
 Hewan yang tumbuh dari benda itu sendiri, seperti ulat cuka dan ulat buah, pasti tidak menajiskan. | 4
 Kepiting dan katak dikecualikan; bangkainya tetap menajiskan. | 5
 
@@ -777,8 +782,9 @@ Empedu dan jirrah, yaitu makanan yang dikeluarkan lagi oleh unta, sapi, dan kamb
 ## thaharah.najis.dimaafkan.lumpur-jalan
 ~ lumpur jalan; cipratan lumpur jalan; becek jalan kena celana; kotoran jalan terkena hujan
 Lumpur jalan yang sedikit dimaafkan walaupun diyakini terkena najis, karena sulit dihindari, selama zat najisnya tidak tampak jelas. | 1
-Kadarnya berbeda menurut waktu dan letaknya: pada musim hujan dan di ujung kain atau kaki lebih banyak yang dimaafkan daripada musim kemarau atau di lengan baju. | 1
+Kadar yang dimaafkan berbeda menurut waktu dan letaknya pada pakaian dan badan. | 1
 Bila zat najisnya tampak jelas, seperti bekas pijakan anjing, tidak dimaafkan menurut pendapat al-aujah. | 1
+Jalan yang tidak berlumpur tetapi ada kotoran manusia, anjing, atau hewan ternak yang terkena hujan dimaafkan bila sulit dihindari, menurut fatwa Ibnu Hajar. | 1
 
 ## thaharah.najis.asl-zhahir
 ~ ragu pakaian najis; pakaian orang yang minum khamar; bejana non muslim najis; air liur anak kecil najis; keju buatan luar negeri
@@ -801,7 +807,7 @@ Darah yang berwarna kuning atau keruh juga dihukumi haid menurut pendapat al-ash
 Nifas ialah darah yang keluar setelah melahirkan, yaitu setelah rahim kosong dari kandungan; darah yang keluar bersama bayi atau sebelumnya bukan nifas. | 1, 2, 3
 Nifas mengharamkan apa yang diharamkan haid, dan berhentinya mewajibkan mandi. | 3
 Masanya paling sedikit sekejap, umumnya 40 hari, dan paling lama 60 hari. | 3
-Melahirkan tanpa darah dan keguguran berupa gumpalan darah atau daging juga mewajibkan mandi. | 3
+Melahirkan tanpa cairan sama sekali dan keguguran berupa gumpalan darah atau daging juga mewajibkan mandi. | 3
 
 ## thaharah.haid.istihadhah
 ~ pengertian istihadhah; apa itu istihadhah; darah penyakit wanita; istihadhah boleh shalat; istihadhah boleh puasa; darah keluar di luar masa haid

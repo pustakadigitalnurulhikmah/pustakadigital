@@ -42,3 +42,31 @@ Tidak ada. Semua 179 simpul thaharah kini berjawaban; simpul yang isinya sempit 
 - `node alat/peta/jawab.mjs --uji`: 313 jawaban baku, 0 galat; uji frasa 354/354 (186 soal lama + 168 soal baru).
 - `node alat/peta/uji.mjs` (jalur Worker, tanpa AI dan jaringan): 354/354 simpul tepat, langsung baku, bersandar kutipan; kode mentah 0.
 - Kunci simpanan dinaikkan: `/api/tanya/c16` dan `/api/tanya/r21` (src/tanya.js), supaya pertanyaan yang dulu dijawab dari butir langsung menerima jawaban baku setelah tayang.
+
+# Tashih kedua (24 Des 2026, Claude chat)
+
+150 jawaban dibaca ulang satu per satu terhadap kolom Arab paragraf rujukannya.
+
+## Hukum atau batasannya diluruskan
+| Simpul | Perbaikan | Sandaran |
+|---|---|---|
+| khuf.berlapis | mengusap khuf luar sah hanya bila khuf dalam tidak layak diusap; sebelumnya mutlak dan bertabrakan dengan hukum jurmuq | Fathul Qarib; Mughnil Muhtaj 1/209 |
+| khuf.masa | masa dihitung sejak selesainya hadas, bukan sejak hadas mulai; bermukim "sebelum lewat sehari semalam" | Fathul Qarib |
+| istinja.kiblat | bangunan yang tidak disediakan untuk buang hajat sama dengan tempat terbuka | Fathul Qarib, Fathul Mu'in |
+| air.mustamal | syarat tidak berubah dan tidak bertambah berat ialah syarat tetap suci, bukan syarat menjadi musta'mal | Fathul Qarib |
+| air.berubah | daun yang dilempar: bila lalu hancur (thumma tafattata) | Fathul Mu'in |
+| najis.dimaafkan.hewan-tak-berdarah | yang menajiskan ialah melempar bangkainya; melempar yang hidup tidak berpengaruh | Fathul Mu'in |
+| mandi.sebab.wiladah | "tanpa darah" menjadi "tanpa cairan sama sekali" (bila balal); khilafnya hanya di situ. Juga di haid.nifas | Fathul Qarib, Minhaj, Fathul Mu'in |
+| wudhu.batal.keluar-dua-jalan.insidad | lubang di atas pusar tidak membatalkan "walaupun jalan aslinya tersumbat" | Minhaj |
+| siwak | ditambah pilihan an-Nawawi: jari sendiri yang kasar mencukupi | Fathul Mu'in |
+| wudhu.sunah.kepala | penutup kepala lain (wa nahwiha), seperti kerudung | Fathul Qarib |
+| najis.dimaafkan.lumpur-jalan | ditambah fatwa Ibnu Hajar tentang jalan tak berlumpur yang terkena hujan | Fathul Mu'in |
+
+## Keterangan penerjemah yang masih tersisa
+- Dibuang: alasan "dinding sumur tetap najis" dan "sampai diduga kuat bulunya keluar" (air.menyucikan-air-najis), contoh musim hujan dan lengan baju (lumpur-jalan), alasan niat "mandi" saja (mandi.fardhu.niat), "bisa melukai gusi" (siwak.cara).
+- Benar tetapi tidak ada di kitab koleksi, kini bersandar syarah (`luar:`): jiryah, jari orang lain, siwak memanjang (I'anatut Thalibin 1/44, 1/58, 1/56), mencuci mani sunah (Nihayatul Muhtaj 1/244), arti "mukim" pada qadha tayamum (as-Siraj al-Wahhaj 30).
+
+## Frasa dicabut (tidak dijawab oleh jawabannya)
+"operasi caesar wajib mandi", "ulat buah termakan", "wudhu pakai sepatu" (di simpul kaki).
+
+Empat titik "Perlu diputuskan Teungku" di atas belum diubah.
