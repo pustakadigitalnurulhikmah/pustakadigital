@@ -9,7 +9,7 @@ import { llm, ambilJSON } from './tanya-llm.js';
 import { periksaIbarat, periksaKalimat, sekitar } from './tanya-periksa.js';
 import { kunciFrasa, bersihKutip } from './tanya-kunci.js';
 
-export const MODEL_BAKU = 'gemini:gemini-3.5-flash';
+export const MODEL_BAKU = 'gemini:gemini-3.5-flash,gemini:gemini-3.8-flash'; // dua Gemini Flash setara; yang kedua hanya bila yang pertama sibuk
 export const modelIbarat = env => env.MODEL_IBARAT || MODEL_BAKU;
 export const drafAktif = env => env.DRAF === '1' && !!env.DB;
 const STATUS = new Set(['draf', 'disetujui', 'ditolak', 'dibukukan']);

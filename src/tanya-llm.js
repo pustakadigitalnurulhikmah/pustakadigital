@@ -75,6 +75,8 @@ async function gemini1(env, model, o, ulang) {
       BLOK.set(model, Date.now() + (harian ? Math.max(jeda, 3600) : Math.max(jeda, 20)) * 1000);
     }
     if (r.status === 404) BLOK.set(model, Date.now() + 86400000); // model tidak tersedia untuk kunci ini
+    // "high demand" (503) biasanya sebentar: jalur satu model menunggu 4 dtk lalu mencoba sekali lagi
+    if (r.status === 503 && o.hanya && !ulang) { await new Promise(z => setTimeout(z, 4000)); return gemini1(env, model, o, true); }
     throw new Error('gemini ' + r.status + ' ' + x);
   }
   const d = await r.json();
@@ -186,10 +188,15 @@ function catatAI(env, ctx, baris) {
 // Hasil: {teks, model, penyedia, ke (urutan penyedia yang dipakai)}
 // o.hanya = "penyedia:model" (mis. "gemini:gemini-3.5-flash"): pakai SATU model itu saja, tanpa rantai cadangan.
 // Dipakai jalur pertanyaan baru (pencari ibarat): lebih baik menunggu kuota pulih daripada turun ke model yang lemah.
+// Boleh beberapa model setara dipisah koma (mis. dua Gemini Flash): dicoba berurutan bila yang pertama sibuk (503) atau tidak tersedia.
 export function satuModel(env, spek) {
-  const i = String(spek || '').indexOf(':'), p = i > 0 ? spek.slice(0, i) : '', m = i > 0 ? spek.slice(i + 1) : '';
-  const ada = p === 'claude' ? !!env.ANTHROPIC_API_KEY : p === 'gemini' ? !!env.GEMINI_API_KEY : p === 'workers' ? !!env.AI : OAI[p] ? !!env[OAI[p][1]] : false;
-  return ada && m ? [[p, m]] : [];
+  const u = [];
+  for (const x of String(spek || '').split(',').map(y => y.trim()).filter(Boolean)) {
+    const i = x.indexOf(':'), p = i > 0 ? x.slice(0, i) : '', m = i > 0 ? x.slice(i + 1) : '';
+    const ada = p === 'claude' ? !!env.ANTHROPIC_API_KEY : p === 'gemini' ? !!env.GEMINI_API_KEY : p === 'workers' ? !!env.AI : OAI[p] ? !!env[OAI[p][1]] : false;
+    if (ada && m) u.push([p, m]);
+  }
+  return u;
 }
 export async function llm(env, o, ctx) {
   const urut = o.hanya ? satuModel(env, o.hanya) : urutan(env, o.tingkat || (o.cepat ? 'cepat' : 'mutu'));
@@ -210,7 +217,8 @@ export async function llm(env, o, ctx) {
     } catch (e) {
       galat = e;
       // server penuh (503) atau tidak menjawab: lewati model ini 10 menit, jangan membuat setiap pembaca menunggu ulang
-      if (p === 'gemini' && /aborted|timeout|gemini 50\d/i.test(String(e && e.message || e))) BLOK.set(m, Date.now() + 600000);
+      // jalur satu model (o.hanya): lewati hanya 1 menit, karena tidak ada model lemah yang menggantikannya
+      if (p === 'gemini' && /aborted|timeout|gemini 50\d/i.test(String(e && e.message || e))) BLOK.set(m, Date.now() + (o.hanya ? 60000 : 600000));
       log.push([Date.now(), o.tahap || '', p, m, Date.now() - t0, 0, String(e && e.message || e).slice(0, 240)]);
     }
   }

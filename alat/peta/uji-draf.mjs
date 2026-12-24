@@ -78,7 +78,7 @@ const jawabModel = { judul: 'Rokok', arab: 'شرب الدخان', tegas: true, i
 let modelDipanggil = 0, galatTiruan = null;
 globalThis.fetch = async (u, o) => {
   modelDipanggil++;
-  if (!String(u).includes('generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash')) throw new Error('alamat tak terduga ' + u);
+  if (!/generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-3\.[58]-flash:/.test(String(u))) throw new Error('alamat tak terduga ' + u);
   if (galatTiruan) return new Response(JSON.stringify({ error: { message: 'quota', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }), { status: 429 });
   return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(jawabModel) }] } }] }), { status: 200 });
 };
@@ -93,7 +93,7 @@ uji('kalimat koleksi di depan (cariIbarat)', h.ibarat[h.kalimat[0].i[0] - 1].jen
 uji('ibarat luar membawa tautan Turath', h.ibarat.some(b => b.jenis === 'luar' && /app\.turath\.io\/book\/6146\?page=110/.test(b.url)));
 galatTiruan = true;
 const hk = await cariIbarat(env, null, { q: 'apa hukum rokok 2', P: null, kutipan: kut, halaman: F.halaman });
-uji('kuota habis → status kuota, tanpa model cadangan', hk.status === 'kuota' && modelDipanggil === 2);
+uji('kuota habis → status kuota, hanya dua Gemini Flash dicoba (tanpa model lemah)', hk.status === 'kuota' && modelDipanggil === 3);
 const hn = await cariIbarat({}, null, { q: 'x y z', P: null, kutipan: kut, halaman: [] });
 uji('tanpa kunci model → galat, bukan model lain', hn.status === 'galat');
 
