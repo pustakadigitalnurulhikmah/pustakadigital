@@ -89,3 +89,10 @@ Tidak melatih model AI sendiri. "Sarafnya" ialah pohon dan tali antarsimpul; AI 
 4. **Putaran belajar**: pertanyaan nyata di `tanya_log` yang belum punya jawaban baku → ditulis dan ditashih (aturan di `docs/TASHIH-JAWABAN.md`) → masuk bank.
 Urutan pohon berikutnya: akidah (Kifayatul Awam) sudah selesai 24 Des 2026; berikutnya tasawuf dan adab (Bidayatul Hidayah, Ihya'), disambung dengan tali ke pohon fikih dan akidah.
 Catatan: `tanya_log` sampai 24 Des 2026 sebagian besar berisi soal uji, jadi pisahkan dulu dari pertanyaan pembaca.
+
+## 8. Keterangan syarah di luar koleksi (24 Des 2026)
+
+Kalimat jawaban baku boleh dirujuk dengan `| luar:kode`; ibaratnya dicatat di `tanya/peta/jawab/luar.json` (kitab, penulis, hal, bab, url, ar, tr).
+Pembaca melihatnya sebagai kartu "Keterangan dari kitab syarah", terpisah dari kutipan kitab koleksi. Kalimat pertama jawaban selalu dari kitab koleksi (diperiksa `jawab.mjs`).
+Ibarat disalin dari halaman yang benar-benar dibuka, disertai tautan; harakat boleh ditambahkan, lafaz tidak diubah.
+Baru dipakai untuk satu jawaban (Tuhfatul Murid, disetujui Teungku). Aturan pemakaian yang lebih luas masih usulan Claude dan menunggu persetujuan Teungku.

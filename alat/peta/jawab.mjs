@@ -38,6 +38,9 @@ const fk = P('tanya/peta/jawab/kunci.json');
 const KUNCI = fs.existsSync(fk) ? baca(fk) : {}, kunciBaru = {};
 const sidik = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 10);
 const URUT = { mt: 0, mn: 1, fm: 2, fq: 3, ka: 4 };
+// Syarah/hasyiyah di luar koleksi: "| luar:kode" (tanya/peta/jawab/luar.json); tampil sebagai kartu "Luar koleksi", terpisah dari kutipan kitab
+const LUAR = baca(P('tanya/peta/jawab/luar.json'));
+for (const [k, x] of Object.entries(LUAR)) for (const f of ['kitab', 'penulis', 'hal', 'url', 'ar', 'tr']) if (!x[f]) galat.push(`luar.json: ${k} tanpa ${f}`);
 const J = {}, FR = {};
 let id = null;
 fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b, no) => {
@@ -49,7 +52,14 @@ fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b,
   const i = b.lastIndexOf('|');
   if (i < 0) return G('tanpa rujukan');
   const kal = b.slice(0, i).trim(), nos = [];
+  let adaLuar = false;
   for (const x of b.slice(i + 1).split(',').map(x => x.trim()).filter(Boolean)) {
+    const l = /^luar:([a-z0-9-]+)$/.exec(x);
+    if (l) {
+      if (!LUAR[l[1]]) { G('tidak ada di luar.json: ' + l[1]); continue; }
+      adaLuar = true; if (!(J[id].l ||= []).includes(LUAR[l[1]])) J[id].l.push(LUAR[l[1]]);
+      continue;
+    }
     const m = /^(?:(\/)?([a-z0-9.-]+):)?(\d+)$/.exec(x);
     if (!m) { G('rujukan rusak: ' + x); continue; }
     const sid = !m[2] ? id : m[1] ? m[2] : id + '.' + m[2], kn = sid + ':' + m[3], s = S[sid];
@@ -69,7 +79,8 @@ fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b,
       if (!nos.includes(n)) nos.push(n);
     }
   }
-  if (!nos.length) G('tanpa rujukan sah');
+  if (!nos.length && !adaLuar) G('tanpa rujukan sah');
+  if (!nos.length && !J[id].k.length) G('kalimat pertama harus bersandar pada kitab koleksi');
   J[id].k.push([kal, nos]);
 });
 

@@ -257,16 +257,18 @@ function tampil(d){
 }
 function ringkas(n){
   var box=document.getElementById('tkAi'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box)return;
-  var ur='/api/tanya/ringkas?v=14&q='+encodeURIComponent(q)+saring()+CTX;
+  var ur='/api/tanya/ringkas?v=15&q='+encodeURIComponent(q)+saring()+CTX;
   fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})}).then(function(d){
     if(kunci!==akhir)return;var m=box.querySelector('.tk-muat');if(!m)return;
     if(!d.ringkas){m.outerHTML='<p class="tk-ai-kosong">'+esc(d.galat||'Silakan baca langsung kutipan kitab di bawah.')+'</p>';luar();return}
     var sd=(d.sumber||[]).map(function(k){var x=HS[k-1];return x?'<a href="#tk'+k+'" class="rj" data-n="'+k+'">'+esc(x.judul)+(x.hal?', hlm '+x.hal:'')+'</a>':''}).filter(Boolean).join('');
     m.outerHTML=String(d.ringkas).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.replace(/\s*\[\d+\]/g,''))+'</p>'}).join('')+(sd?'<p class="tk-sandar">Sumber: '+sd+'</p>':'');
-    sorot(d.sorot||{});if(d.tegas===false)luar();
+    sorot(d.sorot||{});syarah(d.luar);if(d.tegas===false)luar();
   }).catch(function(){var m=box.querySelector('.tk-muat');if(m)m.outerHTML='<p class="tk-ai-kosong">Ringkasan belum dapat dimuat. Silakan baca kutipan kitab di bawah.</p>'});
 }
 function sorot(o){Object.keys(o).forEach(function(n){document.querySelectorAll('#tk'+n+' .tr').forEach(function(el){(o[n]||[]).forEach(function(b){var e=esc(String(b).trim());if(e.length<12)return;var h=el.innerHTML,i=h.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;el.innerHTML=h.slice(0,i)+'<mark>'+h.slice(i,i+e.length)+'</mark>'+h.slice(i+e.length)})})})}
+function kartuLuar(x,i){return '<article class="tk-k tk-lk" style="animation-delay:'+(i*60)+'ms"><header><b>'+esc(x.kitab)+'</b><span class="lbl">Luar koleksi</span><span>'+esc([x.juz?'Juz '+x.juz:'',x.hal?'hlm '+x.hal:''].filter(Boolean).join(', '))+(x.bab?' · '+esc(x.bab):'')+'</span></header>'+(x.poin?'<p class="poin">'+esc(x.poin)+'</p>':'')+'<p class="ar" lang="ar">'+esc(x.ar)+'</p><p class="tr">'+esc(x.tr)+'</p><footer><small>'+esc(x.penulis)+'</small><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka sumber ↗</a></footer></article>'}
+function syarah(h){var box=document.getElementById('tkLuar');if(!box||!h||!h.length)return;box.innerHTML='<section class="tk-luar"><h3>Keterangan dari kitab syarah</h3><p>Di luar koleksi Pustaka Digital.</p>'+h.map(kartuLuar).join('')+'</section>'}
 function luar(){
   var box=document.getElementById('tkLuar'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
   box.innerHTML='<div class="tk-muat"><i></i>Mencari tambahan di kitab fikih Syafi‘i di luar koleksi…</div>';
@@ -274,7 +276,7 @@ function luar(){
     if(kunci!==akhir)return;var h=d.hasil||[];
     if(!h.length){box.innerHTML=d.alasan||d.galat?'<p class="tk-info">'+esc(d.alasan||d.galat)+'</p>':'';return}
     var s='<section class="tk-luar"><h3>Dari kitab di luar koleksi Pustaka Digital</h3><p>Sumber: perpustakaan Turath (fikih mazhab Syafi‘i). Bukan fatwa.</p>';
-    h.forEach(function(x,i){s+='<article class="tk-k tk-lk" style="animation-delay:'+(i*60)+'ms"><header><b>'+esc(x.kitab)+'</b><span class="lbl">Luar koleksi</span><span>'+esc([x.juz?'Juz '+x.juz:'',x.hal?'hlm '+x.hal:''].filter(Boolean).join(', '))+(x.bab?' · '+esc(x.bab):'')+'</span></header>'+(x.poin?'<p class="poin">'+esc(x.poin)+'</p>':'')+'<p class="ar" lang="ar">'+esc(x.ar)+'</p><p class="tr">'+esc(x.tr)+'</p><footer><small>'+esc(x.penulis)+'</small><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka sumber ↗</a></footer></article>'});
+    h.forEach(function(x,i){s+=kartuLuar(x,i)});
     box.innerHTML=s+'</section>';
   }).catch(function(){box.innerHTML=''});
 }

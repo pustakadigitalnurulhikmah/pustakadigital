@@ -217,7 +217,7 @@ export async function hasilBaku(env, url, id, { info, asetFn }) {
   }
   return {
     hasil: ada.map(p => bentukKutipan(info[p.slug], p.d, p.slug, 0.99)),
-    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot } },
+    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot, luar: J.l || [] } },
   };
 }
 export function bentukKutipan(k, d, slug, skor) {
@@ -528,7 +528,7 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, periksaJawabanFn }) 
   const ph = d.pohon;
   if (ph && ph.baku) {
     return {
-      ringkas: ph.baku.teks, n: kut.length, model: 'pohon-baku', pemeriksa: null, tegas: true, sumber: ph.baku.sumber, sorot: ph.baku.sorot, pohon: ph.simpul,
+      ringkas: ph.baku.teks, n: kut.length, model: 'pohon-baku', pemeriksa: null, tegas: true, sumber: ph.baku.sumber, sorot: ph.baku.sorot, luar: ph.baku.luar || [], pohon: ph.simpul,
       cek: { kalimat: ph.baku.kalimat, lolos: ph.baku.kalimat, ai: false, buang: [] },
     };
   }

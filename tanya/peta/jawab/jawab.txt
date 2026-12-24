@@ -1,6 +1,7 @@
 # Jawaban baku Tanya Kitab untuk pertanyaan umum (jawabannya beberapa butir).
 # Bentuk: "## id-simpul", lalu tiap baris: kalimat | rujukan butir (urutan butir di simpul itu; anak:no; atau /id.lengkap:no)
 # Baris "~": cara orang bertanya (dipisah titik koma); pertanyaan yang sama maknanya langsung dijawab tanpa AI.
+# Keterangan syarah/hasyiyah di luar koleksi: "| luar:kode", kodenya di luar.json (aturan: docs/POHON.md §8)
 # Setelah mengubah: node alat/peta/jawab.mjs  (rujukan dikunci ke paragraf kitab, lihat docs/POHON.md §6)
 
 ## thaharah.wudhu.batal
@@ -763,6 +764,7 @@ Kaum Asy'ariyah menolak takwin karena qudrah sudah cukup, dan berkata sifat af'a
 ~ allah ada di mana; dimana allah; apakah allah bertempat; allah di atas langit; allah tidak berarah; tuhan di atas kita
 Tidak ada bagi Allah tempat dan arah, karena mustahil Dia menyerupai makhluk; tidak pula berlalu atas-Nya waktu, dan tidak ada bagi-Nya gerak atau diam. | 1
 Maka tidak dikatakan Dia di atas atau di samping sesuatu. Menurut kitab ini, ucapan orang awam "aku di bawah Tuhan" atau "Tuhanku di atasku" adalah ucapan mungkar, dan orang yang meyakininya dikhawatirkan jatuh ke dalam kekufuran. | 2, 3
+Namun keyakinan yang keliru itu tidak serta-merta menjadikannya kafir: al-Bajuri dalam Tuhfatul Murid menukil dari al-'Izz bin 'Abdissalam bahwa orang yang meyakini arah tidak kafir, dan an-Nawawi membatasinya pada orang awam. | luar:tuhfatul-murid-151
 
 ## ilahiyat.sifat-wajib.wahdaniyah.tatsir
 ~ api membakar dengan sendirinya; obat menyembuhkan dengan sendirinya; apa hukum percaya obat yang menyembuhkan; apakah obat menyembuhkan; hukum percaya obat menyembuhkan; makan yang mengenyangkan atau allah; hukum meyakini sebab memberi pengaruh
