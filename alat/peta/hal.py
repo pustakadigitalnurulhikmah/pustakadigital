@@ -46,6 +46,16 @@ total_simpul = 0
 total_butir = 0
 indeks = []
 
+# Akar pohon: fikih dan akidah dihitung terpisah, agar angka Pohon Utama Fikih tidak ikut bertambah
+_K = json.load(open(os.path.join(PETA, 'kerangka.json'), encoding='utf-8'))
+_AKAR = _K.get('akar') or {'fikih': list(_K.get('rubu', {}))}
+INTI_AKAR = {n: a for a, rs in _AKAR.items() for r in rs for n in _K['rubu'].get(r, [])}
+def akar_simpul(sid):
+    if sid.startswith('ulama.al-fudhali'):
+        return 'akidah'
+    return INTI_AKAR.get(sid.split('.')[0], 'fikih')
+stat_akar = {a: {'simpul': 0, 'butir': 0, 'inti': {}} for a in _AKAR}
+
 # Statistik & pemetaan bab asli per kitab
 per_kitab = {
     kode: {
@@ -72,6 +82,12 @@ for f in sorted(glob.glob(os.path.join(PETA, '*.json'))):
         ns_inti += 1
         butirs = [b for b in s.get('butir', []) if not b.get('ragu')]
         nb_inti += len(butirs)
+        sa = stat_akar.setdefault(akar_simpul(s['id']), {'simpul': 0, 'butir': 0, 'inti': {}})
+        sa['simpul'] += 1
+        sa['butir'] += len(butirs)
+        sai = sa['inti'].setdefault(inti, [0, 0])
+        sai[0] += 1
+        sai[1] += len(butirs)
 
         # Hitung keterlibatan tiap kitab pada simpul ini
         kitab_butir_cnt = {}
@@ -138,18 +154,22 @@ for kode, k in KITAB.items():
         'derajat': k.get('derajat', 1.0),
         'sampul': k.get('sampul', ''),
         'url': k.get('url', ''),
+        'akar': k.get('akar', 'fikih'),
         'simpul': pk['simpul'],
         'butir': pk['butir'],
         'inti': pk['inti'],
         'bab': daftar_bab,
     })
 
+# Angka puncak = Pohon Utama Fikih (akar fikih saja); akar lain ada di 'akar'
+_f = stat_akar.get('fikih', {'simpul': total_simpul, 'butir': total_butir, 'inti': stat_inti})
 ringkas = {
     'kitab': [k['judul'] for k in KITAB.values()],
-    'simpul': total_simpul,
-    'butir': total_butir,
+    'simpul': _f['simpul'],
+    'butir': _f['butir'],
     'tarjih': jml_tarjih,
-    'inti': stat_inti,
+    'inti': _f['inti'],
+    'akar': stat_akar,
     'koleksi': koleksi_kitab,
     'cari': indeks,
 }
@@ -157,6 +177,6 @@ with open(os.path.join(PETA, 'ringkas.json'), 'w', encoding='utf-8') as o:
     json.dump(ringkas, o, ensure_ascii=False, separators=(',', ':'))
 
 print('hal.json:', {k: len(v['hal']) for k, v in hasil.items()})
-print(f'ringkas.json: {total_simpul} simpul, {total_butir} butir, {jml_tarjih} tarjih')
+print(f'ringkas.json: {total_simpul} simpul, {total_butir} butir, {jml_tarjih} tarjih; per akar:', {a: (v['simpul'], v['butir']) for a, v in stat_akar.items()})
 for kk in koleksi_kitab:
     print(f"  - {kk['kode']} ({kk['judul']}): {kk['simpul']} simpul, {kk['butir']} butir, {len(kk['bab'])} bab asli")

@@ -78,6 +78,7 @@ KITAB = {
         'penulis': 'Muhammad al-Fudhali',
         'sampul': '/assets/sampul-kifayatul-awam.webp',
         'url': '/2026/11/kifayatul-awam',
+        'akar': 'akidah',
     },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
