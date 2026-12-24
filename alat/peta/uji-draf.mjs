@@ -96,5 +96,14 @@ const hk = await cariIbarat(env, null, { q: 'apa hukum rokok 2', P: null, kutipa
 uji('kuota habis → status kuota, tanpa model cadangan', hk.status === 'kuota' && modelDipanggil === 2);
 const hn = await cariIbarat({}, null, { q: 'x y z', P: null, kutipan: kut, halaman: [] });
 uji('tanpa kunci model → galat, bukan model lain', hn.status === 'galat');
+
+// --- cara gabungan: simpul terdekat tampil dengan label "bukan jawaban pasti" ---
+const { jawabanButir } = await import('../../src/tanya-peta.js');
+const dT = { q: 'hukum asuransi', hasil: kut, pohon: { simpul: [{ id: 'x.a', judul: 'A' }], butir: [{ simpul: 'x.a', t: 'Butir pertama', r: [['matan-taqrib', kut[0].pid, '']] }, { simpul: 'x.a', t: 'Butir kedua', r: [] }], tepat: true, terdekat: true } };
+const jT = jawabanButir(dT);
+uji('terdekat: tidak tegas', jT && jT.tegas === false);
+uji('terdekat: label bukan jawaban pasti', jT && /belum tersedia/.test(jT.catatan) && /bukan jawaban pastinya/.test(jT.catatan));
+const jP = jawabanButir({ ...dT, pohon: { ...dT.pohon, terdekat: false } });
+uji('simpul tepat tetap tegas', jP && jP.tegas === true && !jP.catatan);
 console.log(`uji pemeriksa draf: ${lulus}/${lulus + gagal}`);
 if (gagal) process.exit(1);

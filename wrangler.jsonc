@@ -13,7 +13,8 @@
     { "binding": "TANYA", "id": "8c332566fdd242468075d060e62eafa8" }
   ],
   // Client ID OAuth Google (publik). PETA="1" mengaktifkan Pohon Pengetahuan di Tanya Kitab produksi.
-  "vars": { "GOOGLE_CLIENT_ID": "839892731283-bankb4kpcdf2d0ikggl9d3d0a6kg1r8o.apps.googleusercontent.com", "PETA": "1" },
+  // DRAF="1" menyimpan draf jalur pertanyaan baru (D1 tanya_draf, docs/POHON.md §11) untuk ditashih di /p/admin.
+  "vars": { "GOOGLE_CLIENT_ID": "839892731283-bankb4kpcdf2d0ikggl9d3d0a6kg1r8o.apps.googleusercontent.com", "PETA": "1", "DRAF": "1" },
   "routes": [
     { "pattern": "pustakadigital.com", "custom_domain": true },
     { "pattern": "www.pustakadigital.com", "custom_domain": true }

@@ -226,7 +226,7 @@ function cari(){
   CT.hidden=true;CAT.hidden=true;sinkronHapus();
   var kx=konteks(q);B.disabled=true;H.innerHTML='<div class="tk-muat"><i></i>Mencari jawaban di dalam kitab…</div>';akhir=q+saring()+kx;CTX=kx;
   try{history.replaceState(null,'','/p/tanya?q='+encodeURIComponent(q)+saring())}catch(e){}
-  var u='/api/tanya?v=18&q='+encodeURIComponent(q)+saring()+kx;
+  var u='/api/tanya?v=19&q='+encodeURIComponent(q)+saring()+kx;
   fetch(u).then(function(r){return r.json()}).catch(function(){return new Promise(function(z){setTimeout(z,700)}).then(function(){return fetch(u).then(function(r){return r.json()})})}).then(function(d){
     if(d&&d.hasil&&d.hasil.length)lalu={q:(d.paham&&d.paham.lanjutan?d.paham.ulang:q),w:Date.now()};
     tampil(d);
@@ -273,16 +273,11 @@ function ringkas(n,siap){
 function sorot(o){Object.keys(o).forEach(function(n){document.querySelectorAll('#tk'+n+' .tr').forEach(function(el){(o[n]||[]).forEach(function(b){var e=esc(String(b).trim());if(e.length<12)return;var h=el.innerHTML,i=h.toLowerCase().indexOf(e.toLowerCase());if(i<0)return;el.innerHTML=h.slice(0,i)+'<mark>'+h.slice(i,i+e.length)+'</mark>'+h.slice(i+e.length)})})})}
 function kartuLuar(x,i){return '<article class="tk-k tk-lk" style="animation-delay:'+(i*60)+'ms"><header><b>'+esc(x.kitab)+'</b><span class="lbl">Luar koleksi</span><span>'+esc([x.juz?'Juz '+x.juz:'',x.hal?'hlm '+x.hal:''].filter(Boolean).join(', '))+(x.bab?' · '+esc(x.bab):'')+'</span></header>'+(x.poin?'<p class="poin">'+esc(x.poin)+'</p>':'')+(x.ar?'<p class="ar" lang="ar">'+esc(x.ar)+'</p>':'')+'<p class="tr">'+esc(x.tr)+'</p>'+(x.tashih===false?'<p class="tk-belum"><small>Terjemah ibarat ini disusun mesin dan belum ditashih. Teks Arabnya sudah dicocokkan huruf demi huruf dengan halaman sumber.</small></p>':'')+'<footer><small>'+esc(x.penulis)+'</small><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka sumber ↗</a></footer></article>'}
 function syarah(h){var box=document.getElementById('tkLuar');if(!box||!h||!h.length)return;box.innerHTML='<section class="tk-luar"><h3>Keterangan dari kitab lain</h3><p>Syarah, hasyiyah, dan fatwa di luar koleksi Pustaka Digital.</p>'+h.map(kartuLuar).join('')+'</section>'}
+// Penanya tidak menunggu pencarian di luar koleksi (cara gabungan, 25 Des 2026): pertanyaan yang belum berjawaban pasti dicatat,
+// drafnya disiapkan di belakang layar lalu ditashih sebelum dipakai menjawab. /api/tanya/luar tetap ada untuk uji dan panel admin.
 function luar(){
-  var box=document.getElementById('tkLuar'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
-  box.innerHTML='<div class="tk-muat"><i></i>Mencari tambahan di kitab fikih Syafi‘i di luar koleksi…</div>';
-  fetch('/api/tanya/luar?v=4&q='+encodeURIComponent(q)+CTX).then(function(x){return x.json()}).then(function(d){
-    if(kunci!==akhir)return;var h=d.hasil||[];
-    if(!h.length){box.innerHTML=d.alasan||d.galat?'<p class="tk-info">'+esc(d.alasan||d.galat)+'</p>':'';return}
-    var s='<section class="tk-luar"><h3>Dari kitab di luar koleksi Pustaka Digital</h3><p>Sumber: perpustakaan Turath (fikih mazhab Syafi‘i). Bukan fatwa.</p>';
-    h.forEach(function(x,i){s+=kartuLuar(x,i)});
-    box.innerHTML=s+'</section>';
-  }).catch(function(){box.innerHTML=''});
+  var box=document.getElementById('tkLuar');if(!box||box.dataset.jalan)return;box.dataset.jalan=1;
+  box.innerHTML='<p class="tk-info">Pertanyaan ini sudah dicatat. Jawabannya sedang disiapkan dari kitab-kitab mazhab Syafi‘i dan akan tampil di sini setelah ditashih. Sementara itu tanyakan kepada guru/teungku.</p>';
 }
 var JW=null;
 function teksSalin(){

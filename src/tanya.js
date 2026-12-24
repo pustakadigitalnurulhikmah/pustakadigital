@@ -497,7 +497,9 @@ async function hasilCari(env, url, ctx) {
   };
   const hasil = pilihan.map(bentuk);
   let data = { q, hasil, kitab: pilih.length };
-  if (petaAktif(env, url) && (susunAI(env) || !(P && P.langsung === false))) { // persoalan modern: jangan dijawab dengan masalah yang sekadar mirip
+  // Persoalan modern juga ditelusuri pohonnya: bila tidak ada masalah yang tepat, simpul terdekat ditampilkan dengan label
+  // "bukan jawaban pasti" (keputusan Teungku 25 Des 2026, cara gabungan), sementara drafnya disiapkan di belakang layar (§11).
+  if (petaAktif(env, url)) {
     let hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
     // pertanyaan umum dengan kata tambahan ("yang bikin puasa rusak"): simpul teratasnya punya jawaban baku dan frasanya termuat utuh → pakai yang baku
     if (hp && hp.pohon && hp.pohon.bakuId && pintas) {
@@ -507,8 +509,8 @@ async function hasilCari(env, url, ctx) {
     // AI hanya menunjuk masalah yang tepat di antara calon; isi jawabannya dari jawaban baku atau butir pohon
     if (hp && hp.pohon && !hp.pohon.baku && pintas) {
       const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat, lepas }).catch(() => null);
-      // '' = tidak ada masalah yang menjawab langsung → kutipan saja; null = AI tidak tersedia → tampil sebagai "yang paling dekat"
-      if (id === '' || (id === null && hp.pohon.ragu)) hp = null;
+      // '' = tidak ada masalah yang menjawab langsung; null = AI tidak tersedia → keduanya tampil sebagai "masalah terdekat", bukan jawaban pasti
+      if (id === '' || (id === null && hp.pohon.ragu) || (P && P.langsung === false && !id)) hp.pohon.terdekat = true;
       if (id) {
         const hb = await hasilBaku(env, url, id, { info, asetFn: aset }).catch(() => null)
           || await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih, kataFn: kata, asetFn: aset, pasti: id }).catch(() => null);
@@ -671,7 +673,7 @@ function catatBelum(env, ctx, d) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c18' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c19' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -682,7 +684,11 @@ async function cari(env, url, ctx) {
     // jawaban yang sudah ditashih Teungku di panel admin (jalur pertanyaan baru) dipakai sebelum dibukukan ke bank berkas
     const dd = (!data.jawab || data.jawab.model !== 'pohon-baku') ? await drafDisetujui(env, data.q || '').catch(() => null) : null;
     if (dd) { if (dd.hasil.length) data.hasil = dd.hasil; data.jawab = dd.jawab; }
-    else if (data.jawab && data.jawab.model !== 'pohon-baku') catatBelum(env, ctx, data);
+    else if (data.jawab && data.jawab.model !== 'pohon-baku') {
+      catatBelum(env, ctx, data);
+      // belum ada jawaban pasti: Gemini menyiapkan draf ibarat di belakang layar (penanya tidak menunggu), masuk panel admin untuk ditashih
+      if (ctx && data.jawab.tegas !== true) ctx.waitUntil(drafLatar(env, ctx, url, [...(data.hasil || []), ...(data.terdekat || [])]).catch(() => {}));
+    }
   }
   const res = json(data, status, { 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store' });
   if (status === 200 && !data.cadangan && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
@@ -942,7 +948,7 @@ async function kutipanKoleksi(env, url, ctx, cariUlang) {
   const u = new URL(url.origin + '/api/tanya'); u.searchParams.set('q', url.searchParams.get('q') || '');
   for (const k of ['sebelum', 'peta']) if (url.searchParams.get(k)) u.searchParams.set(k, url.searchParams.get(k));
   try {
-    const ada = await caches.default.match(kunciCache(u, petaAktif(env, u) ? '/api/tanya/c18' : '/api/tanya/c4b'));
+    const ada = await caches.default.match(kunciCache(u, petaAktif(env, u) ? '/api/tanya/c19' : '/api/tanya/c4b'));
     if (ada) return ((await ada.json()).hasil || []);
     if (cariUlang) { const r = await hasilCari(env, u, ctx); return (r.status === 200 && r.data.hasil) || []; }
   } catch (e) {}
@@ -950,16 +956,16 @@ async function kutipanKoleksi(env, url, ctx, cariUlang) {
 }
 
 // satu pertanyaan → ibarat terperiksa + draf (disimpan bila DRAF=1). Dipakai /api/tanya/luar, panel admin, dan pekerjaan latar.
-export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = true } = {}) {
+export async function jalurBaru(env, ctx, url, { cariUlang = false, simpan = true, kutipan: kutipanAda = null, waktu: batasModel = 0 } = {}) {
   const sp = url.searchParams;
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const t0 = Date.now(), waktu = {};
   const P = await pahami(env, q, sebelum, ctx); waktu.paham = Date.now() - t0;
   const t1 = Date.now();
-  const [T, kutipan] = await Promise.all([env.LUAR === '0' ? { hal: [], alasan: 'Sumber luar sedang dinonaktifkan.' } : halamanTurath(P), kutipanKoleksi(env, url, ctx, cariUlang)]);
+  const [T, kutipan] = await Promise.all([env.LUAR === '0' ? { hal: [], alasan: 'Sumber luar sedang dinonaktifkan.' } : halamanTurath(P), kutipanAda || kutipanKoleksi(env, url, ctx, cariUlang)]);
   waktu.sumber = Date.now() - t1;
-  const h = await cariIbarat(env, ctx, { q, P, kutipan, halaman: T.hal });
+  const h = await cariIbarat(env, ctx, { q, P, kutipan, halaman: T.hal, waktu: batasModel });
   waktu.model = h.ms || 0; waktu.total = Date.now() - t0;
   if (simpan && h.status === 'ok') {
     const kerja = simpanDraf(env, q, h).then(id => { h.id = id; }).catch(() => {});
@@ -999,11 +1005,23 @@ async function luar(env, url, ctx) {
   return kirim(o, hasil.length ? 86400 : 3600);
 }
 
+// dipanggil dari cari() dalam waitUntil (batas ±30 dtk sesudah jawaban terkirim): model diberi waktu 24 dtk; bila gagal, pekerjaan latar mencoba lagi nanti
+async function drafLatar(env, ctx, url, kutipan) {
+  if (!drafAktif(env)) return;
+  const q = (url.searchParams.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (q.length < 3 || await adaDraf(env, q)) return;
+  const tanda = 'dl:' + await hashKunci(q.toLowerCase());
+  if (await env.TANYA.get(tanda)) return; // sudah dicoba dalam satu jam terakhir
+  await env.TANYA.put(tanda, '1', { expirationTtl: 3600 });
+  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12)) return;
+  await jalurBaru(env, ctx, url, { kutipan, waktu: +(env.IBARAT_WAKTU_LATAR || 24000) });
+}
+
 // pekerjaan latar: pertanyaan nyata yang belum berjawaban (tanya_belum) dan belum punya draf (mis. saat itu kuota habis) → draf,
 // satu per putaran (paling sering tiap 15 menit), berhenti bila panggilan model hari ini sudah mencapai DRAF_HARIAN (baku 10)
 async function drafOtomatis(env, ctx) {
   if (!drafAktif(env)) return 'draf tidak aktif';
-  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 10)) return 'batas harian draf';
+  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12)) return 'batas harian draf';
   const { results } = await env.DB.prepare('SELECT q FROM tanya_belum WHERE tepat = 0 ORDER BY n DESC, w DESC LIMIT 30').all();
   for (const r of results) {
     if (await adaDraf(env, r.q)) continue;

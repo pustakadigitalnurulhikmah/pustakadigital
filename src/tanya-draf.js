@@ -45,14 +45,14 @@ function pesan(q, P, S) {
 }
 
 // → {status: 'ok'|'kosong'|'kuota'|'galat', judul, arab, tegas, ibarat:[...], kalimat:[...], buang:[...], cat:[...], model, ms}
-export async function cariIbarat(env, ctx, { q, P, kutipan, halaman }) {
+export async function cariIbarat(env, ctx, { q, P, kutipan, halaman, waktu }) {
   const S = susunSumber(kutipan, halaman), spek = modelIbarat(env);
   if (!S.length) return { status: 'kosong', alasan: 'tidak ada sumber', ibarat: [], kalimat: [], buang: [], cat: [], model: spek };
   const t0 = Date.now();
   let j;
   try {
     const o = await llm(env, {
-      sistem: SIS, hanya: spek, tahap: 'ibarat', json: true, maks: 8192, suhu: 0, waktu: +(env.IBARAT_WAKTU || 50000),
+      sistem: SIS, hanya: spek, tahap: 'ibarat', json: true, maks: 8192, suhu: 0, waktu: waktu || +(env.IBARAT_WAKTU || 50000),
       pesan: pesan(q, P, S),
       cek: t => { const x = ambilJSON(t); return !!(x && Array.isArray(x.ibarat)); },
     }, ctx);
@@ -137,7 +137,7 @@ export async function adminDraf(req, env, url, buat) {
     const st = url.searchParams.get('status') || 'draf';
     const { results } = await env.DB.prepare('SELECT id, q, status, isi, n, model, ms, dibuat, diubah, catatan FROM tanya_draf WHERE (?1 = \'semua\' OR status = ?1) ORDER BY n DESC, diubah DESC LIMIT 200').bind(st).all();
     const belum = (await env.DB.prepare('SELECT b.q, b.n FROM tanya_belum b WHERE b.tepat = 0 ORDER BY b.n DESC, b.w DESC LIMIT 40').all().catch(() => ({ results: [] }))).results;
-    return jsonR({ draf: results.map(r => { let d = {}; try { d = JSON.parse(r.isi); } catch (e) {} return { ...r, isi: undefined, judul: d.judul, kalimat: (d.kalimat || []).length, ibarat: (d.ibarat || []).length }; }), belum, model: modelIbarat(env), hariIni: await pakaiHariIni(env), batas: +(env.DRAF_HARIAN || 10) });
+    return jsonR({ draf: results.map(r => { let d = {}; try { d = JSON.parse(r.isi); } catch (e) {} return { ...r, isi: undefined, judul: d.judul, kalimat: (d.kalimat || []).length, ibarat: (d.ibarat || []).length }; }), belum, model: modelIbarat(env), hariIni: await pakaiHariIni(env), batas: +(env.DRAF_HARIAN || 12) });
   }
   if (p === '/api/admin/tanya-draf/ekspor' && m === 'GET') {
     const { results } = await env.DB.prepare('SELECT id, q, isi, diubah FROM tanya_draf WHERE status = \'disetujui\' ORDER BY id').all();

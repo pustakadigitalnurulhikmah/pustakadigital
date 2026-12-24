@@ -562,11 +562,13 @@ export function jawabanButir(d) {
     const n = noKut.get(`${slug}:${pid}`);
     if (n) { sumber.add(n); if (bk) (sorot[n] ||= []).push(bk); }
   }
-  const tepat = !!ph.tepat;
+  const tepat = !!ph.tepat && !ph.terdekat;
   const kal = pakai.map(b => b.t.replace(/\s+/g, ' ').trim().replace(/([^.!?])$/, '$1.'));
   return {
     ringkas: kal[0] + (kal.length > 1 ? '\n\n' + kal.slice(1).join(' ') : ''), n: d.hasil.length, model: 'pohon-langsung', pemeriksa: null, tegas: tepat,
-    ...(tepat ? {} : { catatan: 'Jawaban khusus untuk pertanyaan ini belum disiapkan. Masalah yang paling dekat dalam kitab:' }),
+    ...(tepat ? {} : { catatan: ph.terdekat
+      ? 'Jawaban pasti untuk pertanyaan ini belum tersedia. Di bawah ini masalah terdekat dalam Pohon Pengetahuan, bukan jawaban pastinya. Pertanyaan ini sudah dicatat untuk disiapkan jawabannya dan ditashih.'
+      : 'Jawaban khusus untuk pertanyaan ini belum disiapkan. Masalah yang paling dekat dalam kitab:' }),
     sumber: [...sumber].sort((a, b) => a - b), sorot, luar: [], pohon: ph.simpul,
     cek: { kalimat: kal.length, lolos: kal.length, ai: false, buang: [] },
   };
