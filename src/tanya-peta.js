@@ -480,7 +480,7 @@ Aturan mutlak:
 Balas HANYA dengan JSON:
 {"tegas": true, "kalimat": [{"k": "kalimat jawaban yang jernih", "n": [1, 2]}]}`;
 
-export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn }) {
+export async function ringkasDenganPeta(env, ctx, { d, kut, periksaJawabanFn }) {
   const ph = d.pohon;
   if (ph && ph.baku) {
     return {
@@ -539,8 +539,9 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawa
     }, ctx);
     const j = ambilJSON(o.teks);
     const lulusMesin = petakanKeKutipan(j.kalimat);
-    const bahanPeriksa = `${teksTarjih}${teksButir}\n\n${kutTeks}`;
-    const p = await periksaJawabanFn(env, ctx, d.paham ? d.paham.ulang : d.q, bahanPeriksa, lulusMesin);
+    // kalimat disusun dari butir, jadi ditimbang terhadap butirnya; dulu ditimbang terhadap 4 kutipan saja sehingga kalimat yang benar ikut terbuang
+    const bahanPeriksa = `(Bahan sandaran di sini berupa butir pohon pengetahuan bernomor, setara dengan kutipan kitab.)\n${teksTarjih}${teksButir}`;
+    const p = await periksaJawabanFn(env, ctx, d.paham ? d.paham.ulang : d.q, bahanPeriksa, lulusMesin, x => 'butir ' + x.n.join(', '));
     const hasil = { model: o.model, ke: o.ke, tegas: j.tegas !== false, kal: j.kalimat, akhir: p.lulus, buang: p.buang, tegasP: p.tegas, pemeriksa: p.model, periksaGagal: !!p.gagal };
     if (!terbaik || hasil.akhir.length > terbaik.akhir.length) terbaik = hasil;
     return hasil;

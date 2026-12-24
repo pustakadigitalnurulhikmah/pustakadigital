@@ -664,12 +664,12 @@ async function susunJawaban(env, ctx, pesan, kut, mulai, lewati) {
   return { model: o.model, ke: o.ke, tegas: j.tegas !== false, kal, lulus };
 }
 
-async function periksaJawaban(env, ctx, q, kutTeks, lulus) {
+async function periksaJawaban(env, ctx, q, kutTeks, lulus, sandar) { // sandar: teks sandaran per kalimat (pohon memakai nomor butir)
   if (!lulus.length) return { lulus, buang: [], tegas: false, model: null };
   try {
     const o = await llm(env, {
       sistem: SIS_PERIKSA, tingkat: 'mutu', tahap: 'periksa', json: true, maks: 2048, suhu: 0,
-      pesan: `Pertanyaan: ${q}\n\n${kutTeks}\n\nKalimat jawaban:\n` + lulus.map((x, i) => `${i + 1}. ${x.k} (sandaran: kutipan ${x.s.join(', ')})`).join('\n'),
+      pesan: `Pertanyaan: ${q}\n\n${kutTeks}\n\nKalimat jawaban:\n` + lulus.map((x, i) => `${i + 1}. ${x.k} (sandaran: ${sandar ? sandar(x) : 'kutipan ' + x.s.join(', ')})`).join('\n'),
       cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.buang)); },
     }, ctx);
     const j = ambilJSON(o.teks);
@@ -687,14 +687,14 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r10' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r11' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
   const q0 = d.arsip || d.q;
-  const awalanKV = (d.pohon ? 'r10:' : 'r8b:');
+  const awalanKV = (d.pohon ? 'r11:' : 'r8b:');
   const kv = awalanKV + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));
   const simpan = uji ? null : await env.TANYA.get(kv, { type: 'json' });
   const kirim = (o, umur) => {
@@ -708,7 +708,7 @@ async function ringkas(env, url, ctx) {
   const kutTeks = kut.map((h, i) => `Kutipan ${i + 1} — ${h.judul}${h.bab ? ' – ' + h.bab : ''}${h.sub ? ' › ' + h.sub : ''}${h.hal ? ' (hlm ' + h.hal + ')' : ''}:\nArab: ${String(h.ar || '').slice(0, 900)}\nTerjemah: ${h.tr.slice(0, 1800)}`).join('\n\n');
 
   if (d.pohon && d.pohon.butir && d.pohon.butir.length) {
-    const hp = await ringkasDenganPeta(env, ctx, { d, kut, kutTeks, periksaJawabanFn: periksaJawaban }).catch(() => null);
+    const hp = await ringkasDenganPeta(env, ctx, { d, kut, periksaJawabanFn: periksaJawaban }).catch(() => null);
     if (hp && hp.ringkas) {
       // butir apa adanya (AI sedang penuh) hanya disimpan sebentar supaya nanti dicoba lagi; jawaban baku tidak perlu disimpan di KV
       if (ctx && !uji && !/^pohon-/.test(hp.model)) ctx.waitUntil(env.TANYA.put(kv, JSON.stringify(hp), { expirationTtl: 60 * 86400 }));
