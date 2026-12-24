@@ -29,3 +29,23 @@ Jawaban lain dibaca ulang terhadap butir dan teks Arabnya dan dipertahankan. But
 2. Hitungan sifat (20, 13, 12) selalu disebut bersama dasar perselisihannya (ahwal, wujud sebagai sifat).
 3. Frasa "sifat wajib/mustahil/jaiz" tanpa keterangan diarahkan ke Allah; untuk rasul harus ada kata rasul atau nabi.
 4. Kalimat kufur, bid'ah, dan fasik ditulis sebagai keterangan kitab lengkap dengan syaratnya, tidak diarahkan kepada orang atau kelompok masa kini.
+
+## Tashih kedua (24 Des 2026, Claude, pemeriksa selain penulis)
+Semua 305 butir dan 55 jawaban dibaca ulang terhadap terjemah tiap paragraf, dan teks Arab pada titik yang peka. Butir: tidak ada yang menyalahi kitab. Jawaban yang diubah:
+
+| Simpul | Sebelum | Sesudah |
+|---|---|---|
+| ilahiyat.quran | pertanyaan "apakah Al-Qur'an makhluk" tidak dijawab langsung | kalam Allah qadim, bukan makhluk; lafaz yang diturunkan baru, menurut kitab |
+| ilahiyat.sifat-mustahil.mumatsalah | jawaban "di mana Allah" berputar; kalimat kufur tanpa penisbahan | langsung: tidak ada tempat dan arah bagi Allah; kalimat kufur dinisbahkan kepada kitab |
+| ilahiyat.sifat-mustahil, qiyamuhu-binafsihi | mahal diterjemahkan "tempat" | "dzat yang ditempati" (00098) |
+| tauhid.taklid | hukum menurut Ibnul 'Arabi dan as-Sanusi tidak disebut | disebut beserta pemegangnya, diikuti tahqiq pengarang |
+| nubuwwat.sifat-wajib | dalil terpotong sebelum "padahal" | dalil shidq, amanah, tabligh, fathanah dilengkapi |
+| nubuwwat.jumlah-rasul | "nama 25 rasul" hanya menyebut 7 nama | 18 nama dilengkapi dari ayat yang ditunjuk kitab (QS. Al-An'am: 83-86) |
+| samiyyat.penyakit-hati | "amal mereka" tidak jelas kembali kepada siapa | amal pelakunya |
+| shalat.qashar.jarak (fikih) | belum ada jawaban baku, menunggu AI 23 detik | jawaban baku baru |
+
+**Ralat catatan sumber**: Tuhfatul Murid tersedia di Thahabi (https://thahabi.org/book/25756, ط السلام). Yang dicocokkan:
+- Taklid: ada enam pendapat; yang dipegang al-Bajuri: iman muqallid sah, berdosa bila mampu bernalar ([hlm 63](https://thahabi.org/book/25756/read/63)). Sejalan dengan tahqiq kitab.
+- Meyakini sebab: dengan tabiat kafir dengan ijmak; dengan kekuatan yang diciptakan Allah, al-ashah tidak kafir tetapi fasik ([hlm 153](https://thahabi.org/book/25756/read/153)). Sejalan.
+- Al-Qur'an: ucapan "Al-Qur'an makhluk" terlarang kecuali dalam pengajaran ([hlm 148](https://thahabi.org/book/25756/read/148)).
+- Meyakini arah: tidak kafir menurut al-'Izz bin 'Abdissalam, dan an-Nawawi membatasinya pada orang awam ([hlm 151](https://thahabi.org/book/25756/read/151)). Kitab ini hanya mengatakan "dikhawatirkan kekufuran". Belum dimasukkan ke jawaban, menunggu keputusan Teungku.

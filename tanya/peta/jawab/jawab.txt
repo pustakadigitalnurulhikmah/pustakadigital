@@ -196,6 +196,12 @@ Musafir boleh mengqashar shalat yang empat rakaat dengan lima syarat: perjalanan
 Shalat yang tertinggal dalam perjalanan boleh juga diqashar selama diqadha masih dalam perjalanan, sedangkan shalat yang tertinggal ketika mukim tidak boleh. | ada:3, ada:4
 Shalat Subuh dan Maghrib tidak dapat diqashar. | 1
 
+## shalat.qashar.jarak
+~ jarak qashar; berapa jarak boleh qashar; jarak qashar berapa km; jarak boleh qashar; jarak qashar shalat; jarak perjalanan yang boleh qashar; berapa km boleh qashar; jarak musafir boleh qashar; batas jarak qashar
+Jarak yang membolehkan qashar ialah enam belas farsakh, yaitu dua marhalah atau empat puluh delapan mil Hasyimi, sekitar 88 kilometer. | 1, 2, 3, 5
+Jarak itu dihitung sekali jalan, perjalanan pulang tidak dihitung. | 1, 5
+Perjalanan laut sama dengan darat: siapa yang menempuh jarak itu dalam waktu singkat tetap boleh mengqashar. | 4
+
 ## shalat.jamak
 ~ shalat jamak; shalat yang boleh dijamak; hukum menjamak shalat; hukum shalat jamak
 Musafir dalam perjalanan jauh yang mubah boleh menjamak Zuhur dengan Ashar serta Maghrib dengan Isya, baik dikerjakan pada waktu shalat pertama (jamak taqdim) maupun pada waktu shalat kedua (jamak ta'khir). | 1, 2
@@ -595,7 +601,7 @@ Menurut al-Asy'ari wujud adalah dzat itu sendiri, bukan sifat, sehingga sifat wa
 
 ## ilahiyat.sifat-mustahil
 ~ sifat mustahil; sifat mustahil bagi allah; sifat mustahil allah; 20 sifat mustahil; sifat mustahil allah ada berapa; sifat yang mustahil bagi allah; lawan sifat wajib allah
-Mustahil atas Allah dua puluh sifat, yaitu lawan dari dua puluh sifat wajib: 'adam (tiada), huduts (baru), fana' (binasa), mumatsalah (menyerupai makhluk), butuh kepada tempat atau yang mengadakan, dan ta'addud (berbilang). | 1, 2
+Mustahil atas Allah dua puluh sifat, yaitu lawan dari dua puluh sifat wajib: 'adam (tiada), huduts (baru), fana' (binasa), mumatsalah (menyerupai makhluk), butuh kepada dzat yang ditempati atau kepada yang mengadakan, dan ta'addud (berbilang). | 1, 2
 Lalu 'ajz (lemah), karahah (tanpa kehendak), jahl (bodoh), maut (mati), shamam (tuli), 'ama (buta), dan bakam (bisu). | 3
 Tujuh sisanya ialah keadaan-Nya lemah, terpaksa, bodoh, mati, tuli, buta, dan bisu, sebagai lawan tujuh sifat ma'nawiyah. | 4, 6
 Menurut pendapat yang menafikan ahwal, tujuh yang terakhir ikut gugur sehingga sifat mustahil menjadi tiga belas. | 5
@@ -624,7 +630,7 @@ Sebagian ulama mensyaratkan dalil tafshili, tetapi jumhur ulama berpendapat dali
 ## tauhid.taklid
 ~ taklid dalam akidah; bolehkah taklid dalam akidah; bolehkah taklid dalam akidah tanpa mengetahui dalil; taklid tanpa mengetahui dalil; iman orang taklid; iman muqallid; sahkah iman orang yang taklid; beriman tanpa tahu dalil
 Taklid dalam akidah ialah mengetahui lima puluh akidah tanpa mengetahui dalilnya sama sekali. | 1
-Ulama berbeda pendapat tentangnya. Ibnul 'Arabi dan as-Sanusi berpendapat taklid tidak cukup; dinukil bahwa as-Sanusi rujuk dari pendapat itu, tetapi pengarang hanya menemukan pendapat tidak cukup dalam kitab-kitabnya. | 2, 3
+Ulama berbeda pendapat tentangnya. Ibnul 'Arabi dan as-Sanusi berpendapat taklid tidak cukup, bahkan menurut keduanya muqallid kafir; dinukil bahwa as-Sanusi rujuk dan mencukupkan taklid, tetapi pengarang hanya menemukan pendapat tidak cukup dalam kitab-kitabnya. | 2, 3
 Menurut tahqiq dalam pembahasan iman, pembenaran ialah bisikan jiwa yang mengikuti keyakinan yang teguh, baik berdasar dalil maupun taklid, sehingga muqallid masuk dalam pengertian mukmin. | 6
 Pengarang menasihatkan agar setiap orang mengetahui dalil ijmali, karena dengannya ia keluar dari ikatan taklid dan imannya tidak diperselisihkan. | 5, 7
 
@@ -661,7 +667,7 @@ Dalilnya: seandainya Allah menyerupai makhluk dalam sesuatu, niscaya Dia baru se
 ~ sifat qiyamuhu binafsihi; qiyamuhu binafsihi; arti qiyamuhu binafsihi; allah berdiri sendiri; allah tidak butuh tempat; dalil qiyamuhu binafsihi
 Sifat kelima ialah qiyamuhu bin-nafsi, artinya Allah tidak butuh kepada dzat yang ditempati dan tidak butuh kepada yang mengadakan. | 1, 2
 Allah Maha Kaya dengan kaya yang mutlak, sedangkan kayanya makhluk terbatas. | 3
-Dalilnya: seandainya Dia butuh kepada tempat, niscaya Dia adalah sifat, padahal Allah bersifat dengan sifat-sifat; dan seandainya Dia butuh kepada yang mengadakan, niscaya Dia baru. | dalil:1, dalil:2
+Dalilnya: seandainya Dia butuh kepada dzat yang ditempati, niscaya Dia adalah sifat, padahal Allah bersifat dengan sifat-sifat dan sifat tidak bersifat dengan sifat; dan seandainya Dia butuh kepada yang mengadakan, niscaya Dia baru, lalu terjadi daur atau tasalsul yang mustahil. | dalil:1, dalil:2
 
 ## ilahiyat.sifat-wajib.wahdaniyah
 ~ sifat wahdaniyah; arti wahdaniyah; keesaan allah; allah esa; dalil wahdaniyah; dalil keesaan allah; kenapa tuhan tidak dua
@@ -755,11 +761,11 @@ Kaum Asy'ariyah menolak takwin karena qudrah sudah cukup, dan berkata sifat af'a
 
 ## ilahiyat.sifat-mustahil.mumatsalah
 ~ allah ada di mana; dimana allah; apakah allah bertempat; allah di atas langit; allah tidak berarah; tuhan di atas kita
-Mustahil Allah menyerupai makhluk: tidak berlalu atas-Nya waktu, tidak ada bagi-Nya tempat, gerak, atau diam, dan Dia tidak bersifat dengan arah. | 1
-Maka tidak dikatakan Dia di atas atau di samping sesuatu, dan ucapan orang awam "aku di bawah Tuhan" atau "Tuhanku di atasku" adalah ucapan mungkar yang dikhawatirkan kekufuran atas orang yang meyakininya. | 2, 3
+Tidak ada bagi Allah tempat dan arah, karena mustahil Dia menyerupai makhluk; tidak pula berlalu atas-Nya waktu, dan tidak ada bagi-Nya gerak atau diam. | 1
+Maka tidak dikatakan Dia di atas atau di samping sesuatu. Menurut kitab ini, ucapan orang awam "aku di bawah Tuhan" atau "Tuhanku di atasku" adalah ucapan mungkar, dan orang yang meyakininya dikhawatirkan jatuh ke dalam kekufuran. | 2, 3
 
 ## ilahiyat.sifat-wajib.wahdaniyah.tatsir
-~ api membakar dengan sendirinya; obat menyembuhkan dengan sendirinya; makan yang mengenyangkan atau allah; hukum meyakini sebab memberi pengaruh
+~ api membakar dengan sendirinya; obat menyembuhkan dengan sendirinya; apa hukum percaya obat yang menyembuhkan; apakah obat menyembuhkan; hukum percaya obat menyembuhkan; makan yang mengenyangkan atau allah; hukum meyakini sebab memberi pengaruh
 Tidak ada pengaruh bagi sesuatu pun, seperti api, pisau, dan makanan; Allah yang menciptakan terbakar, terpotong, dan kenyang ketika sebab-sebab itu terjadi. | 1
 Menurut kitab ini, meyakini api membakar dengan tabiatnya sendiri adalah kufur dengan ijmak, dan meyakini api membakar dengan kekuatan yang Allah ciptakan padanya adalah jahil lagi fasik. | 2, 3
 
@@ -785,16 +791,16 @@ Kaum Mu'tazilah menafikannya. | 4
 
 ## ilahiyat.quran
 ~ apakah al quran makhluk; al quran kalam allah; al quran qadim atau baru; al quran makhluk atau bukan; turunnya al quran
-Sifat kalam Allah yang qadim dan lafaz-lafaz Al-Qur'an sama-sama dinamakan Al-Qur'an dan Kalamullah. | 3
-Sifat kalam itu qadim dan tidak berhuruf, sedangkan lafaz-lafaz yang diturunkan kepada Nabi adalah baru dan tertulis di Lauh Mahfuzh. | 1, 3
+Al-Qur'an dalam arti sifat kalam yang berdiri pada Dzat Allah adalah qadim, bukan makhluk, dan tidak berhuruf atau bersuara; adapun lafaz-lafaz yang diturunkan kepada Nabi, menurut kitab ini, adalah baru (makhluk) dan tertulis di Lauh Mahfuzh. | 1, 3
+Keduanya sama-sama dinamakan Al-Qur'an dan Kalamullah. | 3
 Al-Qur'an diturunkan pada malam Lailatul Qadar ke Baitul 'Izzah di langit dunia, lalu Jibril membawanya kepada Nabi; tahqiq-nya, ia diturunkan lafaz dan maknanya. | 4, 6
 
 ## nubuwwat.sifat-wajib
 ~ sifat wajib rasul; sifat wajib bagi rasul; sifat wajib nabi; sifat rasul; 4 sifat rasul; empat sifat rasul; sifat wajib bagi para rasul; sifat rasul ada berapa
 Wajib bagi para rasul empat sifat: shidq (benar dalam seluruh perkataan), amanah (terpelihara dari yang haram dan makruh), tabligh (menyampaikan apa yang diperintahkan), dan fathanah (cerdas). | 1, shidq:1, amanah:1, tabligh:1, fathanah:1
-Dalil shidq: seandainya mereka berdusta, niscaya kabar Allah yang membenarkan mereka dengan mukjizat menjadi dusta. | shidq:2
-Dalil amanah: seandainya mereka melakukan yang haram atau makruh, niscaya kita diperintah mengikutinya. | amanah:2
-Dalil tabligh: seandainya mereka menyembunyikan, niscaya kita diperintah menyembunyikan ilmu. Dalil fathanah: tanpa kecerdasan mereka tidak mampu menegakkan hujah atas lawan. | tabligh:2, fathanah:2
+Dalil shidq: seandainya mereka berdusta, niscaya kabar Allah yang membenarkan mereka dengan mukjizat menjadi dusta, padahal dusta mustahil atas Allah. | shidq:2
+Dalil amanah: seandainya mereka melakukan yang haram atau makruh, niscaya kita diperintah mengikutinya, padahal Allah tidak memerintahkan perbuatan keji. | amanah:2
+Dalil tabligh: seandainya mereka menyembunyikan, niscaya kita diperintah menyembunyikan ilmu, padahal orang yang menyembunyikannya terlaknat. Dalil fathanah: tanpa kecerdasan mereka tidak mampu menegakkan hujah atas lawan, padahal Al-Qur'an menunjukkan tegaknya hujah mereka. | tabligh:2, fathanah:2
 
 ## nubuwwat.sifat-mustahil
 ~ sifat mustahil rasul; sifat mustahil bagi rasul; sifat mustahil nabi; mustahil bagi rasul
@@ -808,7 +814,7 @@ Hikmahnya, hal itu menambah martabat mereka, menghibur orang lain, dan menunjukk
 ## nubuwwat.jumlah-rasul
 ~ 25 nabi; 25 rasul; nama 25 rasul; nabi yang wajib diketahui; rasul yang wajib diketahui; jumlah rasul yang wajib diketahui; nabi dan rasul yang wajib diketahui
 Wajib atas setiap mukalaf mengetahui dan membenarkan secara terperinci para rasul yang disebutkan dalam Al-Qur'an, dan beriman kepada selain mereka secara garis besar. | 1, 2
-Delapan belas dari mereka disebut dalam ayat "Tilka hujjatuna", dan tujuh lainnya ialah Idris, Hud, Syu'aib, Shalih, Dzulkifli, Adam, dan Nabi Muhammad sebagai penutup. | 3
+Delapan belas dari mereka disebut dalam ayat "Tilka hujjatuna" dan sesudahnya (QS. Al-An'am: 83-86), yaitu Ibrahim, Ishaq, Ya'qub, Nuh, Dawud, Sulaiman, Ayyub, Yusuf, Musa, Harun, Zakariya, Yahya, 'Isa, Ilyas, Isma'il, Alyasa', Yunus, dan Luth; tujuh lainnya ialah Idris, Hud, Syu'aib, Shalih, Dzulkifli, Adam, dan Nabi Muhammad sebagai penutup. | 3
 
 ## nubuwwat.keutamaan.ulul-azmi
 ~ ulul azmi; siapa ulul azmi; rasul ulul azmi; nabi dan rasul ulul azmi; nabi ulul azmi; urutan ulul azmi; ulul azmi ada berapa
@@ -863,7 +869,7 @@ Taubat tidak batal karena kembali kepada dosa itu, tetapi dosa yang diulang waji
 
 ## samiyyat.penyakit-hati
 ~ penyakit hati; takabur hasad ghibah namimah; menjauhi takabur hasad ghibah; pengertian hasad; pengertian takabur; pengertian namimah
-Wajib menjauhi takabur, hasad, dan ghibah, karena amal mereka tertolak dan tidak naik. | 1
+Wajib menjauhi takabur, hasad, dan ghibah, karena menurut hadis yang dibawakan kitab ini, amal pelakunya ditolak di pintu langit dan tidak diterima. | 1
 Takabur ialah menolak kebenaran dan merendahkan manusia. | takabur:1
 Hasad ialah mengharapkan hilangnya nikmat orang lain; haramnya berlaku bila nikmat itu tidak mendorong pemiliknya kepada kefasikan. | hasad:1, hasad:2
 Namimah ialah berjalan di antara manusia untuk merusak hubungan mereka, dan wajib ditinggalkan. | namimah:1
