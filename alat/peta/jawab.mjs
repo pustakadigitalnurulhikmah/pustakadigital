@@ -40,7 +40,7 @@ const sidik = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 10
 const URUT = { mt: 0, mn: 1, fm: 2, fq: 3, ka: 4 };
 // Syarah/hasyiyah di luar koleksi: "| luar:kode" (tanya/peta/jawab/luar.json); tampil sebagai kartu "Luar koleksi", terpisah dari kutipan kitab
 const LUAR = baca(P('tanya/peta/jawab/luar.json'));
-for (const [k, x] of Object.entries(LUAR)) for (const f of ['kitab', 'penulis', 'hal', 'url', 'ar', 'tr']) if (!x[f]) galat.push(`luar.json: ${k} tanpa ${f}`);
+for (const [k, x] of Object.entries(LUAR)) for (const f of x.fatwa ? ['kitab', 'penulis', 'url', 'tr'] : ['kitab', 'penulis', 'hal', 'url', 'ar', 'tr']) if (!x[f]) galat.push(`luar.json: ${k} tanpa ${f}`);
 const J = {}, FR = {};
 let id = null;
 // jawab.txt (umum) + satu berkas per bab, mis. thaharah.txt; satu simpul hanya boleh ada di satu berkas
@@ -48,7 +48,9 @@ for (const nf of fs.readdirSync(P('tanya/peta/jawab')).filter(f => f.endsWith('.
   b = b.trim();
   if (!b || /^#(?!#)/.test(b)) return;
   const G = p => galat.push(`${nf}:${no + 1} ${p}`);
-  if (b.startsWith('## ')) { id = b.slice(3).trim(); if (!S[id]) G('simpul tidak ada: ' + id); if (J[id]) G('ganda: ' + id); J[id] = { k: [], r: [] }; return; }
+  const mb = /^## ((?:modern|soal)\.[a-z0-9-]+) = ([^|]+)\|(.+)$/.exec(b); // masalah baru / pertanyaan lepas: simpulnya hanya di bank jawaban
+  if (mb) S[mb[1]] = { id: mb[1], judul: mb[2].trim(), ar: mb[3].trim(), butir: [], padanan: [] };
+  if (b.startsWith('## ')) { id = mb ? mb[1] : b.slice(3).trim(); if (!S[id]) G('simpul tidak ada: ' + id); if (J[id]) G('ganda: ' + id); J[id] = { k: [], r: [] }; return; }
   if (b.startsWith('~')) { (FR[id] = FR[id] || []).push(...b.slice(1).split(';').map(x => x.trim()).filter(Boolean)); return; }
   const i = b.lastIndexOf('|');
   if (i < 0) return G('tanpa rujukan');
@@ -123,5 +125,7 @@ for (const [n, o] of Object.entries(inti)) fs.writeFileSync(P('tanya/jawab', n +
 const L = Array.from({ length: JML_LACI }, () => ({}));
 for (const [k, v] of Object.entries(kunciAkhir)) L[laci(k)][k] = [v, J[v] ? 1 : 0];
 L.forEach((o, i) => fs.writeFileSync(P('tanya/jawab', `frasa-${i}.json`), JSON.stringify(o)));
+// daftar masalah lepas untuk ditunjuk AI (id, judul, contoh pertanyaan)
+fs.writeFileSync(P('tanya/jawab/lepas.json'), JSON.stringify(Object.keys(J).filter(k => /^(modern|soal)\./.test(k)).map(k => [k, S[k].judul, (FR[k] || []).slice(0, 4).join('; ')])));
 fs.writeFileSync(fk, JSON.stringify(kunciBaru, null, 0));
 console.log(`${Object.keys(J).length} jawaban baku, ${Object.values(J).reduce((a, j) => a + j.k.length, 0)} kalimat, ${Object.keys(kunciAkhir).length} frasa (${buang} bentrok dibuang), 0 galat`);

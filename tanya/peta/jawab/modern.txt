@@ -1,0 +1,75 @@
+# Jawaban baku untuk masalah baru (modern.*) dan pertanyaan lepas (soal.*) yang tidak punya simpul di pohon. Aturan: docs/POHON.md §10.
+# Bentuk: "## id = Judul | istilah Arab"; rujukan butir selalu lengkap (/id-simpul:no) atau luar:kode.
+# Kalimat pertama wajib bersandar pada kitab koleksi. Bila ulama berselisih, tulis semua pihaknya, dahulukan ulama Syafi'iyyah.
+
+## modern.pinjaman-berbunga = Paylater, pinjaman online, dan pinjaman berbunga | القرض بشرط النفع
+~ hukum paylater; paylater haram; hukum pinjaman online; hukum pinjol; pinjol riba; bunga pinjaman; denda keterlambatan cicilan; pinjam uang ada bunga; kartu kredit berbunga; hukum shopee paylater; paylater ada bunga dan denda
+Pinjaman uang yang mensyaratkan tambahan bagi pemberi pinjaman hukumnya haram dan termasuk riba, apa pun namanya: bunga paylater, pinjaman online, atau denda yang disyaratkan karena terlambat membayar. | /muamalah.salam.qardh.manfaat:1, /muamalah.riba:4
+Contohnya meminjam seribu dengan ketentuan mengembalikan seribu seratus sebulan kemudian. | luar:manhaji-6-38-pinjam
+Berbeda bila yang terjadi jual beli barang secara tempo: harganya boleh lebih mahal daripada harga tunai, asalkan sudah pasti sejak akad dan tidak bertambah karena terlambat. | luar:manhaji-6-38-riba, luar:manhaji-6-38
+
+## modern.cicilan = Jual beli dengan cicilan atau kredit | البيع بالتقسيط
+~ hukum kredit; kredit motor lebih mahal dari tunai; hukum cicilan; kredit motor; beli barang kredit lebih mahal; jual beli tempo lebih mahal; harga kredit lebih mahal dari tunai; hukum kredit barang; beli hp cicilan
+Menjual dengan cicilan lebih mahal daripada harga tunai hukumnya sah, asalkan satu harga sudah dipastikan dalam akad; yang dilarang ialah akad yang memuat dua harga sekaligus, seperti "seribu tunai atau dua ribu sampai setahun". | /muamalah.bai.syarat-akad:1, luar:manhaji-6-38
+Selisih harga itu bukan riba, karena yang diberikan ialah barang, bukan pinjaman uang. | luar:manhaji-6-38-riba
+
+## modern.dropship = Dropship: menjual barang yang belum dimiliki | بيع ما لم يملك وبيع المبيع قبل قبضه
+~ hukum dropship; jualan dropship; dropshipping; jual barang yang belum dimiliki; jual barang orang lain tanpa stok; reseller tanpa stok; menjual barang belum dibeli
+Menjual barang milik orang lain atas nama sendiri tanpa izin pemiliknya tidak sah, dan barang yang sudah dibeli tidak sah dijual lagi sebelum diterima; karena itu dropship yang berbentuk demikian tidak sah. | /muamalah.bai.syarat-barang:16, /muamalah.bai.sebelum-qabdh:9
+Jalan yang dibenarkan ialah menjadi wakil pemilik barang, yaitu menjualkannya dengan izinnya. | /muamalah.wakalah:2
+Jalan lainnya akad salam: menjual barang yang disebutkan sifatnya dalam tanggungan, dengan memenuhi syarat-syarat salam. | /muamalah.bai.macam:2, /muamalah.salam.syarat-akad:1
+
+## modern.jual-online = Jual beli online | البيع بالكتابة والمراسلة
+~ hukum jual beli online; belanja online; hukum belanja di marketplace; hukum olshop; jual beli lewat internet; jual beli lewat whatsapp; akad jual beli lewat chat; beli barang online tanpa melihat
+Menjual barang yang disebutkan sifatnya dalam tanggungan hukumnya sah bila barang yang datang sesuai dengan sifat itu, sedangkan menjual barang tertentu yang belum dilihat tidak sah menurut pendapat al-azhar. | /muamalah.bai.macam:2, /muamalah.bai.macam:6
+Akad lewat tulisan sah sebagai kinayah bila disertai niat, dan asy-Syarwani menyamakan berita lewat telegraf dengannya; pesan tertulis di internet serupa dengan itu. | luar:mughni-kitabah, luar:syarwani-4-222
+Menurut satu pendapat dalam mazhab, barang yang belum dilihat sah dijual dan pembeli berhak memilih ketika melihatnya. | /muamalah.bai.macam:7
+
+## modern.uang-muka = Uang muka (DP) yang hangus | بيع العربون
+~ hukum dp; hukum uang muka; dp hangus; uang muka hangus; hukum uang panjar; panjar hangus; dp tidak kembali kalau batal; jual beli urbun
+Jual beli dengan syarat uang muka menjadi milik penjual bila pembeli tidak jadi membeli hukumnya tidak sah; inilah yang disebut jual beli 'urbun. | /muamalah.bai.terlarang:5
+Bila hal itu tidak disyaratkan dalam akad, lalu penjual meminta sebagian harga sesudah akad selesai, tidak mengapa; tetapi bila jual beli dibatalkan, uang itu tidak halal baginya kecuali dengan kerelaan pembeli. | luar:manhaji-6-38-urbun
+
+## modern.judi-online = Judi online, slot, dan undian bertaruh | القمار
+~ hukum judi online; hukum slot; hukum judi slot; hukum togel; taruhan bola; hukum undian berbayar; game taruhan uang; hukum trading binary; hukum lotre
+Permainan dengan taruhan harta hukumnya haram, baik taruhan itu dari kedua pihak maupun dari satu pihak; dalam lomba pun hadiah yang dikeluarkan kedua peserta dilarang tanpa peserta ketiga (muhallil), supaya tidak menjadi judi. | /qadha.syahid.adalah:14, /musabaqah.syarat.hadiah.muhallil:3
+Ukurannya: setiap orang yang ikut berada di antara untung dan rugi. | luar:bujairimi-qimar-4-353
+Membeli barang yang ditentukan oleh putaran roda bernomor juga terlarang karena mengandung makna perjudian. | luar:manhaji-6-37-undian
+
+## modern.kripto = Bitcoin dan mata uang kripto | العملات الرقمية
+~ hukum bitcoin; hukum jual beli bitcoin; hukum jual beli kripto; hukum main kripto; hukum kripto; hukum crypto; jual beli bitcoin; hukum cryptocurrency; trading kripto; investasi bitcoin; uang digital bitcoin
+Kitab-kitab klasik tidak membahas kripto; ukurannya kembali kepada syarat barang yang sah dijual, yaitu bermanfaat, dapat diserahkan, dimiliki, dan jelas, serta bebas dari gharar. | /muamalah.bai.syarat-barang:2, /muamalah.bai.syarat-barang:19, /muamalah.bai.gharar:1
+Majelis Ulama Indonesia dalam Ijtima' Ulama 2021 memutuskan kripto haram dipakai sebagai mata uang, dan tidak sah diperjualbelikan sebagai aset karena mengandung gharar, dharar, dan qimar; yang memenuhi syarat barang, memiliki aset dasar, dan jelas manfaatnya dinilai sah. | luar:mui-2021
+
+## modern.rokok = Hukum merokok | شرب الدخان
+~ hukum rokok; hukum merokok; rokok haram atau makruh; apakah rokok haram; merokok haram; hukum merokok menurut mazhab syafi'i; hukum vape; hukum rokok elektrik; hukum tembakau
+Ulama berselisih tentang rokok; pokok yang mereka pegang ialah haram mengonsumsi benda yang membahayakan badan atau akal, kecuali bagi orang yang tidak dibahayakannya. | /shayd.makanan.benda-berbahaya:1
+Di kalangan Syafi'iyyah, asy-Syaubari dan ar-Rasyidi memandangnya mubah pada asalnya karena tidak ada dalil yang mengharamkan zatnya, sedangkan al-Khalili cenderung melarangnya karena pemborosan dan tidak ada manfaatnya. | luar:syaubari-359, luar:rasyidi-2-178, luar:khalili-2-156
+Sebagian ulama yang membolehkannya pun menyatakan haram bagi orang yang dibahayakannya, berdasarkan keterangan dokter yang tepercaya atau pengalamannya sendiri. | luar:nahriri-359
+
+## modern.rokok-puasa = Merokok ketika berpuasa | الدخان للصائم
+~ merokok membatalkan puasa; hukum merokok saat puasa; rokok batal puasa; vape saat puasa; menghisap rokok ketika puasa
+Merokok membatalkan puasa, karena puasa batal dengan masuknya benda, walaupun sedikit, ke dalam rongga tubuh. | /shiyam.batal.masuk-rongga:9
+Asy-Syarwani menegaskan bahwa asap rokok termasuk benda ('ain), bukan sekadar bau, karena bekasnya tampak pada batang pengisapnya. | luar:syarwani-3-400
+
+## modern.suntik-puasa = Suntik dan infus ketika berpuasa | الحقن للصائم
+~ suntik membatalkan puasa; hukum suntik saat puasa; infus saat puasa; infus batal puasa; vaksin saat puasa; suntik vitamin puasa; disuntik ketika puasa
+Yang membatalkan puasa ialah benda yang masuk melalui lubang yang terbuka, sedangkan yang meresap lewat pori-pori kulit tidak membatalkan. | /shiyam.batal.masuk-rongga:7
+Atas dasar itu, kitab Fiqh al-'Ibadat 'ala al-Madzhab asy-Syafi'i menerangkan bahwa suntikan pada otot dan pembuluh darah tidak membatalkan puasa, apa pun jenisnya, walaupun untuk memberi makanan. | luar:ibadat-2-32-suntik
+
+## modern.tetes-puasa = Obat tetes mata, telinga, dan hidung ketika berpuasa | القطرة للصائم
+~ obat tetes mata saat puasa; obat tetes mata membatalkan puasa; obat tetes telinga membatalkan puasa; tetes mata membatalkan puasa; tetes telinga saat puasa; tetes telinga batal puasa; tetes hidung saat puasa; obat mata ketika puasa
+Obat tetes mata tidak membatalkan puasa walaupun rasanya terasa di tenggorokan, seperti bercelak, sedangkan tetes yang sampai ke bagian dalam telinga membatalkannya menurut pendapat al-ashah. | /shiyam.batal.masuk-rongga:7, /shiyam.batal.masuk-rongga:6
+Tetes hidung juga membatalkan puasa; mata berbeda karena bukan lubang yang terbuka. | luar:ibadat-2-32-tetes
+
+## modern.shalat-pesawat = Shalat fardu di pesawat, kereta, dan bus | الفريضة في السفينة وعلى الدابة
+~ shalat di pesawat; cara shalat di pesawat; shalat di kereta; shalat di bus; shalat fardhu di kendaraan; shalat di mobil; hukum shalat di atas kendaraan; shalat wajib di pesawat
+Shalat fardu di kendaraan sah bila tetap menghadap kiblat serta menyempurnakan rukuk dan sujud; di atas hewan tunggangan disyaratkan pula hewan itu berhenti. | /shalat.kiblat:4
+Di atas kapal yang berjalan shalat fardu tetap sah; pesawat dan kereta yang memungkinkan berdiri, rukuk, sujud, dan menghadap kiblat serupa dengan kapal. | luar:raudhah-1-210
+Bila tidak mungkin menyempurnakannya dan tidak bisa turun, shalat tetap dikerjakan semampunya untuk menghormati waktu, lalu diulang. | luar:majmu-3-242
+Penumpang yang khawatir pusing bila berdiri, seperti di kapal, boleh shalat sambil duduk. | /shalat.uzur-berdiri:16
+
+## soal.muntah-wudhu = Muntah, mimisan, bekam, dan darah: tidak membatalkan wudhu | ما لا ينقض الوضوء
+~ muntah membatalkan wudhu; apakah muntah membatalkan wudhu; mimisan membatalkan wudhu; keluar darah membatalkan wudhu; bekam membatalkan wudhu; darah luka batal wudhu; donor darah batal wudhu; muntah batal wudhu
+Muntah tidak membatalkan wudhu. Pembatal wudhu dalam Matan Taqrib ada enam: sesuatu yang keluar dari kemaluan depan atau dubur, tidur dengan pantat tidak menetap, hilang akal, bersentuhan kulit laki-laki dengan perempuan yang bukan mahram, menyentuh kemaluan, dan menyentuh lingkaran dubur; muntah tidak termasuk di dalamnya. | /thaharah.wudhu.batal:1
+Al-'Imrani menegaskan bahwa darah sayatan, bekam, mimisan, nanah, dan muntah tidak membatalkan wudhu, sedikit maupun banyak. | luar:bayan-1-192

@@ -112,3 +112,11 @@ AI hanya memahami kalimat pertanyaan (`paham`) dan menunjuk masalah yang tepat d
 Bahasa dipoles saat jawaban baku ditulis, bukan saat ditanyakan. Alur lama (AI menyusun) masih ada di kode dan hidup lagi dengan var `SUSUN_AI=1`.
 Pertanyaan yang belum punya jawaban baku tercatat di D1 `tanya_belum` (q, simpul, tepat, n): bahan jawaban baku berikutnya.
 Jawaban baku per bab ditulis di `tanya/peta/jawab/<inti>.txt`; `jawab.txt` untuk yang sudah ada.
+
+## 10. Masalah baru, saringan kutipan, dan sumber luar (25 Des 2026)
+
+- **Bank masalah lepas** `tanya/peta/jawab/modern.txt`: `## modern.<nama> = Judul | Arab` (masalah baru) dan `## soal.<nama> = …` (pertanyaan yang tidak punya simpul). Rujukan butir selalu lengkap (`/id-simpul:no`), tambahan `luar:kode`. Tidak masuk pohon, D1, atau Peta Ilmu. Kalimat pertama tetap bersandar pada kitab koleksi; khilaf ditulis semua pihaknya; penerapan (ilhaq) dicatat di `docs/TASHIH-MODERN.md`.
+- `tanya/jawab/lepas.json` = daftar yang ditunjuk AI. Pertanyaan modern (`langsung`=false): frasa → AI menunjuk dari daftar itu → jawaban baku, tanpa pencarian vektor. Pertanyaan biasa: daftar yang sama ikut menjadi calon di `pilihMasalah`.
+- **Saringan kutipan** (`saringKutipan`): bila tidak ada jawaban pohon/bank, AI membuang kutipan yang hanya mirip katanya. Boleh kosong.
+- **Premis**: `paham.premis` = pertanyaan sudah menisbatkan sesuatu kepada kitab; `ulang` dibuat netral dan halaman menampilkan peringatan.
+- **Sumber luar**: `paham.luar` = istilah ulama belakangan (rokok → الدخان, التنباك); 5 kueri bergiliran, sampai 14 halaman, potongan diambil di sekitar istilahnya; gangguan jaringan tidak lagi dilaporkan "tidak ditemukan" dan tidak disimpan.

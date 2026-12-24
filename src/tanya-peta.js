@@ -207,7 +207,7 @@ export async function hasilBaku(env, url, id, { info, asetFn }) {
   const sisa = [...par.values()].sort((a, b) => b.skor - a.skor || a.i - b.i);
   for (const p of sisa) if (pilih.length < 4 || (p.i === 0 && pilih.length < 6)) ambil(p);
   await Promise.all(pilih.map(async p => { p.d = (await asetFn(env, url, `/tanya/data/${p.slug}/p${String(Math.floor(p.unit / 20)).padStart(3, '0')}.json`))[p.unit % 20]; }));
-  const ada = pilih.filter(p => p.d && String(p.d[0]) === p.pid);
+  const ada = pilih.filter(p => p.d && String(p.d[0]) === p.pid), lepas = /^(modern|soal)\./.test(id);
   if (!ada.length) return null;
   const no = new Map(ada.map((p, i) => [p.slug + ':' + p.pid, i + 1]));
   const sorot = {}, sumber = new Set();
@@ -217,7 +217,7 @@ export async function hasilBaku(env, url, id, { info, asetFn }) {
   }
   return {
     hasil: ada.map(p => bentukKutipan(info[p.slug], p.d, p.slug, 0.99)),
-    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.length > 2 ? J.k[0][0] + '\n\n' + J.k.slice(1).map(x => x[0]).join(' ') : J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot, luar: J.l || [] } },
+    pohon: { akar: akarSimpul(id), ...(lepas ? { lepas: id.split('.')[0] } : {}), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.length > 2 ? J.k[0][0] + '\n\n' + J.k.slice(1).map(x => x[0]).join(' ') : J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot, luar: J.l || [] } },
   };
 }
 export function bentukKutipan(k, d, slug, skor) {
@@ -500,17 +500,23 @@ Masalahnya harus sama: bendanya, perbuatannya, dan keadaannya. Contoh: zakat uan
 Bila tidak ada yang menjawab langsung, atau hanya berdekatan, jawab 0. Lebih baik 0 daripada salah tunjuk.
 Balas HANYA dengan JSON: {"no": 3}`;
 // → id simpul, '' bila tidak ada yang cocok, null bila AI tidak tersedia
-export async function pilihMasalah(env, ctx, { q, P, ids }) {
-  if (!ids || !ids.length) return null;
-  const semua = [...new Set(ids.flatMap(id => { const r = id.split('.'); return r.map((_, i) => r.slice(0, i + 1).join('.')); }))];
+// lepas: masalah baru & pertanyaan lepas dari bank jawaban ([[id, judul, contoh], …]); ikut dipertimbangkan bersama simpul pohon
+export async function daftarLepas(env, url, asetFn) { return berkasJawab(env, url, 'lepas', asetFn).catch(() => []); }
+export async function pilihMasalah(env, ctx, { q, P, ids, lepas }) {
+  const nPohon = (ids || []).length;
+  ids = [...(ids || []), ...(lepas || []).map(x => x[0])];
+  if (!ids.length) return null;
+  const isiLepas = Object.fromEntries((lepas || []).map(x => [x[0], x]));
+  const idPohon = ids.slice(0, nPohon), semua = [...new Set(idPohon.flatMap(id => { const r = id.split('.'); return r.map((_, i) => r.slice(0, i + 1).join('.')); }))];
   const tanda = a => a.map(() => '?').join(',');
-  const [rs, rb] = await env.DB.batch([
+  const [rs, rb] = !nPohon ? [{}, {}] : await env.DB.batch([
     env.DB.prepare(`SELECT id, judul FROM peta_simpul WHERE id IN (${tanda(semua)})`).bind(...semua),
-    env.DB.prepare(`SELECT simpul, teks FROM peta_butir WHERE simpul IN (${tanda(ids)}) ORDER BY urut ASC`).bind(...ids),
+    env.DB.prepare(`SELECT simpul, teks FROM peta_butir WHERE simpul IN (${tanda(idPohon)}) ORDER BY urut ASC`).bind(...idPohon),
   ]);
   const jd = Object.fromEntries((rs.results || []).map(x => [x.id, x.judul])), isi = {};
   for (const b of rb.results || []) (isi[b.simpul] ||= []).push(b.teks);
   const daftar = ids.map((id, i) => {
+    if (isiLepas[id]) return `${i + 1}. ${isiLepas[id][1]} — contoh pertanyaan: ${isiLepas[id][2]}`;
     const r = id.split('.'), jalur = r.map((_, k) => jd[r.slice(0, k + 1).join('.')]).filter(Boolean).join(' › ');
     return `${i + 1}. ${jalur || id} — ${(isi[id] || []).slice(0, 3).join(' ').slice(0, 260)}`;
   }).join('\n');

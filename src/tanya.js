@@ -23,7 +23,7 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
-import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul, pilihMasalah, jawabanButir } from './tanya-peta.js';
+import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul, pilihMasalah, daftarLepas, jawabanButir } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -191,13 +191,16 @@ Balas HANYA dengan JSON:
  "bidang": "salah satu: Fikih, Tauhid, Tasawuf, Hadis, Sirah, Adab Ilmu, Nahwu; kosongkan bila ragu",
  "dugaan": "1-2 kalimat yang kira-kira berbunyi seperti terjemah teks kitab yang membahas hal ini (untuk pencarian saja, bukan jawaban)",
  "lanjutan": true/false,
- "langsung": true/false}
+ "langsung": true/false,
+ "premis": true/false,
+ "luar": ["3-5 frasa Arab pendek (1-3 kata, tanpa harakat) yang benar-benar dipakai ulama fikih untuk masalah ini, dari yang paling khusus; untuk benda baru pakai sebutan ulama belakangan, mis. rokok: 'شرب الدخان', 'التنباك', 'التتن'; bekerja jarak jauh lewat pesan: 'الكتابة كناية'"]}
 "langsung" = false bila persoalan spesifiknya (benda, teknologi, atau praktik modern seperti rokok, telepon genggam, game, bank, asuransi, vaksin) belum ada di zaman para pengarang kitab klasik sehingga tidak mungkin dibahas secara langsung; selain itu true.
 Bila ada "Pertanyaan sebelumnya" dan pertanyaan baru adalah kelanjutannya (mis. "kalau perempuan bagaimana?"), lengkapi maksudnya dengan konteks itu dan isi lanjutan=true; bila tidak berkaitan, abaikan pertanyaan sebelumnya.
+"premis" = true bila pertanyaan sudah memuat pernyataan yang dinisbatkan kepada kitab atau ulama (mis. "kitab X menyebutkan Y, di halaman berapa?"). Pernyataan itu BELUM TENTU BENAR: jangan membenarkannya. Jadikan "ulang" pertanyaan netral tentang hukumnya, mis. "apakah Y membatalkan wudhu".
 Jangan memberi fatwa. Istilah harus umum dipakai dalam kitab, bukan istilah modern yang tidak ada di kitab.`;
 
 async function pahami(env, q, sebelum, ctx) {
-  const kv = 'p3:' + await hashKunci(q.toLowerCase() + '|' + (sebelum || '').toLowerCase());
+  const kv = 'p4:' + await hashKunci(q.toLowerCase() + '|' + (sebelum || '').toLowerCase());
   const ada = await env.TANYA.get(kv, { type: 'json', cacheTtl: 86400 });
   if (ada) return ada;
   try {
@@ -210,7 +213,7 @@ async function pahami(env, q, sebelum, ctx) {
     const arr = (x, n) => (Array.isArray(x) ? x : []).map(s => String(s).trim()).filter(Boolean).slice(0, n);
     const p = {
       ulang: String(j.ulang || q).slice(0, 300), istilah: arr(j.istilah, 8), arab: arr(j.arab, 5),
-      bidang: String(j.bidang || '').trim(), dugaan: String(j.dugaan || '').slice(0, 400), lanjutan: !!j.lanjutan, langsung: j.langsung !== false, model: o.model,
+      premis: j.premis === true, luar: arr(j.luar, 5), bidang: String(j.bidang || '').trim(), dugaan: String(j.dugaan || '').slice(0, 400), lanjutan: !!j.lanjutan, langsung: j.langsung !== false, model: o.model,
     };
     await env.TANYA.put(kv, JSON.stringify(p), { expirationTtl: 90 * 86400 });
     return p;
@@ -364,7 +367,7 @@ async function hasilCari(env, url, ctx) {
     if (!h) h = await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih: D.kitab, kataFn: kata, asetFn: aset, pasti: f.id }).catch(() => null);
     if (!h || !h.hasil || !h.hasil.length) return null;
     const data = { q, hasil: h.hasil, kitab: D.kitab.length, pohon: h.pohon };
-    if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: true };
+    if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: true, premis: !!P.premis };
     catat(env, ctx, q, sp, h.hasil, null, P);
     return { status: 200, data };
   };
@@ -372,6 +375,18 @@ async function hasilCari(env, url, ctx) {
   if (cepat) return cepat;
   const [D, S, TP, P] = await Promise.all([daftar(env, url), semua(env), topik(env).catch(() => null), sp.get('mesin') === '1' ? null : pahami(env, q, sebelum, ctx)]);
   if (pintas && P && P.langsung !== false && (!P.bidang || ['Fikih', 'Tauhid'].includes(P.bidang))) { const h = await lewatPohon(P.ulang, P); if (h) return h; }
+  // masalah baru (rokok, paylater, …): jawabannya sudah disiapkan di bank; AI hanya menunjuk masalahnya, sebelum pencarian vektor
+  const lepas = pintas ? await daftarLepas(env, url, aset) : [];
+  if (pintas && P && P.langsung === false) {
+    const f = await simpulFrasa(env, url, P.ulang, aset).catch(() => null);
+    const id = f && /^(modern|soal)\./.test(f.id) ? f.id : await pilihMasalah(env, ctx, { q, P, ids: [], lepas }).catch(() => null);
+    const info0 = Object.fromEntries(D.kitab.map(k => [k.slug, k]));
+    const h = id ? await hasilBaku(env, url, id, { info: info0, asetFn: aset }).catch(() => null) : null;
+    if (h && h.hasil.length) {
+      catat(env, ctx, q, sp, h.hasil, null, P);
+      return { status: 200, data: { q, hasil: h.hasil, kitab: D.kitab.length, pohon: h.pohon, paham: { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: false, premis: !!P.premis } } };
+    }
+  }
   if (!S) return { status: 503, data: { galat: 'Tanya Kitab sedang disiapkan. Coba lagi beberapa menit lagi.' } };
   const pilih = saring(D, sp);
   const info = Object.fromEntries(D.kitab.map(k => [k.slug, k]));
@@ -489,7 +504,7 @@ async function hasilCari(env, url, ctx) {
     }
     // AI hanya menunjuk masalah yang tepat di antara calon; isi jawabannya dari jawaban baku atau butir pohon
     if (hp && hp.pohon && !hp.pohon.baku && pintas) {
-      const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat }).catch(() => null);
+      const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat, lepas }).catch(() => null);
       // '' = tidak ada masalah yang menjawab langsung → kutipan saja; null = AI tidak tersedia → tampil sebagai "yang paling dekat"
       if (id === '' || (id === null && hp.pohon.ragu)) hp = null;
       if (id) {
@@ -503,14 +518,38 @@ async function hasilCari(env, url, ctx) {
       data = { q, hasil: hp.hasil, kitab: pilih.length, pohon: hp.pohon };
     }
   }
-  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
-  if (!hasil.length) { // pembahasan terdekat (diberi label di halaman)
+  // tanpa jawaban dari pohon/bank: kutipan disaring dulu, supaya bab yang hanya mirip katanya tidak ikut tampil
+  if (pintas && !data.pohon && hasil.length) {
+    const sr = await saringKutipan(env, ctx, { q, P, pilihan });
+    data.hasil = hasil.filter((_, i) => sr.has(i));
+    if (data.hasil.length < hasil.length) data.disaring = hasil.length - data.hasil.length;
+  }
+  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false, premis: !!P.premis };
+  if (!hasil.length && !(P && P.langsung === false)) { // pembahasan terdekat (diberi label di halaman)
     const sudah = {};
     data.terdekat = calon.filter(c => !sudah[c.slug] && (sudah[c.slug] = 1)).slice(0, 3).map(bentuk);
   }
   if (sp.get('debug') === '1') data.debug = calon.slice(0, 10).map(c => [c.slug, c.d[2] || c.d[1], +c.padat.toFixed(3), +c.dr.toFixed(3), +c.rr.toFixed(3), +c.ki.toFixed(2), +c.kt.toFixed(2), +c.ka.toFixed(2), +c.nilai.toFixed(3), c.kait]);
   catat(env, ctx, q, sp, hasil, calon[0], P);
   return { status: 200, data };
+}
+
+const SIS_SARING = `Anda memeriksa kutipan kitab untuk pembaca awam. Anda TIDAK menjawab pertanyaannya.
+Pilih nomor kutipan yang isinya benar-benar membahas masalah yang ditanyakan, atau memuat kaidah/hukum yang langsung menjadi dasar masalah itu.
+Buang kutipan yang hanya memuat kata yang sama (mis. sama-sama memuat kata "haram"), atau membahas bab lain. Bila tidak ada yang layak, kembalikan daftar kosong.
+Balas HANYA dengan JSON: {"pilih": [1, 3]}`;
+// → himpunan indeks kutipan yang layak; bila AI tidak tersedia, dipakai nilai reranker (hanya untuk persoalan modern)
+async function saringKutipan(env, ctx, { q, P, pilihan }) {
+  try {
+    const o = await llm(env, {
+      sistem: SIS_SARING, tingkat: 'cepat', tahap: 'saring', json: true, maks: 300, suhu: 0, waktu: 6000,
+      pesan: `Pertanyaan: ${q}${P && P.ulang ? `\nMaksudnya: ${P.ulang}` : ''}\n\n` + pilihan.map((c, i) => `${i + 1}. [${[c.d[1], c.d[2]].filter(Boolean).join(' › ')}] ${c.d[5].replace(/\*\*/g, '').slice(0, 600)}`).join('\n\n'),
+      cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.pilih)); },
+    }, ctx);
+    return new Set(ambilJSON(o.teks).pilih.map(n => Number(n) - 1).filter(n => n >= 0 && n < pilihan.length));
+  } catch (e) {
+    return new Set(pilihan.map((c, i) => (c.rr >= 0.1 || !(P && P.langsung === false)) ? i : -1).filter(i => i >= 0));
+  }
 }
 
 // ---------- cadangan tanpa AI vektor: peta topik + kecocokan kata/istilah/Arab ----------
@@ -572,7 +611,7 @@ async function cariKata(env, url, q, P, S, TP, pilih, info, sp, ctx) {
     return bentukKutipan(info[c.slug], c.d, c.slug, Math.round(c.nilai * 1000) / 1000);
   });
   const data = { q, hasil, kitab: pilih.length, cadangan: true };
-  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false };
+  if (P) data.paham = { ulang: P.ulang, istilah: P.istilah, lanjutan: P.lanjutan, langsung: P.langsung !== false, premis: !!P.premis };
   if (sp.get('debug') === '1') data.debug = calon.slice(0, 10).map(c => [c.slug, c.d[2] || c.d[1], +c.st.toFixed(2), +c.kt.toFixed(2), +c.ki.toFixed(2), +c.ka.toFixed(2), +c.nilai.toFixed(3)]);
   catat(env, ctx, q, sp, hasil, pilihan[0] || null, P);
   return { status: 200, data };
@@ -607,7 +646,7 @@ function kunciCache(url, jalur) {
 // Jawaban disiapkan sebelum pembaca datang: bank baku → butir pohon → kutipan saja. AI tidak menulis isi jawaban (keputusan Teungku 24 Des 2026).
 const susunAI = env => env.SUSUN_AI === '1';
 async function jawabSiap(env, ctx, d) {
-  if (!d.hasil || !d.hasil.length) return null;
+  if (!d.hasil || !d.hasil.length) return d.paham && d.paham.langsung === false ? { ringkas: null, tegas: false, model: 'kosong', galat: 'Persoalan ini belum dibahas dalam kitab-kitab koleksi dan jawabannya belum disiapkan. Pertanyaan ini dicatat untuk disiapkan jawabannya; sementara itu tanyakan kepada guru/teungku.' } : null;
   if (d.pohon && d.pohon.baku) {
     return ringkasDenganPeta(env, ctx, { d, kut: d.hasil });
   }
@@ -630,7 +669,7 @@ function catatBelum(env, ctx, d) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c17' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c18' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -732,7 +771,7 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r22' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r23' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
@@ -861,8 +900,9 @@ const TURATH_KAT = { Fikih: 16 };
 const arKetat = t => ' ' + arNorm(String(t || '').replace(/<[^>]+>/g, ' ')).replace(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9]+/g, ' ').trim() + ' ';
 const bersihHTML = t => String(t || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/[ \t]+/g, ' ').trim();
 const SIS_LUAR = `Anda membantu meneliti kitab fikih mazhab Syafi'i. Diberikan pertanyaan dan beberapa halaman kitab bernomor (teks Arab asli).
-Pilih paling banyak 4 halaman yang BENAR-BENAR membahas pokok pertanyaan secara langsung. Abaikan halaman yang hanya menyebut kata yang sama atau membahas mazhab lain sebagai pendapatnya sendiri.
+Pilih paling banyak 5 ibarat dari halaman yang BENAR-BENAR membahas pokok pertanyaan secara langsung. Abaikan halaman yang hanya menyebut kata yang sama atau membahas mazhab lain sebagai pendapatnya sendiri.
 Untuk tiap halaman yang dipilih, salin ibarat (8–80 kata) yang paling langsung menjawab, PERSIS huruf demi huruf dari teks halaman itu, satu bagian yang bersambung (jangan menggabungkan dua tempat, jangan menambah atau mengubah kata). Lalu tulis terjemah Indonesianya yang setia, dan satu kalimat poin isi hukumnya menurut ibarat itu saja.
+Baca tiap halaman sampai habis sebelum memilih. Bila ulama berselisih, ambil ibarat dari tiap pihak (boleh dua ibarat dari satu halaman) dan jangan menampilkan satu pihak saja; pendapat ulama Syafi'iyyah didahulukan. Poin menyebut pemilik pendapatnya.
 Bila tidak ada halaman yang membahas langsung, kembalikan daftar kosong. Ketepatan lebih penting daripada jumlah.
 Balas HANYA dengan JSON: {"pilih": [{"h": nomor halaman, "ibarat": "salinan persis teks Arab", "arti": "terjemah Indonesia", "poin": "satu kalimat"}]}`;
 const SIS_LUAR_PERIKSA = `Anda pemeriksa terjemah dan isi. Untuk setiap butir, periksa: (1) apakah "arti" setia pada ibarat Arab, tanpa tambahan; (2) apakah "poin" benar-benar dikatakan oleh ibarat itu; (3) apakah ibarat itu menjawab pertanyaan. Buang butir yang gagal salah satunya.
@@ -876,16 +916,30 @@ async function turath(q, kat) {
   return (d.data || []).map(x => { let m = {}; try { m = JSON.parse(x.meta || '{}'); } catch (e) {} return { book_id: x.book_id, page_id: m.page_id, page: m.page, vol: m.vol, kitab: m.book_name || '', penulis: m.author_name || '', bab: (m.headings || []).slice(-1)[0] || '', teks: bersihHTML(x.text) }; }).filter(x => x.book_id && x.page_id && x.teks.length > 40);
 }
 
+// halaman panjang (mis. berhasyiyah): ambil bagian di sekitar istilah yang dicari, bukan awal halaman saja
+function sekitar(teks, kueri, maks) {
+  if (teks.length <= maks) return teks;
+  const kt = kueri.split(' ').map(w => w.replace(/^ال/, '')).filter(w => w.length > 2);
+  const potong = teks.split(/(?<=[.،؛:\n])/), n = potong.map(p => { const t = arNorm(p); return kt.filter(w => t.includes(w)).length; });
+  let pusat = 0; for (let i = 1; i < n.length; i++) if (n[i] > n[pusat]) pusat = i;
+  let a = pusat, b = pusat, pj = potong[pusat].length;
+  while (pj < maks && (a > 0 || b < potong.length - 1)) {
+    if (a > 0) { a--; pj += potong[a].length; }
+    if (pj < maks && b < potong.length - 1) { b++; pj += potong[b].length; }
+  }
+  return potong.slice(a, b + 1).join('');
+}
+
 async function luar(env, url, ctx) {
   const sp = url.searchParams;
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   if (q.length < 3) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
   if (env.LUAR === '0') return json({ luar: true, hasil: [], alasan: 'Sumber luar sedang dinonaktifkan.' });
-  const kunci = kunciCache(url, '/api/tanya/l1'), c = caches.default;
+  const kunci = kunciCache(url, '/api/tanya/l2'), c = caches.default;
   const ada = await c.match(kunci);
   if (ada) return ada;
-  const kv = 'l1:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
+  const kv = 'l2:' + await hashKunci(q.toLowerCase() + '|' + sebelum.toLowerCase());
   const kirim = (o, umur) => { const res = json(o, 200, { 'cache-control': 'public, max-age=' + umur }); if (ctx) ctx.waitUntil(c.put(kunci, res.clone())); return res; };
   const simpan = await env.TANYA.get(kv, { type: 'json' });
   if (simpan) return kirim(simpan, 86400);
@@ -894,27 +948,37 @@ async function luar(env, url, ctx) {
   const bid = P && P.bidang ? P.bidang : 'Fikih';
   const kat = TURATH_KAT[bid];
   if (!kat) return kirim({ luar: true, hasil: [], alasan: 'Sumber luar koleksi baru tersedia untuk fikih mazhab Syafi\'i.' }, 3600);
-  const istilah = (P && P.arab || []).map(x => arNorm(x).trim()).filter(x => x.length > 1).slice(0, 4);
-  if (!istilah.length) return kirim({ luar: true, hasil: [], alasan: 'Istilah Arab pertanyaan belum dapat dirumuskan.' }, 600);
-  const kueri = [...new Set([istilah.slice(0, 2).join(' '), istilah[0], istilah[1], istilah[2]].filter(Boolean))].slice(0, 3);
+  // istilah khusus ulama belakangan didahulukan (mis. rokok = الدخان, التنباك), lalu istilah umum bab
+  const bersih = a => [...new Set((a || []).map(x => arNorm(x).trim()).filter(x => x.length > 2))];
+  const khusus = bersih(P && P.luar), umum = bersih(P && P.arab);
+  const kueri = [...new Set([...khusus.slice(0, 4), ...(khusus.length ? umum.slice(0, 1) : [umum.slice(0, 2).join(' '), ...umum.slice(0, 3)])].filter(Boolean))].slice(0, 5);
+  if (!kueri.length) return kirim({ luar: true, hasil: [], alasan: 'Istilah Arab pertanyaan belum dapat dirumuskan.' }, 600);
   const hal = [], lihat = new Set();
-  const hs = await Promise.all(kueri.map(k => turath(k, kat).catch(() => [])));
-  for (const daftarH of hs) for (const x of daftarH.slice(0, 6)) { const id = x.book_id + ':' + x.page_id; if (!lihat.has(id) && hal.length < 10) { lihat.add(id); hal.push(x); } }
-  if (!hal.length) return kirim({ luar: true, hasil: [], alasan: 'Tidak ditemukan pembahasan di sumber luar.' }, 3600);
+  let gagal = 0;
+  const hs = await Promise.all(kueri.map(k => turath(k, kat).then(r => ({ k, r })).catch(() => { gagal++; return { k, r: [] }; })));
+  // bergiliran antarkueri supaya satu istilah umum tidak menghabiskan jatah halaman
+  for (let i = 0; i < 8 && hal.length < 14; i++) for (const { k, r } of hs) {
+    const x = r[i]; if (!x) continue;
+    const id = x.book_id + ':' + x.page_id;
+    if (!lihat.has(id) && hal.length < 14) { lihat.add(id); hal.push({ ...x, k }); }
+  }
+  if (!hal.length) return gagal
+    ? json({ luar: true, hasil: [], galat: 'Sumber luar belum dapat dihubungi. Silakan coba lagi nanti.' }, 200, { 'cache-control': 'no-store' })
+    : kirim({ luar: true, hasil: [], alasan: 'Tidak ditemukan pembahasan di sumber luar.' }, 3600);
 
   const soal = `Pertanyaan: ${q}` + (P ? `\nMaksud: ${P.ulang}` : '');
   let pilih = [];
   try {
     const o = await llm(env, {
       sistem: SIS_LUAR, tingkat: 'mutu', tahap: 'luar', json: true, maks: 4096, suhu: 0,
-      pesan: soal + '\n\n' + hal.map((x, i) => `Halaman ${i + 1} — ${x.kitab} (${x.penulis}), juz ${x.vol || '-'} hlm ${x.page || '-'}${x.bab ? ', bab: ' + x.bab : ''}:\n${x.teks.slice(0, 3000)}`).join('\n\n'),
+      pesan: soal + '\n\n' + hal.map((x, i) => `Halaman ${i + 1} — ${x.kitab} (${x.penulis}), juz ${x.vol || '-'} hlm ${x.page || '-'}${x.bab ? ', bab: ' + x.bab : ''}:\n${sekitar(x.teks, x.k, 3600)}`).join('\n\n'),
       cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.pilih)); },
     }, ctx);
     pilih = ambilJSON(o.teks).pilih;
   } catch (e) { return json({ luar: true, hasil: [], galat: 'Sumber luar belum dapat diperiksa saat ini.' }, 200, { 'cache-control': 'no-store' }); }
   // pagar tanpa AI: ibarat wajib ada huruf demi huruf di halaman yang diambil
   let lolos = [];
-  for (const x of pilih.slice(0, 4)) {
+  for (const x of pilih.slice(0, 5)) {
     const h = hal[Number(x.h) - 1];
     const ib = String(x.ibarat || '').trim(), ibN = arKetat(ib);
     if (!h || ibN.trim().split(' ').length < 6 || !arKetat(h.teks).includes(ibN)) continue;
