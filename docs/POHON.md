@@ -9,7 +9,8 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
 
 - **Akar: empat rubu' fikih Syafi'i** (urutan Matan Taqrib/Fathul Qarib), dicatat di `tanya/peta/kerangka.json` → `rubu`:
   ibadat (thaharah, shalat, jenazah, zakat, shiyam, itikaf, hajj) · muamalat (muamalah, faraidh, wasiat) · munakahat (nikah) ·
-  jinayat (jinayah, hudud, jihad, shayd, musabaqah, aiman, nadzar, qadha, itq) · pengantar (ulama). Akidah dan tasawuf kelak pohon tersendiri yang disambung.
+  jinayat (jinayah, hudud, jihad, shayd, musabaqah, aiman, nadzar, qadha, itq) · pengantar (ulama).
+- **Akar kedua: akidah Ahlus Sunnah (Asy'ariyah)**, rubu' `akidah`: tauhid (dasar ilmu tauhid) · ilahiyat (ketuhanan) · nubuwwat (kenabian) · samiyyat (perkara akhirat). `kerangka.json` → `akar` memisahkan `fikih` dan `akidah`; mesin (`akarSimpul` di `src/tanya-peta.js`) dan tampilan (`ringkas.json` → `akar`) memakai pembagian ini. Tasawuf kelak akar ketiga.
 - **Inti** (tingkat 0, mis. `thaharah`) dan **cabang pokok** (tingkat 1, mis. `thaharah.wudhu`) tetap, di `kerangka.json`.
 - **Simpul** = satu masalah, id jalur bertitik `inti.cabang.masalah[.rincian]` (mis. `thaharah.wudhu.batal.sentuh`). Induk = id tanpa ruas terakhir.
 - **Butir** = satu gagasan dalam simpul (jenis: takrif, hukum, syarat, rukun, sunah, batal, kecuali, tafsil, kadar, khilaf, dalil, contoh, …),
@@ -35,6 +36,8 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
   - `alat/peta/bangun.py`: membangun SQL ke-6 tabel D1 (`peta_kitab, peta_simpul, peta_butir, peta_rujuk, peta_tali, peta_ganti`), menghitung bobot rekursif & cabang samping, mengangkat status qaul butir tarjih dari `ganti.json`, serta lulus `--uji-sqlite` (`1.311` baris `peta_simpul` termasuk induk kerangka).
   - `src/tanya-peta.js` (tersambung ke `src/tanya.js` & `p/tanya.html` di balik saklar `&peta=1` / `env.PETA === '1'`): mendukung pembangunan vektor simpul 1-bit (`/api/tanya/peta?vektor=0..6` & `?gabung=1` + otomatis lewat `otomatis()`), pemilihan simpul gabungan suara paragraf + vektor + padanan, dan penyusunan jawaban AI berpagar nomor butir pohon + pemeriksa kedua (`c5` / `r9`).
 
+- **Pohon akidah dari Kifayatul Awam (24 Des 2026, Claude Duet)**: `ka` (derajat 1,0) dicerna utuh: **4 inti, 95 simpul, 305 butir (0 ragu)**, 333 dari 334 paragraf dirujuk, ditambah `ulama.al-fudhali`. 55 jawaban baku akidah (total 162), tashih di `docs/TASHIH-AKIDAH.md`, 69 soal uji akidah (uji umum 183/183). Tampil sebagai **Pohon Akidah Ahlus Sunnah** (`?pohon=akidah`) dan **Pohon Kifayatul Awam** (`?kitab=ka`); angka Pohon Utama Fikih tetap 1.299. Rincian kerja: `docs/DUET-AKIDAH.md`.
+
 ## 3. Status tayang produksi (22 Des 2026)
 
 1. **Tayang produksi aktif (`"PETA": "1"` di `wrangler.jsonc`)**:
@@ -42,7 +45,8 @@ Rincian bentuk data: `tanya/peta/SKEMA.md`. Panduan ini merangkum dan mencatat t
    - D1 `pustakadigital` sudah dimuat penuh (`4` kitab, `1.311` simpul, `8.748` butir, `10.759` rujukan, `1.034` tali, `42` tarjih).
    - Indeks vektor simpul 1-bit di KV (`peta-b` & `peta-m`) sudah dibangun utuh (`1.311 / 1.311`, 7 bagian).
    - Uji A/B produksi 8 soal fikih & tarjih lulus (8/8 tepat simpul & tarjih); kutipan di bawah jawaban murni dari rujukan butir pohon (tanpa 2 paragraf pelengkap alur lama); AI tetap jalur gratis (Gemini → Groq).
-2. **Titik lanjut berikutnya**: tumbuhkan akar baru untuk kitab non-fikih (*Kifayatul Awam*, *Bidayatul Hidayah*, *Al-Jurumiyah*, *Ihya' 'Ulumiddin*).
+2. **24 Des 2026**: akidah tayang. D1 kini `5` kitab, `1.410` simpul, `9.053` butir, `11.178` rujukan, `1.072` tali, `42` tarjih; vektor `1.410 / 1.410` (8 bagian). Vektor dibangun lewat `/api/tanya/oto` (sekali panggil satu bagian) atau otomatis saat `/api/tanya/daftar` dibuka; akun tidak memakai Cron.
+3. **Titik lanjut berikutnya**: tasawuf dari *Bidayatul Hidayah* (akar ketiga, pola sama dengan akidah: `akar` baru di `kerangka.json`, `akarSimpul`, `ringkas.json` → `akar`, kartu Peta Ilmu), lalu *Ihya' 'Ulumiddin* dan *Al-Jurumiyah*.
 
 ## 4. Memakai ulang yang sudah ada (bukan mengganti)
 
@@ -82,5 +86,5 @@ Tidak melatih model AI sendiri. "Sarafnya" ialah pohon dan tali antarsimpul; AI 
 2. **Pohon** menjawab yang belum ada di bank; AI merangkai hanya dari butir dan diperiksa.
 3. **Kutipan saja** bila susunan AI tidak lolos pemeriksaan.
 4. **Putaran belajar**: pertanyaan nyata di `tanya_log` yang belum punya jawaban baku → ditulis dan ditashih (aturan di `docs/TASHIH-JAWABAN.md`) → masuk bank.
-Urutan pohon berikutnya: akidah (Kifayatul Awam), lalu tasawuf dan adab (Bidayatul Hidayah, Ihya'), disambung dengan tali ke pohon fikih.
+Urutan pohon berikutnya: akidah (Kifayatul Awam) sudah selesai 24 Des 2026; berikutnya tasawuf dan adab (Bidayatul Hidayah, Ihya'), disambung dengan tali ke pohon fikih dan akidah.
 Catatan: `tanya_log` sampai 24 Des 2026 sebagian besar berisi soal uji, jadi pisahkan dulu dari pertanyaan pembaca.
