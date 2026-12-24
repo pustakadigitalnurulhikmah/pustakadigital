@@ -68,6 +68,18 @@ KITAB = {
         'sampul': '/assets/sampul-fathul-muin-jilid-1.webp',
         'url': '/2026/11/fathul-muin-jilid-1',
     },
+    'ka': {
+        'slug': 'kifayatul-awam',
+        'peran': 'matan',
+        'syarah_dari': None,
+        'derajat': 1.0,
+        'judul': 'Kifayatul Awam',
+        'ar': 'كفاية العوام فيما يجب عليهم من علم الكلام',
+        'penulis': 'Muhammad al-Fudhali',
+        'sampul': '/assets/sampul-kifayatul-awam.webp',
+        'url': '/2026/11/kifayatul-awam',
+        'akar': 'akidah',
+    },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
 JENIS_TALI = set('syarat kecuali khilaf dalil contoh lihat sebab akibat sama'.split())

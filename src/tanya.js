@@ -23,7 +23,7 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
-import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan } from './tanya-peta.js';
+import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -357,6 +357,8 @@ async function hasilCari(env, url, ctx) {
   const lewatPohon = async (teks, P) => {
     const f = await simpulFrasa(env, url, teks, aset).catch(() => null);
     if (!f) return null;
+    // bidang yang dipahami AI harus sejalan dengan akar simpulnya (Tauhid → akidah, Fikih → fikih)
+    if (P && P.bidang && ({ Fikih: 'fikih', Tauhid: 'akidah' })[P.bidang] && ({ Fikih: 'fikih', Tauhid: 'akidah' })[P.bidang] !== akarSimpul(f.id)) return null;
     const D = await daftar(env, url), info = Object.fromEntries(D.kitab.map(k => [k.slug, k]));
     let h = f.baku ? await hasilBaku(env, url, f.id, { info, asetFn: aset }).catch(() => null) : null;
     if (!h) h = await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih: D.kitab, kataFn: kata, asetFn: aset, pasti: f.id }).catch(() => null);
@@ -369,7 +371,7 @@ async function hasilCari(env, url, ctx) {
   const cepat = pintas ? await lewatPohon(q, null) : null;
   if (cepat) return cepat;
   const [D, S, TP, P] = await Promise.all([daftar(env, url), semua(env), topik(env).catch(() => null), sp.get('mesin') === '1' ? null : pahami(env, q, sebelum, ctx)]);
-  if (pintas && P && P.langsung !== false && (!P.bidang || P.bidang === 'Fikih')) { const h = await lewatPohon(P.ulang, P); if (h) return h; }
+  if (pintas && P && P.langsung !== false && (!P.bidang || ['Fikih', 'Tauhid'].includes(P.bidang))) { const h = await lewatPohon(P.ulang, P); if (h) return h; }
   if (!S) return { status: 503, data: { galat: 'Tanya Kitab sedang disiapkan. Coba lagi beberapa menit lagi.' } };
   const pilih = saring(D, sp);
   const info = Object.fromEntries(D.kitab.map(k => [k.slug, k]));

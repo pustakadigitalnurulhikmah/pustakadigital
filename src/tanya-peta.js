@@ -18,7 +18,11 @@ const QAUL_LABEL = {
   dhaif: 'pendapat lemah (dhaif)',
   'mazhab-lain': 'mazhab lain',
 };
-const KITAB_URUT = { mn: 1, fm: 2, mt: 3, fq: 4 };
+const KITAB_URUT = { mn: 1, fm: 2, mt: 3, fq: 4, ka: 5 };
+// Akar pohon: fikih (empat rubu') dan akidah (Kifayatul Awam). Bidang Tauhid hanya ke inti akidah, Fikih hanya ke inti fikih.
+const INTI_AKIDAH = new Set(['tauhid', 'ilahiyat', 'nubuwwat', 'samiyyat']);
+export const akarSimpul = sid => (INTI_AKIDAH.has(String(sid).split('.')[0]) || String(sid).startsWith('ulama.al-fudhali')) ? 'akidah' : 'fikih';
+const BIDANG_AKAR = { Fikih: 'fikih', Tauhid: 'akidah' };
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
@@ -213,7 +217,7 @@ export async function hasilBaku(env, url, id, { info, asetFn }) {
   }
   return {
     hasil: ada.map(p => bentukKutipan(info[p.slug], p.d, p.slug, 0.99)),
-    pohon: { simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot } },
+    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot } },
   };
 }
 export function bentukKutipan(k, d, slug, skor) {
@@ -229,17 +233,24 @@ const UMUM = /\b(apa ?(saja|2)|apa apa saja|siapa saja|ada berapa|berapa (macam|
 
 // ---------- Penelusuran simpul pohon & penyusunan kutipan ----------
 export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, info, pilih, kataFn, asetFn, pasti }) {
-  // Bila pengguna sedang membatasi bidang non-Fikih yang belum ada di pohon fikih, biarkan alur lama bekerja
+  // Akar yang boleh dimasuki: bidang Tauhid → pohon akidah, Fikih (atau kosong) → pohon fikih; bidang lain → alur lama
   const bidSaring = (url.searchParams.get('bidang') || '').trim();
-  if (bidSaring && bidSaring !== 'Fikih') return null;
-  if (P && P.bidang && !['Fikih', ''].includes(P.bidang)) {
-    // Cek apakah hasil teratas alur lama didominasi non-Fikih
-    const nonFikih = (hasilLama || []).filter(h => h.bidang !== 'Fikih').length;
-    if (hasilLama && hasilLama.length && (hasilLama[0].bidang !== 'Fikih' || nonFikih >= hasilLama.length / 2)) return null;
+  if (bidSaring && !BIDANG_AKAR[bidSaring]) return null;
+  let akar = pasti ? akarSimpul(pasti) : BIDANG_AKAR[bidSaring] || (P && BIDANG_AKAR[P.bidang]) || '';
+  if (!pasti && !bidSaring && P && P.bidang && !BIDANG_AKAR[P.bidang]) {
+    // Cek apakah hasil teratas alur lama didominasi bidang yang tidak punya pohon
+    const luar = (hasilLama || []).filter(h => !BIDANG_AKAR[h.bidang]).length;
+    if (hasilLama && hasilLama.length && (!BIDANG_AKAR[hasilLama[0].bidang] || luar >= hasilLama.length / 2)) return null;
   }
-
-  // dua kutipan teratas sama-sama bukan fikih (mis. taubat → Kitab at-Taubah): pokoknya di luar pohon fikih
-  if (!pasti && hasilLama && hasilLama.length > 1 && hasilLama[0].bidang !== 'Fikih' && hasilLama[1].bidang !== 'Fikih') return null;
+  // tanpa bidang: dua kutipan teratas menentukan akar (mis. taubat → Kitab at-Taubah: di luar pohon; sifat 20 → akidah)
+  if (!akar && hasilLama && hasilLama.length > 1) {
+    const b0 = BIDANG_AKAR[hasilLama[0].bidang], b1 = BIDANG_AKAR[hasilLama[1].bidang];
+    if (!b0 && !b1) return null;
+    akar = b0 && b0 === b1 ? b0 : b0 || b1;
+  }
+  akar = akar || 'fikih';
+  const bidAkar = akar === 'akidah' ? 'Tauhid' : 'Fikih';
+  if (!pasti && hasilLama && hasilLama.length > 1 && hasilLama[0].bidang !== bidAkar && hasilLama[1].bidang !== bidAkar) return null;
 
   const st = await cekD1Peta(env);
   if (!st || !st.siap) return null;
@@ -249,7 +260,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   if (pasti) skorSimpul.set(pasti, 9);
   const frasaUtuh = new Set(), judulCocok = [];
   const umum = UMUM.test(q) || !!(P && UMUM.test(P.ulang));
-  const tambahSkor = (sid, v) => { if (sid) skorSimpul.set(sid, (skorSimpul.get(sid) || 0) + v); };
+  const tambahSkor = (sid, v) => { if (sid && akarSimpul(sid) === akar) skorSimpul.set(sid, (skorSimpul.get(sid) || 0) + v); };
 
   // 1. Suara dari paragraf kitab fikih terpilih (mt, fq, mn, fm)
   const parKandidat = (calon || []).filter(c => c.d && c.d[0] && (c.kait || c.nilai >= 0.56)).slice(0, 14);
@@ -462,6 +473,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     hasil: hasilGabung,
     pohon: {
       umum,
+      akar,
       ...(bakuBoleh(alihIds[0]) ? { bakuId: alihIds[0] } : {}),
       simpul: simpulInfo,
       ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
@@ -489,6 +501,24 @@ Aturan mutlak:
 - SETIAP kalimat WAJIB mencantumkan "n": daftar nomor Butir Pohon yang menjadi sandarannya (mis. [1] atau [1, 3]). Kalimat tanpa nomor butir yang sah akan dibuang mesin.
 - Bila pertanyaan meminta beberapa hal (syarat, rukun, sebab, macam, golongan), kalimat pertama WAJIB menyebut SEMUANYA secara lengkap dalam satu kalimat yang mengalir; jangan hanya menyebut yang pertama. Bila kitab berbeda bilangan, jelaskan singkat bahwa bedanya pada cara menghitung.
 - 2–6 kalimat bahasa Indonesia baku yang mengalir seperti penjelasan guru, hangat dan mudah dipahami. Jangan menulis nomor [1] atau tanda bintang di dalam teks kalimat. Jangan berfatwa untuk kasus pribadi.
+- "tegas" = true bila butir-butir tersebut menjawab pertanyaan secara langsung; false bila hanya membahas masalah yang berdekatan.
+
+Balas HANYA dengan JSON:
+{"tegas": true, "kalimat": [{"k": "kalimat jawaban yang jernih", "n": [1, 2]}]}`;
+
+const SIS_JAWAB_AKIDAH = `Anda adalah guru akidah Ahlus Sunnah wal Jama'ah (Asy'ariyah) yang menyusun jawaban di Pustaka Digital Nurul Hikmah.
+Anda diberikan daftar BUTIR POHON PENGETAHUAN yang telah ditashih dari kitab Kifayatul Awam karya Syaikh Muhammad al-Fudhali.
+
+Aturan mutlak:
+- Susun jawaban HANYA dari informasi yang tertulis di dalam Butir Pohon bernomor. Jangan menambah sifat, dalil, ayat, angka, atau pendapat dari luar butir.
+- Kalimat pertama langsung menjawab inti pertanyaan secara jernih.
+- Kalimat tentang Allah harus terhindar dari kesan jisim, arah, tempat, dan berbilang. Ta'alluq disebut jenisnya persis seperti di butir.
+- Perbedaan pendapat disebut bersama nama pemegangnya sebagaimana di butir; pendapat Mu'tazilah atau mazhab lain hanya disebut bila relevan dan tetap disebut sebagai pendapat mereka. Jangan mengunggulkan pendapat kecuali butir menyatakannya.
+- Hukum kufur, bid'ah, atau fasik ditulis sebagai keterangan kitab lengkap dengan syaratnya; jangan memvonis orang atau kelompok tertentu.
+- Jelaskan istilah singkat bila perlu (jirim, 'aradh, hal, ta'alluq, tasalsul, daur), hanya sejauh yang ada di butir.
+- SETIAP kalimat WAJIB mencantumkan "n": daftar nomor Butir Pohon yang menjadi sandarannya (mis. [1] atau [1, 3]). Kalimat tanpa nomor butir yang sah akan dibuang mesin.
+- Bila pertanyaan meminta beberapa hal (sifat, dalil, macam), kalimat pertama WAJIB menyebut SEMUANYA secara lengkap.
+- 2–6 kalimat bahasa Indonesia baku yang mengalir seperti penjelasan guru. Jangan menulis nomor [1] atau tanda bintang di dalam teks kalimat.
 - "tegas" = true bila butir-butir tersebut menjawab pertanyaan secara langsung; false bila hanya membahas masalah yang berdekatan.
 
 Balas HANYA dengan JSON:
@@ -548,7 +578,7 @@ export async function ringkasDenganPeta(env, ctx, { d, kut, periksaJawabanFn }) 
   let terbaik = null;
   const coba = async (mulai, lewati) => {
     const o = await llm(env, {
-      sistem: SIS_JAWAB_PETA, pesan, tingkat: 'mutu', tahap: 'ringkas-peta', json: true, maks: 3500, suhu: 0.15, waktu: 30000, mulai, lewati,
+      sistem: ph.akar === 'akidah' ? SIS_JAWAB_AKIDAH : SIS_JAWAB_PETA, pesan, tingkat: 'mutu', tahap: 'ringkas-peta', json: true, maks: 3500, suhu: 0.15, waktu: 30000, mulai, lewati,
       cek: t => { const j = ambilJSON(t); return !!(j && Array.isArray(j.kalimat) && j.kalimat.length); },
     }, ctx);
     const j = ambilJSON(o.teks);

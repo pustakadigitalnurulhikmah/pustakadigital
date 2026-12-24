@@ -3,13 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah</title>
-<meta name="description" content="Koleksi Pohon Pengetahuan Fikih Syafi’i: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, dan Fathul Mu’in dalam rincian &amp; bagan pohon interaktif.">
+<meta name="description" content="Koleksi Pohon Pengetahuan Fikih Syafi’i dan Akidah Ahlus Sunnah: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu’in, dan Kifayatul Awam dalam rincian &amp; bagan pohon interaktif.">
 <link rel="canonical" href="https://pustakadigital.com/p/peta-ilmu">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pustaka Digital Nurul Hikmah">
 <meta property="og:url" content="https://pustakadigital.com/p/peta-ilmu">
 <meta property="og:title" content="Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah">
-<meta property="og:description" content="Koleksi Pohon Pengetahuan Fikih Syafi’i: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, dan Fathul Mu’in dalam rincian &amp; bagan pohon interaktif.">
+<meta property="og:description" content="Koleksi Pohon Pengetahuan Fikih Syafi’i dan Akidah Ahlus Sunnah: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu’in, dan Kifayatul Awam dalam rincian &amp; bagan pohon interaktif.">
 <meta property="og:image" content="https://pustakadigital.com/assets/og-pustaka.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c3a28">
@@ -23,7 +23,7 @@
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/p/peta-ilmu","description":"Koleksi Pohon Pengetahuan Fikih Syafi’i: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, dan Fathul Mu’in dalam rincian & bagan pohon interaktif.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://pustakadigital.com/"},{"@type":"ListItem","position":2,"name":"Peta Ilmu","item":"https://pustakadigital.com/p/peta-ilmu"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Koleksi Pohon Pengetahuan – Peta Ilmu – Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/p/peta-ilmu","description":"Koleksi Pohon Pengetahuan Fikih Syafi’i dan Akidah Ahlus Sunnah: Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu’in, dan Kifayatul Awam dalam rincian & bagan pohon interaktif.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://pustakadigital.com/"},{"@type":"ListItem","position":2,"name":"Peta Ilmu","item":"https://pustakadigital.com/p/peta-ilmu"}]}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T5YYYLVZBX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-T5YYYLVZBX');</script>
 </head>
@@ -322,14 +322,20 @@
 <script>
 (function(){
 var B='/tanya/peta/',K,H,H_PR,R,GANTI={},JUDUL={},ARAB={},KODE_SIM={},KOL_MAP={},DATA={},PR={},SIM={},ANAK={};
-var RUBU_NAMA={ibadat:"Ibadat",muamalat:"Muamalat",munakahat:"Munakahat",jinayat:"Jinayat",pengantar:"Pengantar"};
+var RUBU_NAMA={ibadat:"Ibadat",muamalat:"Muamalat",munakahat:"Munakahat",jinayat:"Jinayat",pengantar:"Pengantar",akidah:"Akidah"};
+// AKAR_U: akar Pohon Utama yang sedang dibuka ('fikih' | 'akidah')
+var AKAR_U='fikih',INTI_AKAR={};
+var UTAMA={fikih:{nama:'Pohon Utama Fikih Syafi‘i',ar:'الفقه الشافعي',by:'Gabungan & Tarjih 4 Kitab Pokok',badge:'Pohon Utama · Gabungan & Tarjih',cari:'Cari masalah dalam Pohon Utama, mis. batal wudhu, qashar, wakaf…'},
+  akidah:{nama:'Pohon Akidah Ahlus Sunnah',ar:'عَقِيدَةُ أَهْلِ السُّنَّةِ وَالْجَمَاعَةِ',by:'Asy‘ariyah · Kifayatul Awam',badge:'Pohon Utama · Akidah',cari:'Cari masalah akidah, mis. sifat qudrah, mukjizat, syafaat…'}};
+function akarId(id){id=String(id||'');if(id.indexOf('ulama.al-fudhali')===0)return 'akidah';return INTI_AKAR[id.split('.')[0]]||'fikih'}
+function statU(){return (R&&R.akar&&R.akar[AKAR_U])||R||{}}
 var Q={ashah:'al-ashah',azhar:'al-azhar',shahih:'ash-shahih',mutamad:'',qil:'pendapat lemah',dhaif:'pendapat lemah',qadim:'qaul qadim','mazhab-lain':'mazhab lain'};
 
 var sp0=new URLSearchParams(location.search);
 // pilihanAktif: null = tampil galeri koleksi pohon; '' = fokus Pohon Utama; 'mt'|'fq'|'mn'|'fm' = fokus Pohon Kitab
 var pilihanAktif=null;
 if(sp0.get('kitab')){pilihanAktif=sp0.get('kitab')}
-else if(sp0.get('pohon')==='utama'||sp0.get('tampil')||location.hash.length>1){pilihanAktif=''}
+else if(sp0.get('pohon')==='utama'||sp0.get('pohon')==='akidah'||sp0.get('tampil')||location.hash.length>1){pilihanAktif='';if(sp0.get('pohon')==='akidah')AKAR_U='akidah'}
 var modeTampil=sp0.get('tampil')==='bagan'?'bagan':'daftar';
 var modeSusun=sp0.get('susun')==='bab'?'bab':'masalah';
 
@@ -342,9 +348,10 @@ function sampulPohon(peran){return peran==='utama'?'/assets/pohon-utama.svg':(pe
 function hitungStat(kk){
   if(!K||!R)return {inti:0,cabang:0,masalah:0};
   if(!kk){
-    var jInti=Object.keys(K.rubu).filter(function(ru){return K.rubu[ru].some(function(n){return !!K.inti[n]})}).length;
-    var jCab=Object.keys(K.inti).length;
-    return {inti:jInti,cabang:jCab,masalah:R.simpul||0};
+    var su=statU(),si=su.inti||{};
+    var jInti=Object.keys(K.rubu).filter(function(ru){return K.rubu[ru].some(function(n){return !!K.inti[n]&&si[n]&&si[n][0]>0})}).length;
+    var jCab=Object.keys(si).filter(function(n){return si[n]&&si[n][0]>0&&K.inti[n]}).length;
+    return {inti:jInti,cabang:jCab,masalah:su.simpul||0};
   }
   var ki=kk.inti||{};
   var jInti=Object.keys(K.rubu).filter(function(ru){return K.rubu[ru].some(function(n){return ki[n]&&ki[n][0]>0})}).length;
@@ -363,7 +370,7 @@ function muatInti(n){
 }
 
 function simpulAdaDiPohon(id,kd){
-  if(!kd)return true;
+  if(!kd)return akarId(id)===AKAR_U;
   var ks=KODE_SIM[id];
   if(ks)return ks.indexOf(kd)>=0;
   var s=SIM[id];
@@ -371,7 +378,11 @@ function simpulAdaDiPohon(id,kd){
   return false;
 }
 function cabangAdaDiPohon(id,kd){
-  if(!kd)return true;
+  if(!kd){
+    if(akarId(id)===AKAR_U)return true;
+    var pu=id+'.';
+    return Object.keys(JUDUL).some(function(x){return x.indexOf(pu)===0&&akarId(x)===AKAR_U});
+  }
   if(simpulAdaDiPohon(id,kd))return true;
   var pref=id+'.';
   return Object.keys(KODE_SIM).some(function(x){return x.indexOf(pref)===0&&KODE_SIM[x].indexOf(kd)>=0});
@@ -419,7 +430,7 @@ function isiSimpulHTML(id,kd){
   var t=(s.tali||[]).filter(function(x){return cabangAdaDiPohon(x.ke,kd)}).map(function(x){
     return '<a data-ke="'+esc(x.ke)+'">'+esc(x.j)+': '+esc(judul(x.ke))+'</a>';
   }).join('');
-  var band=kd?'<div class="pt-banding"><a data-utama="'+esc(id)+'">Bandingkan masalah ini di Pohon Utama (4 kitab) →</a></div>':'';
+  var band=kd&&akarId(id)==='fikih'?'<div class="pt-banding"><a data-utama="'+esc(id)+'">Bandingkan masalah ini di Pohon Utama (4 kitab) →</a></div>':'';
   return gantiHTML(id,kd)+(b?'<ul class="pt-b">'+b+'</ul>':'')+band+(t?'<div class="pt-tali">Terkait: '+t+'</div>':'');
 }
 
@@ -444,7 +455,7 @@ function intiHTML(n,kd){
 }
 
 function bukaInti(el){
-  var n=el.dataset.inti,isi=el.querySelector('.pt-isi'),kunci=(pilihanAktif||'_utama');
+  var n=el.dataset.inti,isi=el.querySelector('.pt-isi'),kunci=(pilihanAktif||'_utama_'+AKAR_U);
   if(isi.dataset.ok===kunci)return Promise.resolve();
   if(el._pr&&el._prK===kunci)return el._pr;
   isi.textContent='Memuat…';
@@ -468,7 +479,7 @@ function sinkronURL(hashBaru){
   if(pilihanAktif===null){
     u.searchParams.delete('kitab');u.searchParams.delete('pohon');u.searchParams.delete('tampil');u.searchParams.delete('susun');u.hash='';
   }else if(pilihanAktif===''){
-    u.searchParams.delete('kitab');u.searchParams.set('pohon','utama');
+    u.searchParams.delete('kitab');u.searchParams.set('pohon',AKAR_U==='akidah'?'akidah':'utama');
     if(modeTampil==='bagan')u.searchParams.set('tampil','bagan');else u.searchParams.delete('tampil');
     u.searchParams.delete('susun');
     if(hashBaru!==undefined)u.hash=hashBaru?'#'+hashBaru:'';
@@ -484,11 +495,19 @@ function sinkronURL(hashBaru){
 function renderGaleri(){
   var box=document.getElementById('ptKoleksi');if(!box||!R)return;
   var kol=R.koleksi||[];
-  var stU=hitungStat(null);
+  var aSim0=AKAR_U;AKAR_U='fikih';var stU=hitungStat(null);AKAR_U=aSim0;
   var html='<a class="hp-card hp-utama" data-pilih="" href="/p/peta-ilmu?pohon=utama">'+
     '<span class="hp-cov"><img src="'+sampulPohon('utama')+'" alt="Pohon Utama Fikih Syafi‘i" width="200" height="300"><em class="hp-b">Pohon Utama</em></span>'+
-    '<h3>Pohon Utama Fikih Syafi‘i</h3><p class="hp-by">Gabungan &amp; Tarjih '+kol.length+' Kitab</p>'+
+    '<h3>Pohon Utama Fikih Syafi‘i</h3><p class="hp-by">Gabungan &amp; Tarjih '+kol.filter(function(k){return k.akar!=='akidah'}).length+' Kitab</p>'+
     '<span class="hp-n">'+stU.inti+' inti · '+stU.cabang+' cabang · '+stU.masalah.toLocaleString('id-ID')+' masalah</span></a>';
+  if(R.akar&&R.akar.akidah){
+    var aSim=AKAR_U;AKAR_U='akidah';var stA=hitungStat(null);AKAR_U=aSim;
+    var jA=kol.filter(function(k){return k.akar==='akidah'}).length;
+    html+='<a class="hp-card hp-utama" data-pilih="" data-akar="akidah" href="/p/peta-ilmu?pohon=akidah">'+
+    '<span class="hp-cov"><img src="'+sampulPohon('utama')+'" alt="Pohon Akidah Ahlus Sunnah" width="200" height="300"><em class="hp-b">Pohon Utama</em></span>'+
+    '<h3>Pohon Akidah Ahlus Sunnah</h3><p class="hp-by">Asy‘ariyah · '+jA+' Kitab</p>'+
+    '<span class="hp-n">'+stA.inti+' inti · '+stA.cabang+' cabang · '+stA.masalah.toLocaleString('id-ID')+' masalah</span></a>';
+  }
   kol.forEach(function(k){
     var st=hitungStat(k);
     var lbl=k.peran==='matan'?'Matan':'Syarah';
@@ -535,16 +554,16 @@ function renderTampilan(){
     inp.placeholder='Cari masalah dalam '+nama+'…';
     segSusun.hidden=false;susunUtama.hidden=true;
   }else{
-    var namaU='Pohon Utama Fikih Syafi‘i';
+    var U=UTAMA[AKAR_U]||UTAMA.fikih,namaU=U.nama;
     jdlHal.textContent=namaU;
-    subHal.textContent='Gabungan & tarjih 4 kitab pokok · '+st.inti+' inti · '+st.cabang+' cabang · '+st.masalah.toLocaleString('id-ID')+' masalah';
+    subHal.textContent=(AKAR_U==='akidah'?'Ahlus Sunnah wal Jama‘ah (Asy‘ariyah) · ':'Gabungan & tarjih 4 kitab pokok · ')+st.inti+' inti · '+st.cabang+' cabang · '+st.masalah.toLocaleString('id-ID')+' masalah';
     img.src=sampulPohon('utama');img.alt=namaU;
-    bdg.textContent='Pohon Utama · Gabungan & Tarjih';
+    bdg.textContent=U.badge;
     nm.textContent=namaU;
-    by.textContent='Gabungan & Tarjih 4 Kitab Pokok';
+    by.textContent=U.by;
     lk.hidden=true;
-    inp.placeholder='Cari masalah dalam Pohon Utama, mis. batal wudhu, qashar, wakaf…';
-    segSusun.hidden=true;susunUtama.hidden=false;
+    inp.placeholder=U.cari;
+    segSusun.hidden=true;susunUtama.hidden=AKAR_U!=='fikih';
   }
 
   document.querySelectorAll('#ptSegSusun button').forEach(function(b){b.classList.toggle('on',b.dataset.susun===modeSusun)});
@@ -578,11 +597,11 @@ function renderTampilan(){
       var daftarInti=K.rubu[ru].filter(function(n){
         if(!K.inti[n])return false;
         if(kk)return !!(kk.inti&&kk.inti[n]&&kk.inti[n][0]>0);
-        return true;
+        var su=statU().inti||{};return !!(su[n]&&su[n][0]>0);
       });
       if(!daftarInti.length)return;
       html+='<section class="pt-rubu"><h2>'+esc(RUBU_NAMA[ru]||ru)+'</h2>'+daftarInti.map(function(n){
-        var stI=kk?(kk.inti&&kk.inti[n]):(R&&R.inti&&R.inti[n]);
+        var stI=kk?(kk.inti&&kk.inti[n]):(statU().inti||{})[n];
         var jml=stI?stI[0]+' masalah':'';
         return '<details class="pt-inti" data-inti="'+esc(n)+'"><summary><b>'+esc(K.inti[n][0])+'</b><span class="n" data-n="'+esc(n)+'">'+esc(jml)+'</span></summary><div class="pt-isi"></div></details>';
       }).join('')+'</section>';
@@ -620,8 +639,8 @@ function bangunDataBagan(){
   }
 
   var st=hitungStat(kk||null);
-  var akarJudul=kk?'Pohon '+kk.judul:"Pohon Utama Fikih Syafi'i";
-  var akarAr=kk?(kk.ar||''):'الفقه الشافعي';
+  var akarJudul=kk?'Pohon '+kk.judul:(UTAMA[AKAR_U]||UTAMA.fikih).nama;
+  var akarAr=kk?(kk.ar||''):(UTAMA[AKAR_U]||UTAMA.fikih).ar;
   var akarSub=st.inti+' inti · '+st.cabang+' cabang · '+st.masalah+' masalah';
   var akar={id:'_akar',judul:akarJudul,ar:akarAr,sub:akarSub,lv:0,anak:[]};
   peta._akar=akar;
@@ -643,9 +662,9 @@ function bangunDataBagan(){
   }else{
     Object.keys(K.rubu).forEach(function(ru){
       var rid='_rubu_'+ru;
-      var intis=K.rubu[ru].filter(function(n){return K.inti[n]&&(kk?!!(kk.inti&&kk.inti[n]&&kk.inti[n][0]):true)}).map(function(n){
+      var intis=K.rubu[ru].filter(function(n){return K.inti[n]&&(kk?!!(kk.inti&&kk.inti[n]&&kk.inti[n][0]):!!((statU().inti||{})[n]))}).map(function(n){
         var nd=buatSimpul(n,2);
-        if(nd){var stI=kk?(kk.inti&&kk.inti[n]):(R&&R.inti&&R.inti[n]);if(stI)nd.sub=stI[0]+' masalah'}
+        if(nd){var stI=kk?(kk.inti&&kk.inti[n]):(statU().inti||{})[n];if(stI)nd.sub=stI[0]+' masalah'}
         return nd;
       }).filter(Boolean);
       if(!intis.length)return;
@@ -875,7 +894,9 @@ function tuju(id,gantiHash){
   if(!id)return;
   if(pilihanAktif===null){pilihanAktif='';renderTampilan()}
   if(pilihanAktif&&!cabangAdaDiPohon(id,pilihanAktif)){
-    pilihanAktif='';modeSusun='masalah';renderTampilan();
+    pilihanAktif='';modeSusun='masalah';AKAR_U=akarId(id);renderTampilan();
+  }else if(pilihanAktif===''&&akarId(id)!==AKAR_U&&id.indexOf('.')>0){
+    AKAR_U=akarId(id);BG.mekar={};renderTampilan();
   }
   if(modeTampil==='bagan'){
     mekarkanJalurBagan(id);bukaRincianBagan(id);pusatkanSimpul(id);return;
@@ -948,7 +969,7 @@ document.addEventListener('click',function(e){
   if(pk){
     e.preventDefault();
     pilihanAktif=pk.dataset.pilih||'';
-    if(!pilihanAktif)modeSusun='masalah';
+    if(!pilihanAktif){modeSusun='masalah';AKAR_U=pk.dataset.akar||'fikih'}
     BG.mekar={};BG.aktif='';
     document.getElementById('bgPanel').hidden=true;
     document.getElementById('ptCari').value='';
@@ -962,13 +983,14 @@ document.addEventListener('click',function(e){
   if(bu){
     e.preventDefault();
     var tid=bu.getAttribute('data-utama');
-    pilihanAktif='';modeSusun='masalah';
+    pilihanAktif='';modeSusun='masalah';AKAR_U=akarId(tid);
     sinkronURL(tid);renderTampilan();tuju(tid,false);
     return;
   }
   var pu=e.target.closest('[data-pindah-utama]');
   if(pu){
     e.preventDefault();
+    var kkP=KOL_MAP[pilihanAktif];AKAR_U=(kkP&&kkP.akar)||AKAR_U;
     pilihanAktif='';modeSusun='masalah';
     sinkronURL('');renderTampilan();cari(document.getElementById('ptCari').value);
     return;
@@ -1001,6 +1023,8 @@ Promise.all([
   ambil('ganti.json').catch(function(){return []})
 ]).then(function(r){
   K=r[0];R=r[1];
+  var AK=K.akar||{fikih:Object.keys(K.rubu)};
+  Object.keys(AK).forEach(function(a){(AK[a]||[]).forEach(function(ru){(K.rubu[ru]||[]).forEach(function(n){INTI_AKAR[n]=a})})});
   var dg=Array.isArray(r[2])?r[2]:((r[2]&&r[2].ganti)||[]);
   dg.forEach(function(g){if(g&&g.simpul)(GANTI[g.simpul]=GANTI[g.simpul]||[]).push(g)});
   if(R){
@@ -1031,7 +1055,7 @@ Promise.all([
 <div class="copy">© <span id="thn">2026</span> Pustaka Digital Nurul Hikmah. Hak cipta dilindungi.</div>
 </div>
 </footer>
-<script src="/assets/a.js?v=53"></script>
+<script src="/assets/a.js?v=54"></script>
 <script defer src="/assets/lib/lenis.min.js?v=1328"></script><script defer src="/assets/lib/gsap.min.js?v=3151"></script><script defer src="/assets/lib/ScrollTrigger.min.js?v=3151"></script><script defer src="/assets/lib/motion.min.js?v=14140"></script><script defer src="/assets/gerak.js?v=1"></script>
 <script defer src="/assets/akun.js?v=6"></script>
 <script defer src="/assets/pro.js?v=4"></script>

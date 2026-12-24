@@ -37,7 +37,7 @@ for (const [kd, slugs] of Object.entries(KITAB)) {
 const fk = P('tanya/peta/jawab/kunci.json');
 const KUNCI = fs.existsSync(fk) ? baca(fk) : {}, kunciBaru = {};
 const sidik = t => crypto.createHash('sha1').update(t).digest('hex').slice(0, 10);
-const URUT = { mt: 0, mn: 1, fm: 2, fq: 3 };
+const URUT = { mt: 0, mn: 1, fm: 2, fq: 3, ka: 4 };
 const J = {}, FR = {};
 let id = null;
 fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b, no) => {

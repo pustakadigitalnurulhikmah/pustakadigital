@@ -90,11 +90,11 @@ Tanyakan dulu bila: harus menghapus atau mengubah data lama, mengubah id terkunc
 ## Progres
 | Tahap | Status | Catatan |
 |---|---|---|
-| 1 Cerna | belum | |
-| 2 Tashih butir | belum | |
-| 3 Jawaban baku | belum | |
-| 4 Tashih jawaban | belum | |
-| 5 Mesin dan tampilan | belum | |
+| 1 Cerna | selesai (24 Des) | 4 inti + ulama.al-fudhali: 95 simpul, 305 butir; 333 dari 334 paragraf dirujuk (00001 basmalah saja); periksa.py 0 galat; peta bab di `alat/peta/bab.json` |
+| 2 Tashih butir | selesai (24 Des) | 305 butir dibandingkan dengan kolom Arab; 2 diperbaiki (istilah hadits an-nafs, kalimat wali), 0 ragu; `--kunci-simpan` (1.394 id) dan `hal.py` dijalankan. Catatan Tahap 5: `ringkas.json` kini menjumlah akidah ke total, perlu dipisah per akar |
+| 3 Jawaban baku | selesai (24 Des) | 54 jawaban baku akidah (+1 pengarang) di `jawab.txt`; `jawab.mjs --uji` 0 galat, 114/114 fikih tetap; total 162 jawaban |
+| 4 Tashih jawaban | selesai (24 Des) | `docs/TASHIH-AKIDAH.md`; al-Bajuri, Tuhfatul Murid, Syarh Umm al-Barahin tidak ada di Shamela/Turath, dicocokkan ke al-'Adawi, an-Nafrawi, az-Zarkasyi, ar-Ramli, al-Qasthalani; 0 jawaban diubah |
+| 5 Mesin dan tampilan | selesai (24 Des) | Mesin: `akarSimpul` (fikih/akidah) di `src/tanya-peta.js`, pencarian pohon disaring per akar, sistem jawab akidah tersendiri; 65 uji akidah ditambah (uji-umum 179/179, jawab 179/179, SQLite lulus). Tampilan: `ringkas.json` kini punya `akar` (fikih 1.299 simpul tetap, akidah 95), Peta Ilmu punya kartu Pohon Akidah Ahlus Sunnah (`?pohon=akidah`) dan Pohon Kifayatul Awam (`?kitab=ka`), beranda dan Koleksi ditambah dua kartu, tombol Lihat Pohon Kitab di halaman Kifayatul Awam (`a.js?v=54`). `sw.js` tidak perlu diubah (versi `?v=` lama dibuang sendiri). Uji dijalankan tanpa `npm install` (SDK diganti tiruan di luar repo) |
 | 6 Tayang | belum | |
 | 7 Uji situs | belum | |
 | 8 Tutup | belum | |

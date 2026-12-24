@@ -1,0 +1,17 @@
+{
+ "catatan": "Peta bab untuk kitab yang kolom bab di tanya/data kosong. Tiap baris: [id paragraf awal, nama bab]; berlaku sampai baris berikutnya. Data kitab tidak diubah.",
+ "ka": [
+  ["00001", "Pembukaan pengarang"],
+  ["00010", "Wajib mengetahui lima puluh akidah, dalil, dan taklid"],
+  ["00015", "Hukum akal: wajib, mustahil, dan jaiz"],
+  ["00038", "Sifat salbiyah dan wujud (sifat 1–6)"],
+  ["00128", "Sifat ma'ani (sifat 7–13)"],
+  ["00204", "Sifat ma'nawiyah (sifat 14–20) dan takwin"],
+  ["00227", "Dua puluh sifat mustahil; ahwal dan i'tibarat"],
+  ["00260", "Yang jaiz bagi Allah: qadha dan qadar, perbuatan hamba, melihat Allah"],
+  ["00281", "Keutamaan rasul, mukjizat, jumlah rasul, sahabat, putra-putri Nabi"],
+  ["00302", "Sifat wajib, mustahil, dan jaiz bagi rasul"],
+  ["00318", "Perkara sam'iyyat: telaga, syafaat, dosa besar, penyakit hati"],
+  ["00327", "Penutup: iman, nasab, dan sifat fisik Nabi"]
+ ]
+}

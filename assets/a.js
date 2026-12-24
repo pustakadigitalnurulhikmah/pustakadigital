@@ -97,7 +97,7 @@ function urutBaca(all){var LS;try{LS=localStorage}catch(e){return all}
 
 /* revisi 100: tombol Lihat Pohon Kitab di halaman kitab yang sudah dipetakan */
 (function(){var b=document.querySelector('.kh-bacaan');if(!b)return;
-  var p=location.pathname.replace(/\.html$/,''),P=[[/\/matan-taqrib(?:-arab)?$/,'mt'],[/\/fathul-qarib(?:-tahqiq)?$/,'fq'],[/\/minhajut-thalibin(?:-jilid-\d+|-arab)?$/,'mn'],[/\/fathul-muin(?:-jilid-\d+|-arab)?$/,'fm']],kd='';
+  var p=location.pathname.replace(/\.html$/,''),P=[[/\/matan-taqrib(?:-arab)?$/,'mt'],[/\/fathul-qarib(?:-tahqiq)?$/,'fq'],[/\/minhajut-thalibin(?:-jilid-\d+|-arab)?$/,'mn'],[/\/fathul-muin(?:-jilid-\d+|-arab)?$/,'fm'],[/\/kifayatul-awam(?:-arab)?$/,'ka']],kd='';
   for(var i=0;i<P.length;i++)if(P[i][0].test(p)){kd=P[i][1];break}
   if(!kd)return;
   var a=document.createElement('a');a.className='kh-pohon';a.href='/p/peta-ilmu?kitab='+kd;
