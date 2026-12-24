@@ -7,7 +7,8 @@
     "abu-syuja",
     "ibnu-qasim",
     "muqaddimah",
-    "nawawi"
+    "nawawi",
+    "al-fudhali"
    ]
   ],
   "thaharah": [
@@ -280,9 +281,54 @@
     "kitabah",
     "ummu-walad"
    ]
+  ],
+  "tauhid": [
+   "Dasar ilmu tauhid",
+   [
+    "lima-puluh-akidah",
+    "dalil",
+    "taklid",
+    "hukum-akal",
+    "iman",
+    "ahwal"
+   ]
+  ],
+  "ilahiyat": [
+   "Ketuhanan",
+   [
+    "sifat-wajib",
+    "sifat-mustahil",
+    "sifat-jaiz",
+    "qadha-qadar",
+    "perbuatan-hamba",
+    "ruyatullah",
+    "quran"
+   ]
+  ],
+  "nubuwwat": [
+   "Kenabian",
+   [
+    "sifat-wajib",
+    "sifat-mustahil",
+    "sifat-jaiz",
+    "jumlah-rasul",
+    "keutamaan",
+    "mukjizat",
+    "nabi-muhammad",
+    "sahabat"
+   ]
+  ],
+  "samiyyat": [
+   "Perkara akhirat dan yang mengiringinya",
+   [
+    "telaga",
+    "syafaat",
+    "dosa-besar",
+    "penyakit-hati"
+   ]
   ]
  },
- "pohon": "Pohon pengetahuan fikih Syafi'i. Akar: empat rubu' (urutan Matan Taqrib/Fathul Qarib). Akidah dan tasawuf kelak pohon tersendiri.",
+ "pohon": "Pohon pengetahuan: akar fikih Syafi'i (empat rubu', urutan Matan Taqrib/Fathul Qarib) dan akar akidah Ahlus Sunnah (Kifayatul Awam). Tasawuf kelak pohon tersendiri.",
  "rubu": {
   "ibadat": [
    "thaharah",
@@ -314,6 +360,24 @@
   ],
   "pengantar": [
    "ulama"
+  ],
+  "akidah": [
+   "tauhid",
+   "ilahiyat",
+   "nubuwwat",
+   "samiyyat"
+  ]
+ },
+ "akar": {
+  "fikih": [
+   "ibadat",
+   "muamalat",
+   "munakahat",
+   "jinayat",
+   "pengantar"
+  ],
+  "akidah": [
+   "akidah"
   ]
  }
 }

@@ -8,6 +8,7 @@ import json, glob, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from periksa import KITAB, DATA, PETA, muat_paragraf_kitab
 
+BAB = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bab.json'), encoding='utf-8'))
 daftar = {k['slug']: k for k in json.load(open(os.path.join(DATA, 'daftar.json'), encoding='utf-8'))['kitab']}
 hasil = {}
 pid_meta = {}  # kode -> pid -> (urut_par, jilid_no, bab_nama, hal)
@@ -17,7 +18,11 @@ for kode, k in KITAB.items():
     hal = {}
     pm = {}
     bab_terakhir = 'Mukadimah'
+    peta_bab = BAB.get(kode, [])
     for urut_p, (pid, s, r) in enumerate(muat_paragraf_kitab(kode)):
+        for awal, nama in peta_bab:
+            if str(r[0]) >= awal and not (r[1] or '').strip():
+                bab_terakhir = nama
         hal[pid] = [s, r[3]]
         m_jil = re.search(r'jilid-(\d+)$', s)
         jil = int(m_jil.group(1)) if m_jil else 0

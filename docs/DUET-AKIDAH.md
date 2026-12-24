@@ -90,7 +90,7 @@ Tanyakan dulu bila: harus menghapus atau mengubah data lama, mengubah id terkunc
 ## Progres
 | Tahap | Status | Catatan |
 |---|---|---|
-| 1 Cerna | belum | |
+| 1 Cerna | selesai (24 Des) | 4 inti + ulama.al-fudhali: 95 simpul, 305 butir; 333 dari 334 paragraf dirujuk (00001 basmalah saja); periksa.py 0 galat; peta bab di `alat/peta/bab.json` |
 | 2 Tashih butir | belum | |
 | 3 Jawaban baku | belum | |
 | 4 Tashih jawaban | belum | |
