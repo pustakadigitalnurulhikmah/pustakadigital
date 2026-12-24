@@ -30,11 +30,14 @@ Ringkasnya, semua air yang turun dari langit atau keluar dari bumi menurut keada
 
 ## thaharah.air.pembagian
 ~ macam-macam air; pembagian air dalam fikih; hukum air; pembagian air dalam thaharah; empat macam air
-Dari segi hukumnya air terbagi empat: air mutlak yang suci dan menyucikan; air musyammas, yaitu air yang panas karena terik matahari, yang suci dan menyucikan tetapi makruh dipakai pada badan; air musta'mal dan air yang berubah karena bercampur benda suci, yang suci tetapi tidak menyucikan; dan air najis. | 1, /thaharah.air.musyammas:1, /thaharah.air.musyammas:2
+Dari segi hukumnya air terbagi empat: air mutlak, yang suci dan menyucikan; air musyammas, yang suci dan menyucikan tetapi makruh dipakai pada badan; air musta'mal dan air yang berubah karena bercampur benda suci, yang suci tetapi tidak menyucikan; dan air najis. | 1, /thaharah.air.musyammas:1
+Air musyammas ialah air yang panas karena terik matahari; kemakruhannya hanya di negeri yang panas dan dalam bejana logam selain emas dan perak, dan hilang bila air itu sudah dingin. | /thaharah.air.musyammas:2, /thaharah.air.musyammas:3, /thaharah.air.musyammas:4
+Air yang kurang dari dua qullah menjadi najis begitu terkena najis, sedangkan air dua qullah atau lebih baru najis bila berubah karenanya. | /thaharah.air.najis:2, /thaharah.air.najis:5
 
 ## thaharah.istinja.adab
 ~ adab buang hajat; adab buang air; adab masuk kamar mandi; adab masuk wc; adab masuk toilet; adab di kamar mandi
-Adab buang hajat antara lain masuk dengan kaki kiri dan keluar dengan kaki kanan, tidak membawa tulisan yang diagungkan, menjauh dan menutup diri dari pandangan orang, serta tidak berbicara ketika kotoran keluar. | 2, 3, 4, 7
+Ketika buang hajat di tempat terbuka tanpa penutup, haram menghadap atau membelakangi kiblat; di dalam WC hal itu sebaiknya dihindari. | /thaharah.istinja.kiblat:1, /thaharah.istinja.kiblat:5
+Adabnya antara lain masuk dengan kaki kiri dan keluar dengan kaki kanan, tidak membawa tulisan yang diagungkan, menjauh dan menutup diri dari pandangan orang, serta tidak berbicara ketika kotoran keluar. | 2, 3, 4, 7
 Hendaknya juga dihindari buang air di air yang tergenang, di bawah pohon yang berbuah, di jalan, di tempat berteduh, dan di lubang. | 1
 
 ## thaharah.mandi.sebab
@@ -43,7 +46,8 @@ Yang mewajibkan mandi ada enam. Tiga berlaku bagi laki-laki dan perempuan, yaitu
 
 ## thaharah.mandi.fardhu
 ~ rukun mandi; rukun mandi wajib; rukun mandi besar; cara mandi wajib; tata cara mandi wajib; cara mandi junub; tata cara mandi junub; cara mandi besar; tata cara mandi besar
-Fardu atau rukun mandi wajib ialah niat, menghilangkan najis bila ada pada badan, dan meratakan air ke seluruh rambut dan kulit. | 1
+Fardu atau rukun mandi wajib menurut Matan Taqrib ada tiga: niat, menghilangkan najis bila ada pada badan, dan meratakan air ke seluruh rambut dan kulit. | 1
+Menurut Imam an-Nawawi, najis itu tidak harus dibasuh tersendiri lebih dahulu; satu basuhan yang menghilangkannya sudah cukup sekaligus untuk mandi. | najis:3, najis:4, /thaharah.mandi.sunah:10
 Niat dilakukan bersamaan dengan awal bagian tubuh yang dibasuh, sedangkan berkumur dan memasukkan air ke hidung tidak wajib. | 2, 3
 
 ## thaharah.mandi.sunah
@@ -113,10 +117,13 @@ Perempuan yang haid atau nifas haram pula berpuasa, masuk masjid, bersetubuh, da
 ## thaharah.hadas-larangan.haid
 ~ larangan haid; larangan orang haid; haram bagi perempuan haid; yang haram karena haid; larangan saat haid; larangan perempuan haid; yang haram bagi perempuan haid; yang diharamkan ketika haid; yang dilarang ketika haid; larangan haid dan nifas; yang tidak boleh dilakukan saat haid; yang tidak boleh dilakukan perempuan haid
 Perempuan yang haid atau nifas haram melakukan delapan perkara: shalat, puasa, membaca Al-Qur'an, menyentuh dan membawa mushaf, masuk masjid, tawaf, bersetubuh, dan bersenang-senang pada bagian antara pusar dan lutut. | 1
+Berdiam di masjid haram sebagaimana bagi orang junub, sedangkan sekadar melintas haram bila khawatir mengotorinya. | 5, /thaharah.hadas-larangan.junub:5
+Puasa yang ditinggalkan wajib diqadha, sedangkan shalat tidak. | 6
 
 ## thaharah.hadas-larangan.junub
 ~ larangan junub; larangan orang junub; yang haram bagi orang junub; yang tidak boleh dilakukan orang junub
 Orang junub haram melakukan lima perkara: shalat, membaca Al-Qur'an, menyentuh dan membawa mushaf, tawaf, dan berdiam di masjid. | 1
+Zikir yang berasal dari Al-Qur'an boleh dibaca bila tidak bermaksud membaca Al-Qur'an. | 3, 6
 
 ## thaharah.hadas-larangan.hadas-kecil
 ~ larangan hadas kecil; larangan orang yang berhadas kecil; yang haram bagi orang berhadas kecil
@@ -141,12 +148,14 @@ Syarat-syarat ini sudah terpenuhi sebelum takbiratul ihram dan terus ada sampai 
 ## shalat.rukun
 ~ rukun shalat; rukun dalam shalat; rukun-rukun dalam shalat; tata cara shalat; rukun shalat 13; rukun shalat 17
 Rukun shalat ialah niat, berdiri bagi yang mampu, takbiratul ihram, membaca al-Fatihah, rukuk, i'tidal, sujud, duduk di antara dua sujud, duduk terakhir, tasyahud akhir, shalawat kepada Nabi dalam tasyahud itu, salam pertama, dan tertib, disertai thuma'ninah pada rukuk, i'tidal, sujud, dan duduk di antara dua sujud. | 1, 3
-Jumlahnya berbeda karena cara menghitung: Matan Taqrib menyebut delapan belas dengan menghitung setiap thuma'ninah dan niat keluar dari shalat, Minhaj menyebut tiga belas, dan Fathul Mu'in empat belas. | 1, 2, 3
+Jumlahnya disebut berbeda-beda: Matan Taqrib menyebut delapan belas karena menghitung setiap thuma'ninah dan niat keluar dari shalat, Minhaj menyebut tiga belas, dan Fathul Mu'in empat belas. | 1, 2, 3
+Niat keluar dari shalat itu menurut pendapat yang paling sahih tidak wajib. | niat-keluar:2, niat-keluar:3
 
 ## shalat.sunah
 ~ sunah shalat; sunah dalam shalat; sunah-sunah dalam shalat; sunah ab'adh dan hai'at
 Sunah sebelum shalat ada dua, yaitu azan dan iqamah. | 1
-Di dalam shalat, sunah ab'adh yang disebutkan ialah tasyahud awal, qunut pada shalat Subuh, dan qunut witir pada separuh kedua Ramadhan; bila tertinggal, disunahkan sujud sahwi. | 1, /shalat.sujud-sahwi:3, /shalat.sujud-sahwi.abadh:1
+Di dalam shalat, sunah ab'adh yang disebutkan Matan Taqrib ialah tasyahud awal, qunut pada shalat Subuh, dan qunut witir pada separuh kedua Ramadhan. | 1
+Fathul Qarib merincinya menjadi enam, dengan menghitung duduk tasyahud awal, berdiri untuk qunut, shalawat kepada Nabi pada tasyahud awal, dan shalawat kepada keluarga beliau pada tasyahud akhir; bila tertinggal, disunahkan sujud sahwi. | /shalat.sujud-sahwi.abadh:1, /shalat.sujud-sahwi.abadh:6
 Selebihnya disebut hai'at, seperti mengangkat tangan, bersedekap, membaca iftitah dan ta'awudz, membaca surah, tasbih rukuk dan sujud, serta salam kedua; hai'at tidak diganti dengan sujud sahwi. | haiat:1, haiat:2
 
 ## shalat.sunah.haiat
@@ -156,7 +165,7 @@ Semuanya sunah yang tidak diganti dengan sujud sahwi. | 1
 
 ## shalat.batal
 ~ yang membatalkan shalat; pembatal shalat; penyebab batal shalat; hal yang membatalkan shalat
-Shalat batal karena sebelas perkara: berbicara dengan sengaja, banyak bergerak, berhadas, terkena najis, terbuka aurat, berubah niat, membelakangi kiblat, makan, minum, tertawa terbahak-bahak, dan murtad. | 1
+Shalat batal karena sebelas perkara: berbicara dengan sengaja, banyak bergerak, berhadas, terkena najis yang tidak dimaafkan, terbuka aurat, berubah niat, membelakangi kiblat, makan, minum, tertawa terbahak-bahak, dan murtad. | 1, hadas-najis:2
 
 ## shalat.sunah.makruh
 ~ makruh shalat; makruh dalam shalat; hal makruh ketika shalat; yang dimakruhkan dalam shalat
@@ -165,8 +174,9 @@ Dimakruhkan pula shalat sambil menahan buang air atau di hadapan makanan yang di
 
 ## shalat.sujud-sahwi
 ~ sujud sahwi; sebab sujud sahwi; kapan sujud sahwi; hukum sujud sahwi; penyebab sujud sahwi; kapan disunahkan sujud sahwi
-Sujud sahwi hukumnya sunah dan dikerjakan sebelum salam, ketika seseorang meninggalkan perkara yang diperintahkan atau mengerjakan perkara yang dilarang di dalam shalat. | 2, 5
-Yang diganti dengan sujud sahwi ialah sunah ab'adh, seperti tasyahud awal dan qunut. | abadh:1
+Sujud sahwi hukumnya sunah dan dikerjakan sebelum salam. | 2
+Sebabnya antara lain meninggalkan sunah ab'adh, seperti tasyahud awal dan qunut, atau lupa mengerjakan sesuatu yang membatalkan shalat bila disengaja, seperti berbicara sedikit atau menambah rukuk. | abadh:7, larangan:2, larangan:6
+Lupa melakukan gerakan kecil yang tidak membatalkan, seperti menoleh atau melangkah dua langkah, tidak perlu sujud sahwi. | larangan:1
 Bila ragu jumlah rakaat, ambil jumlah yang paling sedikit, tambahkan rakaat yang kurang, lalu sujud sahwi. | ragu-rakaat:1
 
 ## shalat.waktu-makruh
@@ -182,12 +192,14 @@ Matan Taqrib menyebut tujuh belas rakaat, termasuk empat rakaat sebelum Zuhur, e
 
 ## shalat.qashar
 ~ syarat qashar; syarat qashar shalat; syarat shalat qashar; syarat mengqashar shalat; shalat qashar
-Musafir boleh mengqashar shalat yang empat rakaat dengan lima syarat: perjalanannya bukan untuk maksiat, jaraknya mencapai enam belas farsakh (empat puluh delapan mil Hasyimiyah), shalat itu dikerjakan pada waktunya, berniat qashar ketika takbiratul ihram, dan tidak bermakmum kepada orang yang shalat sempurna. | 1, safar-maksiat:1, jarak:1, jarak:2, ada:1, niat-makmum:1, niat-makmum:2
+Musafir boleh mengqashar shalat yang empat rakaat dengan lima syarat: perjalanannya bukan untuk maksiat, jaraknya mencapai enam belas farsakh (sekitar 88 kilometer sekali jalan), shalat itu dikerjakan pada waktunya, berniat qashar ketika takbiratul ihram, dan tidak bermakmum kepada orang yang shalat sempurna. | 1, safar-maksiat:1, jarak:1, jarak:5, ada:1, niat-makmum:1, niat-makmum:2
+Shalat yang tertinggal dalam perjalanan boleh juga diqashar selama diqadha masih dalam perjalanan, sedangkan shalat yang tertinggal ketika mukim tidak boleh. | ada:3, ada:4
 Shalat Subuh dan Maghrib tidak dapat diqashar. | 1
 
 ## shalat.jamak
 ~ shalat jamak; shalat yang boleh dijamak; hukum menjamak shalat; hukum shalat jamak
 Musafir dalam perjalanan jauh yang mubah boleh menjamak Zuhur dengan Ashar serta Maghrib dengan Isya, baik dikerjakan pada waktu shalat pertama (jamak taqdim) maupun pada waktu shalat kedua (jamak ta'khir). | 1, 2
+Orang mukim pun boleh menjamak karena hujan, hanya jamak taqdim, bila ia shalat berjamaah di tempat yang jauh dan terganggu oleh hujan di perjalanannya. | hujan:1, hujan:4, hujan:5
 
 ## shalat.jamak.taqdim
 ~ syarat jamak taqdim; syarat shalat jamak taqdim
@@ -201,7 +213,8 @@ Karena itu Jumat tidak wajib atas anak kecil, perempuan, orang sakit, dan musafi
 
 ## shalat.jumat.syarat-sah
 ~ syarat sah jumat; syarat sah shalat jumat; syarat mendirikan jumat; syarat mendirikan shalat jumat
-Shalat Jumat sah dengan tiga syarat: didirikan di tempat permukiman, baik kota maupun desa; diikuti empat puluh laki-laki mukalaf yang merdeka dan menetap; dan seluruhnya dikerjakan dalam waktu Zuhur. | 1, 2, 3
+Matan Taqrib menyebut tiga syarat sah Jumat: didirikan di tempat permukiman, baik kota maupun desa; diikuti empat puluh laki-laki mukalaf yang merdeka dan menetap; dan seluruhnya dikerjakan dalam waktu Zuhur. | 1, 2, 3
+Selain itu Jumat harus berjamaah, didahului dua khutbah, dan tidak didahului atau berbarengan dengan Jumat lain di tempat yang sama, kecuali bila penduduknya sulit berkumpul di satu tempat. | 15, 26, /shalat.jumat.taaddud:1
 Bila waktunya habis atau syaratnya tidak terpenuhi, yang dikerjakan ialah shalat Zuhur. | 4
 
 ## shalat.jumat.sunah
@@ -217,7 +230,8 @@ Orang yang mati syahid dan orang yang wafat dalam keadaan ihram memiliki ketentu
 
 ## jenazah.shalat
 ~ tata cara shalat jenazah; cara shalat jenazah; bacaan shalat jenazah; rukun shalat jenazah; shalat jenazah berapa takbir; shalat jenazah
-Shalat jenazah dikerjakan dengan empat takbir: setelah takbir pertama membaca al-Fatihah, setelah takbir kedua bershalawat kepada Nabi, dan setelah takbir ketiga mendoakan mayat; setelah takbir keempat diakhiri dengan salam. | 1, 3, 4, 5, 7
+Rukun shalat jenazah ada tujuh: niat, berdiri bagi yang mampu, empat kali takbir, membaca al-Fatihah, bershalawat kepada Nabi, mendoakan mayat, dan salam. | niat:1, 8, 9, 10, 11, 12
+Urutannya: setelah takbir pertama membaca al-Fatihah, setelah takbir kedua bershalawat, setelah takbir ketiga mendoakan mayat, dan setelah takbir keempat salam. | 1, 3, 4, 5, 7
 
 ## zakat.wajib
 ~ harta yang wajib dizakati; harta yang wajib zakat; harta apa saja yang wajib dizakati; macam-macam zakat mal; harta yang dizakati
@@ -227,6 +241,7 @@ Hewan ternak yang dimaksud ialah unta, sapi, dan kambing, sedangkan buahnya iala
 ## zakat.ternak.syarat
 ~ syarat zakat ternak; syarat zakat hewan ternak; syarat wajib zakat hewan
 Zakat hewan ternak wajib dengan enam syarat: pemiliknya muslim, merdeka, memiliki hewan itu secara sempurna, jumlahnya mencapai nisab, genap setahun (haul), dan hewannya digembalakan di padang rumput yang mubah. | 1
+Fathul Mu'in menambahkan bahwa hewan itu tidak dipekerjakan, seperti untuk membajak atau mengangkut. | 11
 
 ## zakat.emas-perak.syarat
 ~ syarat zakat emas; syarat zakat emas dan perak; syarat wajib zakat emas
@@ -235,7 +250,8 @@ Nisab emas ialah dua puluh mitsqal, dan zakatnya dua setengah persen. | /zakat.e
 
 ## zakat.tanaman.syarat
 ~ syarat zakat tanaman; syarat zakat pertanian
-Tanaman wajib dizakati dengan tiga syarat: ditanam oleh manusia, berupa makanan pokok yang dapat disimpan, dan mencapai nisab, yaitu lima wasaq tanpa kulit. | 1
+Tanaman wajib dizakati dengan tiga syarat: termasuk jenis yang ditanam manusia, berupa makanan pokok yang dapat disimpan, dan mencapai nisab, yaitu lima wasaq tanpa kulit. | 1
+Fathul Qarib tidak mewajibkan zakat pada tanaman yang tumbuh sendiri, tetapi menurut Fathul Mu'in pendapat yang mensyaratkan sengaja ditanam itu lemah, sehingga hasilnya tetap dizakati. | 2, /zakat.tanaman.kadar:9
 
 ## zakat.fitrah.syarat
 ~ syarat zakat fitrah; syarat wajib zakat fitrah; siapa yang wajib zakat fitrah; siapa yang wajib membayar zakat fitrah
@@ -277,12 +293,16 @@ Puasa pada hari syak dan setelah pertengahan Sya'ban juga terlarang, kecuali kar
 
 ## shiyam.uzur
 ~ siapa yang boleh tidak puasa ramadhan; siapa yang boleh tidak puasa; orang yang boleh tidak berpuasa; yang boleh meninggalkan puasa; uzur puasa; uzur tidak puasa; orang yang boleh berbuka puasa ramadhan
-Yang boleh tidak berpuasa Ramadhan antara lain orang sakit dan musafir jarak jauh yang mendapat mudarat karena puasa, serta perempuan hamil dan menyusui yang khawatir terhadap diri atau anaknya. | sakit-musafir:1, hamil-menyusui:1, hamil-menyusui:2
-Mereka wajib mengqadha; perempuan hamil dan menyusui yang berbuka karena khawatir terhadap anaknya wajib pula membayar fidyah. | sakit-musafir:1, hamil-menyusui:1, hamil-menyusui:2
+Orang sakit boleh tidak berpuasa Ramadhan bila puasa mendatangkan mudarat yang berat baginya. | sakit-musafir:4
+Musafir jarak jauh yang perjalanannya mubah juga boleh tidak berpuasa, walaupun tidak mendapat mudarat, asalkan sudah keluar dari kampungnya sebelum fajar; bila tidak ada mudarat, berpuasa lebih utama. | sakit-musafir:4, sakit-musafir:8
+Perempuan hamil dan menyusui boleh tidak berpuasa bila khawatir terhadap diri atau anaknya. | hamil-menyusui:1, hamil-menyusui:2
+Mereka semua wajib mengqadha; perempuan hamil dan menyusui yang berbuka hanya karena khawatir terhadap anaknya wajib pula membayar fidyah satu mud untuk setiap hari. | sakit-musafir:7, hamil-menyusui:4, hamil-menyusui:5, hamil-menyusui:3
+Orang tua renta dan orang sakit yang tidak diharapkan sembuh, bila tidak mampu berpuasa, cukup membayar fidyah satu mud untuk setiap hari tanpa qadha. | /shiyam.qadha-fidyah.tua-renta:1, /shiyam.qadha-fidyah.tua-renta:4
 
 ## shiyam.kafarat
 ~ kafarat puasa; kafarat jimak di siang ramadhan; kafarat jimak ramadhan; hukum jimak di siang ramadhan; hukum berhubungan suami istri di siang ramadhan; kafarat berhubungan di siang ramadhan; denda jimak di bulan ramadhan
-Orang yang sengaja bersetubuh pada siang hari Ramadhan wajib mengqadha puasanya dan membayar kafarat. | 1
+Suami yang sengaja bersetubuh pada siang hari Ramadhan, padahal ia wajib berpuasa, wajib mengqadha puasanya dan membayar kafarat. | 1, 2, 12
+Istri wajib mengqadha, tetapi menurut pendapat mu'tamad kafarat hanya wajib atas suami. | 10, 12
 Kafaratnya berurutan: memerdekakan budak mukmin; bila tidak ada, berpuasa dua bulan berturut-turut; bila tidak mampu, memberi makan enam puluh orang miskin, masing-masing satu mud. | 3
 
 ## itikaf.hukum-syarat.syarat
@@ -302,7 +322,7 @@ Haji wajib atas orang yang memenuhi tujuh syarat: Islam, balig, berakal, merdeka
 ## hajj.rukun
 ~ rukun haji; rukun haji ada berapa
 Rukun haji menurut Matan Taqrib ada empat: ihram disertai niat, wukuf di Arafah, tawaf, dan sa'i antara Shafa dan Marwah. | 1
-Minhaj menambahkan mencukur rambut sehingga menjadi lima, dan Fathul Mu'in menghitungnya enam. | 4, 5
+Menurut pendapat yang masyhur, mencukur atau memendekkan rambut juga rukun, sehingga menjadi lima dalam Minhaj; Fathul Mu'in menghitungnya enam. | 4, 5, cukur:1, cukur:3
 Rukun yang ditinggalkan tidak dapat diganti dengan dam. | 4
 
 ## hajj.umrah
@@ -314,7 +334,7 @@ Umrah dapat dikerjakan sepanjang tahun dan hukumnya wajib sebagaimana haji menur
 ~ wajib haji; kewajiban haji; wajib-wajib haji
 Wajib haji menurut Matan Taqrib ada tiga: ihram dari miqat, melempar tiga jumrah, dan mencukur atau memendekkan rambut. | 1, cukur:1
 Menurut pendapat yang dinilai sahih oleh Imam an-Nawawi, bermalam di Muzdalifah dan di Mina juga wajib, begitu pula tawaf wada' menurut pendapat yang paling kuat. | /hajj.sunah.mabit-muzdalifah:2, /hajj.sunah.mabit-mina:2, /hajj.sunah.thawaf-wada:3
-Mencukur dihitung sebagai rukun dalam Minhaj ath-Thalibin. | /hajj.rukun:4
+Namun menurut pendapat yang masyhur, mencukur termasuk rukun, bukan sekadar wajib haji. | /hajj.rukun:4, /hajj.rukun.cukur:1, /hajj.rukun.cukur:3
 
 ## hajj.sunah
 ~ sunah haji; sunah-sunah haji
@@ -323,8 +343,10 @@ Namun menurut pendapat yang dinilai sahih oleh Imam an-Nawawi, bermalam di Muzda
 
 ## hajj.larangan-ihram
 ~ larangan ihram; larangan haji; larangan ketika ihram; yang haram ketika ihram; yang diharamkan bagi orang ihram; muharramat ihram; larangan orang ihram; larangan haji dan umrah
-Orang yang berihram dilarang melakukan sepuluh perkara: memakai pakaian berjahit, menutup kepala bagi laki-laki dan menutup wajah bagi perempuan, menyisir rambut, mencukurnya, memotong kuku, memakai wewangian, membunuh binatang buruan, melangsungkan akad nikah, bersetubuh, dan bersentuhan kulit dengan syahwat. | 1
-Semuanya mewajibkan fidyah, kecuali akad nikah karena akad itu tidak sah. | 2
+Orang yang berihram dilarang melakukan sepuluh perkara: memakai pakaian berjahit bagi laki-laki, menutup kepala bagi laki-laki dan menutup wajah bagi perempuan, menyisir rambut, mencukurnya, memotong kuku, memakai wewangian, membunuh binatang buruan, melangsungkan akad nikah, bersetubuh, dan bersentuhan kulit dengan syahwat. | 1, pakaian:2
+Perempuan boleh memakai pakaian berjahit, kecuali sarung tangan. | pakaian:3
+Menyisir rambut dihitung larangan dalam Matan Taqrib, tetapi menurut Imam an-Nawawi dalam Syarh al-Muhadzdzab hukumnya makruh. | sisir:1, sisir:2
+Melanggar larangan itu mewajibkan fidyah, kecuali akad nikah, karena akadnya tidak sah. | 2
 
 ## hajj.dam
 ~ macam dam; macam-macam dam haji; dam haji; sebab dam
@@ -337,7 +359,7 @@ Dua yang pertama sah bila syaratnya terpenuhi, sedangkan yang ketiga tidak sah. 
 
 ## muamalah.bai.syarat-barang
 ~ syarat barang yang dijual; syarat barang jual beli; barang yang boleh dijual; barang yang sah dijual
-Barang yang dijual disyaratkan suci, dapat dimanfaatkan, dapat diserahkan, dan orang yang menjualnya berwenang atas barang itu. | 1, 2
+Barang yang dijual disyaratkan suci, dapat dimanfaatkan, dapat diserahkan, dikuasai secara sah oleh orang yang menjualnya, dan diketahui oleh kedua pihak. | 1, 2, 16, 19
 Karena itu tidak sah menjual barang najis seperti khamar dan anjing, juga barang yang tidak ada manfaatnya. | 3, 4, 5
 
 ## muamalah.riba
@@ -360,12 +382,13 @@ Yang dibatasi tindakannya atas harta (hajr) ada enam golongan: anak kecil, orang
 
 ## muamalah.hawalah.syarat
 ~ syarat hawalah; syarat sah hawalah
-Pengalihan utang (hawalah) sah dengan empat syarat: kerelaan orang yang berutang, penerimaan orang yang berpiutang, utang yang dialihkan sudah tetap dalam tanggungan, dan kesamaan kedua utang dalam jenis, kadar, serta temponya. | 1, 4, 5, 7
+Pengalihan utang (hawalah) sah dengan empat syarat: kerelaan orang yang berutang, penerimaan orang yang berpiutang, utangnya sudah mengikat atau akan mengikat, dan kesamaan kedua utang dalam jenis, kadar, serta temponya. | 1, 4, 5, 6, 7
 Kerelaan pihak yang menerima pengalihan utang itu tidak disyaratkan. | 2
 
 ## muamalah.syirkah.syarat
 ~ syarat syirkah; syarat sah syirkah
-Syirkah (perkongsian modal) sah dengan lima syarat: modalnya berupa uang, kedua modal sama jenis dan macamnya, dicampur sampai tidak dapat dibedakan, masing-masing mengizinkan rekannya bertindak, dan untung rugi dibagi menurut kadar modal. | 1, 4, 5, 6, 7
+Syirkah (perkongsian modal) sah dengan lima syarat: modalnya berupa uang atau barang yang ada padanannya (mitsli) seperti gandum, kedua modal sama jenis dan macamnya, dicampur sampai tidak dapat dibedakan, masing-masing mengizinkan rekannya bertindak, dan untung rugi dibagi menurut kadar modal. | 1, 3, 4, 5, 6, 7
+Matan Taqrib hanya menyebut uang, tetapi pembatasan pada uang itu pendapat yang lemah. | 1, 11
 
 ## muamalah.qiradh.syarat
 ~ syarat qiradh; syarat mudharabah; syarat sah qiradh; syarat bagi hasil
@@ -395,14 +418,17 @@ Wali nikah harus memenuhi enam syarat: Islam, balig, berakal, merdeka, laki-laki
 ~ urutan wali nikah; urutan wali; wali nikah; siapa yang berhak menjadi wali nikah; siapa yang boleh menjadi wali nikah
 Wali yang paling berhak menikahkan ialah ayah, lalu kakek dari pihak ayah dan seterusnya ke atas. | 1
 Sesudah itu saudara laki-laki sekandung, saudara laki-laki seayah, anak laki-laki saudara sekandung, lalu anak laki-laki saudara seayah. | 2
-Berikutnya paman sekandung, paman seayah, lalu anak laki-laki keduanya; bila tidak ada wali nasab, perwalian berpindah kepada tuan yang memerdekakan. | 3, 4
+Berikutnya paman sekandung, paman seayah, lalu anak laki-laki keduanya; bila tidak ada wali nasab, perwalian berpindah kepada orang yang memerdekakan. | 3, 4
+Bila semuanya tidak ada, yang menikahkan ialah hakim. | 7
+Anak laki-laki tidak menjadi wali ibunya karena statusnya sebagai anak. | 9
 
 ## nikah.mahram
 ~ mahram; perempuan yang haram dinikahi; orang yang haram dinikahi; perempuan yang tidak boleh dinikahi; siapa yang termasuk mahram; mahram laki-laki
 Perempuan yang haram dinikahi menurut nash ada empat belas: tujuh karena nasab, dua karena persusuan, empat karena perkawinan, dan satu karena dihimpun dengan saudaranya. | 1
 Yang karena nasab ialah ibu, anak perempuan, saudara perempuan, bibi dari pihak ibu, bibi dari pihak ayah, serta anak perempuan saudara laki-laki dan saudara perempuan. | nasab:1
-Yang karena persusuan ialah ibu susuan dan saudara sepersusuan; yang karena perkawinan ialah ibu mertua, anak tiri bila ibunya telah digauli, ibu tiri, dan menantu. | radha:1, mushaharah:1
-Saudara perempuan istri haram selama masih dihimpun dengan istrinya. | jam:1, 2
+Yang disebut nash karena persusuan ialah ibu susuan dan saudara sepersusuan, tetapi semua yang haram karena nasab haram pula karena persusuan. | radha:1, radha:2
+Yang karena perkawinan ialah ibu mertua, anak tiri bila ibunya telah digauli, ibu tiri, dan menantu. | mushaharah:1
+Saudara perempuan istri, juga bibi istri dari pihak ayah atau ibu, haram selama masih dihimpun dengan istrinya. | jam:1, jam:2
 
 ## nikah.khiyar-aib
 ~ cacat yang membolehkan fasakh nikah; aib yang membolehkan fasakh; sebab fasakh nikah
@@ -422,7 +448,7 @@ Istri yang dicerai sebelum digauli tidak beriddah. | 3
 ## nikah.hadhanah.syarat
 ~ syarat hak asuh anak; syarat hadhanah; syarat mengasuh anak; syarat hak asuh
 Hak mengasuh anak (hadhanah) disyaratkan tujuh hal: berakal, merdeka, muslim, menjaga kehormatan diri, amanah, bermukim, dan tidak bersuami lagi. | 1
-Bila salah satunya tidak terpenuhi pada ibu, gugurlah hak asuhnya. | 1
+Bila salah satunya tidak terpenuhi pada ibu, gugurlah hak asuhnya; tetapi bila ia menikah dengan kerabat anak itu, seperti pamannya, dan suaminya rela, haknya tidak gugur. | 1, 8
 
 ## nikah.nafkah
 ~ sebab nafkah; sebab wajib nafkah; sebab-sebab nafkah
@@ -437,16 +463,18 @@ Bila basmalah tidak dibaca, sembelihannya tetap halal. | 2
 ~ hukum kurban; hukum berkurban; hukum kurban idul adha
 Kurban hukumnya sunah muakkad dan cukup diwakili seorang dari satu keluarga; ia menjadi wajib bila dinazarkan. | 2, 3
 Seekor unta atau sapi mencukupi untuk tujuh orang, dan seekor kambing untuk satu orang. | patungan:1
-Waktunya sejak waktu shalat Iduladha sampai matahari terbenam pada akhir hari tasyriq. | waktu:1
+Waktunya sejak matahari terbit pada hari Iduladha dan berlalu kadar dua rakaat dan dua khutbah yang ringan, sampai matahari terbenam pada akhir hari tasyriq. | waktu:1, waktu:2, waktu:3
 
 ## shayd.udhhiyah.cacat
 ~ hewan yang tidak sah untuk kurban; hewan yang tidak boleh untuk kurban; cacat hewan kurban; cacat yang tidak sah kurban
 Empat macam hewan tidak sah untuk kurban: yang jelas buta sebelah matanya, yang jelas pincangnya, yang jelas sakitnya, dan yang sangat kurus. | 1
+Tidak sah pula hewan yang telinga atau ekornya terpotong, walaupun sebagian, dan menurut pendapat mu'tamad hewan yang bunting. | 6, 9
+Hewan yang dikebiri atau tidak bertanduk tetap sah. | 5
 
 ## shayd.aqiqah
 ~ hukum akikah; hukum akikah anak; akikah anak laki-laki dan perempuan
 Akikah ialah hewan yang disembelih untuk bayi pada hari ketujuh kelahirannya, dan hukumnya sunah. | 1, 2
-Untuk anak laki-laki disembelih dua ekor kambing dan untuk anak perempuan seekor. | jumlah:1
+Untuk anak laki-laki disembelih dua ekor kambing dan untuk anak perempuan seekor; seekor untuk anak laki-laki sudah memenuhi pokok sunahnya. | jumlah:1, 5
 Kesunahannya tidak hilang karena ditunda setelah hari ketujuh. | 3
 
 ## faraidh.ahli-waris
@@ -499,7 +527,7 @@ Wudhu tidak batal bila tersentuh dengan punggung telapak tangan, dan tidak pula 
 
 ## thaharah.wudhu.batal.keluar-dua-jalan
 ~ kentut membatalkan wudhu; apakah kentut membatalkan wudhu; buang angin membatalkan wudhu; apakah buang angin membatalkan wudhu; habis buang angin apakah wudhu batal; keluar angin batal wudhu
-Segala sesuatu yang keluar dari kemaluan depan atau dubur membatalkan wudhu, baik yang biasa maupun yang jarang keluar, baik najis maupun suci. | 1, 2
+Segala sesuatu yang keluar dari kemaluan depan atau dubur membatalkan wudhu, baik yang biasa maupun yang jarang keluar, baik najis maupun suci, kecuali maninya sendiri, yang mewajibkan mandi. | 1, 2, 5, 6
 Karena itu buang angin (kentut) membatalkan wudhu, sebab angin itu keluar dari dubur. | 1, 2
 
 ## shalat.batal.hadas-najis

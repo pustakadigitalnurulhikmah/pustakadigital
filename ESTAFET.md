@@ -11,7 +11,8 @@
   3. Pertanyaan umum lain: semua cabang diambil, AI diminta menyebut seluruh butir; model yang macet dilewati 10 menit; Mistral dikeluarkan dari urutan (paket tidak aktif).
   4. `⟪M: … ¶ …⟫` tampil sebagai paragraf "Maksudnya", `()` kosong dibuang (saat tampil saja; data kitab tidak diubah).
   5. Uji lokal: `node alat/peta/uji.mjs` (114 soal).
-- Langkah berikutnya: tambah jawaban baku dari pertanyaan nyata di D1 `tanya_log`; lalu pohon non-fikih.
+  6. 108 jawaban baku sudah ditashih (`docs/TASHIH-JAWABAN.md`); keputusan rancangan di `docs/POHON.md` §7.
+- Langkah berikutnya: pohon akidah dari Kifayatul Awam, lalu tasawuf; tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai
 - **23 Des 2026 (Antigravity)**, catatan sebelumnya:

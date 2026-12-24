@@ -74,3 +74,13 @@ Pertanyaan yang jawabannya beberapa butir (rukun, syarat, pembatal, golongan) ti
 
 Masukan per bab dibuat dengan skrip kecil: baca `tanya/data/<slug>/p*.json` (tiap baris `[id, bab, sub, hal, arab, terjemah]`), tulis
 `[kode id] (sub; hlm) terjemah` per paragraf, dan berkas `.ar.txt` untuk teks Arab.
+
+## 7. Keputusan rancangan (24 Des 2026)
+
+Tidak melatih model AI sendiri. "Sarafnya" ialah pohon dan tali antarsimpul; AI hanya membaca pertanyaan dan merangkai kalimat.
+1. **Bank jawaban tertashih** (§6) menjawab lebih dulu, tanpa AI.
+2. **Pohon** menjawab yang belum ada di bank; AI merangkai hanya dari butir dan diperiksa.
+3. **Kutipan saja** bila susunan AI tidak lolos pemeriksaan.
+4. **Putaran belajar**: pertanyaan nyata di `tanya_log` yang belum punya jawaban baku → ditulis dan ditashih (aturan di `docs/TASHIH-JAWABAN.md`) → masuk bank.
+Urutan pohon berikutnya: akidah (Kifayatul Awam), lalu tasawuf dan adab (Bidayatul Hidayah, Ihya'), disambung dengan tali ke pohon fikih.
+Catatan: `tanya_log` sampai 24 Des 2026 sebagian besar berisi soal uji, jadi pisahkan dulu dari pertanyaan pembaca.
