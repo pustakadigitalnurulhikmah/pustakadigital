@@ -35,7 +35,15 @@
 .adm-st{padding:4px 10px;border-radius:999px;font-size:.78em;font-weight:600}.adm-st.ok{background:#e6f2ea;color:#0c3a28}.adm-st.pend{background:#fff6df;color:#8a6210}
 .adm-kosong{text-align:center;color:#8a938d}
 .adm-box{padding:18px;border-radius:16px;background:#faf8f2;border:1px solid #e7e2d2;margin-bottom:18px}
-.adm-box h3{margin:0 0 10px;font-family:"Crimson Pro",Georgia,serif;color:#0c3a28;font-size:1.3em}</style><meta name="robots" content="noindex,nofollow">
+.adm-box h3{margin:0 0 10px;font-family:"Crimson Pro",Georgia,serif;color:#0c3a28;font-size:1.3em}
+.drf-ket{margin:0 0 12px;color:#3c4a43;font-size:.92em}.drf-saring{margin:0 0 12px;text-align:right;font-size:.9em}.drf-saring select{padding:6px 10px;border-radius:10px;border:1px solid #dcd6c4;font:inherit}
+.drf-k{border:1px solid #ece7d8;border-radius:14px;background:#fff;padding:16px;margin-bottom:16px}.drf-k h4{margin:0 0 6px;color:#0c3a28;font-family:"Crimson Pro",Georgia,serif;font-size:1.25em}
+.drf-k textarea,.drf-k input[type=text]{width:100%;box-sizing:border-box;border:1px solid #dcd6c4;border-radius:10px;padding:9px 11px;font:inherit;margin:4px 0}
+.drf-kal{display:grid;grid-template-columns:1fr 90px 34px;gap:6px;align-items:start}.drf-kal button{margin-top:6px}
+.drf-ib{border-top:1px dashed #e2dccb;padding:10px 0}.drf-ib .ar{direction:rtl;text-align:right;font-family:"KFGQPC Uthmanic Script HAFS","Amiri",serif;font-size:1.25em;line-height:1.9;margin:6px 0}
+.drf-lbl{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75em;font-weight:600;background:#e6f2ea;color:#0c3a28;margin-right:6px}.drf-lbl.luar{background:#fff1d6;color:#8a6210}
+.drf-tombol{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.drf-tombol button{border:0;border-radius:999px;padding:10px 16px;background:#0c3a28;color:#fff;font:600 .88em Inter,system-ui,sans-serif;cursor:pointer}.drf-tombol button.dua{background:#f1ece0;color:#0c3a28}.drf-tombol button.tolak{background:#f6e3df;color:#8a3b2b}
+.drf-cat{font-size:.85em;color:#8a6210;background:#fffbef;border-radius:10px;padding:8px 10px;margin:8px 0}.drf-buang{font-size:.82em;color:#6b726e}</style><meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T5YYYLVZBX"></script>
@@ -68,6 +76,7 @@
 <button type="button" class="on" data-t="pengguna">Pengguna &amp; Pro</button>
 <button type="button" data-t="transaksi">Transaksi DOKU</button>
 <button type="button" data-t="harga">Harga &amp; Akses Kitab</button>
+<button type="button" data-t="draf">Draf Tanya Kitab</button>
 </div>
 
 <section id="secPengguna" style="display:none">
@@ -101,6 +110,17 @@
 </form>
 </div>
 </section>
+<section id="secDraf" style="display:none">
+<div class="adm-box">
+<h3>Draf jawaban untuk ditashih</h3>
+<p class="drf-ket" id="drfKet">Memuat…</p>
+<form id="drfBuat" class="adm-tambah"><input id="drfQ" type="text" placeholder="Tulis pertanyaan untuk dibuatkan draf…" required><button type="submit">Buat draf</button></form>
+</div>
+<div class="drf-saring"><label>Tampilkan <select id="drfSt"><option value="draf">Menunggu tashih</option><option value="disetujui">Disetujui</option><option value="dibukukan">Sudah di bank berkas</option><option value="ditolak">Ditolak</option><option value="semua">Semua</option></select></label></div>
+<div id="drfDaftar"></div>
+<div id="drfIsi"></div>
+<div class="adm-box"><h3>Pertanyaan pembaca yang belum berjawaban</h3><div id="drfBelum"></div></div>
+</section>
 </div>
 </div>
 </main>
@@ -117,7 +137,8 @@ function bukaTab(t){
   $('secPengguna').style.display=t==='pengguna'?'':'none';
   $('secTransaksi').style.display=t==='transaksi'?'':'none';
   $('secHarga').style.display=t==='harga'?'':'none';
-  if(t!=='pengguna')muatTransaksi();
+  $('secDraf').style.display=t==='draf'?'':'none';
+  if(t==='draf'){if(window.muatDraf)window.muatDraf()}else if(t!=='pengguna')muatTransaksi();
 }
 $('admTab').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)bukaTab(b.dataset.t)});
 var tm=0;
@@ -148,6 +169,51 @@ $('admHargaForm').addEventListener('submit',function(e){e.preventDefault();api('
 $('admHargaList').addEventListener('click',function(e){var b=e.target.closest('button[data-reset]');if(b)api('/api/admin/harga',{kitab:b.dataset.reset,harga:0}).then(muatTransaksi).catch(function(e){alert((e&&e.galat)||'Gagal')})});
 $('admKitabForm').addEventListener('submit',function(e){e.preventDefault();api('/api/admin/kitab',{email:$('admKitabEmail').value.trim(),kitab:$('admKitabSlug').value.trim(),aktif:true}).then(function(){alert('Kitab berhasil dibuka!');$('admKitabEmail').value='';$('admKitabSlug').value='';muat()}).catch(function(e){alert((e&&e.galat)||'Gagal')})});
 muat();})();</script>
+<script>(function(){var d=document,$=function(i){return d.getElementById(i)};
+// Draf Tanya Kitab (docs/POHON.md §11): tashih draf jalur pertanyaan baru. Tidak ada yang dipakai menjawab pembaca sebelum disetujui.
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(u,b){return fetch(u,b?{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{credentials:'same-origin'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function jam(t){return t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}
+var ST={draf:'Menunggu tashih',disetujui:'Disetujui',dibukukan:'Di bank berkas',ditolak:'Ditolak'},aktif=null;
+function muat(){api('/api/admin/tanya-draf?status='+$('drfSt').value).then(function(j){
+  $('drfKet').textContent='Model: '+j.model+' · dipakai hari ini '+j.hariIni+' dari batas '+j.batas+' draf otomatis. Draf baru dibuat dari pertanyaan pembaca yang belum berjawaban, atau dari pertanyaan yang Teungku tulis di bawah.';
+  $('drfDaftar').innerHTML=j.draf.map(function(x){return '<div class="adm-baris"><div class="adm-id"><b>'+esc(x.q)+'</b><span>'+esc(x.judul||'')+'</span><small>'+ST[x.status]+' · '+x.kalimat+' kalimat · '+x.ibarat+' ibarat · ditanyakan '+x.n+'× · '+jam(x.diubah)+'</small></div><button type="button" data-buka="'+x.id+'">Buka</button></div>'}).join('')||'<p class="adm-kosong">Belum ada draf pada pilihan ini.</p>';
+  $('drfBelum').innerHTML=j.belum.map(function(x){return '<div class="adm-baris"><div class="adm-id"><b>'+esc(x.q)+'</b><small>ditanyakan '+x.n+'×</small></div><button type="button" data-q="'+esc(x.q)+'">Buat draf</button></div>'}).join('')||'<p class="adm-kosong">Tidak ada.</p>';
+}).catch(function(e){$('drfKet').textContent=(e&&e.galat)||'Gagal memuat.'})}
+window.muatDraf=muat;
+function buat(q,btn){if(btn){btn.disabled=true;btn.textContent='Mencari…'}
+  api('/api/admin/tanya-draf/buat',{q:q}).then(function(j){alert(j.status==='ok'?'Draf dibuat ('+Math.round(j.ms/1000)+' dtk).':j.status==='kuota'?'Kuota model habis hari ini. Coba lagi besok.':'Belum ada ibarat yang lolos untuk pertanyaan ini.'+(j.alasan?'\n'+j.alasan:''));muat();if(j.id)buka(j.id)})
+  .catch(function(e){alert((e&&e.galat)||'Gagal')}).then(function(){if(btn){btn.disabled=false;btn.textContent='Buat draf'}})}
+function buka(id){api('/api/admin/tanya-draf/'+id).then(function(r){aktif=r;tampil()}).catch(function(e){alert((e&&e.galat)||'Gagal')})}
+function barisKal(k,i){return '<div class="drf-kal"><textarea rows="2" data-k>'+esc(k)+'</textarea><input type="text" data-i value="'+esc((i||[]).join(','))+'" title="Nomor ibarat sandaran, dipisah koma" placeholder="ibarat"><button type="button" class="dua" data-hapus title="Hapus kalimat">×</button></div>'}
+function tampil(){var r=aktif,x=r.isi;
+  var s='<div class="drf-k"><h4>'+esc(r.q)+'</h4><small>'+ST[r.status]+' · model '+esc(r.model||'')+' · '+Math.round((r.ms||0)/1000)+' dtk · '+jam(r.dibuat)+'</small>'
+   +'<label>Judul masalah<input type="text" id="drfJudul" value="'+esc(x.judul||'')+'"></label>'
+   +(x.cat&&x.cat.length?'<div class="drf-cat">'+x.cat.map(esc).join('<br>')+'</div>':'')+(x.peringatan&&x.peringatan.length?'<div class="drf-cat">Peringatan pemeriksa: '+x.peringatan.map(esc).join('<br>')+'</div>':'')
+   +'<h4>Jawaban</h4><div id="drfKal">'+x.kalimat.map(function(k){return barisKal(k.k,k.i)}).join('')+'</div><button type="button" class="dua" id="drfTambahKal">+ kalimat</button>'
+   +'<h4 style="margin-top:14px">Ibarat (sudah diperiksa kode: tertulis persis di sumbernya)</h4>'
+   +x.ibarat.map(function(b,n){return '<div class="drf-ib"><b>'+(n+1)+'.</b> <span class="drf-lbl'+(b.jenis==='luar'?' luar':'')+'">'+(b.jenis==='luar'?'Luar koleksi':'Koleksi')+'</span><b>'+esc(b.kitab)+'</b>'+(b.pemilik&&b.pemilik!==b.penulis?' · ucapan: '+esc(b.pemilik):' · '+esc(b.penulis))+(b.juz||b.hal?' · '+esc([b.juz?'juz '+b.juz:'',b.hal?'hlm '+b.hal:''].filter(Boolean).join(' ')):'')+(b.url?' · <a href="'+esc(b.url)+'" target="_blank" rel="noopener">buka sumber ↗</a>':'')+(b.ragu?' · <i>'+esc(b.ragu)+'</i>':'')+'<p class="ar" lang="ar">'+esc(b.ar)+'</p><textarea rows="2" data-arti="'+n+'">'+esc(b.tr)+'</textarea><label><input type="checkbox" data-buangib="'+(n+1)+'"> buang ibarat ini</label></div>'}).join('')
+   +(x.buang&&x.buang.length?'<details class="drf-buang"><summary>'+x.buang.length+' ibarat/kalimat dibuang pemeriksa kode</summary>'+x.buang.map(function(b){return '<div>• '+esc(b.jenis)+': '+esc(b.alasan)+' — '+esc(b.k||b.ibarat||'')+'</div>'}).join('')+'</details>':'')
+   +'<label>Frasa pertanyaan lain yang dijawab draf ini (satu per baris)<textarea rows="3" id="drfFrasa">'+esc((x.frasa||[]).filter(function(f){return f!==r.q}).join('\n'))+'</textarea></label>'
+   +'<label>Catatan tashih<textarea rows="2" id="drfCat">'+esc(r.catatan||'')+'</textarea></label>'
+   +'<div class="drf-tombol"><button type="button" data-aksi="simpan" class="dua">Simpan</button><button type="button" data-aksi="disetujui">Setujui dan pakai menjawab</button><button type="button" data-aksi="ditolak" class="tolak">Tolak</button><button type="button" data-aksi="ulang" class="dua">Cari ulang</button></div></div>';
+  $('drfIsi').innerHTML=s;$('drfIsi').scrollIntoView({behavior:'smooth'});
+}
+function kumpul(st){var k=[].map.call($('drfKal').querySelectorAll('.drf-kal'),function(el){return{k:el.querySelector('[data-k]').value,i:el.querySelector('[data-i]').value.split(/[^0-9]+/).filter(Boolean).map(Number)}}).filter(function(x){return x.k.trim()});
+  return{status:st,kalimat:k,judul:$('drfJudul').value,catatan:$('drfCat').value,frasa:$('drfFrasa').value.split('\n'),arti:[].map.call(d.querySelectorAll('[data-arti]'),function(t){return t.value}),buangIbarat:[].map.call(d.querySelectorAll('[data-buangib]:checked'),function(c){return +c.dataset.buangib})}}
+$('drfIsi').addEventListener('click',function(e){
+  if(e.target.id==='drfTambahKal'){$('drfKal').insertAdjacentHTML('beforeend',barisKal('',[]));return}
+  if(e.target.closest('[data-hapus]')){e.target.closest('.drf-kal').remove();return}
+  var a=e.target.closest('[data-aksi]');if(!a||!aktif)return;var st=a.dataset.aksi;
+  if(st==='ulang'){if(!confirm('Cari ulang memakai kuota model. Lanjutkan?'))return;a.disabled=true;api('/api/admin/tanya-draf/'+aktif.id,{ulang:true}).then(function(j){alert(j.status==='ok'?'Selesai.':j.status==='kuota'?'Kuota model habis hari ini.':'Tidak ada ibarat baru yang lolos.');buka(aktif.id)}).catch(function(e){alert((e&&e.galat)||'Gagal')});return}
+  if(st==='disetujui'&&!confirm('Setujui draf ini? Jawabannya akan langsung dipakai menjawab pembaca.'))return;
+  api('/api/admin/tanya-draf/'+aktif.id,kumpul(st==='simpan'?undefined:st)).then(function(j){if(j.peringatan&&j.peringatan.length)alert('Tersimpan. Peringatan pemeriksa:\n'+j.peringatan.join('\n'));muat();buka(aktif.id)}).catch(function(e){alert((e&&e.galat)||'Gagal')});
+});
+$('drfDaftar').addEventListener('click',function(e){var b=e.target.closest('[data-buka]');if(b)buka(b.dataset.buka)});
+$('drfBelum').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)buat(b.dataset.q,b)});
+$('drfBuat').addEventListener('submit',function(e){e.preventDefault();var q=$('drfQ').value.trim();if(q)buat(q,e.target.querySelector('button'))});
+$('drfSt').addEventListener('change',muat);
+})();</script>
 <footer class="foot">
 <div class="wrap">
 <div class="f-top">

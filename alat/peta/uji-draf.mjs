@@ -68,5 +68,33 @@ uji('angka dibuang', pk.buang.some(x => /angka 4/.test(x.alasan)));
 uji('nama dibuang', pk.buang.some(x => /hajar/.test(x.alasan)));
 uji('tanpa ibarat dibuang', pk.buang.some(x => /tidak menunjuk/.test(x.alasan)));
 uji('kalimat koleksi di depan', lolos[pk.kalimat[0].i[0] - 1].jenis === 'koleksi');
+
+// --- jalur lengkap cariIbarat dengan model tiruan (fetch Gemini diganti; tanpa jaringan) ---
+const { cariIbarat } = await import('../../src/tanya-draf.js');
+const jawabModel = { judul: 'Rokok', arab: 'شرب الدخان', tegas: true, ibarat: [pilih[0], pilih[4], pilih[8]], kalimat: [
+  { k: 'Meninggalkan rokok wajib bila diperintahkan imam karena ada kemaslahatan umum.', i: [1] },
+  { k: 'Kalimat dari ibarat palsu.', i: [2] },
+  { k: 'Abu Syuja‘ adalah al-Qadhi Syihabuddin Ahmad bin al-Husain.', i: [3] }] };
+let modelDipanggil = 0, galatTiruan = null;
+globalThis.fetch = async (u, o) => {
+  modelDipanggil++;
+  if (!String(u).includes('generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash')) throw new Error('alamat tak terduga ' + u);
+  if (galatTiruan) return new Response(JSON.stringify({ error: { message: 'quota', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }), { status: 429 });
+  return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(jawabModel) }] } }] }), { status: 200 });
+};
+const env = { GEMINI_API_KEY: 'uji' };
+const h = await cariIbarat(env, null, { q: 'apa hukum rokok', P: { ulang: 'hukum merokok' }, kutipan: kut, halaman: F.halaman });
+uji('satu panggilan model', modelDipanggil === 1);
+uji('status ok', h.status === 'ok');
+uji('ibarat palsu dibuang, 2 lolos', h.ibarat.length === 2);
+uji('kalimat palsu dibuang, 2 lolos', h.kalimat.length === 2);
+uji('nomor ibarat kalimat dipetakan ulang', h.kalimat.every(k => k.i.every(n => n >= 1 && n <= 2)));
+uji('kalimat koleksi di depan (cariIbarat)', h.ibarat[h.kalimat[0].i[0] - 1].jenis === 'koleksi');
+uji('ibarat luar membawa tautan Turath', h.ibarat.some(b => b.jenis === 'luar' && /app\.turath\.io\/book\/6146\?page=110/.test(b.url)));
+galatTiruan = true;
+const hk = await cariIbarat(env, null, { q: 'apa hukum rokok 2', P: null, kutipan: kut, halaman: F.halaman });
+uji('kuota habis → status kuota, tanpa model cadangan', hk.status === 'kuota' && modelDipanggil === 2);
+const hn = await cariIbarat({}, null, { q: 'x y z', P: null, kutipan: kut, halaman: [] });
+uji('tanpa kunci model → galat, bukan model lain', hn.status === 'galat');
 console.log(`uji pemeriksa draf: ${lulus}/${lulus + gagal}`);
 if (gagal) process.exit(1);
