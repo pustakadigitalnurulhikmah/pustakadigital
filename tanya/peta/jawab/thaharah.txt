@@ -1,6 +1,12 @@
 # Jawaban baku bab thaharah (docs/DUET-JAWABAN-BAKU.md). Bentuk sama dengan jawab.txt.
 # Simpul yang sudah berjawaban di jawab.txt tidak ditulis ulang di sini.
 
+## thaharah
+~ pengertian thaharah; apa itu thaharah; arti thaharah; pengertian bersuci; arti bersuci menurut syariat; beda thaharah dan thuharah
+Thaharah, yaitu bersuci, secara bahasa berarti bersih. | 1
+Secara syarak, di antara definisinya ialah melakukan sesuatu yang membuat shalat boleh dikerjakan, yaitu wudhu, mandi, tayamum, dan menghilangkan najis. | 2
+Adapun thuharah, dengan huruf tha berharakat dhammah, ialah nama bagi sisa air. | 3
+
 ## thaharah.air.mutlak
 ~ air mutlak itu apa; pengertian air mutlak; arti air mutlak; contoh air mutlak; air mutlak artinya; maksud air mutlak
 Air mutlak ialah air yang suci pada dirinya, menyucikan yang lain, dan tidak makruh dipakai. | 1
@@ -17,7 +23,7 @@ Imam an-Nawawi memilih pendapat bahwa air musyammas tidak makruh sama sekali. | 
 Makruh pula memakai air yang sangat panas atau sangat dingin. | 6
 
 ## thaharah.air.mustamal
-~ air musta'mal; pengertian air musta'mal; air bekas wudhu; air bekas wudhu dipakai lagi; air bekas mandi dipakai wudhu; air sisa wudhu; percikan air wudhu masuk ember; tangan masuk ember waktu wudhu; air bekas cuci najis
+~ air musta'mal; pengertian air musta'mal; air bekas wudhu; air bekas wudhu dipakai lagi; air bekas mandi dipakai wudhu; air sisa wudhu; percikan air wudhu masuk ember; tangan masuk ember waktu wudhu
 Air musta'mal suci pada dirinya, tetapi tidak dapat menyucikan, sehingga tidak bisa dipakai bersuci lagi. | 1, 4
 Air musta'mal ialah air sedikit, kurang dari dua qullah, yang sudah dipakai dalam bersuci yang fardu, yaitu mengangkat hadas atau menghilangkan najis. | 2, 7
 Air bekas bersuci yang sunah, seperti basuhan kedua dan ketiga atau wudhu pembaruan (tajdid), tidak menjadi musta'mal; ada pendapat lemah yang menganggapnya musta'mal juga. | 7, 5
@@ -35,7 +41,7 @@ Demikian juga air yang berubah karena hal yang sulit dihindari: tanah liat, lumu
 Air yang berubah karena debu atau garam laut tetap menyucikan, berbeda dengan garam tambang; bila ragu apakah benda itu larut atau hanya berdampingan, ia dihukumi berdampingan. | 10, 12, 13
 
 ## thaharah.air.najis
-~ air kemasukan najis; air sedikit kena najis; air banyak kena najis; air dua qullah kena najis; semut mati di air; lalat jatuh ke air; minyak kena najis; ember air kena najis
+~ air kemasukan najis; air sedikit kena najis; air banyak kena najis; air dua qullah kena najis; semut mati di air; lalat jatuh ke air; ember air kena najis
 Air yang kurang dari dua qullah menjadi najis begitu terkena najis, walaupun tidak berubah; air dua qullah atau lebih baru najis bila rasa, warna, atau baunya berubah karena najis itu, sedikit ataupun banyak perubahannya. | 2, 5, 8
 Dikecualikan bangkai hewan yang darahnya tidak mengalir, seperti lalat dan semut, selama tidak dilempar ke air dan tidak mengubahnya; demikian pula najis yang tidak terlihat mata. | 3, 9, 10
 Air yang diragukan sudah mencapai dua qullah atau belum tetap tidak najis selama tidak berubah, karena hukum asal air ialah suci. | 12
@@ -648,3 +654,277 @@ Orang mukim yang bertayamum karena tidak ada air, di tempat yang biasanya ada ai
 Musafir yang bertayamum karena tidak ada air tidak wajib mengqadha, kecuali yang bepergian untuk maksiat menurut pendapat al-ashah. | 2
 Yang bertayamum karena dingin wajib mengqadha menurut pendapat al-azhar. | 3
 Yang bertayamum karena sakit yang melarang memakai air, atau karena anggota yang sakit tanpa penutup, tidak wajib mengqadha, kecuali bila lukanya berdarah banyak. | 4
+
+## thaharah.najis.dua-jalan
+~ air kencing najis; kotoran manusia najis; madzi najis; wadi najis; apa itu madzi; apa itu wadi; darah dari dubur najis; cacing dari dubur najis
+Semua benda cair yang keluar dari qubul dan dubur najis, baik yang biasa keluar seperti air kencing dan tinja, maupun yang jarang seperti darah dan nanah. | 1, 4
+Termasuk najis madzi, yaitu cairan putih atau kekuningan yang encer yang biasanya keluar ketika syahwat bergejolak, dan wadi, yaitu cairan putih keruh yang kental yang biasanya keluar setelah kencing atau mengangkat beban berat. | 4, 5, 6
+Benda keras yang tidak dicerna, seperti cacing, tidak najis, tetapi terkena najis sehingga suci dengan dicuci. | 2
+Yang dikecualikan dari benda cair ini hanyalah mani, karena mani suci. | /thaharah.najis.mani:1
+
+## thaharah.najis.mani
+~ mani najis atau suci; sperma kena pakaian; celana kena mani; mani hewan najis; air liur orang tidur najis; dahak najis
+Mani manusia dan hewan suci, kecuali mani anjing, babi, dan keturunan keduanya, menurut pendapat al-ashah; walaupun suci, disunahkan mencucinya. | 1, 2, 4
+Ada pendapat lemah bahwa mani selain manusia najis, dan Imam Malik juga berbeda pendapat. | 3, 4
+Suci pula dahak dari kepala atau dada dan air liur orang tidur, selama tidak dipastikan dari lambung; bila dipastikan dari lambung, najis tetapi dimaafkan bagi yang selalu mengalaminya. | 4
+
+## thaharah.najis.menyucikan
+~ cara membersihkan najis; cara mencuci najis; mencuci pakaian kena najis; najis ainiyah dan hukmiyah; menyucikan tanah kena kencing; mushaf kena najis
+Najis yang masih ada zatnya ('ainiyyah) disucikan dengan menghilangkan zatnya dan sifat-sifatnya, yaitu rasa, warna, dan bau. | 2, 7
+Najis yang tidak tampak lagi zat dan sifatnya (hukmiyyah), seperti kencing yang sudah kering, cukup dialiri air satu kali. | 4, 6
+Bila dicuci dengan air sedikit, airlah yang dituangkan ke tempat najis; benda najis yang dicelupkan ke air sedikit tidak menjadi suci. | 5
+Tanah yang terkena najis cair suci dengan dituangi air sampai tergenang, setelah zat najisnya dibuang bila belum meresap. | 8
+Mushaf yang tulisan Al-Qur'annya terkena najis yang tidak dimaafkan wajib dicuci walaupun menjadi rusak. | 9
+
+## thaharah.najis.kencing-bayi
+~ kencing bayi; kencing bayi laki-laki; cara menyucikan ompol bayi; kencing bayi perempuan; najis mukhaffafah; kencing bayi cukup dipercik
+Air kencing bayi laki-laki yang belum makan dan minum apa pun selain susu untuk gizi, dan belum berumur dua tahun, suci dengan dipercikkan air, tanpa harus mengalir. | 1, 4
+Bila bayi laki-laki itu sudah makan untuk gizi, kencingnya wajib dibasuh. | 2
+Kencing bayi perempuan dan khuntsa wajib dibasuh, walaupun belum makan. | 3
+
+## thaharah.najis.dimaafkan.darah-nanah
+~ sedikit darah di baju; darah nyamuk di pakaian; nanah jerawat kena baju; shalat dengan bercak darah; darah sedikit dimaafkan
+Darah dan nanah yang sedikit dimaafkan pada pakaian dan badan, sehingga shalat dengan membawanya sah. | 1
+Yang dimaafkan termasuk sedikit darah orang lain selain darah anjing dan babi, darah sendiri yang terpisah lalu mengenai kembali, darah haid, dan mimisan, tetapi tidak darah dari tempat asal najis seperti dubur. | 2
+Ukuran sedikit dan banyak dikembalikan kepada kebiasaan, dan bila ragu dihukumi sedikit. | 2
+
+## thaharah.najis.dimaafkan.hewan-tak-berdarah
+~ lalat jatuh ke minuman; nyamuk mati di gelas; serangga mati di makanan; cicak mati di air; ulat buah termakan; katak mati di air
+Hewan yang darahnya tidak mengalir, seperti lalat, semut, kalajengking, dan cicak, bila jatuh sendiri ke benda cair lalu mati di dalamnya, tidak menajiskannya, selama tidak mengubahnya. | 1, 3, 5
+Bila hewan itu sengaja dilemparkan, atau bangkainya banyak sampai mengubah benda cair itu, ia menajiskannya. | 2, 3, 5
+Hewan yang tumbuh dari benda itu sendiri, seperti ulat cuka dan ulat buah, pasti tidak menajiskan. | 4
+Kepiting dan katak dikecualikan; bangkainya tetap menajiskan. | 5
+
+## thaharah.najis.hewan
+~ anjing najis; babi najis; kucing najis atau tidak; hewan hidup najis; air sisa minum kucing; telur hewan haram dimakan suci
+Semua hewan yang hidup suci, kecuali anjing, babi, dan keturunan keduanya. | 1, 3
+Ulat yang tumbuh dari najis juga suci. | 2
+Sisa minum semua hewan selain anjing, babi, dan keturunannya suci; bila mulutnya terkena najis lalu minum dari air sedikit, airnya najis kecuali hewan itu sempat menghilang cukup lama sehingga mulutnya mungkin sudah suci, seperti kucing. | 5
+Telur hewan yang tidak halal dimakan juga suci selama tidak dari hewan najis, dan rambut hewan halal yang lepas ketika masih hidup suci. | 4
+
+## thaharah.najis.bangkai
+~ bangkai najis; bangkai ikan suci; belalang mati suci; mayat manusia najis; apa itu bangkai; janin hewan sembelihan; ikan teri dimakan dengan isi perutnya
+Semua bangkai najis, kecuali bangkai manusia, ikan, dan belalang. | 1, 4, 6
+Bangkai ialah hewan yang mati bukan karena penyembelihan yang syar'i. | 2
+Janin hewan sembelihan yang keluar dalam keadaan mati tidak termasuk bangkai, karena cukup dengan penyembelihan induknya; begitu pula buruan yang mati karena luka perburuan sebelum sempat disembelih. | 3, 6
+Bangkai lalat pun najis, tetapi dimaafkan bila jatuh sendiri ke air atau benda cair tanpa mengubahnya. | 5
+Asy-Syaikhan (ar-Rafi'i dan an-Nawawi) membolehkan memakan ikan kecil seperti teri bersama isi perutnya karena sulit dibersihkan. | 7
+
+## thaharah.najis.jilatan-anjing
+~ cara mencuci najis anjing; bekas jilatan anjing; air liur anjing; najis anjing dicuci tujuh kali; menyentuh anjing basah; najis mughallazhah; mencuci najis anjing pakai sabun
+Benda yang terkena najis anjing atau babi dibasuh tujuh kali dengan air, salah satunya dicampur debu yang suci hingga airnya keruh dan merata ke tempat najis. | 1, 5, 7, 10
+Debu itu tidak dapat diganti dengan sabun atau bahan lain menurut pendapat al-azhar, dan tidak sah debu najis atau debu yang sudah bercampur benda cair lain. | 6, 8
+Basuhan untuk menghilangkan zat najisnya dihitung satu kali, walaupun berkali-kali. | 3, 10
+Di air mengalir cukup tujuh kali aliran, dan tanah yang berdebu tidak perlu ditambah debu lagi. | 2, 4, 10
+Menyentuh anjing di dalam air banyak tidak menajiskan tangan. | 11
+Imam Malik dan Dawud azh-Zhahiri berpendapat anjing itu suci, dan perintah membasuh tujuh kali bersifat ibadah semata. | 11
+
+## thaharah.najis.basuhan-lain
+~ berapa kali mencuci najis; mencuci najis cukup sekali; mencuci najis tiga kali
+Najis selain najis anjing dan babi cukup dibasuh satu kali yang merata, dan tiga kali lebih utama. | 1
+
+## thaharah.najis.ghusalah
+~ air bekas mencuci najis; cipratan air cucian najis; air bilasan najis; air cucian baju najis
+Air bekas mencuci najis suci bila terpisah dalam keadaan tidak berubah, beratnya tidak bertambah, dan tempat yang dicuci sudah suci; air itu tidak dapat dipakai bersuci lagi. | 1, 3, 4
+Bila air itu dua qullah atau lebih, syaratnya cukup tidak berubah. | 2
+Menurut Ibnu Hajar, tidak bertambahnya berat dan sucinya tempat cukup diketahui dengan dugaan. | 4
+
+## thaharah.najis.khamar
+~ khamar najis; arak najis; minuman memabukkan najis; ganja najis; khamar jadi cuka; cuka dari arak; istihalah
+Semua benda cair yang memabukkan najis walaupun setetes, seperti khamar dari anggur dan nabidz dari selain anggur; yang padat seperti ganja suci tetapi haram dikonsumsi. | 6, 10
+Khamar yang berubah menjadi cuka dengan sendirinya, atau karena dipindah dari tempat panas ke tempat teduh atau sebaliknya, menjadi suci, dan wadahnya ikut suci. | 3, 5, 7, 8, 11
+Bila menjadi cuka karena dimasukkan sesuatu ke dalamnya, walaupun kerikil, ia tidak suci. | 4, 9, 11
+Tanda berubahnya menjadi cuka ialah munculnya rasa masam. | 13
+Perubahan sifat seperti ini disebut istihalah, yaitu salah satu cara suci selain dengan dicuci. | 1
+
+## thaharah.najis.susu-hewan
+~ susu hewan haram dimakan; susu kucing najis; susu keledai najis; ASI najis atau suci
+Susu hewan yang tidak halal dimakan dagingnya najis, kecuali air susu manusia. | 1
+
+## thaharah.najis.bagian-hewan-hidup
+~ potongan daging hewan hidup; ekor cicak putus najis; bulu domba yang dicukur; kulit ular najis; sarang laba-laba najis
+Bagian tubuh yang terpisah dari hewan yang masih hidup hukumnya sama dengan bangkai hewan itu. | 1
+Kecuali rambut atau bulu hewan yang halal dimakan, yang tetap suci walaupun dicukur ketika hewan itu hidup. | 2
+Selongsong kulit ular yang lepas ketika masih hidup dinilai najis oleh Ibnu Hajar; sarang laba-laba suci menurut pendapat yang masyhur. | 3
+
+## thaharah.najis.ruthubah-alaqah
+~ cairan kemaluan perempuan najis; keputihan najis; lendir kemaluan wanita; alaqah najis; janin keguguran najis; ketuban najis
+'Alaqah (segumpal darah), mudhghah (segumpal daging), dan cairan kemaluan perempuan tidak najis menurut pendapat al-ashah. | 1
+Rinciannya, cairan dari bagian luar kemaluan yang tampak ketika berjongkok pasti suci; cairan dari bagian dalam yang masih terjangkau zakar suci menurut pendapat al-ashah; dan cairan dari tempat yang lebih dalam, termasuk air yang keluar bersama bayi, pasti najis. | 2
+Karena itu zakar dan bayi yang terkena cairan kemaluan yang suci tidak wajib dicuci. | 3
+
+## thaharah.najis.menyucikan.sisa-warna-bau
+~ noda darah masih berbekas; bau najis tidak hilang; bekas najis tidak hilang setelah dicuci; warna najis masih ada
+Bila yang tersisa setelah dicuci hanya warna saja atau bau saja yang sulit dihilangkan walaupun sudah diupayakan, tempat itu sudah suci, termasuk pada najis anjing dan babi. | 2, 5
+Bila rasa masih tersisa, atau warna dan bau tersisa bersama-sama, tempat itu belum suci menurut pendapat ash-shahih. | 1, 4, 5
+Ada qaul lemah bahwa sisa bau saja pun membuat tempat itu belum suci. | 3
+
+## thaharah.najis.menyucikan.wurud-air
+~ baju najis dicelup ke ember; mencuci najis direndam; harus memeras baju setelah dicuci; menyiram najis; cara menyucikan mulut yang najis
+Dengan air sedikit, airlah yang harus dituangkan ke tempat najis; mencelupkan benda najis ke air yang kurang dari dua qullah justru menajiskan airnya. | 1, 3
+Benda yang dicuci tidak wajib diperas menurut pendapat al-ashah. | 2
+Mulut yang terkena najis disucikan dengan membasuh seluruh bagian luarnya sampai pangkal tenggorokan sebelum menelan apa pun. | 3
+
+## thaharah.najis.benda-cair
+~ minyak goreng kena najis; minyak kena najis; susu kejatuhan najis; kuah kena najis; tikus jatuh ke minyak; mentega kejatuhan tikus
+Benda cair selain air yang terkena najis tidak dapat disucikan; ada pendapat lemah bahwa minyak bisa suci dengan dicuci. | 1, 2, 3
+Bila bangkai seperti tikus jatuh ke makanan yang padat, cukup dibuang bangkainya dan bagian di sekitarnya; sisanya suci. | 3
+
+## thaharah.najis.muntah-jirrah
+~ muntah najis; muntahan bayi; empedu najis; muntah bayi kena baju ibu; makanan mamahan unta najis
+Muntahan yang keluar setelah sampai ke lambung najis, walaupun tidak berubah dan berupa air; yang keluar sebelum sampai ke lambung tidak najis. | 1
+Bagi anak kecil yang sering muntah, najis pada puting susu ibunya dimaafkan, tetapi tidak bagi orang lain yang mencium atau menyentuhnya. | 1
+Empedu dan jirrah, yaitu makanan yang dikeluarkan lagi oleh unta, sapi, dan kambing untuk dikunyah ulang, juga najis. | 2
+
+## thaharah.najis.dimaafkan.lumpur-jalan
+~ lumpur jalan; cipratan lumpur jalan; becek jalan kena celana; kotoran jalan terkena hujan
+Lumpur jalan yang sedikit dimaafkan walaupun diyakini terkena najis, karena sulit dihindari, selama zat najisnya tidak tampak jelas. | 1
+Kadarnya berbeda menurut waktu dan letaknya: pada musim hujan dan di ujung kain atau kaki lebih banyak yang dimaafkan daripada musim kemarau atau di lengan baju. | 1
+Bila zat najisnya tampak jelas, seperti bekas pijakan anjing, tidak dimaafkan menurut pendapat al-aujah. | 1
+
+## thaharah.najis.asl-zhahir
+~ ragu pakaian najis; pakaian orang yang minum khamar; bejana non muslim najis; air liur anak kecil najis; keju buatan luar negeri
+Benda yang asalnya suci tetap dihukumi suci walaupun menurut kebiasaan diduga terkena najis, seperti pakaian peminum khamar, perempuan haid, atau anak-anak, dan bejana orang yang biasa memakai najis. | 1
+Yang dipegang ialah hukum asal yang diyakini, bukan dugaan dari kebiasaan; dalilnya, Nabi shallallahu 'alaihi wa sallam memakan keju dari Syam tanpa menanyakan cara pembuatannya. | 1
+
+## thaharah.najis.memberitahu
+~ memberitahu orang yang pakaiannya najis; menegur orang shalat dengan najis; wajib menegur najis di baju orang
+Orang yang melihat seseorang hendak shalat dengan najis yang tidak dimaafkan di pakaiannya wajib memberitahunya. | 1
+Wajib pula mengajari orang yang melalaikan kewajiban ibadah menurut mazhab yang ia ikuti, bukan menurut mazhab orang yang melihat. | 1
+
+## thaharah.haid.takrif
+~ pengertian haid; apa itu haid; arti haid; ciri darah haid; warna darah haid; darah kuning saat haid; flek kecoklatan haid; darah keruh haid
+Haid ialah darah yang keluar dari kemaluan perempuan yang sudah berusia sembilan tahun atau lebih, karena tabiat dalam keadaan sehat, bukan karena penyakit dan bukan karena melahirkan. | 1
+Menurut sebagian naskah Matan Taqrib, darah haid berwarna hitam, pekat, dan terasa perih. | 2, 3
+Darah yang berwarna kuning atau keruh juga dihukumi haid menurut pendapat al-ashah. | 4
+
+## thaharah.haid.nifas
+~ pengertian nifas; apa itu nifas; arti nifas; darah sebelum melahirkan; darah saat melahirkan nifas atau bukan; keguguran wajib mandi
+Nifas ialah darah yang keluar setelah melahirkan, yaitu setelah rahim kosong dari kandungan; darah yang keluar bersama bayi atau sebelumnya bukan nifas. | 1, 2, 3
+Nifas mengharamkan apa yang diharamkan haid, dan berhentinya mewajibkan mandi. | 3
+Masanya paling sedikit sekejap, umumnya 40 hari, dan paling lama 60 hari. | 3
+Melahirkan tanpa darah dan keguguran berupa gumpalan darah atau daging juga mewajibkan mandi. | 3
+
+## thaharah.haid.istihadhah
+~ pengertian istihadhah; apa itu istihadhah; darah penyakit wanita; istihadhah boleh shalat; istihadhah boleh puasa; darah keluar di luar masa haid
+Istihadhah ialah darah yang keluar bukan pada masa haid dan nifas, karena penyakit. | 1
+Istihadhah termasuk hadas yang terus-menerus seperti beser, sehingga tidak menghalangi shalat dan puasa. | 2
+Cara bersuci dan shalatnya dijelaskan tersendiri: membasuh kemaluan, membalutnya, dan berwudhu setiap kali hendak shalat fardu setelah masuk waktu. | /thaharah.haid.istihadhah.bersuci:1, /thaharah.haid.istihadhah.bersuci:3
+
+## thaharah.haid.masa-suci
+~ masa suci antara dua haid; jarak antara dua haid; suci kurang dari lima belas hari; masa suci paling sedikit; tidak pernah haid
+Masa suci di antara dua haid paling sedikit lima belas hari, dan tidak ada batas paling lamanya; ada perempuan yang seumur hidup tidak haid. | 1, 4
+Umumnya masa suci ialah sisa bulan setelah haid: dua puluh empat hari bagi yang haidnya enam hari, dan dua puluh tiga hari bagi yang tujuh hari. | 3
+Masa suci antara haid dan nifas boleh kurang dari lima belas hari menurut pendapat al-ashah, karena perempuan hamil bisa haid. | 2
+
+## thaharah.haid.usia
+~ umur mulai haid; usia pertama haid; anak delapan tahun keluar darah; haid sebelum umur sembilan tahun; usia minimal haid
+Usia paling muda perempuan haid ialah sembilan tahun dalam hitungan hijriah. | 1, 3
+Darah yang keluar sebelum genap sembilan tahun tetap haid bila selisihnya kurang dari enam belas hari, yaitu kurang dari satu masa haid tersingkat ditambah satu masa suci tersingkat; bila lebih, ia bukan haid. | 2, /thaharah.haid.masa:7
+
+## thaharah.haid.masa-hamil
+~ masa hamil paling singkat; masa hamil paling lama; umumnya hamil berapa bulan; lahir enam bulan setelah menikah; hamil empat tahun
+Masa kehamilan paling singkat enam bulan lebih dua saat, paling lama empat tahun, dan umumnya sembilan bulan. | 1
+Ukuran ini didasarkan pada kenyataan yang ditemukan. | 2
+
+## thaharah.haid.berhenti-sebelum-mandi
+~ haid berhenti belum mandi; puasa setelah haid berhenti sebelum mandi; jimak setelah haid berhenti sebelum mandi; berhubungan setelah haid sebelum mandi wajib; menalak istri setelah haid berhenti
+Setelah darah haid berhenti, larangan-larangan haid belum halal sebelum mandi, kecuali puasa dan talak, sehingga ia sudah boleh berpuasa, tetapi jimak tetap haram sampai ia mandi. | 1
+
+## thaharah.haid.hamil
+~ wanita hamil haid; ibu hamil keluar darah; darah saat hamil haid atau bukan; hamil keluar flek
+Darah yang keluar dari perempuan hamil dihukumi haid menurut pendapat al-azhar. | 1
+
+## thaharah.haid.naqa
+~ haid berhenti lalu keluar lagi; darah haid putus-putus; bersih di tengah haid; darah haid keluar lagi setelah berhenti; naqa
+Masa bersih di sela-sela keluarnya darah haid ikut dihukumi haid menurut pendapat al-azhar, bila jumlah seluruh darahnya mencapai sehari semalam. | 1
+
+## thaharah.haid.istihadhah.bersuci
+~ cara wudhu wanita istihadhah; cara shalat wanita istihadhah; mustahadhah ganti pembalut; mustahadhah menunda shalat setelah wudhu; darah istihadhah berhenti setelah wudhu
+Perempuan mustahadhah membasuh kemaluannya, membalutnya, lalu berwudhu setelah masuk waktu, dan segera shalat. | 1
+Ia wajib berwudhu untuk setiap shalat fardu, dan wajib mengganti pembalut setiap shalat fardu menurut pendapat al-ashah. | 3, 4
+Menunda shalat karena kepentingan shalat, seperti menutup aurat atau menunggu jamaah, tidak mengapa; menunda tanpa alasan itu membatalkan wudhunya menurut pendapat ash-shahih. | 2
+Bila darahnya berhenti setelah wudhu, ia wajib berwudhu lagi, kecuali bila darahnya biasa berhenti sebentar lalu keluar lagi dan masa berhentinya tidak cukup untuk berwudhu dan shalat. | 5
+
+## thaharah.haid.istihadhah.mubtadaah-mumayyizah
+~ haid pertama lebih dari lima belas hari; mubtadaah mumayyizah; darah kuat dan darah lemah; syarat tamyiz darah haid; cara membedakan darah haid dan istihadhah
+Perempuan yang baru pertama kali darahnya melebihi lima belas hari dan bisa membedakan darah kuat dan lemah (mubtada'ah mumayyizah) menghitung darah yang kuat sebagai haid dan yang lemah sebagai istihadhah. | 1, 2
+Kuat dan lemahnya dikenali dari warna, kekentalan, dan bau: hitam lebih kuat dari merah, lalu merah kekuningan, lalu kuning, lalu keruh. | 2
+Syaratnya tiga: darah kuat tidak kurang dari sehari semalam, tidak lebih dari lima belas hari, dan darah lemah tidak kurang dari lima belas hari. | 3
+
+## thaharah.haid.istihadhah.mubtadaah-ghairu-mumayyizah
+~ haid pertama lebih dari lima belas hari satu warna; mubtadaah ghairu mumayyizah; darah pertama tidak bisa dibedakan; syarat tamyiz tidak terpenuhi
+Perempuan yang baru pertama kali darahnya melebihi lima belas hari, tetapi darahnya hanya satu sifat atau tidak memenuhi syarat tamyiz, menghitung haidnya sehari semalam dan sucinya dua puluh sembilan hari menurut pendapat al-azhar. | 1, 2
+
+## thaharah.haid.istihadhah.mutadah
+~ mustahadhah mutadah; sudah biasa haid lalu darah lebih dari lima belas hari; kebiasaan haid sebagai patokan; adat haid bertentangan dengan tamyiz
+Perempuan yang sudah pernah haid dan suci (mu'tadah), bila darahnya melebihi lima belas hari, berpegang pada kebiasaan haid dan sucinya, baik lamanya maupun waktunya. | 1, 2
+Kebiasaan itu sudah tetap dengan sekali terjadi menurut pendapat al-ashah. | 3
+Bila ia juga bisa membedakan darah, yang dipakai ialah pembedaan darah itu, bukan kebiasaannya, menurut pendapat al-ashah. | 4
+
+## thaharah.haid.istihadhah.mutahayyirah
+~ mutahayyirah; lupa jadwal haid saat istihadhah; lupa lama dan waktu haid; cara shalat wanita mutahayyirah; wanita bingung masa haidnya
+Mutahayyirah ialah perempuan yang darahnya melebihi lima belas hari dan ia lupa kebiasaan haidnya, baik lamanya maupun waktunya. | 1
+Menurut pendapat al-masyhur ia wajib berhati-hati: haram baginya jimak, menyentuh mushaf, dan membaca Al-Qur'an di luar shalat, tetapi ia tetap mengerjakan shalat fardu selamanya dan boleh shalat sunah menurut pendapat al-ashah. | 2, 4, 5, 6
+Ia wajib mandi untuk setiap shalat fardu. | 7
+Ada qaul lemah yang menyamakannya dengan perempuan yang baru pertama kali haid. | 3
+
+## thaharah.haid.istihadhah.mutahayyirah.puasa
+~ puasa wanita mutahayyirah; puasa ramadan mutahayyirah; qadha puasa mutahayyirah; puasa wanita yang lupa jadwal haid
+Perempuan mutahayyirah berpuasa sebulan Ramadan penuh, lalu sebulan lagi tiga puluh hari, sehingga dari masing-masing bulan ia mendapat empat belas hari yang pasti sah. | 1
+Untuk dua hari yang tersisa, ia berpuasa tiga hari di awal dan tiga hari di akhir dari rentang delapan belas hari. | 2
+Untuk mengqadha satu hari, ia berpuasa pada hari pertama, hari ketiga, dan hari ketujuh belas. | 3
+
+## thaharah.haid.istihadhah.mutahayyirah-ingat-sebagian
+~ ingat waktu haid tapi lupa lamanya; ingat lama haid tapi lupa waktunya; lupa sebagian kebiasaan haid
+Perempuan mutahayyirah yang ingat sebagian kebiasaannya berpegang pada yang ia yakini: waktu yang pasti haid dihukumi haid, dan yang pasti suci dihukumi suci. | 1
+Pada waktu yang mungkin haid dan mungkin suci, ia dihukumi seperti perempuan haid dalam larangan jimak dan seperti perempuan suci dalam kewajiban ibadah. | 2
+Bila waktu itu mungkin menjadi akhir haidnya, ia wajib mandi untuk setiap shalat fardu. | 3
+
+## thaharah.haid.nifas.melampaui
+~ nifas lebih dari enam puluh hari; darah nifas lewat enam puluh hari; istihadhah setelah nifas
+Darah nifas yang melebihi enam puluh hari diperlakukan seperti darah haid yang melebihi lima belas hari, yaitu dirinci menurut keadaan perempuan itu: pemula atau sudah biasa, dan bisa membedakan darah atau tidak. | 1, /thaharah.haid.istihadhah.mutadah:2, /thaharah.haid.istihadhah.mubtadaah-mumayyizah:2
+
+## thaharah.hadas-larangan.haid.istimta
+~ berhubungan dengan istri saat haid; jimak saat haid; kafarat jimak saat haid; bercumbu dengan istri haid; bermesraan dengan istri haid; menyentuh istri haid
+Haram bersetubuh dengan istri yang sedang haid atau nifas. | 1
+Haram pula bersenang-senang dengan bagian tubuhnya antara pusar dan lutut tanpa penghalang, walaupun tanpa syahwat; pusar dan lutut itu sendiri serta bagian di luarnya tidak haram, dan dengan penghalang kain tidak haram selama tidak bersetubuh. | 3, 4, 5, 7
+Ada pendapat, yang dipilih an-Nawawi dalam at-Tahqiq, bahwa yang haram hanyalah bersetubuh. | 6, 7
+Orang yang menyetubuhi istrinya di awal haid disunahkan bersedekah satu dinar, dan di akhir haid setengah dinar. | 2
+Setelah darah berhenti, istri belum halal disetubuhi sebelum mandi. | 7
+
+## thaharah.hadas-larangan.junub.masjid
+~ junub masuk masjid; junub lewat masjid; mimpi basah di masjid; junub di mushala; junub di madrasah; tidur di masjid lalu junub
+Orang junub haram berdiam di masjid, kecuali karena darurat, seperti bermimpi basah di masjid lalu tidak bisa keluar karena khawatir atas diri atau hartanya. | 1, 5
+Sekadar lewat tanpa berdiam tidak haram, bahkan tidak makruh menurut pendapat al-ashah; tetapi mondar-mandir di dalamnya sama dengan berdiam. | 2, 3, 6
+Madrasah dan ribath tidak termasuk masjid, sehingga orang junub tidak haram berdiam di sana. | 4
+
+## thaharah.hadas-larangan.mushaf
+~ memegang Al-Qur'an tanpa wudhu; menyentuh mushaf tanpa wudhu; membawa Al-Qur'an tanpa wudhu; menyentuh sampul Al-Qur'an; memegang Al-Qur'an saat haid; membawa mushaf dalam tas
+Orang yang berhadas haram menyentuh dan membawa mushaf, termasuk sampulnya, lembaran kosongnya, serta kantong dan peti yang berisi mushaf. | 2, 5, 6, 8
+Haram pula menyentuh atau membawa tulisan yang ditulis untuk belajar Al-Qur'an, seperti papan tulis, menurut pendapat al-ashah. | 7, 8
+Boleh membawanya di antara barang bawaan bila mushaf tidak dimaksudkan dibawa, di dalam kitab tafsir yang tulisannya lebih banyak, dan pada uang atau cincin yang berukir ayat. | 3, 8
+Anak mumayyiz yang berhadas tidak dilarang menyentuh mushaf dan papan tulis untuk belajar Al-Qur'an. | 4
+
+## thaharah.hadas-larangan.mushaf.barang-tafsir
+~ membawa Al-Qur'an di tas bersama barang lain; kitab tafsir tanpa wudhu; uang bertuliskan ayat; membawa Al-Qur'an bersama barang saat haid
+Orang yang berhadas halal membawa Al-Qur'an di antara barang bawaannya, di dalam kitab tafsir, dan pada uang dinar yang bertuliskan ayat, menurut pendapat al-ashah. | 1
+Untuk kitab tafsir, syaratnya tulisan tafsirnya lebih banyak daripada tulisan Al-Qur'an. | /thaharah.hadas-larangan.mushaf:3
+
+## thaharah.hadas-larangan.mushaf.balik-kayu
+~ membalik halaman Al-Qur'an pakai kayu; membuka mushaf pakai pena tanpa wudhu; membalik halaman Al-Qur'an tanpa menyentuh
+Membalik lembaran mushaf dengan kayu atau sejenisnya halal bagi orang yang berhadas, menurut pendapat al-ashah yang ditarjih an-Nawawi dan dipastikan ulama Irak, selama lembarannya tidak terangkat bersama kayu itu. | 1, /thaharah.hadas-larangan.mushaf:8
+Pendapat sebelum tarjih an-Nawawi tidak menghalalkannya. | 2
+
+## thaharah.hadas-larangan.mushaf.anak-kecil
+~ anak kecil mengaji tanpa wudhu; anak kecil memegang Al-Qur'an; anak belum baligh menyentuh mushaf; murid TPA memegang Al-Qur'an tanpa wudhu
+Anak mumayyiz yang berhadas, walaupun junub, tidak dilarang membawa dan menyentuh mushaf untuk belajar, mengulang pelajaran, dan membawanya ke tempat belajar, menurut pendapat al-ashah. | 1, 2
+Di luar keperluan itu ia tetap wajib dilarang. | 2
+Anak yang belum mumayyiz haram dibiarkan memegang mushaf, walaupun sebagian ayat. | /thaharah.hadas-larangan.mushaf.adab:1
+
+## thaharah.hadas-larangan.mushaf.adab
+~ adab terhadap mushaf; menulis Al-Qur'an dengan huruf latin; membakar mushaf rusak; menjulurkan kaki ke arah Al-Qur'an; menyelipkan uang di mushaf; berdiri menghormati mushaf
+Haram menulis Al-Qur'an dengan huruf selain Arab, seperti Latin, karena dapat mengubah lafaznya. | 1
+Haram pula meletakkan uang di atas tulisan Al-Qur'an, merobeknya untuk main-main, menelan benda bertuliskan ayat, dan menjulurkan kaki ke arah mushaf yang tidak di tempat tinggi. | 1
+Menyelipkan uang di antara lembaran mushaf diharamkan dalam Fathul Mu'in, tetapi Ibnu Hajar tidak mengharamkannya. | 2
+Disunahkan berdiri menghormati mushaf; membakar benda bertuliskan ayat makruh kecuali untuk menjaganya dari penghinaan, dan mencucinya lebih utama daripada membakarnya. | 3

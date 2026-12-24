@@ -41,3 +41,7 @@ Bab berikutnya memakai panduan yang sama dengan cabang dan berkas baru, urut: sh
 | khuf | 6 (2 sudah ada) | belum |
 | tayamum | 16 (4 sudah ada) | belum |
 | jabirah | 2 | belum |
+| najis | 22 (2 sudah ada) | belum |
+| haid | 17 (3 sudah ada) | belum |
+| hadas-larangan | 7 (4 sudah ada) | belum |
+| thaharah (simpul induk) | 1 | belum |
