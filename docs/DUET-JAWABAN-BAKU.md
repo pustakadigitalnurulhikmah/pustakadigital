@@ -36,3 +36,5 @@ Bab berikutnya memakai panduan yang sama dengan cabang dan berkas baru, urut: sh
 | kulit-bangkai | 3 | belum |
 | siwak | 4 | belum |
 | wudhu | 31 (8 sudah ada) | belum |
+| istinja | 9 (1 sudah ada) | belum |
+| mandi | 17 (3 sudah ada) | belum |

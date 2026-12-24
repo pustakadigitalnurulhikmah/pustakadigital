@@ -994,5 +994,125 @@
 [
 "shalat sunah wudhu",
 "thaharah.wudhu.sunah.shalat-wudhu"
+],
+[
+"hukum cebok",
+"thaharah.istinja"
+],
+[
+"cebok pakai tisu",
+"thaharah.istinja.alat"
+],
+[
+"lebih utama cebok air atau batu",
+"thaharah.istinja.alat"
+],
+[
+"syarat cebok pakai batu",
+"thaharah.istinja.syarat-batu"
+],
+[
+"kloset menghadap kiblat",
+"thaharah.istinja.kiblat"
+],
+[
+"kencing di kolam",
+"thaharah.istinja.adab.air"
+],
+[
+"kencing di bawah pohon",
+"thaharah.istinja.adab.tempat"
+],
+[
+"berbicara saat buang air",
+"thaharah.istinja.adab.bicara"
+],
+[
+"kencing menghadap bulan",
+"thaharah.istinja.adab.matahari-bulan"
+],
+[
+"doa masuk kamar mandi",
+"thaharah.istinja.adab.doa"
+],
+[
+"doa keluar wc",
+"thaharah.istinja.adab.doa"
+],
+[
+"pengertian mandi wajib",
+"thaharah.mandi"
+],
+[
+"jimak tanpa keluar sperma wajib mandi",
+"thaharah.mandi.sebab.jimak"
+],
+[
+"mimpi basah wajib mandi",
+"thaharah.mandi.sebab.mani"
+],
+[
+"ciri air mani",
+"thaharah.mandi.sebab.mani"
+],
+[
+"mayat wajib dimandikan",
+"thaharah.mandi.sebab.mati"
+],
+[
+"mandi setelah haid",
+"thaharah.mandi.sebab.haid-nifas"
+],
+[
+"operasi caesar wajib mandi",
+"thaharah.mandi.sebab.wiladah"
+],
+[
+"niat mandi junub",
+"thaharah.mandi.fardhu.niat"
+],
+[
+"lafaz niat mandi wajib",
+"thaharah.mandi.fardhu.niat"
+],
+[
+"najis di badan saat mandi wajib",
+"thaharah.mandi.fardhu.najis"
+],
+[
+"rambut dikepang saat mandi wajib",
+"thaharah.mandi.fardhu.meratakan"
+],
+[
+"mandi sunah ada berapa",
+"thaharah.mandi.mandi-sunah"
+],
+[
+"waktu mandi jumat",
+"thaharah.mandi.mandi-sunah.jumat"
+],
+[
+"mandi idul fitri",
+"thaharah.mandi.mandi-sunah.id"
+],
+[
+"mandi setelah memandikan jenazah",
+"thaharah.mandi.mandi-sunah.lain"
+],
+[
+"mualaf wajib mandi",
+"thaharah.mandi.mandi-sunah.masuk-islam"
+],
+[
+"mandi setelah sadar dari pingsan",
+"thaharah.mandi.mandi-sunah.gila-pingsan"
+],
+[
+"mandi sebelum ihram",
+"thaharah.mandi.mandi-sunah.haji"
+],
+[
+"junub lalu kentut perlu wudhu lagi",
+"thaharah.mandi.rangkap"
 ]
 ]
