@@ -157,7 +157,7 @@ export function urutan(env, tingkat) {
     if (p === 'claude' && env.ANTHROPIC_API_KEY) for (const m of daftarM(env.ANTHROPIC_MODEL, CLAUDE)) u.push(['claude', m]);
     else if (p === 'gemini' && env.GEMINI_API_KEY) {
       // tahap cepat (memahami pertanyaan) cukup Flash-Lite lebih dulu; tahap mutu memakai Flash
-      for (const m of tingkat === 'cepat' ? daftarM(env.GEMINI_MODEL_CEPAT, GEM_LITE + ',' + GEM_MUTU) : daftarM(env.GEMINI_MODEL, GEM_MUTU)) u.push(['gemini', m]);
+      for (const m of tingkat === 'cepat' ? daftarM(env.GEMINI_MODEL_CEPAT, GEM_LITE) : daftarM(env.GEMINI_MODEL, GEM_MUTU)) u.push(['gemini', m]);
     } else if (p === 'gemini-lite' && env.GEMINI_API_KEY) for (const m of daftarM(env.GEMINI_MODEL_LITE, GEM_LITE)) { if (!u.some(x => x[1] === m)) u.push(['gemini', m]); }
     else if (p.includes(':')) { const i = p.indexOf(':'), pp = p.slice(0, i), m = p.slice(i + 1); if (OAI[pp] && env[OAI[pp][1]] && !u.some(x => x[0] === pp && x[1] === m)) u.push([pp, m]); }
     else if (OAI[p] && env[OAI[p][1]]) for (const m of daftarM(env[OAI[p][2]], OAI[p][3])) { if (!u.some(x => x[0] === p && x[1] === m)) u.push([p, m]); }

@@ -224,7 +224,7 @@ function cari(){
   CT.hidden=true;CAT.hidden=true;sinkronHapus();
   var kx=konteks(q);B.disabled=true;H.innerHTML='<div class="tk-muat"><i></i>Mencari jawaban di dalam kitab…</div>';akhir=q+saring()+kx;CTX=kx;
   try{history.replaceState(null,'','/p/tanya?q='+encodeURIComponent(q)+saring())}catch(e){}
-  var u='/api/tanya?v=14&q='+encodeURIComponent(q)+saring()+kx;
+  var u='/api/tanya?v=15&q='+encodeURIComponent(q)+saring()+kx;
   fetch(u).then(function(r){return r.json()}).catch(function(){return new Promise(function(z){setTimeout(z,700)}).then(function(){return fetch(u).then(function(r){return r.json()})})}).then(function(d){
     if(d&&d.hasil&&d.hasil.length)lalu={q:(d.paham&&d.paham.lanjutan?d.paham.ulang:q),w:Date.now()};
     tampil(d);
@@ -251,18 +251,18 @@ function tampil(d){
     H.innerHTML=s0+'<div id="tkLuar"></div>';luar();return;
   }
   var ph=(d.pohon&&d.pohon.simpul&&d.pohon.simpul.length)?'<div class="tk-pohon"><b>Pohon Pengetahuan:</b>'+d.pohon.simpul.map(function(x){return '<a href="/p/peta-ilmu#'+esc(x.id)+'">'+esc(x.judul)+' →</a>'}).join('')+'</div>':'';
-  var s=paham(d)+'<div class="tk-ai" id="tkAi"><h3>Ringkasan Jawaban</h3><div class="tk-muat"><i></i>Menyusun ringkasan dari kutipan kitab…</div>'+ph+'<p class="tk-ai-cat">Disusun otomatis dari kutipan di bawah; bukan fatwa. Rujuk kutipan asli atau tanyakan kepada guru/teungku.</p></div><p class="tk-info">'+h.length+' kutipan kitab terkait</p>';
+  var s=paham(d)+'<div class="tk-ai" id="tkAi"><h3>Jawaban</h3><div class="tk-muat"><i></i>Mengambil jawaban…</div>'+ph+'<p class="tk-ai-cat">Disiapkan dari isi kitab di bawah; bukan fatwa. Rujuk kutipan asli atau tanyakan kepada guru/teungku.</p></div><p class="tk-info">'+h.length+' kutipan kitab terkait</p>';
   h.forEach(function(x,i){s+=kartu(x,i)});
-  HS=h;H.innerHTML=s+'<div id="tkLuar"></div>';ringkas(h.length);
+  HS=h;H.innerHTML=s+'<div id="tkLuar"></div>';ringkas(h.length,d.jawab);
 }
-function ringkas(n){
+function ringkas(n,siap){
   var box=document.getElementById('tkAi'),kunci=akhir,q=Q.value.replace(/\s+/g,' ').trim();if(!box)return;
-  var ur='/api/tanya/ringkas?v=15&q='+encodeURIComponent(q)+saring()+CTX;
-  fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})}).then(function(d){
+  var ur='/api/tanya/ringkas?v=16&q='+encodeURIComponent(q)+saring()+CTX;
+  (siap?Promise.resolve(siap):fetch(ur).then(function(x){return x.json()}).catch(function(){return fetch(ur).then(function(x){return x.json()})})).then(function(d){
     if(kunci!==akhir)return;var m=box.querySelector('.tk-muat');if(!m)return;
     if(!d.ringkas){m.outerHTML='<p class="tk-ai-kosong">'+esc(d.galat||'Silakan baca langsung kutipan kitab di bawah.')+'</p>';luar();return}
     var sd=(d.sumber||[]).map(function(k){var x=HS[k-1];return x?'<a href="#tk'+k+'" class="rj" data-n="'+k+'">'+esc(x.judul)+(x.hal?', hlm '+x.hal:'')+'</a>':''}).filter(Boolean).join('');
-    m.outerHTML=String(d.ringkas).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.replace(/\s*\[\d+\]/g,''))+'</p>'}).join('')+(sd?'<p class="tk-sandar">Sumber: '+sd+'</p>':'');
+    m.outerHTML=(d.catatan?'<p class="tk-ai-kosong">'+esc(d.catatan)+'</p>':'')+String(d.ringkas).split(/\n\s*\n/).map(function(p){return '<p>'+esc(p.replace(/\s*\[\d+\]/g,''))+'</p>'}).join('')+(sd?'<p class="tk-sandar">Sumber: '+sd+'</p>':'');
     sorot(d.sorot||{});syarah(d.luar);if(d.tegas===false)luar();
   }).catch(function(){var m=box.querySelector('.tk-muat');if(m)m.outerHTML='<p class="tk-ai-kosong">Ringkasan belum dapat dimuat. Silakan baca kutipan kitab di bawah.</p>'});
 }

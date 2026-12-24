@@ -101,3 +101,14 @@ Berlaku untuk semua jawaban baku (disetujui Teungku 24 Des 2026), dua tingkat:
 
 Kalimat syarah menyebut nama kitab dan pemilik pendapatnya. Bila syarah berbeda dengan matan, sebut keduanya. Yang tidak ditemukan ibaratnya tidak ditulis.
 Tersedia di Thahabi: Tuhfatul Murid (25756), I'anatut Thalibin (231), Ithafus Sadah al-Muttaqin (15488). Maraqil 'Ubudiyyah belum ditemukan.
+
+## 9. Alur jawaban (keputusan Teungku, 24 Des 2026): AI tidak menulis jawaban saat pembaca bertanya
+
+1. **Jawaban baku** → langsung tampil, tanpa AI.
+2. **Belum ada jawaban baku** → butir pohon apa adanya (`jawabanButir`): matan didahulukan, butir yang paling cocok dengan pertanyaan di depan, pendapat lemah tidak ikut.
+3. **Tidak ada di pohon** → kutipan kitab saja, dengan keterangan bahwa jawabannya belum disiapkan.
+
+AI hanya memahami kalimat pertanyaan (`paham`) dan menunjuk masalah yang tepat di antara calon (`pilihMasalah`, boleh menjawab 0). Bila ia menjawab 0 atau tidak tersedia, jawaban diberi catatan "masalah yang paling dekat".
+Bahasa dipoles saat jawaban baku ditulis, bukan saat ditanyakan. Alur lama (AI menyusun) masih ada di kode dan hidup lagi dengan var `SUSUN_AI=1`.
+Pertanyaan yang belum punya jawaban baku tercatat di D1 `tanya_belum` (q, simpul, tepat, n): bahan jawaban baku berikutnya.
+Jawaban baku per bab ditulis di `tanya/peta/jawab/<inti>.txt`; `jawab.txt` untuk yang sudah ada.

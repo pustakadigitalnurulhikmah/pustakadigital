@@ -23,7 +23,7 @@ const DIM = 1024, NB = 128;
 const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (lihat fungsi nilai)
 
 import { llm, ambilJSON } from './tanya-llm.js';
-import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul } from './tanya-peta.js';
+import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul, pilihMasalah, jawabanButir } from './tanya-peta.js';
 
 const json = (d, s = 200, h = {}) =>
   new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -202,7 +202,7 @@ async function pahami(env, q, sebelum, ctx) {
   if (ada) return ada;
   try {
     const o = await llm(env, {
-      sistem: SIS_PAHAM, tingkat: 'cepat', tahap: 'paham', json: true, maks: 900, suhu: 0.2, waktu: 20000,
+      sistem: SIS_PAHAM, tingkat: 'cepat', tahap: 'paham', json: true, maks: 900, suhu: 0.2, waktu: 9000,
       pesan: (sebelum ? `Pertanyaan sebelumnya: ${sebelum}\n` : '') + `Pertanyaan: ${q}`,
       cek: t => { const j = ambilJSON(t); return !!(j && typeof j.ulang === 'string'); },
     }, ctx);
@@ -487,6 +487,16 @@ async function hasilCari(env, url, ctx) {
       const hb = await hasilBaku(env, url, hp.pohon.bakuId, { info, asetFn: aset }).catch(() => null);
       if (hb) { hp.hasil = hb.hasil; hp.pohon = hb.pohon; }
     }
+    // AI hanya menunjuk masalah yang tepat di antara calon; isi jawabannya dari jawaban baku atau butir pohon
+    if (hp && hp.pohon && !hp.pohon.baku && pintas) {
+      const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat }).catch(() => null);
+      if (id) {
+        const hb = await hasilBaku(env, url, id, { info, asetFn: aset }).catch(() => null)
+          || await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih, kataFn: kata, asetFn: aset, pasti: id }).catch(() => null);
+        if (hb && hb.hasil && hb.hasil.length) { hp.hasil = hb.hasil; hp.pohon = hb.pohon; }
+      }
+    }
+    if (hp && hp.pohon) delete hp.pohon.kandidat;
     if (hp && hp.hasil && hp.hasil.length) {
       data = { q, hasil: hp.hasil, kitab: pilih.length, pohon: hp.pohon };
     }
@@ -592,14 +602,39 @@ function kunciCache(url, jalur) {
   return new Request(u.toString());
 }
 
+// Jawaban disiapkan sebelum pembaca datang: bank baku → butir pohon → kutipan saja. AI tidak menulis isi jawaban (keputusan Teungku 24 Des 2026).
+const susunAI = env => env.SUSUN_AI === '1';
+async function jawabSiap(env, ctx, d) {
+  if (!d.hasil || !d.hasil.length) return null;
+  if (d.pohon && d.pohon.baku) {
+    const o = await ringkasDenganPeta(env, ctx, { d, kut: d.hasil });
+    if (o && d.paham && d.paham.langsung === false) { o.tegas = false; o.catatan = 'Persoalan ini tidak dibahas secara langsung dalam kitab-kitab ini. Masalah yang paling dekat:'; }
+    return o;
+  }
+  return jawabanButir(d) || { ringkas: null, tegas: false, model: 'kutipan', galat: 'Jawaban untuk pertanyaan ini belum disiapkan. Kutipan kitab yang paling dekat ada di bawah.' };
+}
+
+// daftar kerja: pertanyaan yang belum punya jawaban baku (tabel tanya_belum; n = berapa kali ditanyakan)
+function catatBelum(env, ctx, d) {
+  if (!env.DB || !ctx) return;
+  ctx.waitUntil((async () => {
+    try {
+      await env.DB.prepare('CREATE TABLE IF NOT EXISTS tanya_belum (q TEXT PRIMARY KEY, simpul TEXT, tepat INTEGER, n INTEGER, w INTEGER)').run();
+      await env.DB.prepare('INSERT INTO tanya_belum (q,simpul,tepat,n,w) VALUES (?,?,?,1,?) ON CONFLICT(q) DO UPDATE SET n = n + 1, w = excluded.w, simpul = excluded.simpul, tepat = excluded.tepat')
+        .bind(d.q.toLowerCase(), d.pohon && d.pohon.simpul && d.pohon.simpul[0] ? d.pohon.simpul[0].id : '', d.jawab.tegas ? 1 : 0, Date.now()).run();
+    } catch (e) {}
+  })());
+}
+
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c12' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c13' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
   const arsip = (url.searchParams.has('segar') || pakaiPeta) ? null : await arsipCari(env, url).catch(() => null);
   const { status, data } = arsip ? { status: 200, data: arsip } : await hasilCari(env, url, ctx);
+  if (status === 200 && pakaiPeta && !susunAI(env)) { data.jawab = await jawabSiap(env, ctx, data); if (data.jawab && data.jawab.model !== 'pohon-baku') catatBelum(env, ctx, data); }
   const res = json(data, status, { 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store' });
   if (status === 200 && !data.cadangan && ctx) ctx.waitUntil(c.put(kunci, res.clone()));
   return res;
@@ -695,12 +730,13 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r17' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r18' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
   const d = await r.json();
   if (!d.hasil || !d.hasil.length) return json({ ringkas: null, tegas: false });
+  if (!uji && d.jawab) return json(d.jawab, 200, { 'cache-control': 'public, max-age=3600' });
   const q0 = d.arsip || d.q;
   const awalanKV = (d.pohon ? 'r13:' : 'r8b:');
   const kv = awalanKV + await hashKunci(q0.toLowerCase() + '|' + (url.searchParams.get('sebelum') || '').toLowerCase() + '|' + d.hasil.map(h => h.kitab + ':' + h.pid).join(','));

@@ -13,6 +13,7 @@
   5. Uji lokal: `node alat/peta/uji.mjs` (114 soal).
   6. 108 jawaban baku sudah ditashih (`docs/TASHIH-JAWABAN.md`); keputusan rancangan di `docs/POHON.md` §7.
 - **Pohon akidah Kifayatul Awam SELESAI dan tayang (24 Des 2026, Claude Duet)**: 95 simpul, 305 butir, 55 jawaban baku akidah (tashih `docs/TASHIH-AKIDAH.md`), uji 183/183, D1 dan vektor 1.410 simpul, Peta Ilmu punya Pohon Akidah Ahlus Sunnah dan Pohon Kifayatul Awam. Rincian dan catatan di `docs/DUET-AKIDAH.md` (tabel Progres). Tashih kedua oleh Claude (24 Des): 305 butir sesuai kitab, 8 jawaban akidah dirapikan, jawaban baku jarak qashar ditambah, uji 186/186; catatan al-Bajuri tentang orang yang meyakini arah disetujui Teungku dan sudah masuk jawaban (`luar:`, lihat `docs/POHON.md` §8).
+- **Alur jawaban diganti (24 Des 2026, `docs/POHON.md` §9)**: jawaban baku → butir pohon → kutipan saja; AI hanya memahami pertanyaan dan menunjuk masalahnya. Pekerjaan utama sekarang: memperkaya jawaban baku per bab, mulai thaharah (`docs/DUET-JAWABAN-BAKU.md`, cabang `jawab-thaharah`).
 - Langkah berikutnya: tasawuf dari Bidayatul Hidayah, disiapkan untuk Claude Duet (`docs/DUET-TASAWUF.md`, cabang `tasawuf`, berhenti sebelum tayang); tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai

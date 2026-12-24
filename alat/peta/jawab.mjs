@@ -43,10 +43,11 @@ const LUAR = baca(P('tanya/peta/jawab/luar.json'));
 for (const [k, x] of Object.entries(LUAR)) for (const f of ['kitab', 'penulis', 'hal', 'url', 'ar', 'tr']) if (!x[f]) galat.push(`luar.json: ${k} tanpa ${f}`);
 const J = {}, FR = {};
 let id = null;
-fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b, no) => {
+// jawab.txt (umum) + satu berkas per bab, mis. thaharah.txt; satu simpul hanya boleh ada di satu berkas
+for (const nf of fs.readdirSync(P('tanya/peta/jawab')).filter(f => f.endsWith('.txt')).sort()) { id = null; fs.readFileSync(P('tanya/peta/jawab', nf), 'utf8').split('\n').forEach((b, no) => {
   b = b.trim();
   if (!b || /^#(?!#)/.test(b)) return;
-  const G = p => galat.push(`jawab.txt:${no + 1} ${p}`);
+  const G = p => galat.push(`${nf}:${no + 1} ${p}`);
   if (b.startsWith('## ')) { id = b.slice(3).trim(); if (!S[id]) G('simpul tidak ada: ' + id); if (J[id]) G('ganda: ' + id); J[id] = { k: [], r: [] }; return; }
   if (b.startsWith('~')) { (FR[id] = FR[id] || []).push(...b.slice(1).split(';').map(x => x.trim()).filter(Boolean)); return; }
   const i = b.lastIndexOf('|');
@@ -82,7 +83,7 @@ fs.readFileSync(P('tanya/peta/jawab/jawab.txt'), 'utf8').split('\n').forEach((b,
   if (!nos.length && !adaLuar) G('tanpa rujukan sah');
   if (!nos.length && !J[id].k.length) G('kalimat pertama harus bersandar pada kitab koleksi');
   J[id].k.push([kal, nos]);
-});
+}); }
 
 // 4. frasa → simpul. Bentrok: simpul berjawaban baku didahulukan, lalu leluhur; selain itu dibuang (biar mesin pencari yang memilih).
 const F = {}, kunciManual = {};

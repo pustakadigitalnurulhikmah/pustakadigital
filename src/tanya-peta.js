@@ -217,7 +217,7 @@ export async function hasilBaku(env, url, id, { info, asetFn }) {
   }
   return {
     hasil: ada.map(p => bentukKutipan(info[p.slug], p.d, p.slug, 0.99)),
-    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot, luar: J.l || [] } },
+    pohon: { akar: akarSimpul(id), simpul: [{ id, judul: J.j, ar: J.a, tarjih: false }], ganti: [], butir: [], baku: { teks: J.k.length > 2 ? J.k[0][0] + '\n\n' + J.k.slice(1).map(x => x[0]).join(' ') : J.k.map(x => x[0]).join(' '), kalimat: J.k.length, sumber: [...sumber].sort((a, b) => a - b), sorot, luar: J.l || [] } },
   };
 }
 export function bentukKutipan(k, d, slug, skor) {
@@ -360,6 +360,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
 
   if (!urutKandidat.length || urutKandidat[0][1] < 0.48) return null;
   const puncakSkor = urutKandidat[0][1];
+  const kandidat = pasti ? [] : urutKandidat.slice(0, 10).map(([sid]) => sid);
   const utamaIds = urutKandidat
     .filter(([, sk], idx) => idx === 0 || (idx < 3 && sk >= puncakSkor * (umum ? 0.9 : 0.78)))
     .map(([sid]) => sid);
@@ -474,6 +475,7 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
     pohon: {
       umum,
       akar,
+      ...(pasti ? { tepat: true } : { kandidat }),
       ...(bakuBoleh(alihIds[0]) ? { bakuId: alihIds[0] } : {}),
       simpul: simpulInfo,
       ganti: (resGanti.results || []).map(g => ({ simpul: g.simpul, ke: g.ke, dari: g.dari, alasan: g.alasan })),
@@ -489,7 +491,76 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
   };
 }
 
-// ---------- Penyusunan jawaban AI berbasis Butir Pohon ----------
+// ---------- Memilih masalah yang tepat (satu-satunya tugas AI saat pembaca bertanya, selain memahami kalimatnya) ----------
+const SIS_PILIH = `Anda mencocokkan pertanyaan pembaca dengan daftar masalah di kitab. Anda TIDAK menjawab pertanyaannya.
+Pilih SATU nomor masalah yang isinya menjawab langsung pertanyaan itu. Pilih yang paling khusus bila yang ditanya khusus, dan yang umum bila yang ditanya umum (rukun, syarat, macam).
+Bila tidak ada yang menjawab langsung, atau hanya berdekatan, jawab 0.
+Balas HANYA dengan JSON: {"no": 3}`;
+// → id simpul, '' bila tidak ada yang cocok, null bila AI tidak tersedia
+export async function pilihMasalah(env, ctx, { q, P, ids }) {
+  if (!ids || !ids.length) return null;
+  const semua = [...new Set(ids.flatMap(id => { const r = id.split('.'); return r.map((_, i) => r.slice(0, i + 1).join('.')); }))];
+  const tanda = a => a.map(() => '?').join(',');
+  const [rs, rb] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, judul FROM peta_simpul WHERE id IN (${tanda(semua)})`).bind(...semua),
+    env.DB.prepare(`SELECT simpul, teks FROM peta_butir WHERE simpul IN (${tanda(ids)}) ORDER BY urut ASC`).bind(...ids),
+  ]);
+  const jd = Object.fromEntries((rs.results || []).map(x => [x.id, x.judul])), isi = {};
+  for (const b of rb.results || []) (isi[b.simpul] ||= []).push(b.teks);
+  const daftar = ids.map((id, i) => {
+    const r = id.split('.'), jalur = r.map((_, k) => jd[r.slice(0, k + 1).join('.')]).filter(Boolean).join(' › ');
+    return `${i + 1}. ${jalur || id} — ${(isi[id] || []).slice(0, 3).join(' ').slice(0, 260)}`;
+  }).join('\n');
+  try {
+    const o = await llm(env, {
+      sistem: SIS_PILIH, tingkat: 'cepat', tahap: 'pilih', json: true, maks: 400, suhu: 0, waktu: 6000,
+      pesan: `Pertanyaan: ${q}${P && P.ulang ? `\nMaksudnya: ${P.ulang}` : ''}\n\nDaftar masalah:\n${daftar}`,
+      cek: t => { const j = ambilJSON(t), n = j && Number(j.no); return Number.isInteger(n) && n >= 0 && n <= ids.length; },
+    }, ctx);
+    const n = Number(ambilJSON(o.teks).no);
+    return n ? ids[n - 1] : '';
+  } catch (e) { return null; }
+}
+
+// ---------- Jawaban dari butir pohon apa adanya (tanpa AI) ----------
+const LEMAH = ['qil', 'qadim', 'dhaif', 'mazhab-lain'];
+export function jawabanButir(d) {
+  const ph = d.pohon;
+  if (!ph || !Array.isArray(ph.butir) || !ph.butir.length) return null;
+  const noKut = new Map(d.hasil.map((h, i) => [`${h.kitab}:${h.pid}`, i + 1]));
+  const id = ph.simpul && ph.simpul[0] && ph.simpul[0].id;
+  const kuat = ph.butir.filter(b => !LEMAH.includes(b.q));
+  // butir yang paling cocok dengan pertanyaan didahulukan (kata yang jarang di simpul itu lebih menentukan); selebihnya tetap menurut urutan kitab
+  // basis data mengurutkan menurut bobot kitab; untuk dibaca, pernyataan pokok matan didahulukan, lalu syarah dan perinciannya
+  const DASAR = { 'matan-taqrib': 0, 'kifayatul-awam': 0, 'fathul-qarib': 1 };
+  const dasar = b => Math.min(2, ...(b.r || []).map(([s]) => DASAR[s] ?? 2));
+  const milik0 = kuat.filter(b => b.simpul === id).sort((a, b) => dasar(a) - dasar(b)), tk = milik0.map(b => new Set(tokenKunci(b.t)));
+  const tanya = [...new Set(tokenKunci(d.q + ' ' + (d.paham && d.paham.ulang || '')))];
+  const nilai = tk.map(s => tanya.reduce((a, w) => a + (s.has(w) ? 1 / tk.filter(x => x.has(w)).length : 0), 0));
+  const urutN = milik0.map((_, i) => i).sort((a, b) => nilai[b] - nilai[a] || a - b), depan = urutN[0];
+  const milik = ph.umum || milik0.length < 2 || nilai[depan] <= nilai[0] ? milik0
+    : [milik0[depan], ...urutN.slice(1).slice(0, 4).sort((a, b) => a - b).map(i => milik0[i])];
+  const anak = kuat.filter(b => b.simpul !== id && b.simpul.startsWith(id + '.'));
+  let pakai = milik.slice(0, ph.umum ? 8 : 5);
+  if (ph.umum || pakai.length < 2) pakai = pakai.concat(anak.slice(0, (ph.umum ? 10 : 4) - pakai.length));
+  if (!pakai.length) pakai = kuat.slice(0, 3);
+  if (!pakai.length) return null;
+  const sumber = new Set(), sorot = {};
+  for (const b of pakai) for (const [slug, pid, bk] of b.r || []) {
+    const n = noKut.get(`${slug}:${pid}`);
+    if (n) { sumber.add(n); if (bk) (sorot[n] ||= []).push(bk); }
+  }
+  const modern = !!(d.paham && d.paham.langsung === false), tepat = !!ph.tepat && !modern;
+  const kal = pakai.map(b => b.t.replace(/\s+/g, ' ').trim().replace(/([^.!?])$/, '$1.'));
+  return {
+    ringkas: kal[0] + (kal.length > 1 ? '\n\n' + kal.slice(1).join(' ') : ''), n: d.hasil.length, model: 'pohon-langsung', pemeriksa: null, tegas: tepat,
+    ...(tepat ? {} : { catatan: modern ? 'Persoalan ini tidak dibahas secara langsung dalam kitab-kitab ini. Masalah yang paling dekat:' : 'Jawaban khusus untuk pertanyaan ini belum disiapkan. Masalah yang paling dekat dalam kitab:' }),
+    sumber: [...sumber].sort((a, b) => a - b), sorot, luar: [], pohon: ph.simpul,
+    cek: { kalimat: kal.length, lolos: kal.length, ai: false, buang: [] },
+  };
+}
+
+// ---------- Penyusunan jawaban AI berbasis Butir Pohon (hanya bila var SUSUN_AI=1 atau uji ?penyedia=) ----------
 const SIS_JAWAB_PETA = `Anda adalah guru fikih mazhab Syafi'i yang menyusun jawaban di Pustaka Digital Nurul Hikmah.
 Anda diberikan daftar BUTIR POHON PENGETAHUAN yang telah ditashih dari kitab-kitab pokok (Matan Taqrib, Fathul Qarib, Minhaj ath-Thalibin, Fathul Mu'in), beserta CATATAN TARJIH bila ada.
 
