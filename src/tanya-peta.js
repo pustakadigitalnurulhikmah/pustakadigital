@@ -496,7 +496,8 @@ export async function cariDenganPeta(env, url, { q, P, TA, calon, hasilLama, inf
 // ---------- Memilih masalah yang tepat (satu-satunya tugas AI saat pembaca bertanya, selain memahami kalimatnya) ----------
 const SIS_PILIH = `Anda mencocokkan pertanyaan pembaca dengan daftar masalah di kitab. Anda TIDAK menjawab pertanyaannya.
 Pilih SATU nomor masalah yang isinya menjawab langsung pertanyaan itu. Pilih yang paling khusus bila yang ditanya khusus, dan yang umum bila yang ditanya umum (rukun, syarat, macam).
-Bila tidak ada yang menjawab langsung, atau hanya berdekatan, jawab 0.
+Masalahnya harus sama: bendanya, perbuatannya, dan keadaannya. Contoh: zakat uang tabungan tidak sama dengan zakat barang dagangan; shalat jamaah biasa tidak sama dengan shalat Jumat.
+Bila tidak ada yang menjawab langsung, atau hanya berdekatan, jawab 0. Lebih baik 0 daripada salah tunjuk.
 Balas HANYA dengan JSON: {"no": 3}`;
 // → id simpul, '' bila tidak ada yang cocok, null bila AI tidak tersedia
 export async function pilihMasalah(env, ctx, { q, P, ids }) {
@@ -540,11 +541,14 @@ export function jawabanButir(d) {
   const tanya = [...new Set(tokenKunci(d.q + ' ' + (d.paham && d.paham.ulang || '')))];
   const nilai = tk.map(s => tanya.reduce((a, w) => a + (s.has(w) ? 1 / tk.filter(x => x.has(w)).length : 0), 0));
   const urutN = milik0.map((_, i) => i).sort((a, b) => nilai[b] - nilai[a] || a - b), depan = urutN[0];
-  const milik = ph.umum || milik0.length < 2 || nilai[depan] <= nilai[0] ? milik0
-    : [milik0[depan], ...urutN.slice(1).slice(0, 4).sort((a, b) => a - b).map(i => milik0[i])];
+  // pernyataan pokok tetap pertama; butir yang paling mengena menyusul di urutan kedua (sering berupa pengecualian, jadi tidak dijadikan pembuka)
+  const milik = milik0.length < 3 || depan === 0 || nilai[depan] <= nilai[0] ? milik0 : [milik0[0], milik0[depan], ...milik0.filter((_, i) => i && i !== depan)];
   const anak = kuat.filter(b => b.simpul !== id && b.simpul.startsWith(id + '.'));
-  let pakai = milik.slice(0, ph.umum ? 8 : 5);
-  if (ph.umum || pakai.length < 2) pakai = pakai.concat(anak.slice(0, (ph.umum ? 10 : 4) - pakai.length));
+  // yang ditanya jenis tertentu (syarat, rukun, sunah, …): butir jenis itu didahulukan, juga dari cabangnya
+  const jn = ['syarat', 'rukun', 'sunah', 'makruh', 'haram', 'batal', 'wajib', 'takrif'].find(x => new RegExp('\\b' + (x === 'takrif' ? 'pengertian|arti|definisi|apa itu' : x === 'sunah' ? 'sunn?ah' : x) + '\\b', 'i').test(d.q));
+  const sejenis = jn ? [...milik, ...anak].filter(b => b.j === jn) : [];
+  let pakai = [...new Set([...sejenis.slice(0, ph.umum ? 8 : 2), ...milik.slice(0, ph.umum ? 8 : 5)])].slice(0, ph.umum ? 8 : 5);
+  if ((ph.umum && !sejenis.length) || pakai.length < 2) pakai = pakai.concat(anak.filter(b => !pakai.includes(b)).slice(0, (ph.umum ? 10 : 4) - pakai.length));
   if (!pakai.length) pakai = kuat.slice(0, 3);
   if (!pakai.length) return null;
   const sumber = new Set(), sorot = {};
