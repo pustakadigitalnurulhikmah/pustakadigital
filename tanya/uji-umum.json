@@ -862,5 +862,137 @@
 [
 "cara bersiwak",
 "thaharah.siwak.cara"
+],
+[
+"apa pengertian wudhu",
+"thaharah.wudhu"
+],
+[
+"kapan niat wudhu",
+"thaharah.wudhu.fardhu.niat"
+],
+[
+"lupa niat wudhu",
+"thaharah.wudhu.fardhu.niat"
+],
+[
+"batas wajah dalam wudhu",
+"thaharah.wudhu.fardhu.wajah"
+],
+[
+"kotoran kuku saat wudhu",
+"thaharah.wudhu.fardhu.tangan"
+],
+[
+"berapa banyak mengusap kepala",
+"thaharah.wudhu.fardhu.kepala"
+],
+[
+"mata kaki ikut dibasuh",
+"thaharah.wudhu.fardhu.kaki"
+],
+[
+"wudhu tidak berurutan",
+"thaharah.wudhu.fardhu.tertib"
+],
+[
+"lupa bismillah saat wudhu",
+"thaharah.wudhu.sunah.basmalah"
+],
+[
+"cuci tangan sebelum wudhu",
+"thaharah.wudhu.sunah.telapak-tangan"
+],
+[
+"berkumur saat wudhu ketika puasa",
+"thaharah.wudhu.sunah.kumur-istinsyaq"
+],
+[
+"wudhu pakai peci",
+"thaharah.wudhu.sunah.kepala"
+],
+[
+"cara mengusap telinga",
+"thaharah.wudhu.sunah.telinga"
+],
+[
+"menyela jari kaki",
+"thaharah.wudhu.sunah.takhlil"
+],
+[
+"mendahulukan kanan saat wudhu",
+"thaharah.wudhu.sunah.tayamun"
+],
+[
+"membasuh lebih dari tiga kali",
+"thaharah.wudhu.sunah.tiga-kali"
+],
+[
+"berhenti di tengah wudhu",
+"thaharah.wudhu.sunah.muwalah"
+],
+[
+"pingsan membatalkan wudhu",
+"thaharah.wudhu.batal.hilang-akal"
+],
+[
+"menyentuh dubur batal wudhu",
+"thaharah.wudhu.batal.sentuh-dubur"
+],
+[
+"stoma batal wudhu",
+"thaharah.wudhu.batal.keluar-dua-jalan.insidad"
+],
+[
+"ragu batal wudhu",
+"thaharah.wudhu.batal.ragu-hadas"
+],
+[
+"ragu sudah kentut",
+"thaharah.wudhu.batal.ragu-hadas"
+],
+[
+"niat wudhu orang beser",
+"thaharah.wudhu.fardhu.niat.daim-hadas"
+],
+[
+"wudhu niat membaca Al-Qur'an",
+"thaharah.wudhu.fardhu.niat.perkara-sunah"
+],
+[
+"pelipis termasuk wajah",
+"thaharah.wudhu.fardhu.wajah.ghamam-tahdzif"
+],
+[
+"membasuh alis saat wudhu",
+"thaharah.wudhu.fardhu.wajah.bulu-rambut"
+],
+[
+"wudhu orang tangan terpotong",
+"thaharah.wudhu.fardhu.tangan.terpotong"
+],
+[
+"mandi junub sekaligus wudhu",
+"thaharah.wudhu.fardhu.tertib.mandi-berhadas"
+],
+[
+"melebihkan basuhan wudhu",
+"thaharah.wudhu.sunah.ghurrah-tahjil"
+],
+[
+"doa setelah wudhu",
+"thaharah.wudhu.sunah.doa"
+],
+[
+"mengelap air wudhu dengan handuk",
+"thaharah.wudhu.makruh"
+],
+[
+"menggosok anggota wudhu",
+"thaharah.wudhu.sunah.dalk"
+],
+[
+"shalat sunah wudhu",
+"thaharah.wudhu.sunah.shalat-wudhu"
 ]
 ]
