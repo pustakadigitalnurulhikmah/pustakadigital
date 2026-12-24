@@ -31,4 +31,7 @@ Bab berikutnya memakai panduan yang sama dengan cabang dan berkas baru, urut: sh
 ## Progres
 | Cabang pokok | Jawaban baru | Tashih |
 |---|---|---|
-| (isi per cabang) | | |
+| air | 11 (2 sudah ada di jawab.txt) | belum |
+| bejana | 4 | belum |
+| kulit-bangkai | 3 | belum |
+| siwak | 4 | belum |
