@@ -95,7 +95,7 @@ Tanyakan dulu bila: harus menghapus atau mengubah data lama, mengubah id terkunc
 | 3 Jawaban baku | selesai (24 Des) | 54 jawaban baku akidah (+1 pengarang) di `jawab.txt`; `jawab.mjs --uji` 0 galat, 114/114 fikih tetap; total 162 jawaban |
 | 4 Tashih jawaban | selesai (24 Des) | `docs/TASHIH-AKIDAH.md`; al-Bajuri, Tuhfatul Murid, Syarh Umm al-Barahin tidak ada di Shamela/Turath, dicocokkan ke al-'Adawi, an-Nafrawi, az-Zarkasyi, ar-Ramli, al-Qasthalani; 0 jawaban diubah |
 | 5 Mesin dan tampilan | selesai (24 Des) | Mesin: `akarSimpul` (fikih/akidah) di `src/tanya-peta.js`, pencarian pohon disaring per akar, sistem jawab akidah tersendiri; 65 uji akidah ditambah (uji-umum 179/179, jawab 179/179, SQLite lulus). Tampilan: `ringkas.json` kini punya `akar` (fikih 1.299 simpul tetap, akidah 95), Peta Ilmu punya kartu Pohon Akidah Ahlus Sunnah (`?pohon=akidah`) dan Pohon Kifayatul Awam (`?kitab=ka`), beranda dan Koleksi ditambah dua kartu, tombol Lihat Pohon Kitab di halaman Kifayatul Awam (`a.js?v=54`). `sw.js` tidak perlu diubah (versi `?v=` lama dibuang sendiri). Uji dijalankan tanpa `npm install` (SDK diganti tiruan di luar repo) |
-| 6 Tayang | belum | |
+| 6 Tayang | selesai (24 Des) | Digabung ke `main` (commit 049dbf42, build sukses 07:57 UTC). D1: hanya baris baru dimuat lewat konektor Cloudflare (1 kitab, 99 simpul, 305 butir, 419 rujukan, 38 tali); jumlah sesudahnya cocok dengan `bangun.py` (5 / 1.410 / 9.053 / 11.178 / 1.072 / 42). Tujuh baris simpul lama hanya beda kolom `urut`/`bobot` (urutan inti dan ulama); sengaja tidak diubah karena di luar Wewenang dan tidak memengaruhi jawaban. Vektor dibangun sendiri oleh `otomatis()` |
 | 7 Uji situs | belum | |
 | 8 Tutup | belum | |
 
