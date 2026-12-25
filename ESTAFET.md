@@ -20,6 +20,7 @@
 - **Pemeriksaan kerja Duet (25 Des 2026, Claude chat)**: masukan pemindai celah ditolak sebelum AI, antrean draf tidak macet, masalah terdekat yang jauh tidak ditampilkan; kunci c20/r24; pembatas pengunjung dipasang (WAF zona + `LAJU` + `DRAF_PER_IP`, `docs/POHON.md` §11). Kuota Gemini draf hari itu habis oleh pemindai, jadi draf pertanyaan nyata belum pernah terbukti; periksa panel admin.
 - **Kunci terjemah di server (26 Des 2026, Claude chat)**: Jurumiyah disajikan dari R2 privat lewat Worker (`docs/KUNCI-TERJEMAH.md`); sakelar masih mati (`KUNCI_TERJEMAH="0"`), semua tetap gratis. Sekalian dibetulkan: kitab offline tidak lagi hilang saat service worker diperbarui.
 - **Minhajut Thalibin jilid 3 (26 Des 2026)**: hlm 1–9 terjemah tidak tampil karena berkas bernama `1.svg`; dinamai ulang dua angka di folder baru `id3`.
+- **Paket kunci semua kitab sudah di R2 (26 Des 2026)**: 58 kitab, 1,43 GB; `hangat` dimatikan lagi.
 - Langkah berikutnya: tasawuf dari Bidayatul Hidayah, disiapkan untuk Claude Duet (`docs/DUET-TASAWUF.md`, cabang `tasawuf`, berhenti sebelum tayang); tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai
