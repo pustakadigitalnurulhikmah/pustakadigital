@@ -3,7 +3,7 @@
 ## maksiat-hati
 ~ maksiat hati apa saja; macam macam maksiat hati; tiga penyakit hati yang membinasakan; induk keburukan hati; akar maksiat hati; pangkal penyakit hati menurut al ghazali
 Dalam Bidayatul Hidayah, Imam al-Ghazali memperingatkan tiga keburukan hati, yaitu hasad, riya', dan 'ujub, karena ketiganya membinasakan dengan sendirinya dan menjadi induk bagi keburukan hati lainnya. | 4, 5
-Ketiganya tumbuh dari satu akar, yaitu cinta dunia; dalam Bidayatul Hidayah disebutkan hadis bahwa cinta dunia adalah pangkal setiap kesalahan. | 9, 10
+Ketiganya tumbuh dari satu akar, yaitu cinta dunia; kitab ini membawakan hadis bahwa cinta dunia adalah pangkal setiap kesalahan, yang diriwayatkan al-Baihaqi secara mursal dari al-Hasan al-Bashri. | 9, 10, luar:zabidi-takhrij-1988
 Kitab ini juga membawakan hadis tentang tiga hal yang membinasakan: kekikiran yang dituruti, hawa nafsu yang diikuti, dan kekaguman seseorang terhadap dirinya sendiri. | 8
 Meski demikian, dunia adalah ladang akhirat: siapa mengambil darinya sekadar kebutuhan untuk meraih akhirat, dunia menjadi ladangnya; siapa menginginkannya untuk bersenang-senang, dunia menjadi tempat kebinasaannya. | 11
 Niat baik dalam menuntut ilmu tidak menyelamatkan selama di hati masih ada sedikit hasad, riya', dan 'ujub, maka bersungguh-sungguhlah menyucikan hati dari ketiganya. | 7, 6
@@ -12,20 +12,18 @@ Pembahasan tuntas tentang penyakit hati dan pengobatannya terdapat dalam Ihya' '
 ## maksiat-hati.hasad
 ~ apa itu hasad; arti hasad; hasad artinya; hasad dalam islam; apa itu dengki; definisi hasad menurut al ghazali
 Hasad (dengki) ialah merasa berat ketika Allah melimpahkan nikmat kepada seorang hamba, berupa ilmu, harta, kecintaan manusia, atau keberuntungan lain, hingga menginginkan nikmat itu hilang darinya, walaupun ia sendiri tidak memperoleh apa pun darinya. | 2
-Imam al-Ghazali menyebut hasad sebagai cabang dari kikir yang amat sangat: orang bakhil kikir dengan hartanya sendiri, sedangkan orang yang hasad kikir terhadap nikmat Allah kepada hamba-hamba-Nya, padahal nikmat itu bukan miliknya, sehingga kekikirannya lebih besar. | 1
+Imam al-Ghazali menyebut hasad sebagai cabang dari kikir yang amat sangat: orang bakhil kikir dengan hartanya sendiri, sedangkan orang yang amat kikir (syahih) kikir terhadap nikmat Allah kepada hamba-hamba-Nya, padahal nikmat itu bukan miliknya, sehingga kekikirannya lebih besar. | 1
 Menginginkan hilangnya nikmat orang lain tanpa mendapat apa-apa darinya adalah puncak keburukan. | bahaya:1
 
 ## maksiat-hati.hasad.bahaya
 ~ bahaya hasad; akibat hasad; akibat dengki; bahaya dengki; hasad memakan kebaikan; dosa hasad
 Dalam Bidayatul Hidayah disebutkan hadis bahwa hasad memakan kebaikan-kebaikan sebagaimana api memakan kayu bakar. | 2
 Orang yang hasad adalah orang tersiksa yang tidak dikasihani: ia terus tersiksa di dunia sampai mati, dan siksa akhirat lebih berat. | 3
-Dalam hadis Mu'adz yang dibawakan kitab ini, Nabi shallallahu 'alaihi wa sallam menuturkan bahwa malaikat penjaga hasad di langit kelima menolak amal orang yang dengki kepada orang yang belajar dan beramal seperti dirinya. | 4
 
 ## maksiat-hati.hasad.pengobatan
 ~ cara agar tidak hasad; supaya tidak dengki; mencintai saudara seperti diri sendiri; ikut senang dengan nikmat orang lain; muslim bagaikan satu tubuh
 Bidayatul Hidayah menyebutkan bahwa seorang hamba tidak sampai kepada hakikat iman selama ia belum mencintai untuk seluruh manusia apa yang ia cintai untuk dirinya sendiri. | 1
 Sepatutnya seorang muslim turut merasakan kesenangan dan kesusahan kaum muslimin, karena mereka seperti satu bangunan yang saling menguatkan dan seperti satu tubuh yang ikut sakit bila satu anggotanya sakit. | 2, 3
-Dalam hadis Mu'adz yang dibawakan kitab ini, Nabi shallallahu 'alaihi wa sallam bersabda bahwa cukuplah mencintai untuk manusia apa yang ia cintai untuk dirinya sendiri dan membenci untuk mereka apa yang ia benci untuk dirinya; dengan itu ia selamat. | 5
 Bila perasaan itu tidak didapati di hati, menyibukkan diri mencari keselamatan lebih penting daripada sibuk dengan masalah cabang yang langka dan ilmu perdebatan. | 4
 
 ## maksiat-hati.riya
@@ -40,7 +38,6 @@ Riya' menghapus pahala amal. | bahaya:1
 Riya' menghapus pahala amal. | 1
 Dalam Bidayatul Hidayah disebutkan hadis bahwa pada hari Kiamat seorang syahid diperintahkan dibawa ke neraka; ia berkata telah mati syahid di jalan Allah, lalu Allah berfirman bahwa ia hanya ingin disebut pemberani, dan sebutan itu telah ia dapatkan sebagai pahalanya. | 2
 Demikian pula dikatakan kepada orang alim, orang yang berhaji, dan pembaca Al-Qur'an yang beramal agar dipuji. | 3
-Dalam hadis Mu'adz yang dibawakan kitab ini disebutkan bahwa setiap amal yang tidak murni karena Allah adalah riya', dan Allah tidak menerima amal orang yang riya'. | 4
 
 ## maksiat-hati.ujub-takabur
 ~ apa itu ujub; arti ujub; pengertian ujub; apa itu takabur; arti sombong; beda ujub dan takabur; merasa lebih baik dari orang lain
@@ -67,6 +64,7 @@ Bahkan kepada orang kafir: boleh jadi ia masuk Islam dan akhir hidupnya baik, se
 ## maksiat-hati.hadis-himpunan
 ~ hadis muadz tujuh langit; hadis tujuh malaikat penjaga pintu langit; hadis amal ditolak di langit; hadis yang menghimpun penyakit hati; hadis ibnul mubarak dari muadz
 Untuk hasad, takabur, riya', dan 'ujub, Imam al-Ghazali mencukupkan dengan satu hadis yang menghimpun semuanya, yaitu hadis Mu'adz yang diriwayatkan Ibnul Mubarak dengan sanadnya. | 1, 2
+Al-Hafizh al-'Iraqi menerangkan bahwa dalam sanad hadis ini ada perawi yang tidak disebut namanya, dan Ibnul Jauzi memasukkannya ke dalam al-Maudhu'at, kitab yang menghimpun hadis-hadis palsu. | luar:iraqi-mughni-1205
 Dalam hadis itu Nabi shallallahu 'alaihi wa sallam menuturkan bahwa Allah menciptakan tujuh malaikat sebelum langit dan bumi, dan menjadikan pada setiap langit satu malaikat sebagai penjaga pintunya. | 4
 Para penjaga itu menolak amal yang dicampuri ghibah, kebanggaan, kesombongan, 'ujub, hasad, tidak adanya kasih sayang, dan keinginan akan sebutan; bahkan amal yang disaksikan malaikat sebagai amal saleh ditolak Allah bila pemiliknya tidak menghendaki-Nya. | tujuh-langit:1, tujuh-langit:2, tujuh-langit:3, tujuh-langit:4, tujuh-langit:5, tujuh-langit:6, tujuh-langit:7, tujuh-langit:9
 Nabi bersabda bahwa hadis ini, bila dijaga, bermanfaat di sisi Allah, dan bila disia-siakan, terputuslah hujah pemiliknya pada hari Kiamat. | 3
@@ -74,7 +72,8 @@ Jalan selamatnya, sebagaimana dijawab Nabi kepada Mu'adz, ialah mencintai untuk 
 
 ## maksiat-hati.hadis-himpunan.wasiat
 ~ wasiat nabi kepada muadz; bagaimana agar selamat dari riya dan sombong; nasihat rasulullah kepada muadz; anjing neraka mencabik orang yang mencela; jangan berbisik berdua di dekat orang lain
-Ketika Mu'adz bertanya bagaimana ia bisa selamat, Nabi shallallahu 'alaihi wa sallam menjawab: ikutilah aku walaupun dalam amalmu terdapat kekurangan. | 1, 2
+Dalam hadis Mu'adz yang dibawakan Bidayatul Hidayah, ketika Mu'adz bertanya bagaimana ia bisa selamat, Nabi shallallahu 'alaihi wa sallam menjawab: ikutilah aku walaupun dalam amalmu terdapat kekurangan. | 1, 2
+Al-Hafizh al-'Iraqi menerangkan bahwa dalam sanad hadis ini ada perawi yang tidak disebut namanya, dan Ibnul Jauzi memasukkannya ke dalam al-Maudhu'at, kitab yang menghimpun hadis-hadis palsu. | luar:iraqi-mughni-1205
 Dalam hadis yang dibawakan Bidayatul Hidayah itu, beliau berwasiat agar menjaga lisan dari mencela saudara, khususnya para penghafal Al-Qur'an; memikul dosa sendiri; tidak menyucikan dan meninggikan diri dengan mencela mereka; tidak mencampur amal dunia dengan amal akhirat; dan tidak riya'. | 3, 4, 5
 Beliau juga berpesan agar tidak sombong di majelis, tidak berbisik-bisik dengan seseorang padahal di dekatnya ada orang lain, dan tidak merasa besar di hadapan manusia. | 6, 7, 8
 Siapa mencabik-cabik kehormatan manusia dengan lisannya, kelak dicabik anjing-anjing neraka; beliau menyebut QS. an-Nazi'at [79]: 2 dan menjelaskan bahwa mereka adalah anjing di neraka yang mencabut daging dari tulang. | 9

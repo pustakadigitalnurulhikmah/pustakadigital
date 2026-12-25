@@ -325,3 +325,27 @@ Yang diperiksa dan dibiarkan: label `wajib` di 00418 («فَيَجِبُ أَل�
 #### Butir ragu
 Tidak ada.
 
+
+## Tahap 4: tashih jawaban (26 Des 2026, Claude chat, pemeriksaan kedua)
+
+Diperiksa: 720 butir terhadap teks Arab dan 69 jawaban baku terhadap butirnya. Butir: isi sesuai Arab; 3 disentuh (1 label, 2 keterangan). Jawaban: 17 dari 69 diubah.
+
+| simpul | perubahan | alasan |
+|---|---|---|
+| ketaatan.niat-ilmu | "didoakan malaikat" → malaikat membentangkan sayapnya | 00005 «تَبْسُطُ لَكَ أَجْنِحَتَهَا» |
+| ketaatan.buang-hajat | rincian kiblat menurut fikih ditulis jelas | kalimat lama tidak menjawab |
+| ketaatan.bersuci.wudhu | ditambah: mengusap leher tidak disunahkan | Fath al-Mu'in 00105, menukil an-Nawawi |
+| ketaatan.bersuci.mandi | ditambah: tarjih an-Nawawi, satu basuhan cukup (najis hukmiyyah) | 00061 berbeda dari yang ditarjih |
+| ketaatan.puasa.menjaga-anggota | riwayat "lima perkara membatalkan puasa" dibuang; diganti hukum fikihnya | Ibnul Jauzi, al-Maudhu'at 2/195 |
+| maksiat-anggota.lisan.ghibah | riwayat "tiga puluh zina" dibuang; ditambah uzur yang membolehkan | Ibnu Hajar al-Haitami, al-Fatawa al-Kubra 4/242: tampaknya tidak ada asalnya |
+| maksiat-anggota.lisan.dusta, .senda-gurau | ditambah pengecualian dari Ihya' | larangan mutlak kitab dirinci pengarangnya sendiri |
+| maksiat-anggota.kaki.penguasa-zalim | hadis merendahkan diri kepada orang kaya dibuang | Najmuddin al-Ghazzi, Itqan 2/574: lafaz ini tidak ditemukan |
+| maksiat-hati | "cinta dunia pangkal kesalahan" diberi keterangan mursal | az-Zabidi, Takhrij 5/1988 |
+| maksiat-hati.hasad | "orang yang hasad kikir" → "orang yang amat kikir (syahih)" | 00321 «وَالشَّحِيْحُ» |
+| hasad.bahaya, hasad.pengobatan, riya.bahaya | sandaran hadis Mu'adz dibuang | al-'Iraqi, al-Mughni 1205: sanadnya memuat perawi tak bernama; dimuat Ibnul Jauzi dalam al-Maudhu'at |
+| hadis-himpunan, hadis-himpunan.wasiat | hadis Mu'adz tetap, diberi keterangan al-'Iraqi | pertanyaannya memang tentang hadis itu |
+| pergaulan.dengan-allah | dua "firman Allah" diterangkan bukan ayat Al-Qur'an, dengan takhrijnya | Kasyful Khafa' 1/229–230 |
+
+Butir: `ketaatan.tidur.lama:1` label `makruh` → `cara` (00152 tidak berlafaz makruh); `pergaulan.dengan-allah:2–3` ditambah "di luar Al-Qur'an".
+Belum ditakhrij satu per satu: hadis lain yang dibawakan kitab, antara lain 00009, 00016, 00057, 00131, 00214, 00283. Jawaban menyebutnya sebagai hadis yang dibawakan kitab, tanpa derajat.
+Untuk Tahap 5: rujukan `luar:` ke Ihya' dan Fath al-Mu'in tampil berlabel "Luar koleksi", padahal keduanya ada di situs; labelnya perlu disesuaikan. `bh` belum ada di `URUT` (`jawab.mjs`) dan `KITAB_URUT` (`tanya-peta.js`).
