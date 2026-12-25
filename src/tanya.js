@@ -353,6 +353,23 @@ function tabel(qv) { // 128 × 256: jumlah ±q untuk tiap nilai byte
   return T;
 }
 
+// ---------- pembatas per pengunjung (docs/POHON.md §11) ----------
+// env.IP diisi tanya(); panel admin dan pekerjaan latar tidak memilikinya, jadi tidak dibatasi. Bila pembatasnya sendiri galat, pembaca tetap dilayani.
+const PESAN_LAJU = 'Terlalu banyak pertanyaan dalam waktu singkat. Tunggu sekitar satu menit, lalu coba lagi.';
+async function lajuPenuh(env) {
+  if (!env.LAJU || !env.IP) return false;
+  try { return !(await env.LAJU.limit({ key: 'tanya:' + env.IP })).success; } catch (e) { return false; }
+}
+// draf memakai kuota model terkecil: paling banyak DRAF_PER_IP (baku 4) sehari per pengunjung; IP disimpan sebagai sidik SHA-256, hilang dalam sehari
+async function jatahDraf(env) {
+  if (!env.IP) return true;
+  const k = 'di:' + await hashKunci(new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10) + '|' + env.IP);
+  const n = +(await env.TANYA.get(k) || 0);
+  if (n >= +(env.DRAF_PER_IP || 4)) return false;
+  await env.TANYA.put(k, String(n + 1), { expirationTtl: 86400 });
+  return true;
+}
+
 async function hasilCari(env, url, ctx) {
   const sp = url.searchParams;
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -377,6 +394,7 @@ async function hasilCari(env, url, ctx) {
   };
   const cepat = pintas ? await lewatPohon(q, null) : null;
   if (cepat) return cepat;
+  if (await lajuPenuh(env)) return { status: 429, data: { galat: PESAN_LAJU } };
   const [D, S, TP, P] = await Promise.all([daftar(env, url), semua(env), topik(env).catch(() => null), sp.get('mesin') === '1' ? null : pahami(env, q, sebelum, ctx)]);
   if (pintas && P && P.langsung !== false && (!P.bidang || ['Fikih', 'Tauhid'].includes(P.bidang))) { const h = await lewatPohon(P.ulang, P); if (h) return h; }
   // masalah baru (rokok, paylater, …): jawabannya sudah disiapkan di bank; AI hanya menunjuk masalahnya, sebelum pencarian vektor
@@ -995,6 +1013,7 @@ async function luar(env, url, ctx) {
   const simpan = await env.TANYA.get(kv, { type: 'json' });
   if (simpan) return kirim(simpan, 86400);
 
+  if (await lajuPenuh(env) || !(await jatahDraf(env))) return json({ luar: true, hasil: [], galat: PESAN_LAJU }, 429, { 'cache-control': 'no-store' });
   const { P, T, h, waktu } = await jalurBaru(env, ctx, url);
   if (!T.hal.length && T.alasan) return kirim({ luar: true, hasil: [], alasan: T.alasan }, 3600);
   if (!T.hal.length) return T.gagal
@@ -1020,7 +1039,7 @@ async function drafLatar(env, ctx, url, kutipan) {
   const tanda = 'dl:' + await hashKunci(q.toLowerCase());
   if (await env.TANYA.get(tanda)) return; // sudah dicoba dalam satu jam terakhir
   await env.TANYA.put(tanda, '1', { expirationTtl: 3600 });
-  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12)) return;
+  if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12) || !(await jatahDraf(env))) return; // yang melewati jatah tetap dikerjakan antrean latar
   await jalurBaru(env, ctx, url, { kutipan, waktu: +(env.IBARAT_WAKTU_LATAR || 22000), ringan: true });
 }
 
@@ -1104,6 +1123,7 @@ export async function otomatis(env) {
 export async function tanya(req, env, url, ctx) {
   if (!env.AI || !env.TANYA) return json({ galat: 'Tanya Kitab belum aktif.' }, 503);
   const p = url.pathname;
+  env = { ...env, IP: req.headers.get('cf-connecting-ip') || '' };
   if (p === '/api/tanya/indeks') return indeks(env, url);
   if (p === '/api/tanya/topik') {
     const D = await daftar(env, url);
