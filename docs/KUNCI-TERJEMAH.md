@@ -27,5 +27,5 @@ Tambahkan slug ke `alat/kunci/kitab.json` (slug = nama `baca/<slug>-terjemah.htm
 ## Belum selesai sebelum Pro diluncurkan
 1. Masukkan semua kitab terjemah di Worker utama ke `kitab.json`.
 2. Seri Ihya ada di Worker `pustakadigital-ihya` yang hanya berisi aset; perlu kode Worker + binding R2 dan D1 sendiri.
-3. Halaman kitab (`2026/…/<slug>.html`) masih memuat teks terjemah lengkap untuk SEO, terbuka untuk semua. Keputusan Teungku: biarkan, atau potong sebatas pratinjau.
+3. (Sudah siap) Teks terjemah di halaman kitab: Teungku setuju 26 Des 2026 dipotong sebatas pratinjau saat Pro diluncurkan. `alat/kunci/potong.mjs` melakukannya otomatis di mesin build ketika `KUNCI_TERJEMAH="1"`, untuk kitab di `kitab.json`; Arab dan judul bab tetap utuh, repo tetap lengkap. Hanya Jurumiyah dan Matan Taqrib yang memuat terjemah lengkap; kitab lain hanya cuplikan. Pemasangan dibatalkan bila `PRO_AKTIF` belum ikut `true`.
 4. Repo publik: SVG terjemah bisa diunduh dari GitHub sampai repo dijadikan privat.

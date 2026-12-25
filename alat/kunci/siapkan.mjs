@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { potongSemua } from './potong.mjs';
 
 const AKUN = process.env.CLOUDFLARE_ACCOUNT_ID || 'ef9c456ad479d3936e48136390d51140';
 const EMBER = 'pustakadigital-flipbook';
@@ -79,4 +80,5 @@ if (abaikan.length) {
   if ((baru.match(/"run_worker_first": \[([^\]]*)\]/)[1].match(/"/g).length / 2) > 100) throw new Error('pola run_worker_first lebih dari 100');
   writeFileSync('wrangler.jsonc', baru);
 }
+if (/"KUNCI_TERJEMAH": "1"/.test(readFileSync('wrangler.jsonc', 'utf8'))) potongSemua(kitab, pratinjau);
 console.log(`Selesai: ${kitab.length} kitab, ${abaikan.length} halaman dikeluarkan dari aset statis.`);
