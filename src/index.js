@@ -1,6 +1,7 @@
 import { tanya, otomatis, buatDraf } from './tanya.js';
 import { adminDraf } from './tanya-draf.js';
 import { buatCheckoutDoku, cekStatusDoku, verifikasiWebhookDoku, opsiMetodeDoku } from './doku.js';
+import { halamanTerkunci, sajikanTerkunci } from './kunci.js';
 import { midtransAktif, buatCheckoutMidtrans, cekStatusMidtrans, verifikasiWebhookMidtrans, opsiMetodeMidtrans, petakanStatusMidtrans } from './midtrans.js';
 // Pustaka Digital Nurul Hikmah — Worker: aset statis + API akun (login Google), riwayat baca, akses kitab & DOKU Checkout (D1).
 const HARI = 86400;
@@ -543,6 +544,18 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       try { return await api(req, env, url, ctx); }
       catch (e) { return json({ galat: 'server', pesan: String(e && e.message || e) }, 500); }
+    }
+    const hal = halamanTerkunci(url.pathname);
+    if (hal) {
+      try {
+        return await sajikanTerkunci(req, env, hal, ambilCookie(req, COOKIE), async (slug) => {
+          const u = await penggunaDariSesi(req, env);
+          if (!u) return false;
+          if (isAdmin(u)) return true;
+          await siapkanSkema(env);
+          return (await cekPro(env, u.email)) || (await daftarKitabDimiliki(env, u.email)).includes(slug);
+        });
+      } catch (e) { return json({ galat: 'server' }, 500); }
     }
     return env.ASSETS.fetch(req);
   },

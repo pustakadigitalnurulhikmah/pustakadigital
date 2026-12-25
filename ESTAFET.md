@@ -18,6 +18,7 @@
 - **Tanya Kitab: masalah baru (25 Des 2026, Claude, setelah membedah turatsai.com)**: 13 jawaban di `modern.txt`, saringan kutipan, peringatan premis, sumber luar diperbaiki, tombol salin jawaban dan sumber; kunci c18/r23/l3/p4. Rincian `docs/POHON.md` §10; menunggu tashih Teungku atas `docs/TASHIH-MODERN.md`.
 - **Jalur pertanyaan baru (25 Des 2026, Claude Duet, tayang atas izin Teungku, cara gabungan)**: penanya tidak lagi menunggu pencarian luar (dulu ±86 dtk); yang tidak punya jawaban pasti mendapat masalah terdekat dari pohon berlabel "bukan jawaban pasti", lalu Gemini 3.5 Flash menyiapkan draf ibarat di belakang layar (pemeriksa ibarat oleh kode, uji `alat/peta/uji-draf.mjs` 27/27) ke panel Admin → Draf Tanya Kitab; yang disetujui langsung menjawab pembaca lalu dibukukan dengan `alat/peta/draf-bank.mjs`. D1: `tanya_draf`, `tanya_draf_kunci`; var `DRAF="1"`. Rincian `docs/POHON.md` §11. Titik lanjut: pantau log `tanya_ai` tahap `ibarat` (galat/waktu), bukukan draf yang disetujui.
 - **Pemeriksaan kerja Duet (25 Des 2026, Claude chat)**: masukan pemindai celah ditolak sebelum AI, antrean draf tidak macet, masalah terdekat yang jauh tidak ditampilkan; kunci c20/r24; pembatas pengunjung dipasang (WAF zona + `LAJU` + `DRAF_PER_IP`, `docs/POHON.md` §11). Kuota Gemini draf hari itu habis oleh pemindai, jadi draf pertanyaan nyata belum pernah terbukti; periksa panel admin.
+- **Kunci terjemah di server (26 Des 2026, Claude chat)**: Jurumiyah disajikan dari R2 privat lewat Worker (`docs/KUNCI-TERJEMAH.md`); sakelar masih mati (`KUNCI_TERJEMAH="0"`), semua tetap gratis. Sekalian dibetulkan: kitab offline tidak lagi hilang saat service worker diperbarui.
 - Langkah berikutnya: tasawuf dari Bidayatul Hidayah, disiapkan untuk Claude Duet (`docs/DUET-TASAWUF.md`, cabang `tasawuf`, berhenti sebelum tayang); tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai
@@ -91,7 +92,7 @@
 
 ## Langkah berikutnya (urut)
 1. **Tanya Kitab** (tugas 1 estafet pusat): pertanyaan umum harus menampilkan semua butir. Uji 24 Des "apa yang membatalkan wudhu" hanya memunculkan sebab pertama dari empat. Bersihkan juga kode mentah `⟪M: … ¶ …⟫` dan `()` di kutipan.
-2. Kunci terjemah di server sebelum `PRO_AKTIF` dinyalakan (sekarang hanya di browser).
+2. Kunci terjemah: Jurumiyah sudah; sisanya di `docs/KUNCI-TERJEMAH.md` bagian "Belum selesai", sebelum `PRO_AKTIF` dinyalakan.
 3. Tambah Mawa'izh al-Badi'ah ke indeks Tanya Kitab.
 
 ## Keputusan pengguna (khusus proyek ini)

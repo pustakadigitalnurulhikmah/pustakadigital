@@ -60,14 +60,14 @@
           if (salah || henti()) { if (!aktif) gagal(salah || 'batal'); return; }
           if (i >= antre.length) { if (!aktif) ok(); return; }
           var u = antre[i++]; aktif++;
-          fetch(u).then(function (r) { if (!r.ok) throw 'jaringan'; return cache.put(u, r); })
-            .then(function () { jadi++; maju(jadi / n, jadi, n); }, function (e) { salah = salah || (e && e.name === 'QuotaExceededError' ? 'penuh' : 'jaringan'); })
+          fetch(u).then(function (r) { if (r.status === 401 || r.status === 403) throw 'kunci'; if (!r.ok) throw 'jaringan'; return cache.put(u, r); })
+            .then(function () { jadi++; maju(jadi / n, jadi, n); }, function (e) { salah = salah || (e === 'kunci' ? 'kunci' : e && e.name === 'QuotaExceededError' ? 'penuh' : 'jaringan'); })
             .then(function () { aktif--; lanjut(); });
         }
         for (var j = 0; j < 6; j++) lanjut();
       });
     }).then(function () { // simpan halaman pembaca & halaman kitab terakhir, setelah isinya lengkap
-      return caches.open('pd-hal-1').then(function (hal) {
+      return caches.open('pd-hal-2').then(function (hal) {
         return Promise.all([hal.put(h, new Response(m.html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })),
           fetch(k).then(function (r) { if (r.ok && !r.redirected) return hal.put(k, r); }).catch(function () {})]);
       });
@@ -88,6 +88,8 @@
       var e = o[h]; if (!e.ok || sedang[h]) return;
       versi(h).then(function (m) {
         if (m.d === e.d && m.n === e.n) {
+          // halaman pembaca pernah ikut terhapus saat service worker diperbarui: pulihkan
+          caches.match(h, { ignoreSearch: true }).then(function (x) { if (!x) return caches.open('pd-hal-2').then(function (hal) { return hal.put(h, new Response(m.html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })); }); }).catch(function () {});
           // kitab lama tanpa tanda selesai: tandai bila lengkap
           return caches.open('pd-fb-' + e.d).then(function (c) {
             return c.match(e.d + SELESAI).then(function (x) { if (x) return; return c.keys().then(function (ks) { if (ks.length >= e.n) return c.put(e.d + SELESAI, new Response('1')); }); });
@@ -186,7 +188,7 @@
       }).catch(function (e) {
         jalan = false; tampil();
         if (e === 'batal') return;
-        kabar(e === 'penuh' ? 'Memori perangkat penuh. Hapus kitab offline lain atau kosongkan memori.' : 'Penyimpanan terhenti karena sambungan. Ketuk "Lanjutkan Simpan" untuk meneruskan.');
+        kabar(e === 'kunci' ? 'Simpan offline terjemah ini tersedia untuk pemilik akses. Buka menu Akses Penuh untuk membukanya.' : e === 'penuh' ? 'Memori perangkat penuh. Hapus kitab offline lain atau kosongkan memori.' : 'Penyimpanan terhenti karena sambungan. Ketuk "Lanjutkan Simpan" untuk meneruskan.');
       });
     }
 

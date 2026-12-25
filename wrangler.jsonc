@@ -7,6 +7,10 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "pustakadigital", "database_id": "32c3ac27-b069-431f-b706-67d5e4aa9744" }
   ],
+  // Halaman terjemah terkunci (paket gzip, privat): docs/KUNCI-TERJEMAH.md
+  "r2_buckets": [
+    { "binding": "FLIPBOOK", "bucket_name": "pustakadigital-flipbook" }
+  ],
   // Tanya Kitab: Workers AI (bge-m3) untuk vektor pertanyaan, KV untuk vektor paragraf kitab
   "ai": { "binding": "AI" },
   "kv_namespaces": [
@@ -18,7 +22,8 @@
   ],
   // Client ID OAuth Google (publik). PETA="1" mengaktifkan Pohon Pengetahuan di Tanya Kitab produksi.
   // DRAF="1" menyimpan draf jalur pertanyaan baru (D1 tanya_draf, docs/POHON.md §11) untuk ditashih di /p/admin.
-  "vars": { "GOOGLE_CLIENT_ID": "839892731283-bankb4kpcdf2d0ikggl9d3d0a6kg1r8o.apps.googleusercontent.com", "PETA": "1", "DRAF": "1" },
+  // KUNCI_TERJEMAH="1" = halaman terjemah hanya untuk Pro/pembeli; nyalakan bersamaan dengan PRO_AKTIF di assets/pro.js & a.js
+  "vars": { "GOOGLE_CLIENT_ID": "839892731283-bankb4kpcdf2d0ikggl9d3d0a6kg1r8o.apps.googleusercontent.com", "PETA": "1", "DRAF": "1", "KUNCI_TERJEMAH": "0" },
   "routes": [
     { "pattern": "pustakadigital.com", "custom_domain": true },
     { "pattern": "www.pustakadigital.com", "custom_domain": true }

@@ -15,7 +15,7 @@ var tl=document.createElement('div');tl.className='fb-tulang';tl.innerHTML='<i c
 function kunciHal(p){var K=window.PD_KUNCI;return !!K&&p>K.gratis&&p<N}
 var SAMPUL=zm.dataset.sampul||'';function url(p){if(p===1&&SAMPUL)return SAMPUL;if(kunciHal(p))return '/assets/hal-pro.svg?v=1';return dir+(p<10?'0':'')+p+'.svg'}
 /* revisi kecepatan: halaman yang tampil diunduh lebih dulu (prioritas tinggi), tetangganya menyusul */
-var cache={},PRA=window.__pra||{};function gbr(i,pri){if(i<0||i>=N)return null;var g=cache[i];if(!g){g=kunciHal(i+1)?null:PRA[i];if(!g){g=new Image();try{g.fetchPriority=pri?'high':'low'}catch(e){}g.src=url(i+1)}g.alt='';g.draggable=false;cache[i]=g;if(g.decode)g.decode().catch(function(){})}return g}
+var cache={},PRA=window.__pra||{};function gbr(i,pri){if(i<0||i>=N)return null;var g=cache[i];if(!g){g=kunciHal(i+1)?null:PRA[i];if(!g){g=new Image();try{g.fetchPriority=pri?'high':'low'}catch(e){}g.onerror=function(){if(window.PD_GAGAL)window.PD_GAGAL()};g.src=url(i+1)}g.alt='';g.draggable=false;cache[i]=g;if(g.decode)g.decode().catch(function(){})}return g}
 function muat(i){var inti=[i-1,i,i+1,i+2].map(function(j){return gbr(j,1)}).filter(Boolean),sisa=function(){if(sisa.ok)return;sisa.ok=1;for(var j=i-3;j<=i+4;j++)gbr(j)},n=0;
   inti.forEach(function(g){if(g.complete){n++;return}var f=function(){if(++n>=inti.length)sisa()};g.addEventListener('load',f,{once:true});g.addEventListener('error',f,{once:true})});if(n>=inti.length)sisa();else setTimeout(sisa,1500)}
 function simpan(){var h=/hal-(\d+)/.exec(location.hash);if(h&&+h[1]>=1&&+h[1]<=N)return +h[1]-1;try{var v=parseInt(localStorage.getItem(KEY),10);if(v>=1&&v<=N)return v-1}catch(e){}return 0}

@@ -115,6 +115,17 @@
     d.dispatchEvent(new CustomEvent('pd-pro', { detail: s }));
   });
 
+  /* Server menolak halaman (sesi berakhir / akses dicabut) padahal status di perangkat masih "punya akses": samakan dengan server. */
+  var sudahGagal = false;
+  window.PD_GAGAL = function () {
+    if (sudahGagal || !PRO_AKTIF || !isTerjemah || kunciAktif || !navigator.onLine) return;
+    sudahGagal = true;
+    fetch('/api/saya', { credentials: 'same-origin' }).then(function (r) {
+      if (r.status === 401) { LS && LS.removeItem('pd-pro'); location.reload(); return; }
+      if (r.ok) return segarkan(true).then(function (s) { if (!punyaAkses(s, slugKitab)) location.reload(); });
+    }).catch(function () {});
+  };
+
   /* ===== Pratinjau & ajakan sopan flipbook terjemah ===== */
   if (kunciAktif) {
     var N = +buku.getAttribute('data-n');
