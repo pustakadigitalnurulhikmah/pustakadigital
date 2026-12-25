@@ -657,7 +657,7 @@ function kunciCache(url, jalur) {
 // Jawaban disiapkan sebelum pembaca datang: bank baku → butir pohon → kutipan saja. AI tidak menulis isi jawaban (keputusan Teungku 24 Des 2026).
 const susunAI = env => env.SUSUN_AI === '1';
 async function jawabSiap(env, ctx, d) {
-  if (!d.hasil || !d.hasil.length) return d.paham && d.paham.langsung === false ? { ringkas: null, tegas: false, model: 'kosong', galat: 'Persoalan ini belum dibahas dalam kitab-kitab koleksi dan jawabannya belum disiapkan. Pertanyaan ini dicatat untuk disiapkan jawabannya; sementara itu tanyakan kepada guru/teungku.' } : null;
+  if (!d.hasil || !d.hasil.length) return d.paham && d.paham.langsung === false ? { ringkas: null, tegas: false, model: 'kosong', galat: 'Persoalan ini belum dibahas secara langsung dalam kitab-kitab koleksi.' } : null;
   if (d.pohon && d.pohon.baku) {
     return ringkasDenganPeta(env, ctx, { d, kut: d.hasil });
   }
