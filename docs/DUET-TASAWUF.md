@@ -54,7 +54,7 @@ Klon seperti `DUET-AKIDAH.md` §1. Commit + push ke cabang `tasawuf` tiap tahap 
 ## Progres
 | Tahap | Status | Catatan |
 |---|---|---|
-| 1 Cerna | belum | |
+| 1 Cerna | selesai (25 Des) | 4 inti + `ulama.al-ghazali` (dan `.penutup`): 158 simpul, 715 butir, 0 ragu; 385 dari 390 paragraf dirujuk (00164 ayat lepas, 00165/00359/00415 peralihan, 00453 salam penutup); `periksa.py` 0 galat; semua simpul ber-`ar` dan 2–6 padanan. Kerangka: akar `tasawuf`, kitab `bh` di `periksa.py` |
 | 2 Tashih butir | belum | |
 | 3 Jawaban baku | belum | |
 | 4 Tashih jawaban | belum | |
