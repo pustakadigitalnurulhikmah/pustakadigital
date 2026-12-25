@@ -32,6 +32,10 @@ export function tokenKunci(t) {
     .replace(/\b(siapa|orang)( saja)?( yang)?( di)? ?wajib(kan)?\b/g, ' orangwajib ');
   return [...new Set(s.split(/[^a-z0-9]+/).filter(w => w.length > 1 && !BUANG.has(w)).map(pangkal).filter(w => w && !BUANG.has(w)))].sort();
 }
+// Masukan yang jelas bukan pertanyaan (pemindai celah: "ORDER BY 1-- -", "EXTRACTVALUE(…)", "<script"): ditolak sebelum memakai AI,
+// tidak dicatat, dan tidak dibuatkan draf. 25 Des 2026: pemindai seperti ini menghabiskan kuota Gemini sehari dalam 2 menit.
+const PINDAI = /\border by \d+\s*(--|#|$)|\bunion (all )?select\b|\b(extractvalue|updatexml|concat|concat_ws|sleep|benchmark|pg_sleep|load_file|elt|char|chr)\s*\(|\binformation_schema\b|\bwaitfor delay\b|--\s*-|\/\*.*?\*\/|<\s*\/?\s*(script|img|svg|iframe)\b|\.\.\/|\$\{|\b(and|or)\b[\s'"(]*(\d+)['"\s]*=\s*['"]?\3\b/i;
+export const bukanPertanyaan = t => PINDAI.test(String(t || '')) || (String(t || '').match(/\p{L}/gu) || []).length < 3;
 export const kunciFrasa = t => tokenKunci(t).join(' ');
 export const JML_LACI = 32;
 export function laci(k) { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h * 33) ^ k.charCodeAt(i)) >>> 0; return h % JML_LACI; }

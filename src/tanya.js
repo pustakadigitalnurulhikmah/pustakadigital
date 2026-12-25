@@ -24,6 +24,7 @@ const BATAS = { padat: 0.60, rr: 0.03, gabung: 0.62 }; // ambang "berkaitan" (li
 
 import { llm, ambilJSON } from './tanya-llm.js';
 import { arNorm } from './tanya-periksa.js';
+import { bukanPertanyaan, kunciFrasa } from './tanya-kunci.js';
 import { cariIbarat, simpanDraf, adaDraf, drafAktif, drafDisetujui, pakaiHariIni } from './tanya-draf.js';
 import { petaAktif, apiPeta, otoPeta, cariDenganPeta, ringkasDenganPeta, simpulFrasa, hasilBaku, bentukKutipan, akarSimpul, pilihMasalah, daftarLepas, jawabanButir } from './tanya-peta.js';
 
@@ -357,6 +358,7 @@ async function hasilCari(env, url, ctx) {
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   if (q.length < 3) return { status: 400, data: { galat: 'Pertanyaan terlalu pendek.' } };
+  if (bukanPertanyaan(q)) return { status: 400, data: { galat: 'Tulis pertanyaannya dengan kalimat biasa.' } };
   // jalan pintas pohon: pertanyaan (atau maksud bakunya) sama dengan salah satu frasa di pohon → jawaban baku tanpa AI, atau simpulnya sudah pasti
   const pintas = petaAktif(env, url) && !['bidang', 'grup', 'kitab', 'mesin', 'debug'].some(k => sp.get(k));
   const lewatPohon = async (teks, P) => {
@@ -978,7 +980,7 @@ async function luar(env, url, ctx) {
   const sp = url.searchParams;
   const q = (sp.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const sebelum = (sp.get('sebelum') || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  if (q.length < 3) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
+  if (q.length < 3 || bukanPertanyaan(q)) return json({ luar: true, hasil: [], galat: 'Pertanyaan terlalu pendek.' }, 400);
   if (env.LUAR === '0') return json({ luar: true, hasil: [], alasan: 'Sumber luar sedang dinonaktifkan.' });
   const kunci = kunciCache(url, '/api/tanya/l4'), c = caches.default;
   const ada = await c.match(kunci);
@@ -1022,12 +1024,15 @@ async function drafLatar(env, ctx, url, kutipan) {
 async function drafOtomatis(env, ctx) {
   if (!drafAktif(env)) return 'draf tidak aktif';
   if (await pakaiHariIni(env) >= +(env.DRAF_HARIAN || 12)) return 'batas harian draf';
-  const { results } = await env.DB.prepare('SELECT q FROM tanya_belum WHERE tepat = 0 ORDER BY n DESC, w DESC LIMIT 30').all();
+  const { results } = await env.DB.prepare('SELECT q FROM tanya_belum WHERE tepat = 0 ORDER BY n DESC, w DESC LIMIT 300').all();
+  const sudah = new Set((await env.DB.prepare('SELECT kunci FROM tanya_draf').all()).results.map(x => x.kunci));
   for (const r of results) {
-    if (await adaDraf(env, r.q)) continue;
+    if (bukanPertanyaan(r.q) || sudah.has(kunciFrasa(r.q) || r.q.toLowerCase())) continue;
     const u = new URL('https://pustakadigital.com/api/tanya'); u.searchParams.set('q', r.q);
     // berjalan dalam waitUntil (batas ±30 dtk sesudah jawaban): tanpa pencarian koleksi ulang; kutipan koleksi ditambahkan lewat "Cari ulang" di admin
     const j = await jalurBaru(env, ctx, u, { cariUlang: false, ringan: true });
+    // tanpa satu pun sumber (mis. bidang di luar fikih): catat sebagai draf kosong, supaya antrean tidak berhenti di pertanyaan ini terus
+    if (j.h.status === 'kosong' && !j.h.sumber && j.P && !j.T.gagal) await simpanDraf(env, r.q, { ...j.h, cat: ['Tidak ada sumber yang ditemukan otomatis. Tekan "Cari ulang" untuk mencari di koleksi.'] });
     return 'draf ' + j.h.status + ': ' + r.q;
   }
   return 'tidak ada pertanyaan baru';
