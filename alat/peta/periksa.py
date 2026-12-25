@@ -80,6 +80,18 @@ KITAB = {
         'url': '/2026/11/kifayatul-awam',
         'akar': 'akidah',
     },
+    'bh': {
+        'slug': 'bidayatul-hidayah',
+        'peran': 'mandiri',
+        'syarah_dari': None,
+        'derajat': 1.0,
+        'judul': 'Bidayatul Hidayah',
+        'ar': 'بداية الهداية',
+        'penulis': 'Imam al-Ghazali',
+        'sampul': '/assets/sampul-bidayatul-hidayah.webp',
+        'url': '/2026/11/bidayatul-hidayah',
+        'akar': 'tasawuf',
+    },
 }
 JENIS_BUTIR = set('takrif hukum rukun syarat wajib sunah makruh haram batal kecuali tafsil kadar cara khilaf dalil contoh hikmah catatan sejarah'.split())
 JENIS_TALI = set('syarat kecuali khilaf dalil contoh lihat sebab akibat sama'.split())

@@ -8,7 +8,8 @@
     "ibnu-qasim",
     "muqaddimah",
     "nawawi",
-    "al-fudhali"
+    "al-fudhali",
+    "al-ghazali"
    ]
   ],
   "thaharah": [
@@ -326,9 +327,58 @@
     "dosa-besar",
     "penyakit-hati"
    ]
+  ],
+  "ketaatan": [
+   "Adab ketaatan sehari-hari",
+   [
+    "niat-ilmu",
+    "bangun-tidur",
+    "buang-hajat",
+    "bersuci",
+    "masjid",
+    "waktu",
+    "tidur",
+    "shalat",
+    "imam-makmum",
+    "jumat",
+    "puasa"
+   ]
+  ],
+  "maksiat-anggota": [
+   "Menjaga anggota badan",
+   [
+    "mata",
+    "telinga",
+    "lisan",
+    "perut",
+    "kemaluan",
+    "tangan",
+    "kaki"
+   ]
+  ],
+  "maksiat-hati": [
+   "Penyakit hati",
+   [
+    "hasad",
+    "riya",
+    "ujub-takabur",
+    "hadis-himpunan"
+   ]
+  ],
+  "pergaulan": [
+   "Adab bergaul",
+   [
+    "dengan-allah",
+    "orang-alim",
+    "murid",
+    "orang-tua",
+    "orang-awam",
+    "sahabat",
+    "kenalan"
+   ]
   ]
  },
- "pohon": "Pohon pengetahuan: akar fikih Syafi'i (empat rubu', urutan Matan Taqrib/Fathul Qarib) dan akar akidah Ahlus Sunnah (Kifayatul Awam). Tasawuf kelak pohon tersendiri.",
+ "pohon": "Pohon pengetahuan: akar fikih Syafi'i (empat rubu', urutan Matan Taqrib/Fathul Qarib), akar akidah Ahlus Sunnah (Kifayatul Awam), dan akar tasawuf dan adab (Bidayatul Hidayah).",
  "rubu": {
   "ibadat": [
    "thaharah",
@@ -366,6 +416,12 @@
    "ilahiyat",
    "nubuwwat",
    "samiyyat"
+  ],
+  "tasawuf": [
+   "ketaatan",
+   "maksiat-anggota",
+   "maksiat-hati",
+   "pergaulan"
   ]
  },
  "akar": {
@@ -378,6 +434,9 @@
   ],
   "akidah": [
    "akidah"
+  ],
+  "tasawuf": [
+   "tasawuf"
   ]
  }
 }
