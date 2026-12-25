@@ -21,6 +21,13 @@
 - Langkah berikutnya: tasawuf dari Bidayatul Hidayah, disiapkan untuk Claude Duet (`docs/DUET-TASAWUF.md`, cabang `tasawuf`, berhenti sebelum tayang); tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai
+- **25 Des 2026 (Antigravity)**: Optimasi SEO seluruh **56 halaman terjemah kitab** (+ 2 deskripsi Arab Ihya) + `404.html`:
+  - 4 halaman Ihya terjemah (`al-muraqabah-muhasabah`, `at-tauhid-wa-tawakkul`, `dzamm-al-jah-wa-riya`, `dzamm-al-kibr-wa-ujb`) kini memakai kata kunci **Terjemah** di awal `<title>` & `og:title`.
+  - Seluruh 15 `<title>` & `og:title` yang sebelumnya >62 karakter dipadatkan ke ≤62 karakter agar tidak terpotong di hasil Google.
+  - Seluruh 50 `<meta name="description">`, `og:description`, dan `JSON-LD` `description` yang terpotong `…` dirapikan menjadi kalimat utuh (≤160 karakter).
+  - Variasi ejaan `alternateName` (`Terjemahan ...`, `Jarumiyah`, `Terjemah Lubabul Hadis`, `Terjemahan Ihya Ulumuddin ...`, dll.) dilengkapi pada `JSON-LD` `Book`.
+  - `sitemap.xml` `lastmod` diperbarui ke `2026-12-25` untuk 59 URL terkait.
+  - `404.html` ditambah tombol navigasi cepat ke `/p/daftar-kitab` dan `/p/tanya`. (24 URL 404 di GSC terverifikasi mayoritas sisa `/produk/*` WordPress lama; sengaja dibiarkan 404 agar tidak memicu Soft 404.)
 - **23 Des 2026 (Antigravity)**, catatan sebelumnya:
   - Tanggal & agen: 2026-12-23, Antigravity
   - Tahap: **Audit & Optimasi SEO Teknis Lanjutan** (`og:image`, CLS `width`/`height`, JSON-LD, Image Sitemap, IndexNow).
