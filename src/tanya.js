@@ -499,7 +499,7 @@ async function hasilCari(env, url, ctx) {
   };
   const hasil = pilihan.map(bentuk);
   let data = { q, hasil, kitab: pilih.length };
-  // Persoalan modern juga ditelusuri pohonnya: bila tidak ada masalah yang tepat, simpul terdekat ditampilkan dengan label
+  // Persoalan modern juga ditelusuri pohonnya: bila tidak ada masalah yang tepat, simpul terdekat yang layak ditampilkan dengan label
   // "bukan jawaban pasti" (keputusan Teungku 25 Des 2026, cara gabungan), sementara drafnya disiapkan di belakang layar (§11).
   if (petaAktif(env, url)) {
     let hp = await cariDenganPeta(env, url, { q, P, TA, calon, hasilLama: hasil, info, pilih, kataFn: kata, asetFn: aset }).catch(() => null);
@@ -510,9 +510,14 @@ async function hasilCari(env, url, ctx) {
     }
     // AI hanya menunjuk masalah yang tepat di antara calon; isi jawabannya dari jawaban baku atau butir pohon
     if (hp && hp.pohon && !hp.pohon.baku && pintas) {
-      const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat, lepas }).catch(() => null);
-      // '' = tidak ada masalah yang menjawab langsung; null = AI tidak tersedia → keduanya tampil sebagai "masalah terdekat", bukan jawaban pasti
-      if (id === '' || (id === null && hp.pohon.ragu) || (P && P.langsung === false && !id)) hp.pohon.terdekat = true;
+      const kabar = {};
+      const id = await pilihMasalah(env, ctx, { q, P, ids: hp.pohon.kandidat, lepas, kabar }).catch(() => null);
+      // tidak ada yang tepat: "masalah terdekat" hanya tampil bila AI menilainya memang menjadi dasar pembahasan; yang jauh tidak ditampilkan.
+      // AI tidak tersedia (null) pada persoalan modern atau bidang yang meragukan: tidak dapat dinilai, jadi tidak ditampilkan juga.
+      if (id === '') {
+        hp = kabar.dekat ? await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih, kataFn: kata, asetFn: aset, pasti: kabar.dekat }).catch(() => null) : null;
+        if (hp && hp.pohon) { hp.pohon.terdekat = true; delete hp.pohon.tepat; }
+      } else if (id === null && (hp.pohon.ragu || (P && P.langsung === false))) hp = null;
       if (id) {
         const hb = await hasilBaku(env, url, id, { info, asetFn: aset }).catch(() => null)
           || await cariDenganPeta(env, url, { q, P, TA: null, calon: [], hasilLama: [], info, pilih, kataFn: kata, asetFn: aset, pasti: id }).catch(() => null);
@@ -675,7 +680,7 @@ function catatBelum(env, ctx, d) {
 
 async function cari(env, url, ctx) {
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c19' : '/api/tanya/c4b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/c20' : '/api/tanya/c4b'), c = caches.default;
   const ada = url.searchParams.has('segar') ? null : await c.match(kunci);
   if (ada) { const d = await ada.clone().json(); if (ctx) catat(env, ctx, d.q, url.searchParams, d.hasil, null, d.paham); return ada; }
   // arsip pintar: pertanyaan yang maknanya sama dengan yang pernah dijawab dan lolos pemeriksaan → pakai hasil arsip (tanpa AI)
@@ -787,7 +792,7 @@ async function ringkas(env, url, ctx) {
   const uji = (url.searchParams.get('penyedia') || '').replace(/[^a-z,-]/g, '');
   if (uji) env = { ...env, URUTAN: uji };
   const pakaiPeta = petaAktif(env, url);
-  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r23' : '/api/tanya/r8b'), c = caches.default;
+  const kunci = kunciCache(url, pakaiPeta ? '/api/tanya/r24' : '/api/tanya/r8b'), c = caches.default;
   const ada = uji ? null : await c.match(kunci);
   if (ada) return ada;
   const r = await cari(env, url, ctx);
@@ -950,7 +955,7 @@ async function kutipanKoleksi(env, url, ctx, cariUlang) {
   const u = new URL(url.origin + '/api/tanya'); u.searchParams.set('q', url.searchParams.get('q') || '');
   for (const k of ['sebelum', 'peta']) if (url.searchParams.get(k)) u.searchParams.set(k, url.searchParams.get(k));
   try {
-    const ada = await caches.default.match(kunciCache(u, petaAktif(env, u) ? '/api/tanya/c19' : '/api/tanya/c4b'));
+    const ada = await caches.default.match(kunciCache(u, petaAktif(env, u) ? '/api/tanya/c20' : '/api/tanya/c4b'));
     if (ada) return ((await ada.json()).hasil || []);
     if (cariUlang) { const r = await hasilCari(env, u, ctx); return (r.status === 200 && r.data.hasil) || []; }
   } catch (e) {}

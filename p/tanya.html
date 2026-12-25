@@ -226,7 +226,7 @@ function cari(){
   CT.hidden=true;CAT.hidden=true;sinkronHapus();
   var kx=konteks(q);B.disabled=true;H.innerHTML='<div class="tk-muat"><i></i>Mencari jawaban di dalam kitab…</div>';akhir=q+saring()+kx;CTX=kx;
   try{history.replaceState(null,'','/p/tanya?q='+encodeURIComponent(q)+saring())}catch(e){}
-  var u='/api/tanya?v=19&q='+encodeURIComponent(q)+saring()+kx;
+  var u='/api/tanya?v=20&q='+encodeURIComponent(q)+saring()+kx;
   fetch(u).then(function(r){return r.json()}).catch(function(){return new Promise(function(z){setTimeout(z,700)}).then(function(){return fetch(u).then(function(r){return r.json()})})}).then(function(d){
     if(d&&d.hasil&&d.hasil.length)lalu={q:(d.paham&&d.paham.lanjutan?d.paham.ulang:q),w:Date.now()};
     tampil(d);

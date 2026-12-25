@@ -498,11 +498,13 @@ const SIS_PILIH = `Anda mencocokkan pertanyaan pembaca dengan daftar masalah di 
 Pilih SATU nomor masalah yang isinya menjawab langsung pertanyaan itu. Pilih yang paling khusus bila yang ditanya khusus, dan yang umum bila yang ditanya umum (rukun, syarat, macam).
 Masalahnya harus sama: bendanya, perbuatannya, dan keadaannya. Contoh: zakat uang tabungan tidak sama dengan zakat barang dagangan; shalat jamaah biasa tidak sama dengan shalat Jumat.
 Bila tidak ada yang menjawab langsung, atau hanya berdekatan, jawab 0. Lebih baik 0 daripada salah tunjuk.
-Balas HANYA dengan JSON: {"no": 3}`;
+"dekat": hanya bila "no" = 0, nomor masalah yang hukum atau kaidahnya benar-benar menjadi dasar pembahasan pertanyaan itu (mis. mengqiyaskan barang baru pada barang sejenis). Ukurannya: guru fikih memang akan membuka masalah itu ketika ditanya. Bila hanya sama kata, sama bab, atau hubungannya dicari-cari, isi 0. Contoh yang harus 0: game online dengan sifat adil saksi; transplantasi organ dengan mengurus jenazah orang kafir.
+Balas HANYA dengan JSON: {"no": 3, "dekat": 0}`;
 // → id simpul, '' bila tidak ada yang cocok, null bila AI tidak tersedia
 // lepas: masalah baru & pertanyaan lepas dari bank jawaban ([[id, judul, contoh], …]); ikut dipertimbangkan bersama simpul pohon
 export async function daftarLepas(env, url, asetFn) { return berkasJawab(env, url, 'lepas', asetFn).catch(() => []); }
-export async function pilihMasalah(env, ctx, { q, P, ids, lepas }) {
+// kabar.dekat diisi id simpul pohon yang patut ditampilkan sebagai "masalah terdekat" (hanya bila tidak ada yang tepat)
+export async function pilihMasalah(env, ctx, { q, P, ids, lepas, kabar }) {
   const nPohon = (ids || []).length;
   ids = [...(ids || []), ...(lepas || []).map(x => x[0])];
   if (!ids.length) return null;
@@ -526,7 +528,8 @@ export async function pilihMasalah(env, ctx, { q, P, ids, lepas }) {
       pesan: `Pertanyaan: ${q}${P && P.ulang ? `\nMaksudnya: ${P.ulang}` : ''}\n\nDaftar masalah:\n${daftar}`,
       cek: t => { const j = ambilJSON(t), n = j && Number(j.no); return Number.isInteger(n) && n >= 0 && n <= ids.length; },
     }, ctx);
-    const n = Number(ambilJSON(o.teks).no);
+    const j = ambilJSON(o.teks), n = Number(j.no), dk = Number(j.dekat);
+    if (kabar && !n && dk >= 1 && dk <= nPohon) kabar.dekat = ids[dk - 1];
     return n ? ids[n - 1] : '';
   } catch (e) { return null; }
 }
