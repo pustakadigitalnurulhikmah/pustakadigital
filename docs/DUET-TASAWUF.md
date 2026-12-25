@@ -56,7 +56,7 @@ Klon seperti `DUET-AKIDAH.md` §1. Commit + push ke cabang `tasawuf` tiap tahap 
 |---|---|---|
 | 1 Cerna | selesai (25 Des) | 4 inti + `ulama.al-ghazali` (dan `.penutup`): 158 simpul (ketaatan 92, maksiat-anggota 20, maksiat-hati 13, pergaulan 31, ulama 2), 715 butir, 0 ragu; 385 dari 390 paragraf dirujuk (00164 ayat lepas, 00165/00359/00415 peralihan, 00453 salam penutup); `periksa.py` 0 galat; semua simpul ber-`ar` dan 2–6 padanan. Kerangka: akar `tasawuf`, kitab `bh` di `periksa.py` |
 | 2 Tashih butir | selesai (25 Des) | 715 butir dibandingkan dengan teks Arab (pemeriksa berbeda dari pencerna): 124 diubah, 5 ditambah, jadi 720 butir; 0 ragu; `--kunci-simpan` (1.552 id) dan `hal.py` (fikih tetap 1.299, akidah 95, tasawuf 158; `hal.py` mengenali `ulama.al-ghazali` sebagai tasawuf). Catatan: `docs/TASHIH-TASAWUF.md` |
-| 3 Jawaban baku | belum | |
+| 3 Jawaban baku | selesai (25 Des) | 69 jawaban baku (247 kalimat) di `tanya/peta/jawab/ketaatan.txt` (24, termasuk `ulama.al-ghazali`), `maksiat-anggota.txt` (19), `maksiat-hati.txt` (12), `pergaulan.txt` (14, termasuk penutup); total bank 395. Perbedaan dengan fikih disebut dengan rujukan butir fikih: doa anggota wudhu (an-Nawawi), qunut (ash-shahih mengangkat tangan), harta mayoritas haram (makruh), kiblat saat buang hajat. 61 padanan/judul tasawuf yang bentrok dengan pohon fikih/akidah dibuang atau diganti; frasa lama fikih/akidah: 0 hilang, 0 pindah. `jawab.mjs --uji` 370/370, 0 galat |
 | 4 Tashih jawaban | belum | |
 | 5 Mesin dan tampilan | belum | |
 | Pemeriksaan kedua dan izin tayang | belum | Claude chat, Teungku |
