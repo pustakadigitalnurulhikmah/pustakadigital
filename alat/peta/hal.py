@@ -46,13 +46,15 @@ total_simpul = 0
 total_butir = 0
 indeks = []
 
-# Akar pohon: fikih dan akidah dihitung terpisah, agar angka Pohon Utama Fikih tidak ikut bertambah
+# Akar pohon: fikih, akidah, dan tasawuf dihitung terpisah, agar angka Pohon Utama Fikih tidak ikut bertambah
 _K = json.load(open(os.path.join(PETA, 'kerangka.json'), encoding='utf-8'))
 _AKAR = _K.get('akar') or {'fikih': list(_K.get('rubu', {}))}
 INTI_AKAR = {n: a for a, rs in _AKAR.items() for r in rs for n in _K['rubu'].get(r, [])}
 def akar_simpul(sid):
     if sid.startswith('ulama.al-fudhali'):
         return 'akidah'
+    if sid.startswith('ulama.al-ghazali'):
+        return 'tasawuf'
     return INTI_AKAR.get(sid.split('.')[0], 'fikih')
 stat_akar = {a: {'simpul': 0, 'butir': 0, 'inti': {}} for a in _AKAR}
 
