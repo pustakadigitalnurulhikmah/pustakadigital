@@ -1,0 +1,1 @@
+export default { publicDir: false, build: { outDir: '../../assets/megah', emptyOutDir: false, chunkSizeWarningLimit: 900, rollupOptions: { input: 'src/utama.js', output: { entryFileNames: 'megah.js', assetFileNames: 'megah[extname]' } } } }

@@ -13,7 +13,7 @@
 <meta property="og:description" content="Kumpulan kitab Arab klasik populer berharakat lengkap, bertanda baca tepat, dan diterjemahkan dengan baik ke bahasa Indonesia, tersusun per paragraf.">
 <meta property="og:image" content="https://pustakadigital.com/assets/og-pustaka.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c3a28">
+<meta name="theme-color" content="#0f0b08">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/ikon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@1,400;1,600&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/t.css?v=106">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pustakadigital.com/#org","name":"Pustaka Digital Nurul Hikmah","url":"https://pustakadigital.com/","logo":"https://pustakadigital.com/assets/logo.png","email":"pustakadigitalnurulhikmah@gmail.com","sameAs":["https://github.com/pustakadigitalnurulhikmah/pustakadigital","https://iqbalweb.my.id/pustaka-digital"]},{"@type":"WebSite","@id":"https://pustakadigital.com/#web","name":"Pustaka Kitab Digital","alternateName":["Pustaka Digital Nurul Hikmah","Perpustakaan Islam Digital","Perpustakaan Kitab Digital","Pustaka Digital","pustakadigital.com"],"description":"Kumpulan kitab Arab klasik populer berharakat lengkap, bertanda baca tepat, dan diterjemahkan dengan baik ke bahasa Indonesia, tersusun per paragraf.","url":"https://pustakadigital.com/","inLanguage":"id","publisher":{"@id":"https://pustakadigital.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://pustakadigital.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
-<link rel="preload" as="image" href="/assets/hero-nawawi-v2.webp" media="(min-width:761px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/hero-nawawi-m.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/megah/gambar/aula.webp?v=1" media="(min-width:700px)" crossorigin><link rel="preload" as="image" href="/assets/megah/gambar/hp/aula.webp?v=1" media="(max-width:699px)" crossorigin>
+<link rel="stylesheet" href="/assets/megah/megah.css?v=1">
+<script type="module" src="/assets/megah/megah.js?v=1"></script>
 <meta name="google-adsense-account" content="ca-pub-8245580144119805">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>
@@ -46,18 +48,132 @@
 <button aria-label="Buka menu" class="burger" id="btnMenu" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </header>
-<main class="hero" id="beranda">
-<div class="h-sl" aria-hidden="true"><div class="h-tr h-fade"><div class="h-s h-s1 akt"><div class="h-im"></div></div><div class="h-s h-s3"><div class="h-im"></div></div><div class="h-s h-s0"><div class="h-im"></div></div></div></div>
-<div class="h-dots" role="tablist" aria-label="Gambar beranda"><button type="button" class="on" aria-label="Gambar 1"></button><button type="button" aria-label="Gambar 2"></button><button type="button" aria-label="Gambar 3"></button></div>
-<div class="wrap">
-<div class="hero-in">
-<p class="eyebrow">Perpustakaan Kitab Digital</p>
-<h1><span>Warisan Ulama Islam</span> <span>Untuk Masa Depan</span></h1>
-<p class="lead">Akses kitab klasik dengan harakat lengkap dan terjemahan yang baik. <br>Baca dengan nyaman, kapan saja, di mana saja.</p>
-<div class="hero-btn"><button type="button" class="hb hb-2 hb-unduh" data-pasang><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Unduh Aplikasi</span></button><a class="hb hb-2 hb-app" href="#tentang">Tentang Pustaka</a><a class="hb hb-1" href="#koleksi">Mulai Baca</a></div>
+<main class="megah">
+<script>(function(h){h.classList.add('m-js');setTimeout(function(){if(!h.classList.contains('m-siap'))h.classList.add('m-tanpa3d','m-siap')},20000)})(document.documentElement)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tirai"><p>Menyalakan lentera</p><i></i></div>
+<a class="lompat" href="#koleksi">Langsung ke Koleksi</a>
+<nav id="rel" aria-label="Babak">
+  <button data-ke="0">Aula</button><button data-ke=".3">Baghdad</button><button data-ke=".5">1258</button><button data-ke=".67">Penyalin</button><button data-ke=".955">Pustaka</button>
+</nav>
+<div id="jalan"><span id="awal"></span>
+  <section class="babak besar" data-r="-1,.075">
+    <h1>Warisan Ulama Islam Untuk Masa Depan</h1>
+    <p>Sebuah kota, sebuah malam, dan kitab-kitab yang sampai ke tangan kita.</p>
+    <p class="m-gulir">Gulir untuk masuk ke dalam lukisan</p>
+  </section>
+  <section class="babak" data-r=".25,.37">
+    <h2>Baghdad, kota bundar</h2>
+    <p>Dibangun Khalifah al-Manshur mulai tahun 762 di tepi Sungai Tigris. Ilmu datang ke sini dari segala penjuru, disalin, dibaca, dan diajarkan.</p>
+  </section>
+  <section class="babak" data-r=".45,.55">
+    <h2>Februari 1258</h2>
+    <p>Baghdad jatuh. Perpustakaannya ikut hancur, dan lembar demi lembar ilmu hilang bersamanya.</p>
+  </section>
+  <section class="babak atas" data-r=".63,.73">
+    <h2>Yang selamat adalah yang disalin</h2>
+    <p>Satu lampu, satu pena, satu kitab. Di banyak negeri, para penyalin terus bekerja, dan tulisan ulama tidak ikut padam.</p>
+  </section>
+  <section class="babak tengah" data-r=".775,.835">
+    <h2>Kini pintunya terbuka untuk Anda</h2>
+  </section>
+  <section class="babak tengah bawah" data-r=".94,2">
+    <h2>Selamat datang di pustaka</h2>
+    <a class="tombol" href="#koleksi">Lihat <span id="jumlah">75</span> kitab</a>
+  </section>
 </div>
+
+<div id="koleksi">
+  <div class="kepala"><h2>Rak koleksi</h2>
+  <p>Pilih satu kitab. Ia keluar dari rak dan terbuka di hadapan Anda.</p></div>
+  <div class="lemari">
+    <div class="mahkota"><div id="m-bidang" role="group" aria-label="Bidang ilmu"></div></div>
+    <div id="rak">
+<a class="m-kitab" href="/2026/12/ihya-kitab-al-ilm" title="Kitab al-‘Ilm" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-kitab-al-ilm-v3.webp" alt="Kitab al-‘Ilm" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-qawaid-al-aqaid" title="Kitab Qawa‘id al-‘Aqa’id" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tauhid"><img src="/assets/sampul-ihya-qawaid-al-aqaid.webp" alt="Kitab Qawa‘id al-‘Aqa’id" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-asrar-ath-thaharah" title="Kitab Asrarut Thaharah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-asrar-ath-thaharah.webp" alt="Kitab Asrarut Thaharah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-asrar-ash-shalah" title="Kitab Asrar ash-Shalah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-asrar-ash-shalah.webp" alt="Kitab Asrar ash-Shalah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-asrar-az-zakah" title="Kitab Asrar az-Zakah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-asrar-az-zakah.webp" alt="Kitab Asrar az-Zakah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-asrar-ash-shaum" title="Kitab Asrarush Shaum" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-asrar-ash-shaum.webp" alt="Kitab Asrarush Shaum" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-asrar-al-hajj" title="Kitab Asrar al-Hajj" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-asrar-al-hajj.webp" alt="Kitab Asrar al-Hajj" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-tilawah" title="Kitab Adab Tilawatil Qur’an" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-tilawah.webp" alt="Kitab Adab Tilawatil Qur’an" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adzkar-wa-daawat" title="Kitab al-Adzkar wad-Da‘awat" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adzkar-wa-daawat.webp" alt="Kitab al-Adzkar wad-Da‘awat" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-tartib-al-awrad" title="Kitab Tartib al-Awrad" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-tartib-al-awrad.webp" alt="Kitab Tartib al-Awrad" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-akl" title="Kitab Adabul Akl" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-al-akl.webp" alt="Kitab Adabul Akl" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-an-nikah" title="Kitab Adab an-Nikah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-an-nikah.webp" alt="Kitab Adab an-Nikah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-kasb" title="Kitab Adab al-Kasb" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-al-kasb.webp" alt="Kitab Adab al-Kasb" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-halal-wa-al-haram" title="Kitab al-Halal wal-Haram" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-halal-wa-al-haram.webp" alt="Kitab al-Halal wal-Haram" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-ulfah" title="Kitab Adab al-Ulfah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-al-ulfah.webp" alt="Kitab Adab al-Ulfah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-uzlah" title="Kitab Adab al-‘Uzlah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-al-uzlah.webp" alt="Kitab Adab al-‘Uzlah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-as-safar" title="Kitab Adab as-Safar" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-as-safar.webp" alt="Kitab Adab as-Safar" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-as-sama" title="Kitab Adab as-Sama‘ wal-Wajd" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-adab-as-sama.webp" alt="Kitab Adab as-Sama‘ wal-Wajd" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-amr-bi-al-maruf" title="Kitab al-Amr bil-Ma‘ruf wan-Nahy ‘anil-Munkar" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-amr-bi-al-maruf.webp" alt="Kitab al-Amr bil-Ma‘ruf wan-Nahy ‘anil-Munkar" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-maisyah" title="Kitab Adabul Ma‘isyah" data-oleh="Imam al-Ghazali" data-bidang="Sirah Nabawiyah"><img src="/assets/sampul-ihya-adab-al-maisyah-v3.webp" alt="Kitab Adabul Ma‘isyah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-ajaib-al-qalb" title="Kitab ‘Aja’ib al-Qalb" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-ajaib-al-qalb.webp" alt="Kitab ‘Aja’ib al-Qalb" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-riyadhat-an-nafs" title="Kitab Riyadhatun Nafs" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-riyadhat-an-nafs.webp" alt="Kitab Riyadhatun Nafs" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-kasr-asy-syahwatayn" title="Kitab Kasr asy-Syahwatain" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-kasr-asy-syahwatayn.webp" alt="Kitab Kasr asy-Syahwatain" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-afat-al-lisan" title="Kitab Afat al-Lisan" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-afat-al-lisan.webp" alt="Kitab Afat al-Lisan" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-al-ghadhab" title="Kitab Dzamm al-Ghadhab" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-al-ghadhab.webp" alt="Kitab Dzamm al-Ghadhab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-ad-dunya" title="Kitab Dzamm ad-Dunya" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-ad-dunya.webp" alt="Kitab Dzamm ad-Dunya" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-al-bukhl" title="Kitab Dzamm al-Bukhl" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-al-bukhl.webp" alt="Kitab Dzamm al-Bukhl" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-al-jah-wa-riya" title="Kitab Dzamm al-Jah wa ar-Riya’" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-al-jah-wa-riya.webp" alt="Kitab Dzamm al-Jah wa ar-Riya’" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-al-kibr-wa-ujb" title="Kitab Dzamm al-Kibr wa al-‘Ujb" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-al-kibr-wa-ujb.webp" alt="Kitab Dzamm al-Kibr wa al-‘Ujb" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzamm-al-ghurur" title="Kitab Dzamm al-Ghurur" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzamm-al-ghurur.webp" alt="Kitab Dzamm al-Ghurur" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-at-taubah" title="Kitab at-Taubah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-at-taubah.webp" alt="Kitab at-Taubah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-ash-shabr-wa-syukr" title="Kitab ash-Shabr wa asy-Syukr" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-ash-shabr-wa-syukr.webp" alt="Kitab ash-Shabr wa asy-Syukr" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-khauf-wa-raja" title="Kitab al-Khauf wa ar-Raja’" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-khauf-wa-raja.webp" alt="Kitab al-Khauf wa ar-Raja’" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-faqr-wa-zuhd" title="Kitab al-Faqr wa az-Zuhd" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-faqr-wa-zuhd.webp" alt="Kitab al-Faqr wa az-Zuhd" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-at-tauhid-wa-tawakkul" title="Kitab at-Tauhid wa at-Tawakkul" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-at-tauhid-wa-tawakkul.webp" alt="Kitab at-Tauhid wa at-Tawakkul" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-mahabbah-wa-syauq" title="Kitab al-Mahabbah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-mahabbah-wa-syauq.webp" alt="Kitab al-Mahabbah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-an-niyyah-wa-ikhlash" title="Kitab Niat, Ikhlas, dan Shidq" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-an-niyyah-wa-ikhlash.webp" alt="Kitab Niat, Ikhlas, dan Shidq" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-al-muraqabah-muhasabah" title="Kitab al-Muraqabah wal-Muhasabah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-al-muraqabah-muhasabah.webp" alt="Kitab al-Muraqabah wal-Muhasabah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-at-tafakkur" title="Kitab Tafakur" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-at-tafakkur.webp" alt="Kitab Tafakur" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-dzikr-al-maut" title="Kitab Dzikr al-Maut" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-dzikr-al-maut.webp" alt="Kitab Dzikr al-Maut" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/bidayatul-hidayah" title="Bidayatul Hidayah" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-bidayatul-hidayah.webp" alt="Bidayatul Hidayah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/nurul-yaqin" title="Nurul Yaqin" data-oleh="al-Khudhari Bek" data-bidang="Sirah Nabawiyah"><img src="/assets/sampul-nurul-yaqin-v2.webp" alt="Nurul Yaqin" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/arbain-nawawi" title="Arba‘in Nawawi" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Hadis"><img src="/assets/sampul-arbain-nawawi-v2.webp" alt="Arba‘in Nawawi" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/matan-taqrib" title="Matan Taqrib" data-oleh="Abu Syuja‘" data-bidang="Ilmu Fikih"><img src="/assets/sampul-matan-taqrib-v4.webp" alt="Matan Taqrib" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/ayyuhal-walad" title="Ayyuhal Walad" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ayyuhal-walad-v6.webp" alt="Ayyuhal Walad" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/lubabul-hadis" title="Lubabul Hadis" data-oleh="Imam as-Suyuthi" data-bidang="Ilmu Hadis"><img src="/assets/sampul-lubabul-hadis-v2.webp" alt="Lubabul Hadis" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/jam-an-nihayah" title="Jam‘un Nihayah" data-oleh="Ibnu Abi Jamrah" data-bidang="Ilmu Hadis"><img src="/assets/sampul-jam-an-nihayah-v3.webp" alt="Jam‘un Nihayah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/kifayatul-awam" title="Kifayatul Awam" data-oleh="Syaikh al-Fudhali" data-bidang="Ilmu Tauhid"><img src="/assets/sampul-kifayatul-awam.webp" alt="Kifayatul Awam" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/talim-mutaallim" title="Ta‘limul Muta‘allim" data-oleh="Imam az-Zarnuji" data-bidang="Adab Menuntut Ilmu"><img src="/assets/sampul-talim-mutaallim-v2.webp" alt="Ta‘limul Muta‘allim" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/fathul-muin" title="Fathul Mu‘in" data-oleh="Zainuddin al-Malibari" data-bidang="Ilmu Fikih"><img src="/assets/sampul-fathul-muin.webp" alt="Fathul Mu‘in" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/fathul-muin-jilid-1" title="Fathul Mu‘in Jilid 1" data-oleh="Zainuddin al-Malibari" data-bidang="Ilmu Fikih"><img src="/assets/sampul-fathul-muin-jilid-1.webp" alt="Fathul Mu‘in Jilid 1" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/fathul-muin-jilid-2" title="Fathul Mu‘in Jilid 2" data-oleh="Zainuddin al-Malibari" data-bidang="Ilmu Fikih"><img src="/assets/sampul-fathul-muin-jilid-2.webp" alt="Fathul Mu‘in Jilid 2" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/fathul-qarib" title="Fathul Qarib" data-oleh="Ibnu Qasim al-Ghazzi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-fathul-qarib-v2.webp" alt="Fathul Qarib" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/al-jurumiyah" title="Al-Jurumiyah" data-oleh="Ibnu Ajurrum" data-bidang="Ilmu Nahwu"><img src="/assets/sampul-al-jurumiyah-v6.webp" alt="Al-Jurumiyah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/mawaizh-al-badiah" title="Mawa‘izh al-Badi‘ah" data-oleh="Syekh Abdurrauf as-Singkili" data-bidang="Ilmu Hadis"><img src="/assets/sampul-mawaizh-al-badiah.webp" alt="Mawa‘izh al-Badi‘ah" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/al-quran" title="Al-Qur’an al-Karim" data-oleh="" data-bidang="Al-Qur’an"><img src="/assets/sampul-al-quran-v2.webp" alt="Al-Qur’an al-Karim" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-kitab-al-ilm-arab" title="Kitab al-‘Ilm Arab" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ihya-kitab-al-ilm-arab-v2.webp" alt="Kitab al-‘Ilm Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/ihya-adab-al-maisyah-arab" title="Kitab Adabul Ma‘isyah Arab" data-oleh="Imam al-Ghazali" data-bidang="Sirah Nabawiyah"><img src="/assets/sampul-ihya-adab-al-maisyah-arab.webp" alt="Kitab Adabul Ma‘isyah Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/bidayatul-hidayah-arab" title="Bidayatul Hidayah Arab" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-bidayatul-hidayah.webp" alt="Bidayatul Hidayah Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/nurul-yaqin-arab" title="Nurul Yaqin Arab" data-oleh="al-Khudhari Bek" data-bidang="Sirah Nabawiyah"><img src="/assets/sampul-nurul-yaqin-arab-v2.webp" alt="Nurul Yaqin Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/arbain-nawawi-arab" title="Arba‘in Nawawi Arab" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Hadis"><img src="/assets/sampul-arbain-nawawi-v2.webp" alt="Arba‘in Nawawi Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/matan-taqrib-arab" title="Matan Taqrib Arab" data-oleh="Abu Syuja‘" data-bidang="Ilmu Fikih"><img src="/assets/sampul-matan-taqrib-v4.webp" alt="Matan Taqrib Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/ayyuhal-walad-arab" title="Ayyuhal Walad Arab" data-oleh="Imam al-Ghazali" data-bidang="Ilmu Tasawuf"><img src="/assets/sampul-ayyuhal-walad-v6.webp" alt="Ayyuhal Walad Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/lubabul-hadis-arab" title="Lubabul Hadis Arab" data-oleh="Imam as-Suyuthi" data-bidang="Ilmu Hadis"><img src="/assets/sampul-lubabul-hadis-v2.webp" alt="Lubabul Hadis Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/jam-an-nihayah-arab" title="Jam‘un Nihayah Arab" data-oleh="Ibnu Abi Jamrah" data-bidang="Ilmu Hadis"><img src="/assets/sampul-jam-an-nihayah-v3.webp" alt="Jam‘un Nihayah Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/kifayatul-awam-arab" title="Kifayatul Awam Arab" data-oleh="Syaikh al-Fudhali" data-bidang="Ilmu Tauhid"><img src="/assets/sampul-kifayatul-awam.webp" alt="Kifayatul Awam Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/talim-mutaallim-arab" title="Ta‘limul Muta‘allim Arab" data-oleh="Imam az-Zarnuji" data-bidang="Adab Menuntut Ilmu"><img src="/assets/sampul-talim-mutaallim-v2.webp" alt="Ta‘limul Muta‘allim Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/minhajut-thalibin" title="Minhajut Thalibin Arab" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-minhajut-thalibin-arab.webp?v=3" alt="Minhajut Thalibin Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/minhajut-thalibin-jilid-1" title="Minhajut Thalibin Terjemah Jilid 1" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-minhajut-thalibin-jilid-1.webp?v=2" alt="Minhajut Thalibin Terjemah Jilid 1" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/minhajut-thalibin-jilid-2" title="Minhajut Thalibin Terjemah Jilid 2" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-minhajut-thalibin-jilid-2.webp?v=2" alt="Minhajut Thalibin Terjemah Jilid 2" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/minhajut-thalibin-jilid-3" title="Minhajut Thalibin Terjemah Jilid 3" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-minhajut-thalibin-jilid-3.webp?v=2" alt="Minhajut Thalibin Terjemah Jilid 3" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/minhajut-thalibin-jilid-4" title="Minhajut Thalibin Terjemah Jilid 4" data-oleh="Imam an-Nawawi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-minhajut-thalibin-jilid-4.webp?v=2" alt="Minhajut Thalibin Terjemah Jilid 4" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/fathul-qarib-tahqiq" title="Fathul Qarib Tahqiq" data-oleh="Ibnu Qasim al-Ghazzi" data-bidang="Ilmu Fikih"><img src="/assets/sampul-fathul-qarib-tahqiq-v2.webp" alt="Fathul Qarib Tahqiq" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/11/al-jurumiyah-arab" title="Al-Jurumiyah Arab" data-oleh="Ibnu Ajurrum" data-bidang="Ilmu Nahwu"><img src="/assets/sampul-al-jurumiyah-v6.webp" alt="Al-Jurumiyah Arab" width="250" height="375" loading="lazy"></a>
+<a class="m-kitab" href="/2026/12/mawaizh-al-badiah-arab" title="Mawa‘izh al-Badi‘ah Jawi" data-oleh="Syekh Abdurrauf as-Singkili" data-bidang="Ilmu Hadis"><img src="/assets/sampul-mawaizh-al-badiah.webp" alt="Mawa‘izh al-Badi‘ah Jawi" width="250" height="375" loading="lazy"></a>
 </div>
+  </div>
+  <p class="ket">Aula dan pustaka ini rekaan yang terinspirasi masa keemasan Islam, bukan rekonstruksi bangunan aslinya.</p>
+</div>
+<dialog id="buku" aria-labelledby="bj">
+  <button class="tutup" aria-label="Tutup">Tutup</button>
+  <div class="jilid"><div class="hal"><p id="bb"></p><h3 id="bj"></h3><p id="bo"></p><a class="tombol" id="bl">Mulai Baca</a></div><div class="kulit"><img id="bs" alt=""><i></i></div></div>
+</dialog>
 </main>
+<div class="m-lanjut">
 <section class="h-bar" aria-label="Ringkasan">
 <div class="wrap"><ul>
 <li><b id="nKitab">75</b><span>Kitab Tersedia</span></li>
@@ -89,14 +205,6 @@
 <img src="/assets/foto-masjid.webp" alt="Masjid berkubah hijau dilihat dari serambi" width="610" height="650" loading="lazy">
 <blockquote><span class="q-ar" lang="ar" dir="rtl">مَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيْقًا إِلَى الْجَنَّةِ</span>“Barang siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga.”<cite>HR. Muslim</cite></blockquote>
 </div>
-</div>
-</section>
-<section class="h-sec h-koleksi-bg" id="koleksi">
-<div class="wrap">
-<div class="h-head"><span class="h-pil">Koleksi</span><h2>Koleksi Kitab</h2><p>Semua kitab yang sudah diselesaikan, lengkap dengan harakat dan terjemahnya.</p></div>
-<div id="daftar-kitab"><!--kitab-statis--><div class="grid">
-<a class="card" href="/2026/12/ihya-kitab-al-ilm"><span class="cover"><img src="/assets/sampul-ihya-kitab-al-ilm-v3.webp" alt="Kitab al-‘Ilm" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Kitab al-‘Ilm</h3><p class="by">Imam al-Ghazali</p><span class="tag">Ilmu Tasawuf</span></a><a class="card" href="/2026/11/bidayatul-hidayah"><span class="cover"><img src="/assets/sampul-bidayatul-hidayah.webp" alt="Bidayatul Hidayah" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Bidayatul Hidayah</h3><p class="by">Imam al-Ghazali</p><span class="tag">Ilmu Tasawuf</span></a><a class="card" href="/2026/11/nurul-yaqin"><span class="cover"><img src="/assets/sampul-nurul-yaqin-v2.webp" alt="Nurul Yaqin" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Nurul Yaqin</h3><p class="by">al-Khudhari Bek</p><span class="tag">Sirah Nabawiyah</span></a><a class="card" href="/2026/11/arbain-nawawi"><span class="cover"><img src="/assets/sampul-arbain-nawawi-v2.webp" alt="Arba‘in Nawawi" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Arba‘in Nawawi</h3><p class="by">Imam an-Nawawi</p><span class="tag">Ilmu Hadis</span></a><a class="card" href="/2026/11/matan-taqrib"><span class="cover"><img src="/assets/sampul-matan-taqrib-v4.webp" alt="Matan Taqrib" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Matan Taqrib</h3><p class="by">Abu Syuja‘</p><span class="tag">Ilmu Fikih</span></a><a class="card" href="/2026/12/fathul-qarib"><span class="cover"><img src="/assets/sampul-fathul-qarib-v2.webp" alt="Fathul Qarib" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Fathul Qarib</h3><p class="by">Ibnu Qasim al-Ghazzi</p><span class="tag">Ilmu Fikih</span></a><a class="card" href="/2026/11/fathul-muin-jilid-1"><span class="cover"><img src="/assets/sampul-fathul-muin-jilid-1.webp" alt="Fathul Mu‘in Jilid 1" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Fathul Mu‘in Jilid 1</h3><p class="by">Zainuddin al-Malibari</p><span class="tag">Ilmu Fikih</span></a><a class="card" href="/2026/11/kifayatul-awam"><span class="cover"><img src="/assets/sampul-kifayatul-awam.webp" alt="Kifayatul Awam" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Kifayatul Awam</h3><p class="by">Syaikh al-Fudhali</p><span class="tag">Ilmu Tauhid</span></a><a class="card" href="/2026/11/talim-mutaallim"><span class="cover"><img src="/assets/sampul-talim-mutaallim-v2.webp" alt="Ta‘limul Muta‘allim" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Ta‘limul Muta‘allim</h3><p class="by">Imam az-Zarnuji</p><span class="tag">Adab Menuntut Ilmu</span></a><a class="card" href="/2026/11/lubabul-hadis"><span class="cover"><img src="/assets/sampul-lubabul-hadis-v2.webp" alt="Lubabul Hadis" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Lubabul Hadis</h3><p class="by">Imam as-Suyuthi</p><span class="tag">Ilmu Hadis</span></a><a class="card" href="/2026/11/jam-an-nihayah"><span class="cover"><img src="/assets/sampul-jam-an-nihayah-v3.webp" alt="Jam‘un Nihayah" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Jam‘un Nihayah</h3><p class="by">Ibnu Abi Jamrah</p><span class="tag">Ilmu Hadis</span></a><a class="card" href="/2026/11/al-jurumiyah"><span class="cover"><img src="/assets/sampul-al-jurumiyah-v6.webp" alt="Al-Jurumiyah" width="250" height="375" loading="lazy"><em class="ed-b ed-terjemah">Terjemah</em></span><h3>Al-Jurumiyah</h3><p class="by">Ibnu Ajurrum</p><span class="tag">Ilmu Nahwu</span></a></div><!--/kitab-statis--></div>
-<div class="h-more"><a class="hb hb-o" href="/p/daftar-kitab">Jelajahi Semua 75 Kitab →</a></div>
 </div>
 </section>
 <section class="h-sec h-krem" id="ulama">
@@ -170,6 +278,7 @@
 </div>
 </div>
 </section>
+</div>
 <footer class="foot">
 <div class="wrap">
 <div class="f-top">
@@ -182,7 +291,7 @@
 </div>
 </footer>
 <script>
-window.__beranda=function(o){try{var e=o.feed.entry||[],m={},u={},by=function(id){return document.getElementById(id)},es=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.__beranda=function(o){window.__feed=o;dispatchEvent(new Event("pd-feed"));try{var e=o.feed.entry||[],m={},u={},by=function(id){return document.getElementById(id)},es=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 e.forEach(function(x){var t=x.title.$t,l=(x.link||[]).filter(function(k){return k.rel==='alternate'})[0];(x.category||[]).forEach(function(c){var n=c.term;if(n!=='Pilihan'&&!/^Penulis: /.test(n))m[n]=(m[n]||0)+1;if(/^Penulis: /.test(n)){n=n.slice(9);(u[n]=u[n]||[]).push({t:t,h:l?l.href:'#'})}})});
 var k=Object.keys(m).sort(),un=Object.keys(u).sort(function(a,b){return u[b].length-u[a].length||a.localeCompare(b)});
 by('nKitab').textContent=e.length;by('nBidang').textContent=k.length;by('nUlama').textContent=un.length;
@@ -190,14 +299,6 @@ var KB={'Ilmu Fikih':'Ibadah, muamalah, dan hukum','Ilmu Hadis':'Sabda Nabi dan 
 var sd=function(h){return String(h||'').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop().replace(/-(arab|terjemah|tahqiq|jilid-\d+)$/,'')},sk=function(x){return(/\/ihya-/.test(x.h)?4:0)+(/-(arab|tahqiq)(\.html)?$/i.test(x.h)||/\b(Arab|Tahqiq|Jawi)\b/i.test(x.t)?1:0)+(/-jilid-[2-9]/.test(x.h)?2:0)};by('bUlama').innerHTML=un.map(function(n){var urut=u[n].slice().sort(function(a,b){return sk(a)-sk(b)}),sudah={},unik=[],sisa=[];urut.forEach(function(x){var k=sd(x.h);if(!sudah[k]){sudah[k]=1;unik.push(x)}else sisa.push(x)});var list=unik.concat(sisa);return '<div class="u"><a class="u-n" href="/search/label/'+encodeURIComponent('Penulis: '+n)+'">'+es(n)+'</a><span>'+u[n].length+' kitab</span><p>'+list.slice(0,5).map(function(x){return '<a href="'+es(x.h)+'">'+es(x.t)+'</a>'}).join('')+'</p>'+(u[n].length>5?'<a class="u-more" href="/search/label/'+encodeURIComponent('Penulis: '+n)+'">Lihat +'+(u[n].length-5)+' kitab lainnya →</a>':'')+'</div>'}).join('')}catch(_){}};
 (function(){var s=document.createElement('script');s.src='/feed.js?v='+Math.floor(Date.now()/6e5)+'&callback=__beranda';document.body.appendChild(s)})();
 </script>
-<script>(function(){var h=document.getElementById("beranda"),t=h&&h.querySelector(".h-tr");if(!t)return;if(matchMedia("(max-width:760px)").matches){var s0=t.querySelector(".h-s0"),d0=h.querySelector(".h-dots button");if(s0)s0.remove();if(d0)d0.remove()}
-var sl=t.children,d=h.querySelectorAll(".h-dots button"),n=sl.length,i=0,tm,x0=null,y0=0;
-function go(k){i=(k+n)%n;for(var j=0;j<n;j++){sl[j].classList.toggle("akt",j==i);d[j].classList.remove("on");if(j==i){d[j].offsetWidth;d[j].classList.add("on")}}h.setAttribute("data-s",i);run()}
-function run(){clearTimeout(tm);tm=setTimeout(function(){if(document.hidden)run();else go(i+1)},7000)}
-for(var j=0;j<n;j++)(function(j){d[j].onclick=function(){if(j!=i)go(j)}})(j);
-h.addEventListener("touchstart",function(e){if(e.target.closest("a,button"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-h.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?i+1:i-1)});
-addEventListener("load",function(){h.querySelector(".h-sl").classList.add("siap")});go(0)})()</script>
 <script src="/assets/a.js?v=54"></script>
 <script defer src="/assets/lib/lenis.min.js?v=1328"></script><script defer src="/assets/lib/gsap.min.js?v=3151"></script><script defer src="/assets/lib/ScrollTrigger.min.js?v=3151"></script><script defer src="/assets/lib/motion.min.js?v=14140"></script><script defer src="/assets/gerak.js?v=1"></script>
 <script defer src="/assets/akun.js?v=6"></script>
