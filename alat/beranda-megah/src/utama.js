@@ -9,12 +9,12 @@ const mulus = (a, b, x) => { x = jepit((x - a) / (b - a)); return x * x * (3 - 2
 const lerp = (a, b, k) => a + (b - a) * k;
 
 /* Semua ukuran gambar dalam piksel papan cerita 767 x 430. Ganti berkas di /assets/megah/gambar
-   (naikkan V di bawah dan ?v= di gaya.css)
+   (naikkan versinya di V dan ?v= di gaya.css)
    dengan versi besar yang bingkainya sama; angka di sini tidak perlu diubah. */
 const W = 767, H = 430, F = 500;
 const LUKISAN = { x: 384, y: 231, w: 153, h: 96 };      // bidang lukisan di dalam bingkai aula
 
-const V = 1;
+const V = { pintu: 2, pustaka: 2 };   // yang tidak tercantum = 1
 let gl;
 try { if (navigator.connection?.saveData) throw 0; gl = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' }); }
 catch { akar.classList.add('m-tanpa3d', 'm-siap'); }
@@ -76,7 +76,7 @@ async function mulai() {
   let masuk = 0, diam = false;
   const kecil = Math.min(innerWidth, innerHeight) < 700 && matchMedia('(pointer:coarse)').matches ? 'hp/' : '';
   const nama = ['aula', 'baghdad', 'baghdad-1258', 'penyalin', 'pintu', 'pustaka'];
-  const alamat = (k) => `/assets/megah/gambar/${kecil}${k}.webp?v=${V}`, pemuat = new T.TextureLoader();
+  const alamat = (k) => `/assets/megah/gambar/${kecil}${k}.webp?v=${V[k] || 1}`, pemuat = new T.TextureLoader();
   // tirai dibuka begitu dua gambar pertama siap; empat sisanya menyusul selagi pengunjung menggulir
   const [aula, jaya] = await Promise.all(nama.slice(0, 2).map(async (k) => {
     const t = await pemuat.loadAsync(alamat(k));
@@ -91,7 +91,7 @@ async function mulai() {
   });
 
   const sAula = ruang(aula, { cx: 384, cy: 262, kiri: 276, kanan: 492, atas: 60, bawah: 322 });
-  const sPustaka = ruang(pustaka, { cx: 383, cy: 302, kiri: 318, kanan: 448, atas: 120, bawah: 326 });
+  const sPustaka = ruang(pustaka, { cx: 383, cy: 290, kiri: 232, kanan: 534, atas: 128, bawah: 340 });
 
   // lukisan asli dipasang tepat di bingkai emas
   const skala = sAula.Z / F, lw = LUKISAN.w * skala, lh = LUKISAN.h * skala;
@@ -194,8 +194,8 @@ async function mulai() {
       const s5 = potongan(new T.Vector4(), .5, lerp(.5, .42, mulus(.83, .91, p)), lerp(1, 2, mulus(.8, .92, p)));
       const lepas = mulus(.925, 1, p), z = lerp(H / (s5.w * H * 1.09) * (cukup(W, H)[1] * 2 / H), 1, lepas);
       const y6 = 1 - (1.09 * (1 - s5.y) * H - 8) / H;
-      const c = potongan(new T.Vector4(), .5, lerp(y6, .5, lepas), z), maju = lepas * 60;
-      kam.position.set(mx * 34, -my * 14, -maju); kam.updateMatrixWorld();
+      const c = potongan(new T.Vector4(), .5, lerp(y6, .5, lepas), z), maju = lepas * 36;
+      kam.position.set(mx * 22, -my * 12, -maju); kam.updateMatrixWorld();
       bidik(c.x * W - sPustaka.cx, sPustaka.cy - (1 - c.y) * H, c.z * W / 2, c.w * H / 2);
       d2.position.set(Math.sin(s * .11) * 12, Math.sin(s * .17) * 10, 0);
       gl.render(sPustaka, kam);

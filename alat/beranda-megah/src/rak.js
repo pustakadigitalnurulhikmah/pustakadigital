@@ -18,37 +18,54 @@ function dariFeed(o) {
 }
 
 const buat = (tag, kelas, ...isi) => { const e = document.createElement(tag); if (kelas) e.className = kelas; e.append(...isi); return e; };
-const acak = (n) => { const x = Math.sin(n * 91.7 + 13.1) * 9301.7; return x - Math.floor(x); };   // tetap sama setiap kali dibuka
 
-/* Tiap papan: deretan kitab lama dari gambar pustaka di belakang, kitab kita berdiri menghadap depan.
-   Sisa ruang dikumpulkan di dua celah supaya punggung kitab lama terlihat bergerombol. */
-function baris(isi, muat, w, sampul, no) {
-  const min = w < 500 ? 8 : 16, sisa = w - muat * sampul - (muat + 1) * min;
-  const a = Math.floor(acak(no) * (muat + 1)), b = (a + 1 + Math.floor(acak(no + 50) * muat)) % (muat + 1), bagi = .35 + acak(no + 9) * .3;
-  const d = buat('div', 'ruang');
-  d.style.setProperty('--deret', `url(/assets/megah/gambar/rak/deret${no % 4}.webp?v=1)`);
-  d.style.setProperty('--geser', `${-Math.floor(acak(no + 3) * 900)}px`);
-  isi.forEach((k, i) => {
+const G = '/assets/megah/gambar/rak/';
+const gbr = (n) => `url(${G}${n}.webp?v=2)`;
+/* rasio lebar : tinggi tiap jilid hiasan (kitab0-8), lihat bahan.py */
+const JILID = [.99, .94, .88, 1.27, 1.51, 1, 1.6, .97, 1];
+const hiasan = (no, lebarMaks) => {
+  const boleh = JILID.map((r, i) => i).filter((i) => JILID[i] * .92 <= lebarMaks), i = (boleh.length ? boleh : [2])[no % (boleh.length || 1)];
+  const e = buat('i', 'jilid-lama'); e.style.cssText = `--g:${gbr('kitab' + i)};aspect-ratio:${JILID[i]}`; return e;
+};
+
+/* Satu bilik lebar: kitab kita menghadap depan. Tempat kosong diisi jilid lama dari foto rak;
+   bilik yang kosong sama sekali memakai fotonya utuh. */
+function bilik(isi, muat, no, hias) {
+  const d = buat('div', 'bilik');
+  if (!isi.length) { d.classList.add('foto'); d.style.setProperty('--g', gbr('bilik' + no % 5)); return d; }
+  isi.forEach((k) => {
     const t = buat('a', 'm-kitab'), g = new Image(250, 375);
     g.loading = 'lazy'; g.alt = k.judul; g.src = k.sampul;
     t.href = k.url; t.title = k.judul; t.append(g);
     t.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); buka(k, t); };
-    t.style.marginLeft = `${min + (i === a ? sisa * bagi : 0) + (i === b ? sisa * (1 - bagi) : 0)}px`;
     d.append(t);
   });
+  const sisa = muat - isi.length;
+  if (sisa) { const h = hiasan(no * 4 + 1, sisa * 1.12); if (hias) d.prepend(h); else d.append(h); }
   return d;
 }
 
 function susun(bidang = kini) {
   kini = bidang; lebar = rak.clientWidth;
-  const tiang = parseFloat(getComputedStyle(rak).paddingLeft) * 2, w = lebar - tiang, hp = w < 500;
-  const muat = hp ? 3 : Math.max(3, Math.floor(w / 178)), sampul = hp ? Math.floor(w * .27) : Math.min(146, Math.floor(w / muat * .76));
-  rak.style.setProperty('--sampul', `${sampul}px`);
+  const w = lebar - parseFloat(getComputedStyle(rak).paddingLeft) * 2, hp = w < 560;
+  // layar lebar: bilik lebar, bilik sempit, bilik lebar, seperti bagian tengah foto; HP: satu bilik
+  const pos = 26, sela = hp ? 0 : Math.round(Math.min(215, Math.max(120, w * .16))), b1 = hp ? w : (w - sela - pos * 2) / 2;
+  const muat = hp ? 3 : Math.max(2, Math.floor(b1 / 145)), sampul = Math.floor(Math.min(150, b1 / muat * (hp ? .84 : .82)));
+  rak.style.setProperty('--sampul', `${sampul}px`); rak.style.setProperty('--sela', `${sela}px`); rak.style.setProperty('--pos', `${pos}px`);
   let no = 0;
   rak.replaceChildren(...semua.filter((b) => !bidang || b === bidang).map((b) => {
     const isi = kitab.filter((k) => k.bidang === b), h = buat('h3', '', buat('span', '', b, buat('small', '', `${isi.length} kitab`)));
     const s = buat('section', 'm-bagian', h);
-    for (let i = 0; i < isi.length; i += muat) { if (i) s.append(buat('div', 'papan')); s.append(baris(isi.slice(i, i + muat), muat, w, sampul, no++)); }
+    for (let i = 0; i < isi.length; no++) {
+      if (i) s.append(buat('div', 'papan'));
+      const r = buat('div', 'ruang');
+      if (hp) { r.append(bilik(isi.slice(i, i += muat), muat, no, no % 2)); s.append(r); continue; }
+      // selang satu papan, satu tempat dipakai jilid lama supaya rak tidak kaku
+      const kurang = no % 2, kiri = muat - (no % 4 === 1 ? kurang : 0), kanan = muat - (no % 4 === 3 ? kurang : 0);
+      const a = isi.slice(i, i += kiri), c = isi.slice(i, i += kanan), n = buat('div', 'sela');
+      n.style.setProperty('--g', gbr('sela' + (no * 7 + 2) % 12));
+      r.append(bilik(a, muat, no, true), n, bilik(c, muat, no + 2, false)); s.append(r);
+    }
     return s;
   }), buat('div', 'kaki'));
   for (const t of pilih.children) t.setAttribute('aria-pressed', String(t.dataset.b === bidang));
