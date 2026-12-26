@@ -15,7 +15,6 @@ a{color:inherit}
 #tirai{position:fixed;inset:0;z-index:70;background:var(--tinta);display:grid;place-content:center;justify-items:center;gap:18px;font:22px Crimson,serif;color:var(--emas);transition:opacity 1.6s,visibility 1.6s}
 #tirai i{width:180px;height:1px;background:linear-gradient(90deg,var(--emas) var(--m,0%),#ffffff22 0)}
 html.m-siap & #tirai{opacity:0;visibility:hidden}
-.lompat:hover{background:var(--hijau)}
 #jalan{height:1150vh;position:relative}
 #awal{position:absolute;top:0}
 .babak{position:fixed;z-index:5;left:clamp(18px,4vw,56px);bottom:clamp(76px,11vh,120px);width:min(480px,calc(100vw - 36px));opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 1px 3px #000c,0 2px 28px #000c}
@@ -74,15 +73,11 @@ dialog::backdrop{background:#080503ee}
 .hal .tombol{background:var(--hijau);border-color:var(--hijau);color:var(--kertas);align-self:flex-start;padding:10px 18px;white-space:nowrap}
 @media(max-width:700px){
  #m-bidang{gap:6px}#m-bidang button{font-size:14px;padding:7px 10px}.papan{height:18px}.m-bagian h3{height:44px}
- .babak.atas{bottom:auto;top:calc(var(--head) + 68px)}
+ .babak.atas{bottom:auto;top:calc(var(--head) + 28px)}
  & {font-size:16px}#rel{display:none}
- .lompat{font-size:14px;padding:8px 14px}
  .hal{font-size:13px;gap:8px}.hal h3{font-size:20px}.hal .tombol{font-size:13px;padding:8px 12px}
 }
 @media(prefers-reduced-motion:reduce){& *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
-.lompat{position:fixed;z-index:6;top:calc(var(--head) + 16px);right:clamp(14px,3vw,44px);padding:9px 18px;border-radius:99px;background:#0f0b08b8;border:1px solid #e2c48266;font-size:15px;white-space:nowrap;text-decoration:none}
-.lompat:hover{background:var(--hijau)}
-html.m-dirak & .lompat{visibility:hidden}
 .ket{padding-block:28px 60px;text-align:center;font-size:14px;color:#f6eed9b3;text-shadow:0 1px 3px #000}
 /* tanpa WebGL, hemat data, atau JavaScript mati: pembuka satu layar dengan gambar pustaka */
 html:not(.m-js) & #tirai{display:none}
