@@ -22,7 +22,7 @@
 - **Minhajut Thalibin jilid 3 (26 Des 2026)**: hlm 1–9 terjemah tidak tampil karena berkas bernama `1.svg`; dinamai ulang dua angka di folder baru `id3`.
 - **Paket kunci semua kitab sudah di R2 (26 Des 2026)**: 58 kitab, 1,43 GB; `hangat` dimatikan lagi.
 - **Beranda megah (26 Des 2026, Claude)**: pembuka dan rak koleksi diganti perjalanan Baghdad → pustaka (`alat/beranda-megah/README.md`, hasil di `/assets/megah/`); bagian lain beranda tetap. Beranda lama: `/p/beranda-lama` (noindex).
-- **Pustaka dan rak beranda diganti (26 Des 2026, Claude)**: bagian dalam pustaka (juga yang terlihat di balik pintu) dan rak koleksi memakai dua gambar kiriman Teungku; bahan dibuat `alat/beranda-megah/bahan.py`.
+- **Pustaka dan rak beranda diganti (26 Des 2026, Claude)**: bagian dalam pustaka (juga yang terlihat di balik pintu) dan rak koleksi memakai dua gambar kiriman Teungku; bahan dibuat `alat/beranda-megah/bahan.py` dan `bahan_rak.py` (rak kosong + tanaman, tanpa kitab hiasan bertulisan AI).
 - Langkah berikutnya: tasawuf dari Bidayatul Hidayah, disiapkan untuk Claude Duet (`docs/DUET-TASAWUF.md`, cabang `tasawuf`, berhenti sebelum tayang); tambah jawaban baku dari pertanyaan nyata (pisahkan soal uji di `tanya_log`).
 
 ## Sudah selesai

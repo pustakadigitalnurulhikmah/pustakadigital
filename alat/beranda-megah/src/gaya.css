@@ -39,28 +39,29 @@ html.m-dirak & #rel{opacity:0;visibility:hidden}
 .kepala h2{font-size:clamp(36px,5vw,64px)}
 .kepala p{margin-top:8px}
 /* lemari: kayu kenari, bingkai kuningan, dan lampu dari foto rak (bahan.py) */
-.lemari{--tiang:clamp(12px,2.4vw,34px);--balok:url(/assets/megah/gambar/rak/balok.webp?v=2);width:min(1400px,100% - clamp(12px,5vw,90px));margin:44px auto 0;position:relative;box-shadow:0 0 90px 30px #000c}
+.lemari{--tiang:clamp(12px,2.4vw,34px);--balok:url(/assets/megah/gambar/rak/balok.webp?v=3);width:min(1400px,100% - clamp(12px,5vw,90px));margin:44px auto 0;position:relative;box-shadow:0 0 90px 30px #000c}
 .mahkota{position:relative;padding:22px var(--tiang) 24px;background:var(--balok) 50% 0/auto 100%;border-bottom:8px solid #a58a58;border-image:linear-gradient(#c2a877,#8a7043) 1;box-shadow:inset 0 1px 0 #a9805a80;z-index:2}
 #m-bidang{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #m-bidang button{font:15px var(--isi);color:#f6eed9;background:#1a0f08cc;border:1px solid #caa45c80;border-radius:3px;padding:8px 14px;cursor:pointer}
 #m-bidang button:hover{border-color:var(--emas)}
 #m-bidang [aria-pressed=true]{color:#2a1a08;background:linear-gradient(#ecd193,#b98f46);border-color:#f3dba4}
 #rak{padding-inline:var(--tiang);position:relative;background:#1c0f08}
-#rak::before,#rak::after{content:"";position:absolute;inset-block:0;left:0;width:var(--tiang);background:url(/assets/megah/gambar/rak/tepi.webp?v=2) 0 0/100% auto;box-shadow:3px 0 8px #0008;z-index:3}
+#rak::before,#rak::after{content:"";position:absolute;inset-block:0;left:0;width:var(--tiang);background:url(/assets/megah/gambar/rak/tepi.webp?v=3) 0 0/100% auto;box-shadow:3px 0 8px #0008;z-index:3}
 #rak::after{left:auto;right:0;transform:scaleX(-1)}
-.papan{position:relative;height:20px;background:url(/assets/megah/gambar/rak/papan.webp?v=2) 50%/auto 100%;box-shadow:0 5px 9px #0007;z-index:1}
+.papan{position:relative;display:flex;height:20px;background:url(/assets/megah/gambar/rak/papan.webp?v=3) 50%/auto 100%;box-shadow:0 5px 9px #0007;z-index:1}
 .m-bagian h3{position:relative;height:56px;display:flex;align-items:center;justify-content:center;background:var(--balok) 50%/auto 100%;border-block:7px solid;border-image:linear-gradient(#c2a877,#8a7043 12%,#8a7043 88%,#c2a877) 7;box-shadow:0 5px 9px #0007;z-index:4}
 .m-bagian h3 span{padding:3px 20px 0;height:32px;border-radius:3px;background:linear-gradient(#ecd193,#b98f46);box-shadow:0 2px 5px #0009;color:#2a1a08;font-size:21px;line-height:25px;white-space:nowrap}
 .m-bagian h3 small{font:14px var(--isi);margin-left:12px}
 .kaki{position:relative;height:54px;background:var(--balok) 50%/auto 100%;border-bottom:14px solid #8a7043;z-index:4}
 .ruang{--t:calc(var(--sampul)*1.5);height:calc(var(--t)*1.2);display:flex;gap:var(--pos)}
 .bilik,.sela{position:relative;background:var(--g) 50% 100%/cover}
-.bilik{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:space-evenly;padding-inline:1.5%;perspective:1200px;perspective-origin:50% 30%}
-.bilik:not(.foto){background:linear-gradient(#0000 84%,#0006),url(/assets/megah/gambar/rak/dinding.webp?v=2) 0 0/100% 100%}
+.bilik,.papan i{flex:1;min-width:0}
+.bilik{perspective:1200px;perspective-origin:50% 30%;background-size:100% 100%}
+.bilik .m-kitab{position:absolute;bottom:0;left:calc(var(--x) - var(--sampul)/2)}
+.papan i{background:var(--g) 0 0/100% 100%}.papan i+i{margin-left:calc(var(--sela) + var(--pos)*2)}
 .sela{flex:0 0 var(--sela)}
-.sela::before,.sela::after{content:"";position:absolute;top:0;bottom:-20px;right:100%;width:var(--pos);background:url(/assets/megah/gambar/rak/tiang.webp?v=2) 0 0/100% auto;box-shadow:0 0 8px #0009;z-index:3}
+.sela::before,.sela::after{content:"";position:absolute;top:0;bottom:-20px;right:100%;width:var(--pos);background:url(/assets/megah/gambar/rak/tiang.webp?v=3) 0 0/100% auto;box-shadow:0 0 8px #0009;z-index:3}
 .sela::after{right:auto;left:100%}
-.jilid-lama{flex:none;height:62%;background:var(--g) 0 0/100% 100%;border-radius:2px 2px 0 0;box-shadow:0 0 14px 2px #0009,3px 0 7px #0006}
 .m-kitab{flex:none;width:var(--sampul);height:var(--t);padding:0;border:0;background:#2c4a38;cursor:pointer;position:relative;transform-origin:50% 100%;transform:rotateX(5deg);transition:transform .45s cubic-bezier(.22,1,.36,1);border-radius:2px 3px 3px 2px;box-shadow:0 0 16px 3px #000a,3px 0 0 #d8c69a,4px 1px 0 #1c100a;color:var(--kertas);font:15px Crimson,serif}
 .m-kitab img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 .m-kitab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0005,#fff2 3%,#0002 6%,#0000 9%),linear-gradient(#0000 70%,#5a2c0a26);mix-blend-mode:multiply;transition:opacity .4s}

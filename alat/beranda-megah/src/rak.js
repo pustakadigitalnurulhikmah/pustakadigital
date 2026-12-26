@@ -19,29 +19,25 @@ function dariFeed(o) {
 
 const buat = (tag, kelas, ...isi) => { const e = document.createElement(tag); if (kelas) e.className = kelas; e.append(...isi); return e; };
 
-const G = '/assets/megah/gambar/rak/';
-const gbr = (n) => `url(${G}${n}.webp?v=2)`;
-/* rasio lebar : tinggi tiap jilid hiasan (kitab0-8), lihat bahan.py */
-const JILID = [.99, .94, .88, 1.27, 1.51, 1, 1.6, .97, 1];
-const hiasan = (no, lebarMaks) => {
-  const boleh = JILID.map((r, i) => i).filter((i) => JILID[i] * .92 <= lebarMaks), i = (boleh.length ? boleh : [2])[no % (boleh.length || 1)];
-  const e = buat('i', 'jilid-lama'); e.style.cssText = `--g:${gbr('kitab' + i)};aspect-ratio:${JILID[i]}`; return e;
-};
+const gbr = (n) => `url(/assets/megah/gambar/rak/${n}.webp?v=3)`;
 
-/* Satu bilik lebar: kitab kita menghadap depan. Tempat kosong diisi jilid lama dari foto rak;
-   bilik yang kosong sama sekali memakai fotonya utuh. */
-function bilik(isi, muat, no, hias) {
-  const d = buat('div', 'bilik');
-  if (!isi.length) { d.classList.add('foto'); d.style.setProperty('--g', gbr('bilik' + no % 5)); return d; }
-  isi.forEach((k) => {
+/* Satu bilik lebar: kitab kita menghadap depan di depan foto rak. `kosong` = tempat yang dibiarkan
+   terbuka karena di foto ada tanamannya. Bilik yang tidak penuh: satu kitab berdiri di tengah,
+   dua kitab ditemani satu tanaman, dan yang kosong memakai foto satu tanaman kecil. */
+let giliran = 0;   // tanaman penutup bergantian
+function bilik(isi, muat, foto, kosong = -1) {
+  const d = buat('div', 'bilik'), penuh = isi.length + (kosong >= 0 ? 1 : 0) >= muat;
+  if (!penuh) kosong = -1;
+  const sendiri = !penuh && isi.length === 1 && muat === 3;
+  d.style.setProperty('--g', gbr(penuh ? foto : !isi.length ? 'kanan4' : sendiri && foto.startsWith('kanan') ? 'tengah4' : 'akhir' + giliran++ % 3));
+  isi.forEach((k, i) => {
     const t = buat('a', 'm-kitab'), g = new Image(250, 375);
     g.loading = 'lazy'; g.alt = k.judul; g.src = k.sampul;
     t.href = k.url; t.title = k.judul; t.append(g);
+    t.style.setProperty('--x', `${((sendiri || (kosong >= 0 && i >= kosong) ? i + 1 : i) + .5) / muat * 100}%`);
     t.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); buka(k, t); };
     d.append(t);
   });
-  const sisa = muat - isi.length;
-  if (sisa) { const h = hiasan(no * 4 + 1, sisa * 1.12); if (hias) d.prepend(h); else d.append(h); }
   return d;
 }
 
@@ -52,19 +48,25 @@ function susun(bidang = kini) {
   const pos = 26, sela = hp ? 0 : Math.round(Math.min(215, Math.max(120, w * .16))), b1 = hp ? w : (w - sela - pos * 2) / 2;
   const muat = hp ? 3 : Math.max(2, Math.floor(b1 / 145)), sampul = Math.floor(Math.min(150, b1 / muat * (hp ? .84 : .82)));
   rak.style.setProperty('--sampul', `${sampul}px`); rak.style.setProperty('--sela', `${sela}px`); rak.style.setProperty('--pos', `${pos}px`);
-  let no = 0;
+  let no = 0; giliran = 0;
   rak.replaceChildren(...semua.filter((b) => !bidang || b === bidang).map((b) => {
     const isi = kitab.filter((k) => k.bidang === b), h = buat('h3', '', buat('span', '', b, buat('small', '', `${isi.length} kitab`)));
     const s = buat('section', 'm-bagian', h);
-    for (let i = 0; i < isi.length; no++) {
-      if (i) s.append(buat('div', 'papan'));
-      const r = buat('div', 'ruang');
-      if (hp) { r.append(bilik(isi.slice(i, i += muat), muat, no, no % 2)); s.append(r); continue; }
-      // selang satu papan, satu tempat dipakai jilid lama supaya rak tidak kaku
-      const kurang = no % 2, kiri = muat - (no % 4 === 1 ? kurang : 0), kanan = muat - (no % 4 === 3 ? kurang : 0);
-      const a = isi.slice(i, i += kiri), c = isi.slice(i, i += kanan), n = buat('div', 'sela');
-      n.style.setProperty('--g', gbr('sela' + (no * 7 + 2) % 12));
-      r.append(bilik(a, muat, no, true), n, bilik(c, muat, no + 2, false)); s.append(r);
+    // urutan papan mengikuti foto dari atas ke bawah, lalu berulang
+    for (let i = 0, n = 0; i < isi.length; n++, no++) {
+      const f = n % 5, r = buat('div', 'ruang');
+      if (n) {
+        const p = buat('div', 'papan');
+        if (!hp && f === 2) for (const x of [0, 1]) { const e = buat('i', ''); e.style.setProperty('--g', gbr('sulur' + x)); p.append(e); }
+        s.append(p);
+      }
+      if (hp) { r.append(bilik(isi.slice(i, i += muat), muat, 'tengah' + f)); s.append(r); continue; }
+      const kl = f === 1 ? 0 : f === 4 && muat > 2 ? 1 : -1, kr = f === 1 ? muat - 1 : -1;
+      // papan terakhir dibagi rata ke dua bilik
+      const sisa = isi.length - i, mk = muat - (kl >= 0), mr = muat - (kr >= 0), na = sisa < mk + mr ? Math.min(mk, Math.ceil(sisa / 2)) : mk;
+      const a = isi.slice(i, i += na), c = isi.slice(i, i += mr), t = buat('div', 'sela');
+      t.style.setProperty('--g', gbr('sela' + (1 + no * 4 % 9)));
+      r.append(bilik(a, muat, 'kiri' + f, kl), t, bilik(c, muat, 'kanan' + f, kr)); s.append(r);
     }
     return s;
   }), buat('div', 'kaki'));
